@@ -535,3 +535,16 @@ def test_egg_leaves_native_inputs_visible_to_the_closure(closure_workspace, monk
     monkeypatch.setattr(bundle, "dependency_names", lambda path, env: ["libmissing.so.1"])
     with pytest.raises(RuntimeError, match="libmissing.so.1"):
         bundle.bundle_native_dependencies(root, TARGETS["linux-x86_64"])
+
+
+@pytest.mark.parametrize('target,machine', [('windows-x86_64', 0x8664), ('windows-arm64', 0xAA64)])
+def test_rust_random_provider_remains_a_windows_host_dependency(closure_workspace, target, machine):
+    """Rust 扩展使用系统 ProcessPrng；仅该系统 DLL 豁免，未知 DLL 仍必须报错。"""
+    root = closure_workspace
+    _pe(root / 'site-packages' / '_rust.pyd', ['BCryptPrimitives.dll'], machine=machine)
+    assert bundle.bundle_native_dependencies(root, TARGETS[target]) == []
+    assert deps.scan_tree(root, TARGETS[target]) == []
+    assert not list(root.rglob('*.dll')), 'Windows owns and updates the cryptographic provider'
+    _pe(root / 'site-packages' / '_missing.pyd', ['missing_vendor.dll'], machine=machine)
+    with pytest.raises(RuntimeError, match='missing_vendor.dll'):
+        bundle.bundle_native_dependencies(root, TARGETS[target])

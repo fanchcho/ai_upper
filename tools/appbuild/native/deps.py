@@ -411,6 +411,9 @@ WINDOWS_HOST_LIBRARIES = frozenset({
     "kernel32.dll", "ntdll.dll", "msvcrt.dll", "ucrtbase.dll",
     "advapi32.dll", "rpcrt4.dll",
     "bcrypt.dll", "ncrypt.dll", "cfgmgr32.dll", "setupapi.dll",
+    # ProcessPrng 的系统实现（Windows 8+）；Rust 的随机数后端直接导入它。
+    # https://learn.microsoft.com/en-us/windows/win32/seccng/processprng
+    "bcryptprimitives.dll",
     "winusb.dll", "hid.dll", "winscard.dll",
     # Windows Installer and cabinet APIs used by CPython's _msi extension
     # (the embeddable runtime ships it on Python 3.8-3.12).
