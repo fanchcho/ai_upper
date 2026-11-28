@@ -17,7 +17,7 @@ import copy
 import time
 from typing import Any, Optional
 
-from mvvm.core import BaseViewModel, PropertyFactory, RelayCommand
+from mvvm.core import BaseViewModel, ObservableProperty, RelayCommand
 from mvvm.services.provider_registry import ListModelsResult
 from mvvm.services.provider_setup import ModelGateway
 from mvvm.services.secrets_vault import SecretsVault
@@ -89,16 +89,16 @@ class SettingsViewModel(BaseViewModel):
 
     # ── 属性 ──────────────────────────────────────────────────────────────
     def _initialize_properties(self) -> None:
-        self.providers_property = PropertyFactory.create([], "providers")
+        self.providers_property = ObservableProperty([])
         self._register_property("providers", self.providers_property)
 
-        self.active_model_property = PropertyFactory.create("", "active_model")
+        self.active_model_property = ObservableProperty("")
         self._register_property("active_model", self.active_model_property)
 
-        self.active_effort_property = PropertyFactory.create("default", "active_effort")
+        self.active_effort_property = ObservableProperty("default")
         self._register_property("active_effort", self.active_effort_property)
 
-        self.message_property = PropertyFactory.create("", "message")
+        self.message_property = ObservableProperty("")
         self._register_property("message", self.message_property)
 
         self.save_command = RelayCommand(execute=self.save_models)

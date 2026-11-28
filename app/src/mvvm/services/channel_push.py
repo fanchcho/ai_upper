@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Outbound Feishu cards and encrypted RFC8291 Web Push (deva remote adapters).
 """Outbound Feishu cards and encrypted RFC8291 Web Push (deva remote adapters)."""
 import asyncio,base64,json,os,time,struct,re
 from urllib.parse import urlsplit

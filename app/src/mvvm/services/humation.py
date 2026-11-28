@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Bundled original Humation 1.0.3, evaluated by Qt (no Node at runtime).
 """Bundled original Humation 1.0.3, evaluated by Qt (no Node at runtime)."""
 import json
 from pathlib import Path

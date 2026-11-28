@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — values-runs
 import subprocess,os
 from pathlib import Path
 p=Path('app/src/qml_shell.py'); final=p.read_bytes()

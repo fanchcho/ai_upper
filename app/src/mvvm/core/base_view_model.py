@@ -1,8 +1,9 @@
+# 中文维护说明：提供 ViewModel 属性通知与资源释放基类；界面绑定只依赖通知协议。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """
 Base ViewModel for MVVM
 所有ViewModel都应继承此类
 """
-from locale_runtime import tr
 
 from typing import Any, Callable, Dict, Optional
 from mvvm.core.observable import ObservableProperty, PropertyChangedEvent
@@ -15,6 +16,7 @@ class BaseViewModel:
     """
     
     def __init__(self):
+        """建立属性与退订注册表，再调用子类属性初始化钩子。"""
         self._properties: Dict[str, ObservableProperty] = {}
         self._property_unsubscribers: Dict[str, Callable[[], None]] = {}
         self._property_changed_listeners: list = []
@@ -63,7 +65,7 @@ class BaseViewModel:
             try:
                 listener(event)
             except Exception as e:
-                print(tr('legacy.29a1c43bfb79' ,p1=e))
+                print(f"Error in property changed listener: {e}")
         
         # 调用虚方法，便于子类处理特定的属性变化
         self.on_property_changed(event)
@@ -92,5 +94,6 @@ class BaseViewModel:
         self._property_changed_listeners.clear()
     
     def __repr__(self) -> str:
+        """返回 ViewModel 类型名称，不展开可能包含业务数据的属性。"""
         return f"{self.__class__.__name__}()"
 

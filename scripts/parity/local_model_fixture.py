@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Loopback OpenAI SSE fixture. This is not an external model.
 """Loopback OpenAI SSE fixture. This is not an external model."""
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from pathlib import Path

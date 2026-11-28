@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Role mentions create persistent per-conversation members and dispatch real turns.
 """Role mentions create persistent per-conversation members and dispatch real turns."""
 import json
 import threading

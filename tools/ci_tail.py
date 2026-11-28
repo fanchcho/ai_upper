@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Turn the tail of a CI log into check-run annotations that survive GitHub's cap.
 """Turn the tail of a CI log into check-run annotations that survive GitHub's cap.
 
 GitHub truncates a check-run annotation message at 4096 characters, and it
@@ -21,7 +22,7 @@ The escape used by the workflow-command format expands the text (``%`` becomes
 Python 3.8 is the oldest interpreter that runs this repository's CI matrix, so
 nothing newer than that is used here.
 """
-from ai_upper.localization import tr
+from locale_runtime import tr
 
 import argparse
 import re
@@ -170,7 +171,7 @@ def emit(level, title, message):
 
 
 def main(argv=None):
-    from ai_upper.localization import configure_cli
+    from locale_runtime import configure_cli
     configure_cli(argv)
     parser = argparse.ArgumentParser(description=tr('cli.550fb411462d'))
     parser.add_argument("--log", required=True, help=tr('legacy.39c18e099daf'))

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Original task-decision.ts -> decision.ts Jev gate, non-streaming HTTP.
 """Original task-decision.ts -> decision.ts Jev gate, non-streaming HTTP."""
 import asyncio,json,math,time
 from mvvm.services.provider_setup import build_transport

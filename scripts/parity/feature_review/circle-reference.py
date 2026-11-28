@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — circle-reference
 import subprocess,json
 for theme in ['dark','light']:
  dark=theme=='dark';bg='#2a2a2e' if dark else '#ffffff';fg='124,124,240' if dark else '91,91,214';items=[]

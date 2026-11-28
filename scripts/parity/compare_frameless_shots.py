@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Compare before/after RGB pixels and each image against the retained deva reference.
 """Compare before/after RGB pixels and each image against the retained deva reference."""
 import sys
 from pathlib import Path

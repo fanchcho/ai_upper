@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — No credentials: exercise the real host's provider resolution without a fake model.
 """No credentials: exercise the real host's provider resolution without a fake model."""
 import os,sys,json,uuid,time
 from pathlib import Path

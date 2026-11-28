@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Launch isolated real D-Bus + GNOME Secret Service; no mocked credential API.
 """Launch isolated real D-Bus + GNOME Secret Service; no mocked credential API."""
 import os,sys,subprocess,time,json,uuid
 from pathlib import Path

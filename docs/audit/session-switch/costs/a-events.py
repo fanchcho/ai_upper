@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — App, click
 import os,sys,json,time
 from pathlib import Path
 os.environ['QT_QPA_PLATFORM']='offscreen';os.environ['QT_QUICK_BACKEND']='software'

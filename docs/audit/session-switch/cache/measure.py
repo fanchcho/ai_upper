@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — seed, MeasuredApplication
 import os, sys, json, time, statistics, math, threading, resource, hashlib
 from pathlib import Path
 os.environ['QT_QPA_PLATFORM']='offscreen'

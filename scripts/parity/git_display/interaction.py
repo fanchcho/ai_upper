@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — pump, git, item
 import os, sys, json, subprocess, tempfile
 from pathlib import Path
 ROOT=Path.cwd(); sys.path[:0]=[str(ROOT/'app/src'),str(ROOT/'app/tests'),str(ROOT/'scripts/parity')]

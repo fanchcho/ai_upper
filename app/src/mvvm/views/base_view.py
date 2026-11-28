@@ -1,7 +1,8 @@
+# 中文维护说明：实现属性和命令绑定；双向绑定必须提供明确的读回路径。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """
 View Layer - Pure UI Components with MVVM Data Binding
 """
-from locale_runtime import tr
 
 from typing import Any, Optional, Callable, List
 from mvvm.core import BaseViewModel, PropertyChangedEvent
@@ -11,6 +12,7 @@ class MVVMBinding:
     """MVVM数据绑定 - 将UI控件与ViewModel属性绑定"""
     
     def __init__(self, viewmodel: BaseViewModel, property_name: str):
+        """订阅指定 ViewModel 属性，并保存由本绑定管理的 UI 目标和退订句柄。"""
         self.viewmodel = viewmodel
         self.property_name = property_name
         self._ui_elements: List[Any] = []
@@ -81,7 +83,8 @@ class MVVMBinding:
         getter_name = ui_info['getter']
         if getter_name is None:
             raise ValueError(
-                tr('legacy.9258fd0eb3ac' ,p1=repr(self.property_name))
+                f"binding {self.property_name!r} has no getter: "
+                f"pass getter_name to add_ui_element() for two-way binding"
             )
         getter = getattr(ui_info['element'], getter_name)
         value = getter() if callable(getter) else getter
@@ -92,6 +95,7 @@ class CommandBinding:
     """命令绑定 - 将UI事件与ViewModel命令绑定"""
     
     def __init__(self, viewmodel: BaseViewModel, command_name: str):
+        """定位 ViewModel 命令并初始化 UI 信号连接记录。"""
         self.viewmodel = viewmodel
         self.command_name = command_name
         self.command = getattr(viewmodel, f"{command_name}_command", None)
@@ -113,7 +117,7 @@ class CommandBinding:
                 event_obj.connect(callback)
                 self._connections.append((event_obj, callback))
             except Exception as e:
-                print(tr('legacy.59db7ca1fe5e' ,p1=e))
+                print(f"Error binding command: {e}")
     
     def execute(self, parameter: Any = None) -> None:
         """执行命令"""
@@ -136,6 +140,7 @@ class ViewBase:
     """View基类 - 所有View应继承此类"""
     
     def __init__(self, viewmodel: Optional[BaseViewModel] = None):
+        """保存可选 ViewModel 并创建本视图独占的绑定集合。"""
         self.viewmodel = viewmodel
         self._bindings: List[MVVMBinding] = []
         self._command_bindings: List[CommandBinding] = []
@@ -149,7 +154,7 @@ class ViewBase:
     ) -> MVVMBinding:
         """绑定ViewModel属性到UI元素（attribute_name 可为 setter 方法名）"""
         if not self.viewmodel:
-            raise ValueError(tr('legacy.2137be04a7dc'))
+            raise ValueError("ViewModel not set")
         
         binding = MVVMBinding(self.viewmodel, property_name)
         binding.add_ui_element(ui_element, attribute_name, getter_name)
@@ -159,7 +164,7 @@ class ViewBase:
     def bind_command(self, command_name: str, ui_element: Any, event_name: str = 'clicked') -> CommandBinding:
         """绑定ViewModel命令到UI事件"""
         if not self.viewmodel:
-            raise ValueError(tr('legacy.2137be04a7dc'))
+            raise ValueError("ViewModel not set")
         
         binding = CommandBinding(self.viewmodel, command_name)
         binding.add_ui_element(ui_element, event_name)

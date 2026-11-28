@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — final-summary
 import json,math,statistics
 from pathlib import Path
 from PIL import Image,ImageChops

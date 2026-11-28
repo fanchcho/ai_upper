@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Phone decisions consume the same persisted requests as desktop interaction cards.
 """Phone decisions consume the same persisted requests as desktop interaction cards."""
 
 def prompts(shell, sid):

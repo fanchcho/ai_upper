@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — test_dynamic_seed_spec_and_composition, qapp
 import json
 from urllib.parse import unquote
 from PySide6.QtGui import QGuiApplication

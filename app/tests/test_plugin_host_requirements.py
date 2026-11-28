@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Explicitly unverified Studio contracts; these skips are not implementation evidence.
 """Explicitly unverified Studio contracts; these skips are not implementation evidence."""
 import pytest
 

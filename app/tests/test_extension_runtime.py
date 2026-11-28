@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — wait, test_stdio_http_sse_error_retry_and_tools, test_non_ascii_skill_order_matches_chromium_fixture
 import queue
 import json
 import sys

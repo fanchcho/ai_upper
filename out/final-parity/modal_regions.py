@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — modal_regions
 from pathlib import Path
 import json,sys
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts/parity'))

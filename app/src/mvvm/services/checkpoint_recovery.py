@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Recover durable tool intents without replaying uncertain side effects.
 """Recover durable tool intents without replaying uncertain side effects."""
 import json
 from mvvm.models.chat_models import Message, ToolUsePart, ToolResultPart

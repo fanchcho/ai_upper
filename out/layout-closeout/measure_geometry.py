@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — measure_geometry
 import json
 from pathlib import Path
 for label in ["before", "after"]:

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Register the bundled emoji fallback without changing the UI text font.
 """Register the bundled emoji fallback without changing the UI text font."""
 import sys
 from utils.qt_compat import QtGui

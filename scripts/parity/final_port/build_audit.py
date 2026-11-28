@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — build_audit
 import json,re,subprocess,hashlib,collections,datetime
 from pathlib import Path
 out=Path('docs/audit/evidence');old=json.loads(subprocess.check_output(['git','show','45f71d1:docs/audit/feature-parity-gap.json']))

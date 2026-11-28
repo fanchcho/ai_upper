@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — D3: inclusive historical white bbox; same <=2/>8 buckets as modal attribution.
 """D3: inclusive historical white bbox; same <=2/>8 buckets as modal attribution."""
 from pathlib import Path
 import hashlib, json, sys

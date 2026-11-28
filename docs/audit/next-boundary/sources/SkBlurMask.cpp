@@ -1,3 +1,6 @@
+/** @file
+ * @brief SkBlurMask 平台入口与运行时接口。
+ */
 /*
  * Copyright 2006 The Android Open Source Project
  *

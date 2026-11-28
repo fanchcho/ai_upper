@@ -1,43 +1,26 @@
+# 中文维护说明：为测试提供统一导入路径和假 Qt fixture；假对象验证装配，不能替代真实平台运行。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 from __future__ import annotations
 
 import sys
 import types
-from pathlib import Path
 
 import pytest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from ai_upper.config import APP  # noqa: E402 - tools/ must be importable first
+from appbuild.config import APP  # noqa: E402 - tools/ must be importable first
 
 sys.path.insert(0, str(APP / "src"))
 
 QT_BINDINGS = ("PySide6", "PyQt6", "PySide2", "PyQt5")
 
 
-@pytest.fixture(autouse=True)
-def _flush_qt_deferred_deletes():
-    """Run ``deleteLater()`` while Qt is still alive.
-
-    QML tests close their window and call ``engine.deleteLater()`` in a
-    ``finally`` block, but pytest has no event loop between tests. The
-    deferred C++ delete then executes during interpreter shutdown, after the
-    QApplication has been destroyed, and Qt segfaults with no Python frame.
-    Flushing here keeps the object lifetime inside the application lifetime.
-
-    Only touch Qt when it is already loaded, so tests that assert the binding
-    shim does not import Qt keep an untouched environment.
-    """
-    yield
-    if "PySide6.QtCore" not in sys.modules:
-        return
-    from PySide6.QtCore import QCoreApplication, QEvent
-
-    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
-
-
 def install_fake_binding(monkeypatch, bindings: dict[str, dict[str, dict[str, object]]]):
-    """Install fake Qt packages in sys.modules for one test.
+    """隔离注入假 Qt 包并重置 binding 缓存；只验证装配行为，不证明真实 GUI 可运行。
+
+    Install fake Qt packages in sys.modules for one test.
 
     Every binding the caller did not fake is shadowed with ``None``: importing a
     module set to None raises ImportError, so detection lands on the fake one
@@ -61,6 +44,28 @@ def install_fake_binding(monkeypatch, bindings: dict[str, dict[str, dict[str, ob
     monkeypatch.setattr(qt_compat, "_binding", None)
     monkeypatch.setattr(qt_compat, "_modules", {})
     return qt_compat
+
+
+@pytest.fixture(autouse=True)
+def _flush_qt_deferred_deletes():
+    """Run ``deleteLater()`` while Qt is still alive.
+
+    QML tests close their window and call ``engine.deleteLater()`` in a
+    ``finally`` block, but pytest has no event loop between tests. The
+    deferred C++ delete then executes during interpreter shutdown, after the
+    QApplication has been destroyed, and Qt segfaults with no Python frame.
+    Flushing here keeps the object lifetime inside the application lifetime.
+
+    Only touch Qt when it is already loaded, so tests that assert the binding
+    shim does not import Qt keep an untouched environment.
+    """
+    yield
+    if "PySide6.QtCore" not in sys.modules:
+        return
+    from PySide6.QtCore import QCoreApplication, QEvent
+
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+
 
 @pytest.fixture(autouse=True)
 def _legacy_text_language(request, monkeypatch):

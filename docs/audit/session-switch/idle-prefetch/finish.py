@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — finish
 import subprocess,os,json
 from pathlib import Path
 base=dict(os.environ,LD_LIBRARY_PATH=str(Path.cwd()/'.tmp/wm/usr/lib/aarch64-linux-gnu'),PYTHONDONTWRITEBYTECODE='1',QT_QPA_PLATFORM='offscreen')

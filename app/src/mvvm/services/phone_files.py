@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Download only recorded deliverables; never accept a client supplied path.
 """Download only recorded deliverables; never accept a client supplied path."""
 import base64
 import mimetypes

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Per-data-directory process lock and activation (deva main/index.ts:276).
 """Per-data-directory process lock and activation (deva main/index.ts:276)."""
 from pathlib import Path
 import hashlib

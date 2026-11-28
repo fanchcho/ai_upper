@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — A stale QML selection must not overwrite Desktop/Studio config or session state.
 """A stale QML selection must not overwrite Desktop/Studio config or session state."""
 import json
 from test_qml_window_controls import qapp, _build_window, _pump

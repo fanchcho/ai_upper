@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — ticker
 import sys,os
 from pathlib import Path
 sys.path.insert(0,str(Path('app/src').resolve()))

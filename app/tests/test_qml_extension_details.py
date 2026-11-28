@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Real mouse drill-down must not leave a modal/window alive after closing.
 """Real mouse drill-down must not leave a modal/window alive after closing."""
 import json
 from PySide6.QtCore import QPoint, Qt

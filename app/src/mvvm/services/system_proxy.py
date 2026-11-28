@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Resolve native system/PAC routes without executing PAC inside the UI process.
 """Resolve native system/PAC routes without executing PAC inside the UI process.
 
 libproxy owns desktop configuration, PAC download/evaluation and WPAD. Qt supplies

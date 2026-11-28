@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — is_purpleish, clusters
 import sys
 sys.path.insert(0, 'scripts/parity')
 from pngread import read_png

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Compare opened menus against saved original-renderer evidence.
 """Compare opened menus against saved original-renderer evidence."""
 from pathlib import Path
 from PIL import Image

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — circle-run
 import os,sys,json
 from pathlib import Path
 from PySide6.QtGui import QGuiApplication

@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Rich-text worker results must remain safe to lay out and dispose on the GUI thread.
 """Rich-text worker results must remain safe to lay out and dispose on the GUI thread."""
 from __future__ import annotations
 
@@ -65,3 +66,29 @@ def test_timezone_data_without_system_database(tmp_path):
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     assert result.stdout.strip() == '1893456000.0'
+
+
+def test_qml_document_survives_parent_wrapper_collection(qapp, tmp_path, monkeypatch):
+    import gc
+    from PySide6.QtCore import QCoreApplication, QEvent
+    from mvvm.models.chat_models import Message
+    from test_qml_window_controls import _build_window, _pump
+
+    window, bridge, ticker, engine = _build_window(
+        tmp_path, monkeypatch, sessions=[('retained', 'Retained')])
+    try:
+        session = bridge._store.load_session('retained')
+        session.messages.append(Message(role='assistant', content='**Retained body**'))
+        bridge._store.save('retained')
+        bridge.openSession('retained')
+        _pump(qapp, 0.5)
+        for _ in range(3):
+            gc.collect()
+            QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+            bridge.rerender()
+            assert 'Retained body' in bridge._document.textDocument().toPlainText()
+            assert window.findChild(type(bridge._document_owner), 'bodyView') is bridge._document_owner
+    finally:
+        ticker.stop()
+        window.close()
+        engine.deleteLater()

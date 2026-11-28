@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — emit, walk_items
 import os, sys, time
 ROOT = '/home/agent/shared_workspace/ai_upper'
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'

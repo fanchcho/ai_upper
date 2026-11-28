@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — accepted-runs
 import os,subprocess,uuid
 from pathlib import Path
 run_id=uuid.uuid4().hex[:10]

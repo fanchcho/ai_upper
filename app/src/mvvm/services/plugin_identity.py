@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Shared deva identities; session overrides never rewrite the shared default.
 """Shared deva identities; session overrides never rewrite the shared default."""
 from locale_runtime import tr
 import json

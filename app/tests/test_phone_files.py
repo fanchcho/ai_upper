@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — test_download_is_bound_to_delivered_sidecar
 from types import SimpleNamespace
 from mvvm.services.phone_files import send_file
 

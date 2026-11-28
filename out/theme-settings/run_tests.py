@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — run_tests
 import os, subprocess
 from pathlib import Path
 env=dict(os.environ)

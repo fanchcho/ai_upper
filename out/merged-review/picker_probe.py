@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — picker_probe
 from pathlib import Path
 import sys, os, tempfile, json
 ROOT=Path(__file__).resolve().parents[2]

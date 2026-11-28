@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Shared catalogue; unknown keys follow Deva's literal-key fallback.
 """Shared catalogue; unknown keys follow Deva's literal-key fallback."""
 import json
 from importlib import resources

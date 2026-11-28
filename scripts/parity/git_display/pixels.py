@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — hexat, find_pixel, contrast
 import json
 from pathlib import Path
 from collections import Counter

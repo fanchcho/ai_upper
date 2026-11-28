@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Real loopback HTTP requests proving env-proxy and direct routes (no system proxy claim).
 """Real loopback HTTP requests proving env-proxy and direct routes (no system proxy claim)."""
 import asyncio,json,os,sys,threading
 from pathlib import Path

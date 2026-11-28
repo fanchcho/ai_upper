@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — F02/F03: real XEmbed system tray host on X11 (Xvfb) + QSystemTrayIcon.
 """F02/F03: real XEmbed system tray host on X11 (Xvfb) + QSystemTrayIcon."""
 import ctypes,json,os,sys,tempfile,time
 from pathlib import Path

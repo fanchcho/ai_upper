@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Edit, run, finish
 import json,subprocess,os
 from pathlib import Path
 from PySide6.QtGui import QPalette,QColor,QFontDatabase,QFont

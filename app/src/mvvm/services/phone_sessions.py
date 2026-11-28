@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Authenticated phone text conversations backed by the real ChatHost/store.
 """Authenticated phone text conversations backed by the real ChatHost/store."""
 import re
 

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — phone_evidence_audit
 import hashlib,json,subprocess
 from pathlib import Path
 from PySide6.QtGui import QImage

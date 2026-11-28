@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — verify
 import os,subprocess,json
 from pathlib import Path
 results=[]

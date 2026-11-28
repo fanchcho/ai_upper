@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — test_restart_marks_uncertain_call_without_replay
 import asyncio
 from mvvm.models.chat_models import Message, ToolUsePart, ToolResultPart
 from mvvm.services.chat_session_store import ChatSessionStore

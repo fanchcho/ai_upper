@@ -1,3 +1,6 @@
+/** @file
+ * @brief skia_utils 平台入口与运行时接口。
+ */
 /*
  * Copyright (c) 2006,2007,2008, Google Inc. All rights reserved.
  *

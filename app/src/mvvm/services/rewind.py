@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — File checkpoints and user initiated rewind; paths only come from tool records.
 """File checkpoints and user initiated rewind; paths only come from tool records."""
 import base64
 import hashlib

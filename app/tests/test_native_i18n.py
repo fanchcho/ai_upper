@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Catalogue parity and real QML live-language/persistence regression tests.
 """Catalogue parity and real QML live-language/persistence regression tests."""
 import json
 import os

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Measure the markdown table's horizontal borders in a 1280x820 page shot.
 """Measure the markdown table's horizontal borders in a 1280x820 page shot.
 
 Pure stdlib (scripts/parity/pngread.py) because the container has no PIL.

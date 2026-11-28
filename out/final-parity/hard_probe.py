@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — hard_probe
 import os,sys,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'app/src'),str(ROOT/'app/tests')];os.environ['QT_QPA_PLATFORM']='offscreen'

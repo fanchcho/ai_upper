@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Build rich text privately and transfer ownership to the GUI thread.
 """Build rich text privately and transfer ownership to the GUI thread."""
 from utils.qt_compat import QtCore, QtGui
 from .document import render_markdown, render_plain_text

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Compare only Models using the repository PNG decoder; never changes inputs.
 """Compare only Models using the repository PNG decoder; never changes inputs."""
 from pathlib import Path
 import json

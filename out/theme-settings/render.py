@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — walk
 import os, sys, json, tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]

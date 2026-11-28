@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Scan Deva main-process IPC registrations (read-only) into /tmp/deva_ipc.json.
 """Scan Deva main-process IPC registrations (read-only) into /tmp/deva_ipc.json.
 
 Usage: python3 audit-tools/scan_deva_ipc.py [deva_root]

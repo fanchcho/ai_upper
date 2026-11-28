@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — c1_three_pages
 import sys
 import hashlib
 sys.path.insert(0, 'scripts/parity')

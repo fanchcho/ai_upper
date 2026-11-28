@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Wire
 import json,sys,uuid
 from pathlib import Path
 from datetime import datetime,timezone,timedelta

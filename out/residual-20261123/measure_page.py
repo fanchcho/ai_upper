@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Measure a fresh page against the tracked deva reference; no image mutation.
 """Measure a fresh page against the tracked deva reference; no image mutation."""
 from pathlib import Path
 import json, sys

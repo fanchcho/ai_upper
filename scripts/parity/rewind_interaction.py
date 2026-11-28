@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — rewind_interaction
 import json,os,sys,uuid
 from pathlib import Path
 sys.path[:0]=['app/src','app/tests','scripts/parity']

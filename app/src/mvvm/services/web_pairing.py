@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Local browser pairing: original remote-crypto.ts transcript and ordered frames.
 """Local browser pairing: original remote-crypto.ts transcript and ordered frames."""
 import json,os,time,hashlib,hmac,secrets,threading
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler

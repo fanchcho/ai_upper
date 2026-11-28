@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Separate modal interior high deltas from flat fills and nearby edge matches.
 """Separate modal interior high deltas from flat fills and nearby edge matches.
 
 A nearby match is evidence of an edge/position difference, not proof of harmless

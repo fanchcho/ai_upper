@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — QR PNG data URI without an external executable (MIT Nayuki encoder).
 """QR PNG data URI without an external executable (MIT Nayuki encoder)."""
 import base64
 import struct

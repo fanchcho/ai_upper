@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Persistent remote bot management; Telegram ownership linking and private chats.
 """Persistent remote bot management; Telegram ownership linking and private chats.
 
 Reference: deva remote/index.ts, store.ts, telegram-onboard.ts. External

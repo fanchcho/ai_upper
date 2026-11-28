@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Original mobile task list/details and pause/resume/run/delete actions.
 """Original mobile task list/details and pause/resume/run/delete actions."""
 ORDER = {'active':0, 'error':1, 'paused':2, 'completed':3}
 

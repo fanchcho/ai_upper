@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Deva's Chromium broken-image resource, used by its default ReactMarkdown img.
 """Deva's Chromium broken-image resource, used by its default ReactMarkdown img.
 
 Extracted without changing deva/node_modules/electron/dist/chrome_100_percent.pak,

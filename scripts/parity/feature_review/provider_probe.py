@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — provider_probe
 import os,sys
 from pathlib import Path
 sys.path[:0]=['app/src','app/tests']

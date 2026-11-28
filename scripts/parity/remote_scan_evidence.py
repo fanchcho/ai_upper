@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Real QML mouse events + local RFC8628 endpoint; not Feishu tenant success.
 """Real QML mouse events + local RFC8628 endpoint; not Feishu tenant success."""
 import json,os,sys,threading,uuid
 from pathlib import Path

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Reproduce the bounded review using fresh QML shots and tracked deva references.
 """Reproduce the bounded review using fresh QML shots and tracked deva references.
 
 Usage: python3 out/retest-20261123/measure.py QML_DIRECTORY

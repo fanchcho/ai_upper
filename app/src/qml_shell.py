@@ -300,6 +300,7 @@ class ShellBridge(QtCore.QObject):
         self._skills = skills
         self._dark = False
         self._document: Any = None
+        self._document_owner: Any = None
         self._window: Any = None
         self._engine: Any = None
         self._events: "queue.Queue[Dict[str, Any]]" = queue.Queue()
@@ -704,6 +705,9 @@ class ShellBridge(QtCore.QObject):
     @QtCore.Slot(QtQuick.QQuickTextDocument, result=bool)
     def attach(self, quick_document: Any) -> bool:
         self._document = quick_document
+        # 保持 TextEdit 的 Python 包装存活，避免 Qt 6.6 提前失效子包装。
+        self._document_owner = (quick_document.parent()
+                                if isinstance(quick_document, QtCore.QObject) else None)
         self._render()
         return True
 
@@ -2673,6 +2677,7 @@ class ShellBridge(QtCore.QObject):
         self._close_render_worker()
         self._display_cache.clear()
         self._document = None
+        self._document_owner = None
         self._window = None
 
     def _close_render_worker(self, *args) -> None:

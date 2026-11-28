@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — a-final-runs
 import os,subprocess
 from pathlib import Path
 p=Path('app/src/qml/Main.qml'); final=p.read_bytes()

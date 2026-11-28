@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Settings controls must switch on the existing window, including system changes.
 """Settings controls must switch on the existing window, including system changes."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication

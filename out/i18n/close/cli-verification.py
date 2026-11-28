@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — cli-verification
 import subprocess,os,json
 from pathlib import Path
 root=Path.cwd();env=dict(os.environ,AI_UPPER_HOME='/tmp/ai-upper-i18n-close',LD_LIBRARY_PATH=str(root/'.tmp/wm/usr/lib/aarch64-linux-gnu'),QT_QPA_PLATFORM='offscreen',QT_QUICK_BACKEND='software',TMPDIR=str(root/'.tmp'))

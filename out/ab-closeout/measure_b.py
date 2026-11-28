@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — measure_b
 from PIL import Image, ImageChops
 from pathlib import Path
 import hashlib

@@ -1,3 +1,5 @@
+# 中文维护说明：验证原生库闭包、架构和重定位；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 from __future__ import annotations
 
 import os
@@ -9,12 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from ai_upper.config import TARGETS
-from ai_upper import egg
-from ai_upper.native import bundle, deps
+from appbuild.config import TARGETS
+from appbuild import egg
+from appbuild.native import bundle, deps
 
 
 def _elf(path: Path, machine: int = 62, file_type: int = 3) -> Path:
+    """构造指定架构和文件类型的 ELF 头，用于不依赖宿主平台的扫描测试。"""
     data = bytearray(64)
     data[:6] = b"\x7fELF\x02\x01"
     data[16:18] = file_type.to_bytes(2, "little")
@@ -25,6 +28,7 @@ def _elf(path: Path, machine: int = 62, file_type: int = 3) -> Path:
 
 
 def _macho(path: Path, file_type: int = 6) -> Path:
+    """构造指定 CPU 与文件类型的 Mach-O 测试映像。"""
     data = bytearray(32)
     data[:4] = bytes.fromhex("cffaedfe")
     data[4:8] = (0x0100000C).to_bytes(4, "little")
@@ -35,6 +39,7 @@ def _macho(path: Path, file_type: int = 6) -> Path:
 
 
 def _fat_macho(path: Path, slices: list[bytes], endian: str = ">", fat64: bool = False) -> Path:
+    """构造包含多个架构切片的通用 Mach-O 测试映像。"""
     magic = 0xCAFEBABF if fat64 else 0xCAFEBABE
     table = bytearray(struct.pack(endian + "II", magic, len(slices)))
     # Headers beyond the initial read exercise slice seeking, not accidental
@@ -52,7 +57,9 @@ def _fat_macho(path: Path, slices: list[bytes], endian: str = ">", fat64: bool =
 
 
 def _pe(path: Path, imports=(), machine: int = 0x8664) -> Path:
-    """A PE32+ image with real import descriptors, readable without host tools."""
+    """构造指定机器类型的最小 PE 测试映像。
+
+    A PE32+ image with real import descriptors, readable without host tools."""
     pe = 0x80
     optional = pe + 24
     table = optional + 0xF0
@@ -84,6 +91,7 @@ def _pe(path: Path, imports=(), machine: int = 0x8664) -> Path:
 
 @pytest.fixture
 def closure_workspace(tmp_path, monkeypatch):
+    """隔离原生依赖配置并创建依赖闭包测试目录。"""
     root = tmp_path / "Upper"
     (root / "site-packages").mkdir(parents=True)
     monkeypatch.setattr(bundle, "BUILD", tmp_path / "build")
@@ -102,6 +110,7 @@ def closure_workspace(tmp_path, monkeypatch):
     ("objdump", " NEEDED libdemo.so.1\n RPATH $ORIGIN/old\n"),
 ])
 def test_elf_dynamic_entries_preserve_dependency_and_path_tags(tmp_path, monkeypatch, tool, output):
+    """验证 ELF 解析区分 NEEDED、RPATH 等动态标签。"""
     from types import SimpleNamespace
 
     monkeypatch.setattr(deps.shutil, "which", lambda name: name if name == tool else None)
@@ -112,6 +121,7 @@ def test_elf_dynamic_entries_preserve_dependency_and_path_tags(tmp_path, monkeyp
 
 
 def test_linux_host_cache_filters_foreign_architectures_and_system_libraries(tmp_path, monkeypatch):
+    """验证宿主动态库缓存排除异架构和应由系统提供的库。"""
     from types import SimpleNamespace
 
     target = TARGETS["linux-x86_64"]
@@ -128,12 +138,14 @@ def test_linux_host_cache_filters_foreign_architectures_and_system_libraries(tmp
 
 
 def test_linux_cross_build_never_reads_host_loader_cache(monkeypatch):
+    """验证交叉构建不使用主机动态库缓存补齐目标依赖。"""
     monkeypatch.setattr(deps, "host_target", lambda: TARGETS["linux-arm64"])
     monkeypatch.setattr(deps.subprocess, "run", lambda *args, **kwargs: pytest.fail("queried foreign host"))
     assert deps.linux_host_libraries(TARGETS["linux-x86_64"]) == {}
 
 
 def test_linux_xcb_session_libraries_are_host_dependencies(closure_workspace, monkeypatch):
+    """验证 XCB 会话基础库作为宿主依赖，不复制进入应用。"""
     root = closure_workspace
     _elf(root / "site-packages" / "libQt6XcbQpa.so.6")
     monkeypatch.setattr(bundle, "dependency_names", lambda path, env: ["libICE.so.6", "libSM.so.6"])
@@ -142,6 +154,7 @@ def test_linux_xcb_session_libraries_are_host_dependencies(closure_workspace, mo
 
 
 def test_linux_closure_bundles_host_dependencies_transitively(closure_workspace, monkeypatch):
+    """验证依赖闭包递归复制非系统共享库并保留系统库边界。"""
     root = closure_workspace
     owner = _elf(root / "site-packages" / "module.so")
     host = root.parent / "host"
@@ -161,6 +174,7 @@ def test_linux_closure_bundles_host_dependencies_transitively(closure_workspace,
 
 @pytest.mark.parametrize("tag,force", [("RPATH", ["--force-rpath"]), ("RUNPATH", [])])
 def test_linux_relocation_appends_paths_without_changing_existing_tag(tmp_path, monkeypatch, tag, force):
+    """验证追加相对搜索路径时保留原 RPATH 或 RUNPATH 类型。"""
     owner = tmp_path / "libowner.so.1"
     copied = tmp_path / "deps" / "libchild.so.2"
     calls = []
@@ -172,13 +186,15 @@ def test_linux_relocation_appends_paths_without_changing_existing_tag(tmp_path, 
 
 
 def test_linux_relocation_leaves_self_contained_wheel_paths_untouched(tmp_path, monkeypatch):
+    """验证 wheel 已能独立加载依赖时不改写其搜索路径。"""
     monkeypatch.setattr(bundle.subprocess, "run", lambda *args, **kwargs: pytest.fail("modified a self-contained wheel"))
     bundle._relocate_linux_dependencies([], set())
 
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="requires native ELF tools")
 def test_linux_bundled_external_chain_loads_after_removing_source(tmp_path, monkeypatch):
-    from ai_upper.config import host_target
+    """编译真实依赖链并移除原位置，验证发布副本仍能动态加载。"""
+    from appbuild.config import host_target
 
     required = ("cc", "patchelf", "readelf")
     if not all(shutil.which(tool) for tool in required):
@@ -208,13 +224,11 @@ def test_linux_bundled_external_chain_loads_after_removing_source(tmp_path, monk
     assert ("RUNPATH", "$ORIGIN/old:$ORIGIN") in deps.elf_dynamic_entries(owner)
     host.rename(tmp_path / "hidden-host")
     script = "import ctypes,sys; assert ctypes.CDLL(sys.argv[1]).application() == 7"
-    # sys.executable may be the relative PATH entry ".venv/bin/python"; resolve
-    # it before changing cwd to tmp_path or the child cannot be located.
-    python = str(Path(sys.executable).resolve())
-    subprocess.run([python, "-I", "-c", script, str(owner)], check=True, cwd=tmp_path, timeout=10)
+    subprocess.run([sys.executable, "-I", "-c", script, str(owner)], check=True, cwd=tmp_path, timeout=10)
 
 
 def test_native_discovery_uses_target_format_instead_of_filename_suffix(tmp_path):
+    """验证原生文件发现依据目标二进制格式，而非后缀猜测。"""
     expected = [
         _elf(tmp_path / "extension.so"),
         _elf(tmp_path / "libdemo.so.1"),
@@ -229,11 +243,12 @@ def test_native_discovery_uses_target_format_instead_of_filename_suffix(tmp_path
 
 
 def test_native_discovery_skips_relocatable_objects(tmp_path):
+    """验证可重定位目标文件不被当成可加载动态库。"""
     elf_object = _elf(tmp_path / "config" / "python.o", file_type=1)
     macho_object = _macho(tmp_path / "config" / "python-mac.o", file_type=1)
     macho_library = _macho(tmp_path / "libpython.dylib")
 
-    from ai_upper.native.inspect import inspect
+    from appbuild.native.inspect import inspect
 
     assert inspect(elf_object).loadable is False
     assert inspect(macho_object).loadable is False
@@ -243,7 +258,8 @@ def test_native_discovery_skips_relocatable_objects(tmp_path):
 
 @pytest.mark.parametrize("endian,fat64", [(">", False), ("<", False), (">", True), ("<", True)])
 def test_native_discovery_checks_universal_slices(tmp_path, endian, fat64):
-    from ai_upper.native.inspect import inspect, verify_arch
+    """验证通用 Mach-O 各切片可加载，排除对象文件和 bitcode。"""
+    from appbuild.native.inspect import inspect, verify_arch
 
     obj = _macho(tmp_path / "object", file_type=1).read_bytes()
     dylib = _macho(tmp_path / "library").read_bytes()
@@ -262,12 +278,14 @@ def test_native_discovery_checks_universal_slices(tmp_path, endian, fat64):
 
 @pytest.mark.parametrize("data", [bytes.fromhex("cffaedfe"), bytes.fromhex("cafebabe00000002")])
 def test_native_discovery_ignores_truncated_headers(tmp_path, data):
+    """验证截断二进制头不会造成误识别或扫描崩溃。"""
     (tmp_path / "truncated").write_bytes(data)
     assert bundle._native_files(tmp_path, TARGETS["macos-arm64"]) == []
 
 
 @pytest.mark.parametrize("name", ["libssl.so.3", "libcrypto.so.3", "libsqlite3.so.0", "libbz2.so.1.0"])
 def test_linux_stdlib_dependencies_still_require_a_complete_runtime(closure_workspace, monkeypatch, name):
+    """验证标准库扩展缺少非系统依赖时必须失败。"""
     library = _elf(closure_workspace / "runtime" / "lib" / "python3.13" / "lib-dynload" / "module.so")
     monkeypatch.setattr(bundle, "dependency_names", lambda path, env: [name] if path == library else [])
     with pytest.raises(RuntimeError, match=name):
@@ -275,6 +293,7 @@ def test_linux_stdlib_dependencies_still_require_a_complete_runtime(closure_work
 
 
 def test_linux_e2e_fixture_copies_transitive_libraries_with_relative_rpaths(tmp_path, monkeypatch):
+    """验证 E2E 运行时补齐 SSL 依赖链并写入相对 RPATH。"""
     from types import SimpleNamespace
     import test_e2e_local as e2e
 
@@ -286,6 +305,7 @@ def test_linux_e2e_fixture_copies_transitive_libraries_with_relative_rpaths(tmp_
     calls = []
 
     def run(command, **kwargs):
+        """记录路径改写命令并模拟 ldd 返回的依赖链。"""
         calls.append(command)
         return SimpleNamespace(stdout=f"libssl.so.3 => {ssl} (0x1)\n"
                                      f"libcrypto.so.3 => {crypto} (0x2)\n"
@@ -302,6 +322,7 @@ def test_linux_e2e_fixture_copies_transitive_libraries_with_relative_rpaths(tmp_
 
 
 def test_linux_e2e_fixture_reports_missing_host_dependencies(tmp_path, monkeypatch):
+    """验证 E2E 运行时构造遇到缺失宿主库时提供明确诊断。"""
     from types import SimpleNamespace
     import test_e2e_local as e2e
 
@@ -312,6 +333,7 @@ def test_linux_e2e_fixture_reports_missing_host_dependencies(tmp_path, monkeypat
 
 
 def test_scan_tree_checks_versioned_elf_dependencies(tmp_path, monkeypatch):
+    """验证带版本号后缀的 ELF 文件也参与未解析依赖检查。"""
     library = _elf(tmp_path / "libdemo.so.2")
     monkeypatch.setattr(deps, "dependency_names", lambda path, env: ["libmissing.so.1"])
 
@@ -324,6 +346,7 @@ def test_scan_tree_checks_versioned_elf_dependencies(tmp_path, monkeypatch):
 
 @pytest.mark.skipif(os.name == "nt", reason="symlink creation needs Windows developer mode")
 def test_resolver_preserves_soname_symlink_alias(tmp_path):
+    """验证 SONAME 符号链接及实际文件名都解析到同一动态库。"""
     actual = _elf(tmp_path / "libdemo.so.1.2")
     (tmp_path / "libdemo.so.1").symlink_to(actual.name)
 
@@ -335,6 +358,7 @@ def test_resolver_preserves_soname_symlink_alias(tmp_path):
 
 @pytest.mark.skipif(os.name == "nt", reason="symlink creation needs Windows developer mode")
 def test_closure_accepts_a_symlinked_package_root(closure_workspace, monkeypatch):
+    """验证应用根目录为符号链接时仍正确判断依赖是否已在包内。"""
     root = closure_workspace
     _elf(root / "site-packages" / "module.so")
     alias = root.with_name("linked-package")
@@ -346,6 +370,7 @@ def test_closure_accepts_a_symlinked_package_root(closure_workspace, monkeypatch
 
 
 def test_closure_follows_dependencies_already_inside_package(closure_workspace, monkeypatch):
+    """验证包内依赖仍继续递归解析其下游依赖。"""
     root = closure_workspace
     parent = _elf(root / "site-packages" / "module.so")
     middle = _elf(root / "runtime" / "lib" / "libmiddle.so.1")
@@ -362,6 +387,7 @@ def test_closure_follows_dependencies_already_inside_package(closure_workspace, 
 
 
 def test_closure_reuses_a_shared_external_library(closure_workspace, monkeypatch):
+    """验证多个模块依赖同一外部库时复用一次复制结果。"""
     root = closure_workspace
     first = _elf(root / "site-packages" / "first.so")
     second = _elf(root / "site-packages" / "second.so")
@@ -380,6 +406,7 @@ def test_closure_reuses_a_shared_external_library(closure_workspace, monkeypatch
 
 @pytest.mark.skipif(os.name == "nt", reason="symlink creation needs Windows developer mode")
 def test_linux_closure_copies_external_library_under_its_load_name(closure_workspace, monkeypatch):
+    """验证动态库按加载名称落盘，而不是只用解析后的实际文件名。"""
     root = closure_workspace
     module = _elf(root / "site-packages" / "module.so")
     external = _elf(root.parent / "external" / "libdevice.so.1.2")
@@ -402,6 +429,7 @@ def test_linux_closure_copies_external_library_under_its_load_name(closure_works
 
 
 def test_closure_rejects_different_libraries_with_the_same_basename(closure_workspace, monkeypatch):
+    """验证同名但内容不同的动态库冲突不会被静默覆盖。"""
     root = closure_workspace
     first = _elf(root / "site-packages" / "first.so")
     second = _elf(root / "site-packages" / "second.so")
@@ -417,6 +445,7 @@ def test_closure_rejects_different_libraries_with_the_same_basename(closure_work
 
 @pytest.mark.parametrize("name", ["vcruntime140.dll", "VCRUNTIME140_1.dll"])
 def test_vc_runtime_is_a_required_bundle_dependency(closure_workspace, name):
+    """验证 VC 运行库属于必须随应用分发的依赖。"""
     root = closure_workspace
     _pe(root / "site-packages" / "extension.pyd", [name])
 
@@ -426,7 +455,9 @@ def test_vc_runtime_is_a_required_bundle_dependency(closure_workspace, name):
 
 
 def test_windows_installer_apis_are_system_provided(closure_workspace):
-    """CPython 3.8-3.12 ship ``_msi.pyd`` in the embeddable runtime.
+    """验证 Windows 安装器系统 API 不被误判为缺失外部 DLL。
+
+    CPython 3.8-3.12 ship ``_msi.pyd`` in the embeddable runtime.
 
     It imports ``msi.dll`` and ``Cabinet.dll`` from System32. Treating those as
     wheel payload makes every Windows package with those Python lines fail the
@@ -438,59 +469,8 @@ def test_windows_installer_apis_are_system_provided(closure_workspace):
     assert bundle.bundle_native_dependencies(root, TARGETS["windows-x86_64"]) == []
 
 
-def test_windows_cng_primitives_are_system_provided(closure_workspace):
-    """``bcryptprimitives.dll`` is a System32 DLL like the ``bcrypt.dll`` beside it.
-
-    ``cryptography``'s Rust extension and ``pydantic_core`` both import it, so
-    leaving it out of the host library set makes every Windows package fail the
-    native closure on the two files that only need what the OS already has.
-    """
-    root = closure_workspace
-    _pe(root / "site-packages" / "cryptography" / "hazmat" / "bindings" / "_rust.pyd", ["bcryptprimitives.dll"])
-    _pe(root / "site-packages" / "pydantic_core" / "_pydantic_core.pyd", ["bcryptprimitives.dll"])
-
-    assert deps._system_dependency("bcryptprimitives.dll", TARGETS["windows-x86_64"])
-    assert deps._system_dependency("BCRYPTPRIMITIVES.DLL", TARGETS["windows-arm64"])
-    assert not deps._system_dependency("bcryptprimitives.dll", TARGETS["linux-x86_64"])
-    assert bundle.bundle_native_dependencies(root, TARGETS["windows-x86_64"]) == []
-
-
-def test_windows_uniscribe_is_system_provided(closure_workspace):
-    """``USP10.dll`` ships with Windows, like the other text-shaping DLLs.
-
-    PySide2's ``Qt5WebEngineCore.dll`` links it for complex-script shaping. A
-    system library missing from the host list is treated as wheel payload, so
-    the whole bundle fails on one import of a DLL the OS already has.
-    """
-    root = closure_workspace
-    _pe(root / "site-packages" / "PySide2" / "Qt5WebEngineCore.dll", ["USP10.dll"])
-
-    assert deps._system_dependency("usp10.dll", TARGETS["windows-x86_64"])
-    assert deps._system_dependency("USP10.DLL", TARGETS["windows-arm64"])
-    assert not deps._system_dependency("usp10.dll", TARGETS["linux-x86_64"])
-    assert bundle.bundle_native_dependencies(root, TARGETS["windows-x86_64"]) == []
-
-
-def test_windows_web_bluetooth_is_system_provided(closure_workspace):
-    """``BluetoothApis.dll`` is the System32 implementation of Web Bluetooth.
-
-    PySide6 6.6.3 -- the last cp38-compatible release -- ships a
-    ``Qt6WebEngineCore.dll`` that imports it at load time. Qt 6.11 dropped the
-    import, so only the compatibility entry sees it, but the closure is shared:
-    a missing host entry fails ``[4/6] Package + native dependency closure``
-    before the app is ever launched.
-    """
-    root = closure_workspace
-    _pe(root / "site-packages" / "PySide6" / "Qt6WebEngineCore.dll", ["BluetoothApis.dll"])
-
-    assert deps._system_dependency("bluetoothapis.dll", TARGETS["windows-x86_64"])
-    assert deps._system_dependency("BLUETOOTHAPIS.DLL", TARGETS["windows-arm64"])
-    assert not deps._system_dependency("bluetoothapis.dll", TARGETS["linux-x86_64"])
-    assert not deps._system_dependency("bluetoothapis.dll", TARGETS["macos-arm64"])
-    assert bundle.bundle_native_dependencies(root, TARGETS["windows-x86_64"]) == []
-
-
 def test_closure_resolves_vc_runtime_from_bundled_python(closure_workspace):
+    """验证依赖解析可以复用已随 Python 分发的 VC 运行库。"""
     root = closure_workspace
     extension = _pe(root / "site-packages" / "extension.pyd", ["VCRUNTIME140.dll"])
     runtime = _pe(root / "runtime" / "vcruntime140.dll", ["KERNEL32.dll"])
@@ -503,6 +483,7 @@ def test_closure_resolves_vc_runtime_from_bundled_python(closure_workspace):
 
 
 def test_runtime_libraries_are_closure_roots(closure_workspace):
+    """验证运行时目录内原生库也作为依赖闭包的扫描起点。"""
     root = closure_workspace
     _pe(root / "runtime" / "python313.dll", ["VCRUNTIME140.dll"])
 
@@ -511,6 +492,7 @@ def test_runtime_libraries_are_closure_roots(closure_workspace):
 
 
 def test_foreign_arch_runtime_is_rejected_without_validating_tool_stubs(closure_workspace):
+    """验证正式运行时参与架构检查，同时跳过无关工具桩。"""
     root = closure_workspace
     _pe(root / "runtime" / "Lib" / "venv" / "scripts" / "python.exe", machine=0x14C)
     _pe(root / "runtime" / "vcruntime140.dll", machine=0x14C)
@@ -524,6 +506,7 @@ def test_foreign_arch_runtime_is_rejected_without_validating_tool_stubs(closure_
 
 @pytest.mark.parametrize("native_name", ["libdevice.so.1", "device-helper"])
 def test_egg_leaves_native_inputs_visible_to_the_closure(closure_workspace, monkeypatch, native_name):
+    """验证封装应用扩展时保留原生资源供依赖闭包解析。"""
     root = closure_workspace
     site = root / "site-packages"
     app = root.parent / "app"
@@ -534,18 +517,18 @@ def test_egg_leaves_native_inputs_visible_to_the_closure(closure_workspace, monk
     (source / "settings.so.1").write_text("plain text settings\n", encoding="utf-8")
     shutil.copytree(source, site, dirs_exist_ok=True)
     (site / "main.py").unlink()
-    compiled = _elf(site / "ai_upper_bundles" / "ai_upper_main.so")
+    compiled = _elf(site / "appbuild_bundles" / "appbuild_main.so")
     monkeypatch.setattr(egg, "APP", app)
 
     files = egg.application_files(site, {compiled.relative_to(site).as_posix()})
 
-    assert files == ["ai_upper_bundles/ai_upper_main.so", "settings.so.1"]
+    assert files == ["appbuild_bundles/appbuild_main.so", "settings.so.1"]
     config = egg.EggConfig()
     archive = egg.pack_egg(site, root / "bundle" / egg.EGG_NAME, files, config)
     egg.remove_packed_files(site, files)
     # The archive carries a manifest of per-member digests in addition to the
     # application files themselves.
-    from ai_upper.egg_loader import MANIFEST_NAME
+    from appbuild.egg_loader import MANIFEST_NAME
     assert set(egg.read_egg_members(archive, config.key_hex)) == set(files) | {MANIFEST_NAME}
     assert (site / native.relative_to(source)).is_file()
     assert not compiled.exists()

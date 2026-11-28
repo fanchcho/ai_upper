@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Wait for a real UTC cron minute; no clock monkeypatch.
 """Wait for a real UTC cron minute; no clock monkeypatch."""
 import json,os,sys,uuid,time
 from pathlib import Path

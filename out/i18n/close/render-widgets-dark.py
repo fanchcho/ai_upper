@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — render-widgets-dark
 import sys,os,runpy
 from pathlib import Path
 sys.path.insert(0,str(Path.cwd()/'app/src'))

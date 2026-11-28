@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Audit helper: build the real MVVM window graph, screenshot main + about.
 """Audit helper: build the real MVVM window graph, screenshot main + about.
 
 Not part of the application. Run from the repository's app/ directory:

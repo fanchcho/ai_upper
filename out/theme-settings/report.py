@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — report
 from pathlib import Path
 import json,collections
 p=Path(__file__).resolve().parent

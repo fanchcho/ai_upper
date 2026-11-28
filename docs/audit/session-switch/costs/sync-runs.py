@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — sync-runs
 import subprocess,os
 from pathlib import Path
 p=Path('app/src/qml_shell.py'); before=p.read_bytes()

@@ -5,7 +5,7 @@ QML 引擎从**磁盘**读 ``.qml``/``qmldir``：加密 egg 是它读不了的�
 
 - ``package.py::_copy_supporting_trees`` 把 ``app/src/qml`` 放到
   ``<bundle>/assets/qml``（``utils.paths.assets_root()`` 读的位置）；
-- ``python_build.py::copy_python_tree`` 把它们从 site 阶段删掉，于是
+- ``application_build.py::copy_python_tree`` 把它们从 site 阶段删掉，于是
   ``egg.application_files()`` 收不到它们；
 - 裁剪留下的 QML 插件原生库确实在磁盘上，且被当作可达性根。
 
@@ -17,8 +17,8 @@ from pathlib import Path
 
 import pytest
 
-from ai_upper import qt_prune
-from ai_upper.config import TARGETS
+from appbuild import qt_prune
+from appbuild.config import TARGETS
 
 MAIN_QML = "import QtQuick\nimport QtQuick.Controls\nApplicationWindow { }\n"
 
@@ -39,7 +39,7 @@ def _qml_source(app: Path) -> Path:
 
 def test_the_qml_entry_point_ships_beside_the_payload_root(tmp_path, monkeypatch):
     """``assets/qml`` 是 ``qml_shell.qml_main()`` 在产物里读的那个位置。"""
-    from ai_upper import package as pkg
+    from appbuild import package as pkg
 
     app = _qml_source(tmp_path / "app")
     monkeypatch.setattr(pkg, "APP", app)
@@ -62,15 +62,15 @@ def test_the_stage_keeps_qml_out_of_the_encrypted_egg(tmp_path, monkeypatch):
     QML 引擎读不了加密包；把它们留在 site 的结果是产物里有一份「看起来存在、
     实际加载不了」的 QML，启动后只剩空窗口。
     """
-    from ai_upper import egg as egg_module
-    from ai_upper import python_build
+    from appbuild import egg as egg_module
+    from appbuild import application_build
 
     app = _qml_source(tmp_path / "app")
-    monkeypatch.setattr(python_build, "APP", app)
+    monkeypatch.setattr(application_build, "APP", app)
     monkeypatch.setattr(egg_module, "APP", app)
 
     site = tmp_path / "site"
-    python_build.copy_python_tree(site)
+    application_build.copy_python_tree(site)
 
     assert (site / "main.py").is_file()
     assert not (site / "qml").exists()
@@ -85,10 +85,10 @@ def test_staging_never_touches_the_qt_qml_runtime(tmp_path, monkeypatch):
     按目录名在整棵 site 里匹配 ``qml`` 曾经把 Qt 的 ``qmldir`` 与样式 ``.qml``
     一起删掉：模块目录还在、插件库也在，引擎却报 "module is not installed"。
     """
-    from ai_upper import python_build
+    from appbuild import application_build
 
     app = _qml_source(tmp_path / "app")
-    monkeypatch.setattr(python_build, "APP", app)
+    monkeypatch.setattr(application_build, "APP", app)
 
     site = tmp_path / "site"
     runtime = site / "PySide6" / "Qt" / "qml" / "QtQuick" / "Controls"
@@ -96,7 +96,7 @@ def test_staging_never_touches_the_qt_qml_runtime(tmp_path, monkeypatch):
     _write(runtime / "ApplicationWindow.qml", "import QtQuick\n")
     _write(site / "PySide6" / "Qt" / "qml" / "QtQuick" / "qmldir", "module QtQuick\n")
 
-    python_build.copy_python_tree(site)
+    application_build.copy_python_tree(site)
 
     assert (runtime / "qmldir").is_file()
     assert (runtime / "ApplicationWindow.qml").is_file()

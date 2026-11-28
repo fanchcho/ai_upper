@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Disk-backed extension detail operations; never return secret values to QML.
 """Disk-backed extension detail operations; never return secret values to QML."""
 import json
 from pathlib import Path

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Actual QML events -> model protocol fixture -> production tool runtime and persisted stores.
 """Actual QML events -> model protocol fixture -> production tool runtime and persisted stores."""
 import asyncio,json,sys,uuid
 from pathlib import Path

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — QML clicks -> browser input -> real encrypted WS -> ChatHost -> loopback model -> disk.
 """QML clicks -> browser input -> real encrypted WS -> ChatHost -> loopback model -> disk.
 Relay and model are explicitly local fixtures, not public/mobile verification.
 """

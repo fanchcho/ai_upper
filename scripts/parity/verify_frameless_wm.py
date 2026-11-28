@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Exercise an already running QML window through X11 input; requires xdotool/xprop.
 """Exercise an already running QML window through X11 input; requires xdotool/xprop."""
 import json
 import subprocess

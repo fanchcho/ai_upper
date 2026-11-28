@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Durable tool result journal. Interrupted side effects are never retried.
 """Durable tool result journal. Interrupted side effects are never retried."""
 import hashlib
 import json

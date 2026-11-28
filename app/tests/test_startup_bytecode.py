@@ -1,14 +1,17 @@
+# 中文维护说明：验证目标标准库字节码预编译；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 import importlib.util
 import marshal
 from pathlib import Path
 import subprocess
 import sys
 
-from ai_upper import package
-from ai_upper.config import TARGETS
+from appbuild import package
+from appbuild.config import TARGETS
 
 
 def test_linux_precompile_is_relocatable_and_rejects_stale_source(tmp_path, monkeypatch):
+    """验证预编译字节码使用相对源码路径和校验哈希，源码改变后重新执行新内容。"""
     target = TARGETS['linux-arm64']
     monkeypatch.setattr(package, 'host_target', lambda: target)
     monkeypatch.setattr(package, 'runtime_executable', lambda _: sys.executable)
@@ -35,8 +38,10 @@ def test_linux_precompile_is_relocatable_and_rejects_stale_source(tmp_path, monk
 
 
 def test_cross_target_does_not_execute_target_interpreter(tmp_path, monkeypatch):
+    """验证交叉构建不会执行不可在主机运行的目标解释器。"""
     monkeypatch.setattr(package, 'host_target', lambda: TARGETS['linux-x86_64'])
     def unexpected(_):
+        """若交叉构建调用目标进程则立即令测试失败。"""
         raise AssertionError('cross-target interpreter must not execute')
     monkeypatch.setattr(package, 'runtime_executable', unexpected)
     package._precompile_linux_stdlib(tmp_path, TARGETS['linux-arm64'])

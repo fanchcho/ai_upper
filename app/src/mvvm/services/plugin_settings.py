@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Desktop equivalents for scoped plugin settings. Secrets never enter public views.
 """Desktop equivalents for scoped plugin settings. Secrets never enter public views."""
 from locale_runtime import tr
 import hashlib

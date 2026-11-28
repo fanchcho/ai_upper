@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Display reuse, invalidation and bounded ownership in a real QML window.
 """Display reuse, invalidation and bounded ownership in a real QML window."""
 from dataclasses import replace
 import pytest

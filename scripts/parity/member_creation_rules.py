@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — member_creation_rules
 import os,sys,uuid
 from pathlib import Path
 sys.path.insert(0,'app/src')

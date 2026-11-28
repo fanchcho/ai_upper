@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — c4_stub_scan
 import sys
 import glob
 import os

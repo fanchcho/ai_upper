@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — find_class, button
 import sys,os
 from pathlib import Path
 sys.path[:0]=['app/src','app/tests']

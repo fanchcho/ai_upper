@@ -7,7 +7,7 @@ from locale_runtime import tr
 
 from typing import Any, Optional
 
-from mvvm.core import BaseViewModel, PropertyChangedEvent, PropertyFactory, RelayCommand
+from mvvm.core import BaseViewModel, PropertyChangedEvent, ObservableProperty, RelayCommand
 
 DEFAULT_NAME = "ai_upper"
 EMPTY_HINT = tr('legacy.6e197a7dbb31')
@@ -20,10 +20,10 @@ class DemoViewModel(BaseViewModel):
         super().__init__()
 
     def _initialize_properties(self) -> None:
-        self.name_property = PropertyFactory.create(DEFAULT_NAME, "name")
+        self.name_property = ObservableProperty(DEFAULT_NAME)
         self._register_property("name", self.name_property)
 
-        self.greeting_property = PropertyFactory.create(self._greeting_for(DEFAULT_NAME), "greeting")
+        self.greeting_property = ObservableProperty(self._greeting_for(DEFAULT_NAME))
         self._register_property("greeting", self.greeting_property)
 
         self.reset_command = RelayCommand(execute=self.reset)

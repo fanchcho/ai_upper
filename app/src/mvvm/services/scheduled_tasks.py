@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Persistent once/cron tasks (deva tasks.ts, schedule.ts, scheduler.ts).
 """Persistent once/cron tasks (deva tasks.ts, schedule.ts, scheduler.ts)."""
 from __future__ import annotations
 import json

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Persistent MCP discovery sessions for the disk-backed extensions settings page.
 """Persistent MCP discovery sessions for the disk-backed extensions settings page."""
 import json
 import threading

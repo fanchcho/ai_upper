@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Real sockets + real libproxy/WebKit PAC; never substitutes a proxy resolver.
 """Real sockets + real libproxy/WebKit PAC; never substitutes a proxy resolver."""
 import asyncio, json, os, socket, sys, threading
 from pathlib import Path

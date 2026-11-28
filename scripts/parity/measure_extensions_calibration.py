@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Measure actual screenshot ink and saved DOM/QML geometry; Pillow only in this audit.
 """Measure actual screenshot ink and saved DOM/QML geometry; Pillow only in this audit."""
 import json
 from pathlib import Path

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Serve mobile assets and /ws on one LAN TCP port, using Qt's WS upgrade.
 """Serve mobile assets and /ws on one LAN TCP port, using Qt's WS upgrade."""
 from pathlib import Path
 

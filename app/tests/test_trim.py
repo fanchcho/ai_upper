@@ -1,13 +1,16 @@
+# 中文维护说明：验证删除规则、keep 优先级及裁剪预设；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 from __future__ import annotations
 
 from pathlib import Path
 
 import pytest
 
-from ai_upper.trim import TrimPolicy, trim_tree
+from appbuild.trim import TrimPolicy, trim_tree
 
 
 def _tree(root: Path) -> Path:
+    """创建包含嵌套源码、类型桩、示例和头文件的裁剪测试树。"""
     files = {
         "pkg/__init__.py": b"",
         "pkg/module.pyi": b"stub",
@@ -26,6 +29,7 @@ def _tree(root: Path) -> Path:
 
 
 def test_single_star_does_not_cross_directories(tmp_path):
+    """验证单星号仅匹配当前路径层级。"""
     root = _tree(tmp_path / "site-packages")
 
     trim_tree(root, ["pkg/*.pyi"])
@@ -36,6 +40,7 @@ def test_single_star_does_not_cross_directories(tmp_path):
 
 
 def test_double_star_matches_at_any_depth(tmp_path):
+    """验证双星号可匹配任意目录深度但不会删除不匹配文件。"""
     root = _tree(tmp_path / "site-packages")
 
     trim_tree(root, ["pkg/**/*.pyi"])
@@ -46,6 +51,7 @@ def test_double_star_matches_at_any_depth(tmp_path):
 
 
 def test_a_matched_directory_removes_its_whole_subtree(tmp_path):
+    """验证目录规则删除整个子树并准确统计文件、目录和字节数。"""
     root = _tree(tmp_path / "site-packages")
 
     report = trim_tree(root, ["pkg/examples"])
@@ -59,7 +65,9 @@ def test_a_matched_directory_removes_its_whole_subtree(tmp_path):
 
 
 def test_keep_wins_over_a_parent_removal(tmp_path):
-    """A kept file must survive even when its parent directory is named."""
+    """验证保留规则优先于父目录删除规则。
+
+    A kept file must survive even when its parent directory is named."""
     root = _tree(tmp_path / "site-packages")
 
     trim_tree(root, ["pkg"], keep=["pkg/nested/keep.py"])
@@ -72,6 +80,7 @@ def test_keep_wins_over_a_parent_removal(tmp_path):
 
 
 def test_a_kept_directory_protects_everything_below_it(tmp_path):
+    """验证保留目录会保护其所有后代。"""
     root = _tree(tmp_path / "site-packages")
 
     trim_tree(root, ["pkg"], keep=["pkg/examples"])
@@ -91,11 +100,13 @@ def test_a_kept_directory_protects_everything_below_it(tmp_path):
     "  ",
 ])
 def test_patterns_must_stay_relative_to_the_trim_root(pattern):
+    """验证裁剪规则不能使用绝对路径或逃出根目录。"""
     with pytest.raises(RuntimeError, match="trim"):
         TrimPolicy.from_config({"site_packages": [pattern]})
 
 
 def test_policy_accepts_one_pattern_and_merges_command_line_entries():
+    """验证单条规则规范化、命令行规则追加及原策略不被修改。"""
     policy = TrimPolicy.from_config({
         "site_packages": "PySide2/resources",
         "runtime": ["**/tkinter"],
@@ -118,6 +129,7 @@ def test_policy_accepts_one_pattern_and_merges_command_line_entries():
 
 
 def test_missing_trim_section_still_applies_the_global_rules():
+    """验证缺省配置仍应用安全开发内容裁剪并保留发行元数据。"""
     policy = TrimPolicy.from_config({})
 
     assert "**/*.dist-info" not in policy.site_packages
@@ -142,6 +154,7 @@ def test_missing_trim_section_still_applies_the_global_rules():
 
 
 def test_global_rules_are_not_duplicated_by_presets_or_config():
+    """验证全局、预设和显式配置中的重复规则被合并。"""
     policy = TrimPolicy.from_config({
         "preset": "minimal",
         "site_packages": ["**/*.pyi"],
@@ -154,6 +167,7 @@ def test_global_rules_are_not_duplicated_by_presets_or_config():
 
 
 def test_global_rules_trim_development_payload_and_keep_metadata(tmp_path):
+    """验证安全策略移除开发文件而保留应用代码、动态库与包元数据。"""
     root = tmp_path / "site-packages"
     files = {
         "pkg/__init__.py": b"",
@@ -197,6 +211,7 @@ def test_global_rules_trim_development_payload_and_keep_metadata(tmp_path):
 
 @pytest.mark.parametrize("preset", ["release", "minimal"])
 def test_keep_protects_distribution_metadata_from_explicit_trim(tmp_path, preset):
+    """验证显式保留规则可保护发行元数据免于删除。"""
     root = tmp_path / "site-packages"
     metadata = root / "pkg-1.0.dist-info" / "METADATA"
     metadata.parent.mkdir(parents=True)
@@ -216,7 +231,8 @@ def test_keep_protects_distribution_metadata_from_explicit_trim(tmp_path, preset
 
 
 def test_runtime_optimizer_applies_the_runtime_patterns(tmp_path, monkeypatch):
-    from ai_upper import runtime as runtime_module
+    """验证运行时优化应用对应规则并返回准确删除统计。"""
+    from appbuild import runtime as runtime_module
 
     monkeypatch.setattr(runtime_module, "optimize_config", lambda: {})
     root = tmp_path / "runtime"
@@ -244,15 +260,16 @@ def test_runtime_optimizer_applies_the_runtime_patterns(tmp_path, monkeypatch):
 
 
 def test_site_optimizer_applies_the_site_patterns(tmp_path, monkeypatch):
-    from ai_upper import third_party
+    """验证应用依赖目录使用 site-packages 专用裁剪规则。"""
+    from appbuild import wheels
 
-    monkeypatch.setattr(third_party, "optimize_config", lambda: {"remove_python_caches": False})
+    monkeypatch.setattr(wheels, "optimize_config", lambda: {"remove_python_caches": False})
     site = tmp_path / "site-packages"
     (site / "PySide2" / "examples").mkdir(parents=True)
     (site / "PySide2" / "examples" / "demo.py").write_text("", encoding="utf-8")
     (site / "PySide2" / "__init__.py").write_text("", encoding="utf-8")
 
-    result = third_party.optimize_site(
+    result = wheels.optimize_site(
         site,
         trim=TrimPolicy(site_packages=["PySide2/examples"]),
     )
@@ -264,6 +281,7 @@ def test_site_optimizer_applies_the_site_patterns(tmp_path, monkeypatch):
 
 
 def test_release_preset_explicitly_removes_distribution_metadata():
+    """验证 release 预设显式移除包元数据，区别于安全默认值。"""
     policy = TrimPolicy.from_config({"preset": "release"})
     safe = TrimPolicy.from_config({"preset": "safe"})
 
@@ -280,7 +298,9 @@ def test_release_preset_explicitly_removes_distribution_metadata():
     {"preset": "minimal", "site_packages_keep": ["trim_metadata_demo-1.2.3.*-info/**"]},
 ])
 def test_trim_preserves_runtime_version_and_plugin_discovery(tmp_path, monkeypatch, metadata_kind, config):
-    """Installed metadata is runtime input even when no module imports it."""
+    """验证安全裁剪后版本查询和插件入口点发现仍可使用。
+
+    Installed metadata is runtime input even when no module imports it."""
     from importlib import metadata
 
     site = tmp_path / "site-packages"
@@ -292,7 +312,7 @@ def test_trim_preserves_runtime_version_and_plugin_discovery(tmp_path, monkeypat
         encoding="utf-8",
     )
     (distribution / "entry_points.txt").write_text(
-        "[ai_upper.tests.plugins]\njson_probe = json:loads\n", encoding="utf-8"
+        "[appbuild.tests.plugins]\njson_probe = json:loads\n", encoding="utf-8"
     )
     policy = TrimPolicy.from_config(config)
 
@@ -304,13 +324,14 @@ def test_trim_preserves_runtime_version_and_plugin_discovery(tmp_path, monkeypat
     monkeypatch.syspath_prepend(str(site))
     assert metadata.version("trim-metadata-demo") == "1.2.3"
     (entry,) = discovered[0].entry_points
-    assert entry.group == "ai_upper.tests.plugins"
+    assert entry.group == "appbuild.tests.plugins"
     assert entry.name == "json_probe"
     assert entry.load()('{"result": 42}') == {"result": 42}
 
 
 @pytest.mark.parametrize("preset", ["release", "minimal"])
 def test_explicit_metadata_trim_removes_both_installed_formats(tmp_path, preset):
+    """验证显式元数据裁剪同时处理 dist-info 和 egg-info。"""
     from importlib import metadata
 
     site = tmp_path / "site-packages"
@@ -330,6 +351,7 @@ def test_explicit_metadata_trim_removes_both_installed_formats(tmp_path, preset)
 
 
 def test_minimal_preset_adds_the_optional_payload_rules():
+    """验证 minimal 预设包含可选图形资源、元数据和 Tcl/Tk 删除规则。"""
     policy = TrimPolicy.from_config({"preset": "minimal"})
 
     assert "PySide*/**/opengl32sw.dll" in policy.site_packages
@@ -348,7 +370,9 @@ def test_minimal_preset_adds_the_optional_payload_rules():
 
 
 def test_minimal_preset_matches_every_supported_qt_layout(tmp_path):
-    """The same preset has to prune flat PySide and nested PySide/PyQt wheels.
+    """验证 minimal 规则覆盖各 Qt 布局且保留必需运行资源。
+
+    The same preset has to prune flat PySide and nested PySide/PyQt wheels.
 
     The 0.17.14 patterns started with a single ``*``: they matched
     ``PySide2/plugins/...`` on Windows but not ``PySide6/Qt/plugins/...`` or
@@ -411,7 +435,9 @@ def test_minimal_preset_matches_every_supported_qt_layout(tmp_path):
 
 
 def test_minimal_runtime_rules_match_the_versioned_tcl_and_tk_trees(tmp_path):
-    """Tcl/Tk directories are versioned, so ``**/tcl`` alone removed nothing."""
+    """验证 minimal 规则识别带版本号的 Tcl/Tk 目录。
+
+    Tcl/Tk directories are versioned, so ``**/tcl`` alone removed nothing."""
     policy = TrimPolicy.from_config({"preset": "minimal"})
     root = tmp_path / "runtime"
     removed = {
@@ -441,6 +467,7 @@ def test_minimal_runtime_rules_match_the_versioned_tcl_and_tk_trees(tmp_path):
 
 
 def test_preset_patterns_are_deduplicated_against_the_configured_ones():
+    """验证预设与用户配置的相同模式只保留一次。"""
     policy = TrimPolicy.from_config({
         "preset": "minimal",
         "site_packages": ["**/*.pyi", "PySide2/examples"],
@@ -453,6 +480,7 @@ def test_preset_patterns_are_deduplicated_against_the_configured_ones():
 
 
 def test_a_command_line_preset_overrides_the_configured_one():
+    """验证命令行预设覆盖文件配置而不叠加旧预设内容。"""
     policy = TrimPolicy.from_config({"preset": "minimal"}, preset="safe")
 
     assert "*/opengl32sw.dll" not in policy.site_packages
@@ -464,17 +492,19 @@ def test_a_command_line_preset_overrides_the_configured_one():
 
 
 def test_an_unknown_preset_is_rejected():
+    """验证未知裁剪预设在执行前被拒绝。"""
     with pytest.raises(RuntimeError, match="preset"):
         TrimPolicy.from_config({"preset": "tiny"})
 
 
 def test_template_declares_the_trim_interface():
-    from ai_upper.compat import tomllib
-    from ai_upper.config import APP_CONFIG_EXAMPLE
-    from ai_upper.trim import GLOBAL_RUNTIME, GLOBAL_SITE_PACKAGES
+    """验证配置模板列出完整裁剪接口并使用安全默认值。"""
+    from appbuild.compat import tomllib
+    from appbuild.config import APP_CONFIG_EXAMPLE
+    from appbuild.trim import GLOBAL_RUNTIME, GLOBAL_SITE_PACKAGES
 
     data = tomllib.loads(APP_CONFIG_EXAMPLE.read_text(encoding="utf-8"))
-    trim = data["tool"]["ai_upper"]["trim"]
+    trim = data["tool"]["appbuild"]["trim"]
     assert trim["preset"] == "safe"
     # Universal payload lives in the code, not in every project's config.
     assert trim["site_packages"] == []
@@ -494,6 +524,7 @@ def test_template_declares_the_trim_interface():
 
 
 def test_the_cli_exposes_repeatable_trim_options(capsys):
+    """验证命令行公开可重复传入的裁剪和保留选项。"""
     import build
 
     with pytest.raises(SystemExit) as exit_info:

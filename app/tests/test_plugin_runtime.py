@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — wait_for, test_real_stdio_discovery_call_disable_and_reap, test_real_http_mcp_session_headers_pagination_and_results
 import asyncio
 import json
 import sys

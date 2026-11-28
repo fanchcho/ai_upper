@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Audit helper: real X11 window under Xvfb, grab both windows, quit the loop.
 """Audit helper: real X11 window under Xvfb, grab both windows, quit the loop.
 
 Run with xvfb-run:

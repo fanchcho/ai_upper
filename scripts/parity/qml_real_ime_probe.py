@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Real fcitx input on production Main.qml using isolated system Qt 6.8.2.
 """Real fcitx input on production Main.qml using isolated system Qt 6.8.2.
 The host assembly fixture stays idle; no model response is claimed.
 """

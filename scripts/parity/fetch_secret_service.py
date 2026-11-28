@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — fetch_secret_service
 import urllib.request,lzma,pathlib,subprocess
 root=pathlib.Path('.tmp/secret-service');(root/'packages').mkdir(parents=True,exist_ok=True);base='https://deb.debian.org/debian/'
 data=lzma.decompress(urllib.request.urlopen(base+'dists/trixie/main/binary-arm64/Packages.xz').read()).decode()

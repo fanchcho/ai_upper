@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Sample the unscaled QML branch-menu screenshots at fixed coordinates.
 """Sample the unscaled QML branch-menu screenshots at fixed coordinates."""
 import json
 from pathlib import Path

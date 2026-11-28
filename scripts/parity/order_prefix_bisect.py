@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Bounded first-level prefix split. Never interprets a passing half as root cause.
 """Bounded first-level prefix split. Never interprets a passing half as root cause."""
 import os,json,subprocess,time,resource
 from pathlib import Path

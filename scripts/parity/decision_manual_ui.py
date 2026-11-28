@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Server
 import sys,json,threading,time,uuid
 from pathlib import Path
 from datetime import datetime,timedelta,timezone

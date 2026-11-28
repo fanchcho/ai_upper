@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Exercise every display template without translating protocol payloads.
 """Exercise every display template without translating protocol payloads."""
 import json,re,sys
 from pathlib import Path

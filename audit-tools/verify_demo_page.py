@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Verify the demo page end to end against real PySide6.
 """Verify the demo page end to end against real PySide6.
 
 Run (needs a Qt platform; offscreen is enough):

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — b-retained-runs
 import os,subprocess
 from pathlib import Path
 paths={'app/src/qml_shell.py':'bridge-before.py','app/src/markdown/body.py':'body-before.py'}

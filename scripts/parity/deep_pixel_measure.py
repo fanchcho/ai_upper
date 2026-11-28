@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Compare isolated renderer perturbations; reference is the preserved prior run.
 """Compare isolated renderer perturbations; reference is the preserved prior run."""
 from pathlib import Path
 from PIL import Image,ImageChops

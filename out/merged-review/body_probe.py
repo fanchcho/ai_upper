@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Real QML shell body operations. A failed check is reported, never converted to PASS.
 """Real QML shell body operations. A failed check is reported, never converted to PASS."""
 from pathlib import Path
 import json, os, sys, tempfile, time, statistics

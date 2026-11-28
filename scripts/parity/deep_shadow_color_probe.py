@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Compare production shadow with a CSS-style conversion only in a copied probe.
 """Compare production shadow with a CSS-style conversion only in a copied probe."""
 from pathlib import Path
 import json

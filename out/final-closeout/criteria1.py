@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Criterion 1: chat / long-mid / long-bottom must differ pairwise (md5 + real pixel AE).
 """Criterion 1: chat / long-mid / long-bottom must differ pairwise (md5 + real pixel AE).
 
 Usage: .venv/bin/python out/final-closeout/criteria1.py <qml-dir>

@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Workspace picker events, persistence, trust boundary and icon clipping regression.
 """Workspace picker events, persistence, trust boundary and icon clipping regression."""
 from pathlib import Path
 import os

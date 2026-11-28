@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — test_custom_model_editor_hides_secret, test_mcp_and_identity_editors, test_actual_qml_approval_and_answer_buttons
 import json
 from test_qml_window_controls import qapp, _build_window, _pump, _find_item, _click_item
 import threading

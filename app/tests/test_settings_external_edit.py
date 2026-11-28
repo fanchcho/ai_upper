@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — The desktop model mirror must not lose edits made by another process.
 """The desktop model mirror must not lose edits made by another process."""
 import json
 import pytest

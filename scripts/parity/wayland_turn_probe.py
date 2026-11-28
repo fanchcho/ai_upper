@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Instrument the production entry point; real fcitx keyboard, no fake host/model.
 """Instrument the production entry point; real fcitx keyboard, no fake host/model."""
 import os,sys,json,subprocess
 from pathlib import Path

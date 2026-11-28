@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Probe-only phase/shape/size/blur matrix; no production token changes.
 """Probe-only phase/shape/size/blur matrix; no production token changes."""
 from pathlib import Path
 import json

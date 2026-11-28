@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Phone authorization must use the same scope as its session list.
 """Phone authorization must use the same scope as its session list."""
 from types import SimpleNamespace
 from mvvm.services.chat_session_store import ChatSessionStore

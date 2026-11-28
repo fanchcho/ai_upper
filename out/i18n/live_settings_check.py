@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Verify the settings object survives language changes on the same open panel.
 """Verify the settings object survives language changes on the same open panel."""
 import sys
 from pathlib import Path

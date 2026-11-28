@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Minimal real Electron/Xvfb shutdown callback reproduction. No deva startup.
 """Minimal real Electron/Xvfb shutdown callback reproduction. No deva startup."""
 import os,subprocess,time,json,resource,sys
 from pathlib import Path

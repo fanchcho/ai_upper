@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Bundled emoji fallback must provide glyphs, not the font's .notdef box.
 """Bundled emoji fallback must provide glyphs, not the font's .notdef box."""
 from pathlib import Path
 import sys

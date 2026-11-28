@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — QrCode, QrSegment, QrSegmentAdvanced
 # 
 # QR Code generator library (Python)
 # 

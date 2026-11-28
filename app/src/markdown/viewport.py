@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Local viewports for overflowing code in the shared QML text document.
 """Local viewports for overflowing code in the shared QML text document."""
 from utils.qt_compat import QtCore, QtGui, QtQuick
 from .document import CODE_LANGUAGE_PROPERTY

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — web_pair_ui
 import sys,json,uuid,hashlib,hmac
 from pathlib import Path
 from urllib.parse import urlsplit,unquote

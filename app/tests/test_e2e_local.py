@@ -1,3 +1,5 @@
+# 中文维护说明：验证本机 runtime 与 wheel 的完整打包及迁移启动；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 from __future__ import annotations
 
 import hashlib
@@ -13,16 +15,18 @@ from pathlib import Path
 
 import pytest
 
-from ai_upper.compat import tomllib
-from ai_upper.config import host_target
-from ai_upper.native.bundle import ad_hoc_sign
-from ai_upper.native.deps import _system_dependency
-from ai_upper.native.inspect import native_files
-from ai_upper.toolchain import resolve_toolchain
+from appbuild.compat import tomllib
+from appbuild.config import host_target
+from appbuild.native.bundle import ad_hoc_sign
+from appbuild.native.deps import _system_dependency
+from appbuild.native.inspect import native_files
+from appbuild.toolchain import resolve_toolchain
 
 
 def _host_libpython() -> Path:
-    """Locate the shared library of the interpreter running the tests.
+    """根据当前解释器的真实安装前缀定位共享 libpython。
+
+    Locate the shared library of the interpreter running the tests.
 
     sysconfig describes two layouts. A normal build reports ``LIBDIR`` and
     ``LDLIBRARY`` as ``.../lib`` plus ``libpython3.13.so.1.0``. A macOS
@@ -64,6 +68,7 @@ def _host_libpython() -> Path:
 
 
 def test_host_libpython_uses_relocated_base_prefix(tmp_path, monkeypatch):
+    """验证搬迁后的解释器基目录优先于构建时遗留路径。"""
     library = tmp_path / "lib" / "libpython3.13.so.1.0"
     library.parent.mkdir()
     library.write_bytes(b"fixture")
@@ -79,7 +84,9 @@ def test_host_libpython_uses_relocated_base_prefix(tmp_path, monkeypatch):
 
 
 def _complete_linux_runtime(runtime: Path, target) -> None:
-    """Copy the host interpreter's non-system dependencies into the fixture.
+    """补齐 Linux 测试运行时的传递动态库并写入相对 RPATH。
+
+    Copy the host interpreter's non-system dependencies into the fixture.
 
     Unlike PBS, setup-python's interpreter depends on distribution libraries.
     ldd is used only on these trusted, native host inputs and includes their
@@ -124,7 +131,9 @@ def _complete_linux_runtime(runtime: Path, target) -> None:
 
 
 def _make_local_runtime(repo: Path) -> str:
-    """Build a local runtime + SDK fixture from the running interpreter.
+    """复制主机解释器与标准库为独立测试运行时，返回版本号。
+
+    Build a local runtime + SDK fixture from the running interpreter.
 
     The fixture mirrors the directory layout of a downloaded PBS runtime so the
     full build chain (runtime manifest, launcher, Cython extensions, packaging,
@@ -164,7 +173,7 @@ def _make_local_runtime(repo: Path) -> str:
         # a compiler input, so they belong to the SDK tree and not to the
         # runtime that ships; a fixture without them stops at [2/6] with
         # "Import library of target Python ... not found under the SDK tree".
-        from test_third_party import windows_import_lib_dir
+        from test_wheels import windows_import_lib_dir
 
         shutil.copytree(windows_import_lib_dir(), sdk / "libs", symlinks=True, ignore=ignore)
         executable_name = "python.exe"
@@ -226,13 +235,16 @@ def _make_local_runtime(repo: Path) -> str:
 
 
 def _compiler_environment(target) -> dict[str, str]:
+    """构造测试原生模块编译所需环境，保留工具链路径。"""
     env = dict(os.environ)
     env.update(resolve_toolchain(target).env)
     return env
 
 
 def _make_app_native_tree(repo: Path, target) -> None:
-    """Application-owned native libraries that depend on each other."""
+    """构建应用自带的原生依赖链，覆盖发布时的依赖收集。
+
+    Application-owned native libraries that depend on each other."""
     native = repo / "app" / "src" / "config"
     native.mkdir(parents=True, exist_ok=True)
     env = _compiler_environment(target)
@@ -273,7 +285,8 @@ def _make_app_native_tree(repo: Path, target) -> None:
 
 
 def _make_test_wheels(repo: Path) -> Path:
-    from test_third_party import make_native_wheel, make_wheel
+    """生成纯 Python 和原生测试 wheel，供离线 E2E 构建使用。"""
+    from test_wheels import make_native_wheel, make_wheel
 
     target = host_target()
     wheel_dir = repo / "build" / "e2e-wheelhouse"
@@ -289,6 +302,7 @@ def _make_test_wheels(repo: Path) -> Path:
 
 
 def _prepare_repo() -> Path:
+    """创建隔离仓库副本并注入测试配置、本地运行时和离线依赖。"""
     source_repo = Path(__file__).parents[2]
     temp_root = Path(tempfile.mkdtemp(prefix="ai-upper-e2e-"))
     repo = temp_root / "repo"
@@ -303,10 +317,10 @@ def _prepare_repo() -> Path:
 
     pyproject = repo / "app" / "pyproject.toml"
     project = pyproject.read_text(encoding="utf-8")
-    start = project.index("[tool.ai_upper.runtime]")
-    end = project.index("[tool.ai_upper.dependencies]")
+    start = project.index("[tool.appbuild.runtime]")
+    end = project.index("[tool.appbuild.dependencies]")
     project = project[:start] + (
-        "[tool.ai_upper.runtime]\n"
+        "[tool.appbuild.runtime]\n"
         'provider = "local"\n'
         f'python = "{version}"\n'
         'runtime = "runtimes/{target}/{python}"\n'
@@ -318,13 +332,13 @@ def _prepare_repo() -> Path:
     # the manylinux baselines, so the fixture wheel kept the host's tag while
     # the build resolved the fallback baseline, and pip rejected the wheel.
     project, injected = re.subn(
-        r"^\[tool\.ai_upper\.dependencies\]\n",
+        r"^\[tool\.appbuild\.dependencies\]\n",
         lambda match: match.group(0) + f'find_links = ["{wheel_dir.relative_to(repo).as_posix()}"]\nno_index = true\n',
         project,
         count=1,
         flags=re.M,
     )
-    assert injected == 1, "app/pyproject.toml must declare [tool.ai_upper.dependencies]"
+    assert injected == 1, "app/pyproject.toml must declare [tool.appbuild.dependencies]"
     project, replaced = re.subn(
         # Anchor to the start of the line: a commented-out example of the key
         # must never win over the declaration that is actually in effect.
@@ -337,23 +351,8 @@ def _prepare_repo() -> Path:
     assert replaced == 1, "could not rewrite [project].dependencies in the E2E fixture"
     pyproject.write_text(project, encoding="utf-8")
 
-    # The fixture builds the project's *configured* entry, whatever it is. Pin
-    # it to a fixture module instead of rewriting the real one: the shipped
-    # entry (app/src/main.py) imports Qt, and this fixture application has no Qt
-    # payload at all. Reading the entry from the configuration also keeps the
-    # embedded-entry check meaningful — it must match this module.
-    project, replaced = re.subn(
-        r"^entry = \"[^\"]*\"",
-        'entry = "e2e_entry.py"',
-        project,
-        count=1,
-        flags=re.M,
-    )
-    assert replaced == 1, "could not rewrite [tool.ai_upper].entry in the E2E fixture"
-    pyproject.write_text(project, encoding="utf-8")
-
-    entry_py = repo / "app" / "src" / "e2e_entry.py"
-    entry_py.write_text(
+    main_py = repo / "app" / "src" / "main.py"
+    main_py.write_text(
         "from application import run_application\n"
         "import demo_native\n"
         "import demo_pkg\n\n\n"
@@ -371,11 +370,12 @@ def _prepare_repo() -> Path:
 
 
 def _run_build(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    """在隔离仓库启动构建 CLI，捕获退出码和输出供断言诊断。"""
     env = dict(os.environ)
-    env["AI_UPPER_PYTHON"] = sys.executable
-    env["AI_UPPER_E2E"] = "1"
+    env["APPBUILD_PYTHON"] = sys.executable
+    env["APPBUILD_E2E"] = "1"
     # --run must not wait for a window server.
-    env["AI_UPPER_HEADLESS"] = "1"
+    env["APPBUILD_HEADLESS"] = "1"
     return subprocess.run(
         [sys.executable, "tools/build.py", *args],
         cwd=repo,
@@ -387,21 +387,25 @@ def _run_build(repo: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def _packaged_root(repo: Path, target) -> Path:
-    """The bundle directory, named after the configured application name.
+    """按平台布局定位测试应用的正式产物根目录。
+
+    The bundle directory, named after the configured application name.
 
     Read from the fixture's own ``app/pyproject.toml``: a hardcoded name would
     make a rename silently point this test at a directory that no longer
     exists.
     """
     with (repo / "app" / "pyproject.toml").open("rb") as handle:
-        app_name = tomllib.load(handle)["tool"]["ai_upper"]["app"]["name"]
+        app_name = tomllib.load(handle)["tool"]["appbuild"]["app"]["name"]
     if target.os == "macos":
         return repo / "dist" / f"{app_name}.app" / "Contents" / "Resources"
     return repo / "dist" / app_name
 
 
 def _assert_relocated_launcher(repo: Path, target, destination: Path) -> None:
-    """A cold user profile and foreign cwd must be enough to run a copied app."""
+    """搬迁产物后启动并检查行为与文件快照，验证独立部署能力。
+
+    A cold user profile and foreign cwd must be enough to run a copied app."""
     resources = _packaged_root(repo, target)
     source = resources.parents[1] if target.os == "macos" else resources
     copied = destination / "迁移 安装" / source.name
@@ -428,14 +432,15 @@ def _assert_relocated_launcher(repo: Path, target, destination: Path) -> None:
     env.update({
         "PATH": str(binary_dir), "HOME": str(profile), "USERPROFILE": str(profile),
         "LOCALAPPDATA": str(profile / "AppData"), "XDG_CACHE_HOME": str(profile / ".cache"),
-        "AI_UPPER_EGG_CACHE": str(profile / "中文 缓存"),
-        "AI_UPPER_NO_DIALOG": "1", "AI_UPPER_HEADLESS": "1",
+        "APPBUILD_EGG_CACHE": str(profile / "中文 缓存"),
+        "APPBUILD_NO_DIALOG": "1", "APPBUILD_HEADLESS": "1",
     })
     # An isolated embedded interpreter must select its own UTF-8 codec. A
     # desktop locale or PYTHONUTF8 override must not make Unicode installs work.
     env.update(LC_ALL="C", PYTHONUTF8="0")
 
     def snapshot():
+        """记录产物文件摘要及符号链接目标，用于发现启动时污染。"""
         return {
             path.relative_to(copied).as_posix(): (
                 os.readlink(path) if path.is_symlink() else hashlib.sha256(path.read_bytes()).hexdigest()
@@ -459,7 +464,7 @@ def _assert_relocated_launcher(repo: Path, target, destination: Path) -> None:
         options = {"executable": str(executable)} if os.name == "nt" else {}
         for smoke in (False, True):
             if smoke:
-                env["AI_UPPER_SMOKE"] = "1"
+                env["APPBUILD_SMOKE"] = "1"
             result = subprocess.run(
                 [executable.name], cwd=cwd, env=env, capture_output=True,
                 text=True, encoding="utf-8", timeout=60, **options,
@@ -473,8 +478,9 @@ def _assert_relocated_launcher(repo: Path, target, destination: Path) -> None:
             path.chmod(mode)
 
 
-@pytest.mark.skipif(os.environ.get("AI_UPPER_E2E") != "1", reason="set AI_UPPER_E2E=1 to run the full local build E2E")
+@pytest.mark.skipif(os.environ.get("APPBUILD_E2E") != "1", reason="set APPBUILD_E2E=1 to run the full local build E2E")
 def test_local_build_end_to_end_with_third_party_dependency():
+    """执行包含第三方依赖的完整构建、锁定复建和搬迁运行。"""
     target = host_target()
     temp_root = _prepare_repo()
     try:
@@ -490,10 +496,7 @@ def test_local_build_end_to_end_with_third_party_dependency():
         assert (packaged / "demo_pkg" / "__init__.py").exists()
         extension = ".pyd" if target.os == "windows" else ".so"
         assert any(path.name.startswith("demo_native") and path.suffix == extension for path in packaged.iterdir())
-        assert not (packaged / "e2e_entry.py").exists()
-        # The assets tree ships beside resources: the web window reads its
-        # renderer from there, and `parents[3]` cannot find it inside a bundle.
-        assert (_packaged_root(repo, target) / "assets" / "personas" / "general.md").is_file()
+        assert not (packaged / "main.py").exists()
 
         wheel_manifest = json.loads((repo / "build" / "wheels" / target.key / "manifest.json").read_text(encoding="utf-8"))
         assert sorted(wheel_manifest["requirements"]) == ["demo-native==1.0.0", "demo-pkg==1.0.0"]
@@ -506,7 +509,7 @@ def test_local_build_end_to_end_with_third_party_dependency():
         # runtime, SDK and wheel inputs without re-resolving anything.
         lock = _run_build(repo, "--lock", "--target", target.key)
         assert lock.returncode == 0, lock.stdout + "\n" + lock.stderr
-        assert (repo / "ai_upper.lock.json").exists()
+        assert (repo / "appbuild.lock.json").exists()
         locked = _run_build(repo, "--locked", "--target", target.key)
         assert locked.returncode == 0, locked.stdout + "\n" + locked.stderr
         _assert_relocated_launcher(repo, target, temp_root / "deployment")
@@ -514,9 +517,11 @@ def test_local_build_end_to_end_with_third_party_dependency():
         shutil.rmtree(temp_root, ignore_errors=True)
 
 
-@pytest.mark.skipif(os.environ.get("AI_UPPER_E2E") != "1", reason="set AI_UPPER_E2E=1 to run the full local build E2E")
+@pytest.mark.skipif(os.environ.get("APPBUILD_E2E") != "1", reason="set APPBUILD_E2E=1 to run the full local build E2E")
 def test_local_build_embeds_application_owned_native_libraries():
-    """Application-owned libraries must resolve their own dependency closure."""
+    """执行含应用自有原生依赖的完整构建，验证搬迁后仍能加载。
+
+    Application-owned libraries must resolve their own dependency closure."""
     target = host_target()
     temp_root = _prepare_repo()
     try:

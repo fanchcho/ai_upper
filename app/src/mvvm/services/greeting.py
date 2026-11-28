@@ -1,5 +1,6 @@
+# 中文维护说明：提供可注入的问候服务；业务服务不持有窗口或 ViewModel。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """Greeting service: an injected capability, not a global."""
-from locale_runtime import tr
 
 
 class GreetingService:
@@ -10,4 +11,5 @@ class GreetingService:
     """
 
     def message(self) -> str:
-        return tr('finish.319b50d563a2')
+        """返回示例问候文案，不访问外部服务。"""
+        return "Hello from ai_upper"

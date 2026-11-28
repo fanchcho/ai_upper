@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Compatibility entry for the reviewed, fail-closed Python/QML audit.
 """Compatibility entry for the reviewed, fail-closed Python/QML audit."""
 import runpy
 from pathlib import Path

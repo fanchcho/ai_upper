@@ -1,4 +1,5 @@
-name: ai_upper validation
+# 中文维护说明：验证 develop 的宿主兼容与原生目标；headless 检查不代替签名公证和真实桌面验收。
+name: appbuild validation
 
 # Only develop runs the matrix. Development happens on feature_* / fix_*
 # branches cut from develop and merged back after self-testing, so their
@@ -14,6 +15,11 @@ on:
   # and from the Actions page, so a failing job can be reproduced without
   # pushing an empty commit.
   workflow_dispatch:
+
+# 同一分支/PR 只保留最新提交的验证，避免过时矩阵占用 runner。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-tool-compat:
@@ -32,10 +38,13 @@ jobs:
       # app/pyproject.toml.example.
       - name: Create the local configuration from the template
         run: python -c "import shutil; shutil.copyfile('app/pyproject.toml.example', 'app/pyproject.toml')"
+      - name: Check maintenance documentation
+        if: matrix.python-version == '3.13'
+        run: python tools/check_comments.py
       - name: Verify Build Tool imports
         run: |
-          python -m compileall -q tools/ai_upper
-          python -c "import sys; sys.path.insert(0, 'tools'); import ai_upper.config; import ai_upper.compat; print(sys.version)"
+          python -m compileall -q tools/appbuild
+          python -c "import sys; sys.path.insert(0, 'tools'); import appbuild.config; import appbuild.compat; print(sys.version)"
       - name: Run compatibility tests
         run: |
           # setuptools is a real build dependency here: the Windows target
@@ -44,7 +53,7 @@ jobs:
           # >= 3.12 no longer ships setuptools with the interpreter, so it has
           # to be installed explicitly.
           python -m pip install -U 'pip<25.1' 'setuptools' 'pytest<8'
-          python -m pytest app/tests/test_build_tool_compat.py app/tests/test_ai_upper_config.py -q
+          python -m pytest app/tests/test_build_tool_compat.py app/tests/test_config.py -q
 
   native-integration:
     strategy:
@@ -75,39 +84,9 @@ jobs:
             target: windows-x86_64
             runtime-python: '3.8.10'
             run: true
-            # PySide6 6.11 has no cp38 wheel. This job needs a GUI payload, and
-            # 6.6.3.1 is the last release that ships one for cp38
-            # (PySide6_Essentials 6.6.3.1 cp38-abi3-win_amd64; 6.7 moved its
-            # floor to >=3.9). Match Addons to Essentials for QtWebSockets;
-            # import pruning removes unused modules, including WebEngine.
-            #
-            # It must be 6.6.3.1, not 6.6.3: the 6.6.3 wheel ships the
-            # QtQuick Controls style *plugins* without the four style libraries
-            # they import (Qt6QuickControls2Basic[StyleImpl].dll and
-            # Qt6QuickControls2Fusion[StyleImpl].dll), so the [4/6] native
-            # closure step fails with "Unresolved native dependencies". 6.6.3.1
-            # is the same cp38-abi3 win_amd64 build with those four DLLs added;
-            # its other unresolved imports (Qt3D, PDF, VirtualKeyboard, ...)
-            # belong to plugins this application never loads and are pruned --
-            # the 6.6.3 wheel reports the same set plus the four shipped styles.
-            #
-            # It stays on Qt 6 rather than dropping to PySide2: the QML sources
-            # are Qt 6 QML.
-            #
-            # The rest of the pin set has to be spelled out here for the same
-            # reason: the application's own pins in app/requirements.txt
-            # require >=3.10 (pydantic 2.14.3 itself declares Requires-Python
-            # >=3.10), so this entry pins the last cp38-compatible major of
-            # each dependency instead of reusing that list.
-            #
-            # typing_extensions is in this list because the application imports
-            # it on 3.8: `typing.Annotated` does not exist there and
-            # chat_models.py falls back to `typing_extensions.Annotated` under
-            # an explicit `sys.version_info` check. It is not an implicit
-            # dependency of pydantic here -- the file imports the name directly
-            # -- so the requirement is spelled out. 4.13.2 is the last release
-            # that supports 3.8 (4.14.0+ requires >=3.9).
-            dependencies: '["PySide6-Essentials==6.6.3.1", "PySide6-Addons==6.6.3.1", "pydantic==2.10.6", "httpx==0.28.1", "cryptography==46.0.3", "keyring==24.3.1", "typing_extensions==4.13.2", "tzdata==2026.6"]'
+            # PySide6 6.11 has no cp38 wheel, and this job needs a real GUI
+            # payload; PySide2 still publishes a cp38 win_amd64 wheel.
+            dependencies: '["PySide2==5.15.2.1"]'
             # Keep this compatibility build out of the seven-target release
             # manifest: it duplicates windows-x86_64 and is not a release artifact.
             artifact: py38-compat-windows-x86_64
@@ -121,10 +100,6 @@ jobs:
             target: macos-arm64
             run: true
     runs-on: ${{ matrix.os }}
-    # Workflow commands and captured logs are UTF-8 on every runner. Windows
-    # console code pages cannot encode the Chinese assertion diagnostics.
-    env:
-      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
 
@@ -145,40 +120,25 @@ jobs:
         shell: bash
         env:
           # The application's own dependency set, unless the matrix entry
-          # overrides it because no wheel of it exists for that target. The
-          # default is read from app/requirements.txt further below, so this
-          # list cannot drift away from what the application actually imports.
-          AI_UPPER_CI_DEPENDENCIES: ${{ matrix.dependencies }}
+          # overrides it because no wheel of it exists for that target.
+          APPBUILD_CI_DEPENDENCIES: ${{ matrix.dependencies || '["PySide6==6.11.0", "pyserial==3.5", "bleak==3.0.2", "qasync==0.28.0"]' }}
           # The template pins the newest supported runtime. The Windows 3.8
           # compatibility entry overrides it to exercise the older runtime line.
-          AI_UPPER_CI_RUNTIME_PYTHON: ${{ matrix.runtime-python || '3.13.5' }}
+          APPBUILD_CI_RUNTIME_PYTHON: ${{ matrix.runtime-python || '3.13.5' }}
         run: |
           python - <<'PY'
-          import json
           import os
           import re
           from pathlib import Path
 
-          # The default set is read from app/requirements.txt -- the file the
-          # application itself pins and that the "Install application
-          # dependencies" step installs -- instead of a second hand-written
-          # list in this workflow. The previous inline list was never updated
-          # when the application started importing pydantic / httpx /
-          # cryptography / keyring, so every packaged build in CI bundled a
-          # runtime without pydantic and step 14 died on
-          # "ModuleNotFoundError: No module named 'pydantic'" while the source
-          # test suite was green.
-          def requirements() -> list[str]:
-              pinned = []
-              for line in Path('app/requirements.txt').read_text(encoding='utf-8').splitlines():
-                  entry = line.split('#', 1)[0].strip()
-                  if entry and not entry.startswith('-'):
-                      pinned.append(entry)
-              return pinned
-
-          override = os.environ.get('AI_UPPER_CI_DEPENDENCIES', '').strip()
-          dependencies = override or json.dumps(requirements())
-          runtime_python = os.environ['AI_UPPER_CI_RUNTIME_PYTHON']
+          import json
+          dependencies = json.loads(os.environ['APPBUILD_CI_DEPENDENCIES'])
+          product = [line for line in Path('app/requirements.txt').read_text(encoding='utf-8').splitlines()
+                     if line.strip() and not line.startswith('#')]
+          if "PySide2==5.15.2.1" not in dependencies and dependencies != ["pyserial==3.5"]:
+              dependencies = [d for d in dependencies if not d.startswith('PySide6==')] + product
+          dependencies = json.dumps(dependencies)
+          runtime_python = os.environ['APPBUILD_CI_RUNTIME_PYTHON']
           text = Path('app/pyproject.toml.example').read_text(encoding='utf-8')
           text, runtime_replaced = re.subn(
               r'^python = "[^"]+"$',
@@ -197,10 +157,9 @@ jobs:
           )
           assert dependencies_replaced == 1, 'app/pyproject.toml.example must declare an empty dependencies list'
           Path('app/pyproject.toml').write_text(text, encoding='utf-8')
-          print('packaged dependencies:', dependencies)
           PY
 
-      - name: Cache ai_upper build inputs
+      - name: Cache appbuild build inputs
         uses: actions/cache@v4
         with:
           path: |
@@ -219,22 +178,10 @@ jobs:
           sudo apt-get update
           # The local-runtime E2E fixture copies setup-python's system-linked
           # stdlib libraries and relocates their search paths with patchelf.
-          sudo apt-get install -y cmake ninja-build gcc g++ binutils patchelf
           # The bundled Qt GUI libraries link libEGL.so.1, which the runner
           # image does not carry (libGL.so.1 and libxkbcommon.so.0 it does).
           # Both the Qt pruning probe and the packaged smoke run load it.
-          sudo apt-get install -y libegl1
-          # Font discovery and the X11/XCB glue the Qt platform plugins link,
-          # kept explicit because ubuntu-24.04-arm carries fewer of them than
-          # x86_64. No Chromium runtime libraries: the application never
-          # imported QtWebEngine, and that is the only thing that needed them.
-          sudo apt-get install -y \
-            libfontconfig1 libfreetype6 libx11-6 libxcb1 libxkbcommon0 \
-            libxkbcommon-x11-0 libxfixes3 libxext6 libxi6 libxcursor1 \
-            libxrandr2 libxrender1 libxcb-cursor0 libxcb-icccm4 \
-            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
-            libxcb-shape0 libxcb-sync1 libxcb-xfixes0 libxcb-xinerama0 \
-            libxcb-xkb1
+          sudo apt-get install -y cmake ninja-build gcc g++ binutils patchelf libegl1
 
       - name: Install macOS build tools
         if: runner.os == 'macOS'
@@ -243,103 +190,17 @@ jobs:
           if ! command -v ninja >/dev/null 2>&1; then brew install ninja; fi
           ninja --version
 
-      # The application tests import the services the bundled app ships
-      # (pydantic, httpx, cryptography, keyring) and, where Qt is present,
-      # PySide6. Installing the working copy's own requirement set here keeps
-      # the suite honest: the same pins the packaged build uses.
-      - name: Install application dependencies
+      - name: Install product test dependencies
         run: python -m pip install -r app/requirements.txt
 
-      # `tests/` has no `__init__.py`, so `from scripted_transport import ...`
-      # resolves only when the test directory itself is on sys.path -- which is
-      # what running pytest from `app/` does. Running it from the repository
-      # root instead left `tests.scripted_transport` unimportable and failed
-      # the step on every platform.
-      #
-      # `set -o pipefail` is load-bearing: `tee` exits 0, so without it a failing
-      # pytest would turn this step green. The exit code is also recorded, since
-      # the publish step below needs to know whether the log shows a failure.
       - name: Unit tests
-        working-directory: app
-        shell: bash
         env:
-          AI_UPPER_HOME: ${{ runner.temp }}/ai-upper-test-home
-          XDG_CACHE_HOME: ${{ runner.temp }}/ai-upper-qt-cache
+          AI_UPPER_HOME: ${{ runner.temp }}/ai-upper-unit
+          XDG_CACHE_HOME: ${{ runner.temp }}/ai-upper-unit-cache
           QML_DISABLE_DISK_CACHE: '1'
           QT_QPA_PLATFORM: offscreen
           QT_QUICK_BACKEND: software
-        run: |
-          set -o pipefail
-          rc=0
-          python -m pytest tests -q -ra --tb=long --junitxml=../unit-results.xml 2>&1 | tee pytest.log || rc=$?
-          echo "$rc" > pytest.exitcode
-          exit "$rc"
-
-      # The failure text has to be readable without repository admin rights: the
-      # run/job log APIs answer 403 for anonymous callers even on a public
-      # repository, so a red job used to leave nothing but "exit code 1".
-      # Check-run annotations are public, so the tail of the log is emitted as
-      # an annotation; the step summary and the uploaded artifact keep the rest.
-      - name: Publish unit test log
-        if: always()
-        shell: bash
-        run: |
-          log=app/pytest.log
-          if [ -f app/pytest.exitcode ]; then
-            rc="$(cat app/pytest.exitcode)"
-          else
-            # The unit test step never ran (an earlier step failed, so the job
-            # is already red). A default here would file a fabricated
-            # "pytest (exit 255)" against tests that never executed -- the same
-            # mistake ee6c219 removed from the build publisher.
-            echo '### Unit tests — ${{ matrix.target }} (${{ matrix.os }})'
-            echo ''
-            echo 'Not run: an earlier step in this job failed.'
-            echo 'Not run: an earlier step in this job failed.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          {
-            echo '### Unit tests — ${{ matrix.target }} (${{ matrix.os }})'
-            echo ''
-            echo "pytest exit code: $rc (0 = passed, 1 = test failure, 2 = collection error)"
-            if [ -f "$log" ]; then
-              echo ''
-              echo '```'
-              tail -n 400 "$log"
-              echo '```'
-            else
-              echo ''
-              echo 'pytest.log was not created: the step failed before pytest ran.'
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-          # GitHub keeps the FIRST 4096 characters of an annotation message, so
-          # handing it the log tail verbatim is not enough: one long line is
-          # enough to push the failure out of view. tools/ci_tail.py emits the
-          # diagnostic lines themselves and only falls back to an end-first
-          # tail that fits.
-          python tools/ci_tail.py \
-            --log "$log" \
-            --title "pytest (exit $rc)" \
-            --exit-code-file app/pytest.exitcode \
-            --label pytest.log
-
-      - name: Upload unit test log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pytest-log-${{ matrix.artifact || matrix.target }}
-          path: app/pytest.log
-          if-no-files-found: warn
-          retention-days: 14
-
-      - name: Local end-to-end build with third-party wheel
-        working-directory: app
-        env:
-          AI_UPPER_E2E: '1'
-        run: python -m pytest tests/test_e2e_local.py -q
-
-      - name: Doctor
-        run: python tools/build.py --doctor --target ${{ matrix.target }}
+        run: python -m pytest app/tests -q --junitxml=unit-results.xml
 
       - name: Report failing tests
         if: failure()
@@ -358,10 +219,9 @@ jobs:
 
 
       - name: Local end-to-end build with third-party wheel
-        working-directory: app
         env:
-          AI_UPPER_E2E: '1'
-        run: python -m pytest tests/test_e2e_local.py -q
+          APPBUILD_E2E: '1'
+        run: python -m pytest app/tests/test_e2e_local.py -q
 
       - name: Doctor
         run: python tools/build.py --doctor --target ${{ matrix.target }}
@@ -371,91 +231,61 @@ jobs:
         # drive letters in native CPython's archive arguments as remote hosts.
         shell: python
         env:
-          AI_UPPER_CI_TARGET: ${{ matrix.target }}
-          AI_UPPER_CI_APP_RUN: ${{ matrix.run }}
-          AI_UPPER_HEADLESS: '1'
+          APPBUILD_CI_TARGET: ${{ matrix.target }}
+          APPBUILD_CI_APP_RUN: ${{ matrix.run }}
+          APPBUILD_HEADLESS: '1'
+          AI_UPPER_HOME: ${{ runner.temp }}/ai-upper-package
+          XDG_CACHE_HOME: ${{ runner.temp }}/ai-upper-package-cache
+          QML_DISABLE_DISK_CACHE: '1'
           # A failed launcher must exit non-zero, never block the job on a
           # native error dialog that nobody can dismiss.
-          AI_UPPER_NO_DIALOG: '1'
+          APPBUILD_NO_DIALOG: '1'
         run: |
           import os
           from pathlib import Path
           import subprocess
           import sys
 
-          run_gui = os.environ["AI_UPPER_CI_APP_RUN"] == "true"
-          command = [sys.executable, "tools/build.py", "--target", os.environ["AI_UPPER_CI_TARGET"]]
+          import shutil
+          import tomllib
+          config = Path("app/pyproject.toml")
+          declared = tomllib.loads(config.read_text(encoding="utf-8"))["project"]["dependencies"]
+          sample = declared in (["PySide2==5.15.2.1"], ["pyserial==3.5"])
+          run_gui = os.environ["APPBUILD_CI_APP_RUN"] == "true"
+          command = [sys.executable, "tools/build.py", "--target", os.environ["APPBUILD_CI_TARGET"]]
+          if sample:
+              # Qt5 / win32 是模板的构建器兼容样例；不能替换 QML 产品入口。
+              fixture = Path(".tmp/template-compat-app")
+              fixture.mkdir(parents=True, exist_ok=True)
+              (fixture / "pyproject.toml").write_text(
+                  config.read_text(encoding="utf-8").replace('entry = "main.py"', 'entry = "application.py"'),
+                  encoding="utf-8")
+              files = ["application.py", "utils/__init__.py", "utils/paths.py", "utils/qt_compat.py",
+                       "mvvm/__init__.py", "mvvm/async_lifecycle.py", "mvvm/mvvm_application.py",
+                       "mvvm/mvvm_bootstrap.py", "mvvm/models/__init__.py", "mvvm/models/base_model.py",
+                       "mvvm/models/about_model.py", "mvvm/services/__init__.py", "mvvm/services/greeting.py",
+                       "mvvm/view_models/__init__.py", "mvvm/view_models/main_vm.py",
+                       "mvvm/views/__init__.py", "mvvm/views/base_view.py", "mvvm/views/main_window.py",
+                       "mvvm/views/about_window.py"]
+              files += [str(p.relative_to("app/src")).replace("\\", "/") for p in Path("app/src/mvvm/core").glob("*.py")]
+              for name in files:
+                  target = fixture / "src" / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(Path("app/src") / name, target)
+              command += ["--app", str(fixture)]
           if run_gui:
               command.append("--run")
 
           log_path = Path("run.log")
           with log_path.open("wb") as log:
               result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
-          Path("build.exitcode").write_text(str(result.returncode))
-          Path("build.log").write_bytes(log_path.read_bytes())
           output = log_path.read_text(encoding="utf-8", errors="replace")
           print(output)
           if result.returncode:
-              subprocess.run([sys.executable, "tools/ci_tail.py", "--log", str(log_path), "--title", "Integration failed", "--label", "run.log"], check=False)
               raise SystemExit(result.returncode)
-          if run_gui and not any(line.startswith("QML OK ") for line in output.splitlines()):
+          readiness = "GUI OK " if sample else "QML OK "
+          if run_gui and not any(line.startswith(readiness) for line in output.splitlines()):
               raise SystemExit("Packaged GUI did not report readiness")
-
-      - name: Publish build log
-        if: always()
-        shell: bash
-        run: |
-          log=build.log
-          if [ -f build.exitcode ]; then
-            rc="$(cat build.exitcode)"
-          else
-            # The build step never ran (an earlier step failed, so the job is
-            # already red). Inventing an exit code here would file a second,
-            # misleading "build.py failed" annotation against a build that was
-            # never attempted -- exactly what happened on windows-arm64, where a
-            # unit test failure produced "build.py (exit 255) (no build.log)".
-            echo '### Full integration build — ${{ matrix.target }} (${{ matrix.os }})'
-            echo ''
-            echo 'Not run: an earlier step in this job failed.'
-            echo 'Not run: an earlier step in this job failed.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          {
-            echo '### Full integration build — ${{ matrix.target }} (${{ matrix.os }})'
-            echo ''
-            echo "build.py exit code: $rc"
-            if [ -f "$log" ]; then
-              echo ''
-              echo '```'
-              tail -n 400 "$log"
-              echo '```'
-            else
-              echo ''
-              echo 'build.log was not created: the build step failed before it could write one.'
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-          # GitHub keeps the FIRST 4096 characters of an annotation message, so
-          # the log tail verbatim is not enough: a few `cl.exe` command lines
-          # are already longer than that, and the only thing left readable was
-          # the compiler invocation instead of its diagnostic. tools/ci_tail.py
-          # emits the diagnostic lines themselves, and an end-first tail when
-          # nothing matches.
-          if [ "$rc" != "0" ]; then
-            python tools/ci_tail.py \
-              --log "$log" \
-              --title "build.py (exit $rc)" \
-              --exit-code-file build.exitcode \
-              --label build.log
-          fi
-
-      - name: Upload build log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log-${{ matrix.artifact || matrix.target }}
-          path: build.log
-          if-no-files-found: warn
-          retention-days: 14
 
       - name: Upload packaged artifact
         uses: actions/upload-artifact@v4
@@ -514,7 +344,7 @@ jobs:
 
           data = {
               'format': 1,
-              'project': 'ai_upper',
+              'project': 'appbuild',
               'version': str(project['version']),
               'targets': entries,
           }

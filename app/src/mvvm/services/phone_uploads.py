@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Device-owned upload staging, matching remote/web/files.ts.
 """Device-owned upload staging, matching remote/web/files.ts."""
 import base64
 import re

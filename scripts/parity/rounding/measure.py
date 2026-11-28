@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — measure
 from PIL import Image
 from pathlib import Path
 import json

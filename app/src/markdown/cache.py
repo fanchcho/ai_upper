@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — GUI-owned display snapshots. No QTextDocument crosses a thread boundary.
 """GUI-owned display snapshots. No QTextDocument crosses a thread boundary."""
 from collections import OrderedDict
 from dataclasses import dataclass

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — validation_index
 import json
 from pathlib import Path
 j=json.load(open('docs/audit/feature-parity-gap.json'))

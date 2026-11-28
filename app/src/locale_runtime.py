@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Language selection shared by legacy widgets, services and build commands.
 """Language selection shared by legacy widgets, services and build commands."""
 import json
 import os

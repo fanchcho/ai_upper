@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — startup_gc_evidence
 import os,sys,json,time,subprocess,uuid
 from pathlib import Path
 home=Path('/tmp/ai-upper-startup-gc-'+uuid.uuid4().hex);directory=home/'data'/'rewind';directory.mkdir(parents=True)

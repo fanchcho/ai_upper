@@ -15,7 +15,7 @@ import secrets
 import time
 from typing import Any
 
-from mvvm.core import BaseViewModel, ObservableProperty, PropertyFactory, RelayCommand
+from mvvm.core import BaseViewModel, ObservableProperty, RelayCommand
 from mvvm.services.chat_session_store import ChatSessionStore
 
 
@@ -55,10 +55,10 @@ class ChatSessionsViewModel(BaseViewModel):
 
     # ── 属性 ──────────────────────────────────────────────────────────────
     def _initialize_properties(self) -> None:
-        self.sessions_property = PropertyFactory.create([], "sessions")
+        self.sessions_property = ObservableProperty([])
         self._register_property("sessions", self.sessions_property)
 
-        self.active_id_property = PropertyFactory.create("", "active_id")
+        self.active_id_property = ObservableProperty("")
         self._register_property("active_id", self.active_id_property)
 
         self.new_command = RelayCommand(execute=self.new_session)

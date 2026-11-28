@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Persisted local approvals/questions. Only an explicit answer authorizes work.
 """Persisted local approvals/questions. Only an explicit answer authorizes work."""
 from locale_runtime import tr
 import hashlib

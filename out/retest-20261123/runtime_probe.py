@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Observe the real headless capture path without modifying application state.
 """Observe the real headless capture path without modifying application state."""
 import json
 import os

@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — F84 code path: synthetic preedit/commit events on the real QML composer.
 """F84 code path: synthetic preedit/commit events on the real QML composer.
 
 Environment IME is unavailable in this host (system Qt/plugin ABI mismatch);

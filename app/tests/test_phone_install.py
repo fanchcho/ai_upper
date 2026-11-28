@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — qapp, test_install_ticket_ttl_and_pair_cancel_are_independent
 import time
 import pytest
 

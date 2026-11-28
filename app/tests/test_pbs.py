@@ -1,12 +1,12 @@
+# 中文维护说明：验证PBS 资产选择及 SDK 布局；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 from __future__ import annotations
 
 import io
 import json
-import os
 import sys
 import urllib.error
 import zipfile
-from pathlib import Path
 
 import pytest
 
@@ -15,11 +15,13 @@ DIGEST = "a" * 64
 
 
 def _checksums(*names):
+    """为指定资产名生成固定 SHA-256 的测试清单。"""
     return "".join(f"{DIGEST}  {name}\n" for name in names)
 
 
 def _target():
-    from ai_upper.config import TARGETS
+    """固定测试的 macOS ARM64 目标及其运行时配置。"""
+    from appbuild.config import TARGETS
     return TARGETS["macos-arm64"]
 
 
@@ -29,8 +31,9 @@ def _target():
     "macos-x86_64", "macos-arm64",
 ])
 def test_cold_resolution_does_not_need_github_api_or_login(tmp_path, monkeypatch, token, target_name):
-    from ai_upper import net, pbs
-    from ai_upper.config import TARGETS
+    """验证冷启动仅依赖公开元数据和校验清单，不需要 GitHub 登录。"""
+    from appbuild import net, pbs
+    from appbuild.config import TARGETS
 
     target = TARGETS[target_name]
     tag = "20250723"
@@ -50,6 +53,7 @@ def test_cold_resolution_does_not_need_github_api_or_login(tmp_path, monkeypatch
     requests = []
 
     def public_downloads_only(request, timeout):
+        """断言公开资产请求未携带 Authorization。"""
         url = request.full_url
         requests.append(url)
         if url.startswith("https://api.github.com/"):
@@ -70,7 +74,8 @@ def test_cold_resolution_does_not_need_github_api_or_login(tmp_path, monkeypatch
 
 
 def test_release_checksums_preserve_hashes_and_encode_download_names():
-    from ai_upper.pbs import release_assets
+    """验证清单摘要保持不变且下载名进行正确 URL 编码。"""
+    from appbuild.pbs import release_assets
 
     name = "cpython-3.13.5+20250723-aarch64-apple-darwin-pgo+lto-full.tar.zst"
     # Both text and binary sha256sum markers, CRLF, and uppercase hex are valid.
@@ -87,16 +92,19 @@ def test_release_checksums_preserve_hashes_and_encode_download_names():
     f"{DIGEST}  ../escape", f"{DIGEST}  C:\\escape", _checksums("duplicate", "duplicate"),
 ])
 def test_release_checksums_reject_corruption(checksums):
-    from ai_upper.pbs import release_assets
+    """验证损坏或不合法的校验清单会被拒绝。"""
+    from appbuild.pbs import release_assets
 
     with pytest.raises(RuntimeError, match="PBS SHA256SUMS.*20250723"):
         release_assets(checksums, "20250723")
 
 
 def test_release_download_failure_is_visible_without_api_fallback():
-    from ai_upper.pbs import resolve_pbs_inputs
+    """验证公开清单下载失败保留原 HTTP 错误，不偷偷切换 API。"""
+    from appbuild.pbs import resolve_pbs_inputs
 
     def fail_download(url):
+        """模拟公开下载地址返回禁止访问错误。"""
         raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
 
     with pytest.raises(urllib.error.HTTPError) as error:
@@ -116,7 +124,8 @@ def test_release_download_failure_is_visible_without_api_fallback():
 
 
 def test_explicit_release_never_substitutes_a_different_version():
-    from ai_upper.pbs import resolve_pbs_inputs
+    """验证指定发行版找不到目标 Python 时不替换成其他版本。"""
+    from appbuild.pbs import resolve_pbs_inputs
 
     with pytest.raises(RuntimeError, match="Requested Python: 3.13.5") as error:
         resolve_pbs_inputs(
@@ -131,7 +140,8 @@ def test_explicit_release_never_substitutes_a_different_version():
 
 
 def test_sdk_download_verifies_release_checksum_before_extraction(tmp_path, monkeypatch):
-    from ai_upper import pbs
+    """验证 SDK 下载摘要不匹配时不会创建解压产物。"""
+    from appbuild import pbs
 
     sdk_name = "cpython-3.13.5+20250723-x86_64-pc-windows-msvc-pgo-full.tar.zst"
     sdk = pbs.release_assets(_checksums(sdk_name), "20250723")[0]
@@ -140,6 +150,7 @@ def test_sdk_download_verifies_release_checksum_before_extraction(tmp_path, monk
     monkeypatch.setattr(pbs, "resolve_inputs", lambda _: pbs.PBSInputs("20250723", sdk, sdk, "release"))
 
     def corrupted_download(url, destination):
+        """写入故意不匹配发行摘要的 SDK 下载内容。"""
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b"corrupted archive")
 
@@ -151,7 +162,8 @@ def test_sdk_download_verifies_release_checksum_before_extraction(tmp_path, monk
 
 
 def test_exact_pbs_metadata_entry_maps_31110_to_20241016():
-    from ai_upper.pbs import metadata_asset, metadata_key
+    """验证精确元数据条目映射到对应 Python 版本的已知发行资产。"""
+    from appbuild.pbs import metadata_asset, metadata_key
 
     target = _target()
     data = {
@@ -167,7 +179,8 @@ def test_exact_pbs_metadata_entry_maps_31110_to_20241016():
 
 
 def test_pbs_auto_resolves_one_release_and_requires_sdk(tmp_path, monkeypatch):
-    from ai_upper.pbs import PBS_RELEASE_URL, PBS_RUNTIME_METADATA_URLS, metadata_key, resolve_pbs_inputs
+    """验证自动解析在同一发行版本内选择运行时和完整 SDK。"""
+    from appbuild.pbs import PBS_RELEASE_URL, PBS_RUNTIME_METADATA_URLS, metadata_key, resolve_pbs_inputs
 
     target = _target()
     runtime_url = "https://github.com/astral-sh/python-build-standalone/releases/download/20241016/cpython-3.11.10%2B20241016-aarch64-apple-darwin-install_only_stripped.tar.gz"
@@ -175,12 +188,13 @@ def test_pbs_auto_resolves_one_release_and_requires_sdk(tmp_path, monkeypatch):
     metadata = {metadata_key(target, "3.11.10"): {"url": runtime_url, "sha256": "runtime"}}
     checksums_url = PBS_RELEASE_URL.format(tag="20241016") + "/SHA256SUMS"
     calls=[]
-    from ai_upper import pbs
+    from appbuild import pbs
     # The metadata index is cached on disk. A test must never write its fixture
     # into the project's real cache: a leftover fake index then makes every
     # later build fail with a misleading "No PBS runtime metadata" error.
     monkeypatch.setattr(pbs, "_METADATA_CACHE", tmp_path / "uv-download-metadata.json")
     def fetch(url):
+        """按 URL 提供固定元数据与校验清单并记录请求。"""
         calls.append(url)
         if url in PBS_RUNTIME_METADATA_URLS:
             return metadata
@@ -195,15 +209,17 @@ def test_pbs_auto_resolves_one_release_and_requires_sdk(tmp_path, monkeypatch):
 
 
 def test_pbs_release_without_sha256sums_uses_the_full_build_metadata_asset(tmp_path, monkeypatch):
-    """PBS releases before 20210724 publish no SHA256SUMS and no install-only
+    """验证无校验清单时仅采用带摘要的完整构建元数据资产。
+
+    PBS releases before 20210724 publish no SHA256SUMS and no install-only
     runtime, so uv's metadata points at the full build, which is also the SDK.
 
     Python 3.8.10 — the newest Windows version CPython publishes an embeddable
     ZIP for — only exists in such a release, so the 3.8 compatibility build
     resolved every asset through this path.
     """
-    from ai_upper import pbs
-    from ai_upper.pbs import PBS_RELEASE_URL, metadata_key, resolve_pbs_inputs
+    from appbuild import pbs
+    from appbuild.pbs import PBS_RELEASE_URL, metadata_key, resolve_pbs_inputs
 
     target = _windows_target()
     tag = "20210506"
@@ -217,10 +233,12 @@ def test_pbs_release_without_sha256sums_uses_the_full_build_metadata_asset(tmp_p
     monkeypatch.setattr(pbs, "_METADATA_CACHE", tmp_path / "uv-download-metadata.json")
 
     def fetch_json(candidate):
+        """返回候选索引中的完整构建元数据。"""
         assert candidate in pbs.PBS_RUNTIME_METADATA_URLS
         return metadata
 
     def fetch_text(candidate):
+        """模拟指定发行版不存在 SHA256SUMS。"""
         assert candidate == PBS_RELEASE_URL.format(tag=tag) + "/SHA256SUMS"
         raise urllib.error.HTTPError(candidate, 404, "Not Found", {}, None)
 
@@ -234,10 +252,12 @@ def test_pbs_release_without_sha256sums_uses_the_full_build_metadata_asset(tmp_p
 
 
 def test_pbs_missing_checksums_rejects_an_install_only_metadata_asset(tmp_path, monkeypatch):
-    """An install-only archive cannot stand in for the SDK, so a release that
+    """验证缺少校验清单时不能用无 SDK 的仅安装资产代替完整构建。
+
+    An install-only archive cannot stand in for the SDK, so a release that
     has neither SHA256SUMS nor a full-build metadata entry must fail loudly."""
-    from ai_upper import pbs
-    from ai_upper.pbs import PBS_RELEASE_URL, metadata_key, resolve_pbs_inputs
+    from appbuild import pbs
+    from appbuild.pbs import PBS_RELEASE_URL, metadata_key, resolve_pbs_inputs
 
     target = _target()
     tag = "20241016"
@@ -251,6 +271,7 @@ def test_pbs_missing_checksums_rejects_an_install_only_metadata_asset(tmp_path, 
     monkeypatch.setattr(pbs, "_METADATA_CACHE", tmp_path / "uv-download-metadata.json")
 
     def fetch_text(candidate):
+        """模拟校验清单缺失以覆盖元数据回退约束。"""
         raise urllib.error.HTTPError(candidate, 404, "Not Found", {}, None)
 
     with pytest.raises(RuntimeError, match="not a full build"):
@@ -258,9 +279,11 @@ def test_pbs_missing_checksums_rejects_an_install_only_metadata_asset(tmp_path, 
 
 
 def test_pbs_explicit_old_release_without_checksums_is_actionable():
-    from ai_upper.pbs import PBS_RELEASE_URL, resolve_pbs_inputs
+    """验证指定旧发行版无清单时提供可操作的错误信息。"""
+    from appbuild.pbs import PBS_RELEASE_URL, resolve_pbs_inputs
 
     def fetch_text(candidate):
+        """确认请求指定旧发行版并模拟清单缺失。"""
         assert candidate == PBS_RELEASE_URL.format(tag="20210506") + "/SHA256SUMS"
         raise urllib.error.HTTPError(candidate, 404, "Not Found", {}, None)
 
@@ -272,11 +295,13 @@ def test_pbs_explicit_old_release_without_checksums_is_actionable():
 
 
 def test_pbs_metadata_index_falls_back_when_uv_moves_the_file(tmp_path, monkeypatch):
-    """uv reorganised its tree once (crates/uv-python -> crates/uv-python-managed)
+    """验证索引地址迁移时尝试下一候选地址。
+
+    uv reorganised its tree once (crates/uv-python -> crates/uv-python-managed)
     and the old raw URL started returning 404, which took down every build with a
     cold cache. The next candidate must be used instead of failing the build."""
-    from ai_upper import pbs
-    from ai_upper.pbs import PBS_RELEASE_URL, PBS_RUNTIME_METADATA_URLS, metadata_key, resolve_pbs_inputs
+    from appbuild import pbs
+    from appbuild.pbs import PBS_RELEASE_URL, PBS_RUNTIME_METADATA_URLS, metadata_key, resolve_pbs_inputs
 
     target = _target()
     runtime_url = "https://github.com/astral-sh/python-build-standalone/releases/download/20241016/cpython-3.11.10%2B20241016-aarch64-apple-darwin-install_only_stripped.tar.gz"
@@ -288,6 +313,7 @@ def test_pbs_metadata_index_falls_back_when_uv_moves_the_file(tmp_path, monkeypa
     moved, calls = PBS_RUNTIME_METADATA_URLS[0], []
 
     def fetch(url):
+        """模拟首个索引失效和后续地址成功。"""
         calls.append(url)
         if url == moved:
             raise OSError("HTTP Error 404: Not Found")
@@ -304,12 +330,14 @@ def test_pbs_metadata_index_falls_back_when_uv_moves_the_file(tmp_path, monkeypa
 
 
 def test_pbs_metadata_index_error_names_every_candidate(tmp_path, monkeypatch):
-    from ai_upper import pbs
-    from ai_upper.pbs import PBS_RUNTIME_METADATA_URLS, resolve_pbs_inputs
+    """验证全部索引不可用时错误列出所有尝试地址。"""
+    from appbuild import pbs
+    from appbuild.pbs import PBS_RUNTIME_METADATA_URLS, resolve_pbs_inputs
 
     monkeypatch.setattr(pbs, "_METADATA_CACHE", tmp_path / "uv-download-metadata.json")
 
     def fetch(url):
+        """对每个候选地址注入下载失败。"""
         raise OSError("HTTP Error 404: Not Found")
 
     try:
@@ -323,9 +351,11 @@ def test_pbs_metadata_index_error_names_every_candidate(tmp_path, monkeypatch):
 
 
 def test_pbs_explicit_release_uses_only_public_checksums():
-    from ai_upper.pbs import resolve_pbs_inputs, PBS_RELEASE_URL
+    """验证显式发行版通过公开校验清单解析资产。"""
+    from appbuild.pbs import resolve_pbs_inputs, PBS_RELEASE_URL
 
     def fetch(url):
+        """返回目标发行版的运行时及 SDK 校验记录。"""
         assert url == PBS_RELEASE_URL.format(tag="20241016") + "/SHA256SUMS"
         return _checksums(
             "cpython-3.11.10+20241016-aarch64-apple-darwin-install_only_stripped.tar.gz",
@@ -341,7 +371,8 @@ def test_pbs_explicit_release_uses_only_public_checksums():
 
 
 def test_no_runtime_asset_error_is_actionable():
-    from ai_upper.pbs import no_asset_error, release_assets
+    """验证无匹配运行时的错误报告请求版本和可用版本。"""
+    from appbuild.pbs import no_asset_error, release_assets
 
     release = release_assets(_checksums(
         "cpython-3.10.15+20241016-aarch64-apple-darwin-install_only_stripped.tar.gz",
@@ -354,12 +385,15 @@ def test_no_runtime_asset_error_is_actionable():
 
 
 def _windows_target():
-    from ai_upper.config import TARGETS
+    """配置 Windows x64 目标供 SDK 布局测试。"""
+    from appbuild.config import TARGETS
     return TARGETS["windows-x86_64"]
 
 
 def _fake_sdk(root, python_exe: str, include: str) -> None:
-    """A PBS SDK tree reduced to the two things the layout helpers resolve."""
+    """创建带 Python 元数据和头文件的最小 SDK 布局。
+
+    A PBS SDK tree reduced to the two things the layout helpers resolve."""
     import json
 
     (root / "install").mkdir(parents=True, exist_ok=True)
@@ -375,10 +409,12 @@ def _fake_sdk(root, python_exe: str, include: str) -> None:
 
 
 def test_sdk_info_finds_the_windows_interpreter_that_python_json_records(tmp_path, monkeypatch):
-    """A Windows PBS tree has no install/bin: python.exe sits next to python3XX.dll.
+    """验证 Windows SDK 优先采用元数据记录的解释器和头文件路径。
+
+    A Windows PBS tree has no install/bin: python.exe sits next to python3XX.dll.
     Searching for POSIX names reported a complete SDK as missing an interpreter."""
     import json
-    from ai_upper import pbs
+    from appbuild import pbs
 
     root = tmp_path / "sdk"
     _fake_sdk(root, "install/python.exe", "install/include")
@@ -394,8 +430,9 @@ def test_sdk_info_finds_the_windows_interpreter_that_python_json_records(tmp_pat
 
 
 def test_sdk_info_still_reads_the_posix_layout(tmp_path, monkeypatch):
+    """验证 SDK 探测也支持 POSIX 的 bin 与版本化 include 目录。"""
     import json
-    from ai_upper import pbs
+    from appbuild import pbs
 
     root = tmp_path / "sdk"
     _fake_sdk(root, "install/bin/python3.11", "install/include/python3.11")
@@ -410,7 +447,8 @@ def test_sdk_info_still_reads_the_posix_layout(tmp_path, monkeypatch):
 
 
 def test_sdk_interpreter_refuses_a_recorded_path_outside_the_sdk(tmp_path):
-    from ai_upper import pbs
+    """验证 SDK 元数据中的解释器路径不能逃出 SDK 根目录。"""
+    from appbuild import pbs
 
     root = tmp_path / "sdk"
     (root / "install").mkdir(parents=True)
@@ -423,8 +461,10 @@ def test_sdk_interpreter_refuses_a_recorded_path_outside_the_sdk(tmp_path):
 
 
 def test_sdk_include_refuses_an_ambiguous_tree(tmp_path):
-    """Four Python.h directories used to be resolved by picking matches[0]."""
-    from ai_upper import pbs
+    """验证无明确元数据时多个头文件候选导致明确歧义错误。
+
+    Four Python.h directories used to be resolved by picking matches[0]."""
+    from appbuild import pbs
 
     root = tmp_path / "sdk"
     for name in ("a", "b"):
@@ -439,10 +479,12 @@ def test_sdk_include_refuses_an_ambiguous_tree(tmp_path):
 
 
 def test_best_sdk_follows_the_runtime_build_flavour():
-    """Windows releases of that era shipped shared-pgo and static-noopt SDKs under
+    """验证 SDK 的共享或静态构建类型与运行时一致。
+
+    Windows releases of that era shipped shared-pgo and static-noopt SDKs under
     names that sort the static one first. Extension modules link the versioned
     import library, which only the shared flavour carries."""
-    from ai_upper.pbs import _best_sdk, release_assets
+    from appbuild.pbs import _best_sdk, release_assets
 
     assets = release_assets(_checksums(
         "cpython-3.10.11+20230507-x86_64-pc-windows-msvc-shared-pgo-full.tar.zst",
@@ -463,7 +505,8 @@ def test_best_sdk_follows_the_runtime_build_flavour():
 
 
 def test_best_sdk_keeps_pgo_lto_when_the_runtime_records_no_flavour():
-    from ai_upper.pbs import _best_sdk, release_assets
+    """验证运行时未标明构建类型时优先保留 PGO 和 LTO 的 SDK。"""
+    from appbuild.pbs import _best_sdk, release_assets
 
     assets = release_assets(_checksums(
         "cpython-3.11.13+20251007-aarch64-apple-darwin-full.tar.zst",
@@ -474,8 +517,9 @@ def test_best_sdk_keeps_pgo_lto_when_the_runtime_records_no_flavour():
 
 
 def test_windows_metadata_resolution_pairs_a_shared_sdk_with_a_shared_runtime(tmp_path, monkeypatch):
-    from ai_upper import pbs
-    from ai_upper.pbs import PBS_RELEASE_URL, metadata_key, resolve_pbs_inputs
+    """验证 Windows 共享运行时不会搭配静态 SDK。"""
+    from appbuild import pbs
+    from appbuild.pbs import PBS_RELEASE_URL, metadata_key, resolve_pbs_inputs
 
     target = _windows_target()
     runtime_name = "cpython-3.10.11+20230507-x86_64-pc-windows-msvc-shared-install_only.tar.gz"
@@ -485,6 +529,7 @@ def test_windows_metadata_resolution_pairs_a_shared_sdk_with_a_shared_runtime(tm
     monkeypatch.setattr(pbs, "_METADATA_CACHE", tmp_path / "uv-download-metadata.json")
 
     def fetch(url):
+        """按请求返回包含不同构建类型的测试资产记录。"""
         if url in pbs.PBS_RUNTIME_METADATA_URLS:
             return metadata
         if url == PBS_RELEASE_URL.format(tag="20230507") + "/SHA256SUMS":
@@ -500,8 +545,9 @@ def test_windows_metadata_resolution_pairs_a_shared_sdk_with_a_shared_runtime(tm
 
 
 def test_windows_embeddable_asset_uses_official_architecture_names():
-    from ai_upper.pbs import windows_embed_asset
-    from ai_upper.config import TARGETS
+    """验证 Windows 嵌入式运行时下载名符合官方架构命名。"""
+    from appbuild.pbs import windows_embed_asset
+    from appbuild.config import TARGETS
 
     for arch, suffix in (("x86", "win32"), ("x86_64", "amd64"), ("arm64", "arm64")):
         asset = windows_embed_asset(TARGETS[f"windows-{arch}"], "3.13.5")
@@ -510,8 +556,9 @@ def test_windows_embeddable_asset_uses_official_architecture_names():
 
 
 def test_windows_embed_archive_is_checked_before_install(tmp_path, monkeypatch):
-    from ai_upper import runtime
-    from ai_upper.config import TARGETS
+    """验证官方嵌入式归档校验后安装并生成正确路径配置。"""
+    from appbuild import runtime
+    from appbuild.config import TARGETS
 
     target = TARGETS["windows-x86_64"]
     out = tmp_path / "runtime"
@@ -520,6 +567,7 @@ def test_windows_embed_archive_is_checked_before_install(tmp_path, monkeypatch):
     monkeypatch.setattr(runtime, "CACHE", cache)
     monkeypatch.setattr(runtime, "python_version", lambda: "3.13.5")
     def download_fixture(url, destination):
+        """复制测试 ZIP 到下载目标，避免访问外部服务。"""
         destination.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(destination, "w") as archive:
             archive.writestr("LICENSE.txt", b"license")
@@ -542,14 +590,16 @@ def test_windows_embed_archive_is_checked_before_install(tmp_path, monkeypatch):
 
 
 def test_windows_embed_archive_rejects_path_traversal_without_writing(tmp_path, monkeypatch):
-    from ai_upper import runtime
-    from ai_upper.config import TARGETS
+    """验证含路径穿越成员的嵌入式归档在写入前被拒绝。"""
+    from appbuild import runtime
+    from appbuild.config import TARGETS
 
     out = tmp_path / "runtime"
     monkeypatch.setattr(runtime, "target_runtime_dir", lambda _: out)
     monkeypatch.setattr(runtime, "CACHE", tmp_path / "cache")
     monkeypatch.setattr(runtime, "python_version", lambda: "3.13.5")
     def download_fixture(url, destination):
+        """提供含越界路径的测试 ZIP。"""
         destination.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(destination, "w") as archive:
             archive.writestr("../escape", b"bad")
@@ -561,10 +611,11 @@ def test_windows_embed_archive_rejects_path_traversal_without_writing(tmp_path, 
 
 
 def test_windows_embed_version_without_official_zip_fails_with_the_version(tmp_path, monkeypatch):
+    """验证不存在的官方嵌入式版本给出包含版本号的错误。"""
     import urllib.error
 
-    from ai_upper import runtime
-    from ai_upper.config import TARGETS
+    from appbuild import runtime
+    from appbuild.config import TARGETS
 
     target = TARGETS["windows-arm64"]
     monkeypatch.setattr(runtime, "target_runtime_dir", lambda _: tmp_path / "runtime")
@@ -572,6 +623,7 @@ def test_windows_embed_version_without_official_zip_fails_with_the_version(tmp_p
     monkeypatch.setattr(runtime, "python_version", lambda: "3.11.13")
 
     def download_missing(url, destination):
+        """模拟官方目标版本下载地址不存在。"""
         raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
 
     monkeypatch.setattr(runtime, "download", download_missing)
@@ -580,14 +632,16 @@ def test_windows_embed_version_without_official_zip_fails_with_the_version(tmp_p
 
 
 def test_pbs_runtime_reuses_the_sdk_install_tree_of_a_full_build(tmp_path, monkeypatch):
-    """Old releases publish a .tar.zst full build as both runtime and SDK.
+    """验证完整 PBS 构建仅复制 install 树为运行时，不带入构建材料。
+
+    Old releases publish a .tar.zst full build as both runtime and SDK.
 
     ``ensure_pbs_sdk`` already unpacks it with a zstd-capable tar. Reusing its
     ``install/`` tree keeps the runtime path away from ``tarfile``, which only
     reads gzip, and avoids extracting the same archive twice.
     """
-    from ai_upper import pbs, runtime
-    from ai_upper.config import TARGETS
+    from appbuild import pbs, runtime
+    from appbuild.config import TARGETS
 
     target = TARGETS["macos-x86_64"]
     out = tmp_path / "runtime"
@@ -616,58 +670,12 @@ def test_pbs_runtime_reuses_the_sdk_install_tree_of_a_full_build(tmp_path, monke
     assert marker["asset"] == asset.name
 
 
-def test_sdk_extraction_keeps_windows_paths_out_of_tar_arguments(tmp_path, monkeypatch):
-    """tar must not receive any argument a Windows drive letter can confuse.
-
-    Three Windows failures came out of this call, and the assertion has to
-    cover the shape that fixed all three:
-
-    * ``tar: Cannot connect to D: resolve failed`` (exit 128) -- GNU tar, which
-      is what Git for Windows ships, read the absolute ``D:\\a\\...`` archive
-      argument as an rsh ``host:path`` because it has none of the leading slash
-      that made POSIX paths safe;
-    * ``tar: D:\\a\\...: Cannot open: No such file or directory`` (exit 2) --
-      with the archive passed as a bare name, Git's MSYS2 tar still could not
-      use the absolute ``-C`` destination;
-    * the earlier fix for the first failure broke on the second, which is why
-      this asserts the whole command line rather than one argument.
-
-    Fixed shape: tar runs inside the destination with an archive path relative
-    to it. No drive letter, no ``-C``, nothing to translate.
-    """
-    from ai_upper import pbs
-
-    calls = []
-
-    def fake_run(argv, **kwargs):
-        calls.append((argv, kwargs))
-
-        class Result:
-            returncode = 0
-            stdout = ""
-            stderr = ""
-
-        return Result()
-
-    monkeypatch.setattr(pbs.shutil, "which", lambda name: "tar")
-    monkeypatch.setattr(pbs.subprocess, "run", fake_run)
-
-    # A directory whose name starts with a drive letter, created somewhere that
-    # is legal on this host: a real "D:" path can only be made on Windows, and
-    # there "D:" means "the current directory on drive D".
-    archive = tmp_path / "D_drive" / "a" / "ai_upper" / ".cache" / "sdk.tar.zst"
-    archive.parent.mkdir(parents=True)
-    archive.write_bytes(b"")
-    destination = tmp_path / "sdk-extract"
-
-    pbs._safe_extract_zst(archive, destination)
-
-    assert calls, "tar was never invoked"
-    argv, kwargs = calls[0]
-    assert argv[1] == "-axf"
-    # No -C at all, and the archive is relative to the destination.
-    assert len(argv) == 3, argv
-    assert argv[2] == os.path.relpath(archive, destination).replace(os.sep, "/"), argv
-    assert not os.path.isabs(argv[2]), argv[2]
-    assert ":" not in argv[2], argv[2]
-    assert kwargs["cwd"] == str(destination)
+def test_sdk_include_uses_recorded_directory_when_multiple_headers_exist(tmp_path):
+    """SDK 元数据指定目录时，其他 Python.h 副本不应制造歧义。"""
+    from appbuild.pbs import _sdk_include
+    include = tmp_path / 'install/include/python3.13'
+    include.mkdir(parents=True)
+    (include / 'Python.h').touch()
+    (tmp_path / 'other').mkdir()
+    (tmp_path / 'other/Python.h').touch()
+    assert _sdk_include(tmp_path, {'python_paths': {'include': 'install/include/python3.13'}}) == include

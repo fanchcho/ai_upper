@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — filter_evidence
 import os,sys,json
 from pathlib import Path
 sys.path[:0]=['scripts/parity','app/src','app/tests']

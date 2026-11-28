@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Isolate QColor/CSS parsing and default/explicit source-over; no production edits.
 """Isolate QColor/CSS parsing and default/explicit source-over; no production edits."""
 import os,json
 from pathlib import Path

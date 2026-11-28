@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Reproducible source inventory: all IPC registrations, bridge calls, UI hooks.
 """Reproducible source inventory: all IPC registrations, bridge calls, UI hooks."""
 import json,re,subprocess,hashlib
 from pathlib import Path

@@ -1,3 +1,5 @@
+# 中文维护说明：在指定真实 Qt 平台测量窗口 exposed 并保存截图；不得把 offscreen 当成物理显示延迟。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """Run with a Python containing the app's Qt binding; never substitutes offscreen."""
 from __future__ import annotations
 import argparse
@@ -9,6 +11,7 @@ from pathlib import Path
 
 
 def main():
+    """在指定真实桌面平台启动示例并记录窗口 exposed 时间与截图；不替代物理显示延迟测量。"""
     parser = argparse.ArgumentParser()
     parser.add_argument('--platform', required=True, choices=['xcb', 'wayland', 'windows', 'cocoa'])
     parser.add_argument('--output', type=Path, required=True)
@@ -24,6 +27,7 @@ def main():
     assert result['platform'] == args.platform
     timer = QtCore.QTimer()
     def check():
+        """轮询窗口暴露状态；成功截图或超时后停止计时器并退出。"""
         window = app.mvvm_app.get_view('main')._window
         handle = window.windowHandle()
         if handle and handle.isExposed():

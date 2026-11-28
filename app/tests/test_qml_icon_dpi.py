@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — Exercise offscreen rasterization in a fresh Qt process at each screen DPR.
 """Exercise offscreen rasterization in a fresh Qt process at each screen DPR."""
 import os
 from pathlib import Path

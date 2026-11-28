@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Feishu registerApp device authorization, matching the original SDK protocol.
 """Feishu registerApp device authorization, matching the original SDK protocol.
 
 Reference: deva remote/feishu-onboard.ts and @larksuiteoapi/node-sdk registerApp.

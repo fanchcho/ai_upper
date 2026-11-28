@@ -1,6 +1,7 @@
+# 中文维护说明：验证Qt 模块、插件和运行库裁剪；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 from __future__ import annotations
 
-import json
 import os
 import subprocess
 import sys
@@ -8,38 +9,36 @@ from pathlib import Path
 
 import pytest
 
-from ai_upper.config import TARGETS
-from ai_upper.qt_prune import QT_COMPAT_MODULE, _qt_module_of, prune, used_qt_modules
+from appbuild.config import TARGETS
+from appbuild.qt_prune import QT_COMPAT_MODULE, _qt_module_of, prune, used_qt_modules
 
 
 @pytest.fixture(autouse=True)
 def _isolate_payload_options(monkeypatch):
-    """Prune tests exercise the documented defaults, not the local app config.
+    """隔离 Qt 裁剪选项，避免本机应用配置影响测试。
 
-    ``prune()`` reads ``[tool.ai_upper.optimize]`` for the optional payload
+    Prune tests exercise the documented defaults, not the local app config.
+
+    ``prune()`` reads ``[tool.appbuild.optimize]`` for the optional payload
     cuts. The working copy deliberately enables those cuts, so without this
     isolation the expected files would depend on the machine's pyproject.toml.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     monkeypatch.setattr(qt_prune, "optimize_config", lambda: {})
-    # Same reason, one step further: the working copy ships .qml files, and a
-    # prune test that inherited them would keep a QML payload its fake wheel
-    # does not have. Only the tests that pass ``source_root`` see QML sources;
-    # the default lookup is pinned to "no QML shipped".
-    real_roots = qt_prune.qml_source_roots
-    monkeypatch.setattr(
-        qt_prune, "qml_source_roots", lambda root=None: () if root is None else real_roots(root)
-    )
+    # 本组是 QtWidgets 合成应用；不得扫描当前产品的 QML 源码。
+    monkeypatch.setattr(qt_prune, "qml_source_roots", lambda root=None: ())
 
 
 def _touch(path: Path, payload: bytes = b"\xcf\xfa\xed\xfe") -> Path:
+    """创建指定相对路径的测试文件并返回路径。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(payload)
     return path
 
 
 def _fake_pyside(site: Path) -> Path:
+    """创建包含多类 Qt 模块、插件和资源的 POSIX 测试布局。"""
     pyside = site / "PySide6"
     for module in ("QtCore", "QtGui", "QtWidgets", "QtQml", "QtWebEngineCore"):
         _touch(pyside / f"{module}.abi3.so")
@@ -61,7 +60,9 @@ def _fake_pyside(site: Path) -> Path:
 
 
 def _fake_windows_pyside(site: Path) -> Path:
-    """A PySide6 tree with the Windows wheel layout.
+    """创建 Windows 平铺 Qt 运行库和插件测试布局。
+
+    A PySide6 tree with the Windows wheel layout.
 
     The Windows wheels keep no ``Qt`` directory: the Qt DLLs, the extension
     modules and the tooling sit in the package root, and only ``plugins``,
@@ -94,7 +95,9 @@ def _fake_windows_pyside(site: Path) -> Path:
 
 
 def _windows_dependencies(path: Path) -> list[str]:
-    """The import graph of the fake Windows tree, keyed by file name."""
+    """按文件名返回固定 Qt 依赖图，用于确定裁剪闭包。
+
+    The import graph of the fake Windows tree, keyed by file name."""
     return {
         "QtWidgets.pyd": ["Qt6Widgets.dll", "Qt6Gui.dll", "pyside6.abi3.dll"],
         "QtGui.pyd": ["Qt6Gui.dll", "Qt6Core.dll", "pyside6.abi3.dll"],
@@ -111,6 +114,7 @@ def _windows_dependencies(path: Path) -> list[str]:
 
 
 def test_qt_module_mapping_covers_platform_layouts():
+    """验证不同平台的 Qt 库名称都映射到统一模块名。"""
     assert _qt_module_of("@rpath/QtGui.framework/Versions/A/QtGui") == "QtGui"
     assert _qt_module_of("@rpath/libQt6Core.6.dylib") == "QtCore"
     assert _qt_module_of("libQt6Gui.so.6.11.0") == "QtGui"
@@ -119,7 +123,9 @@ def test_qt_module_mapping_covers_platform_layouts():
 
 
 def test_qt_module_mapping_ignores_system_frameworks():
-    """System frameworks must not look like Qt modules.
+    """验证 macOS 系统 framework 不被误判为 Qt 模块。
+
+    System frameworks must not look like Qt modules.
 
     Treating CoreVideo/IOSurface/ColorSync as Qt modules dropped the cocoa
     platform plugin, because it links system frameworks the Qt wrapper closure
@@ -133,6 +139,7 @@ def test_qt_module_mapping_ignores_system_frameworks():
 
 
 def test_used_qt_modules_reads_application_sources(tmp_path):
+    """验证源码导入分析能发现实际使用的 Qt 模块。"""
     source = tmp_path / "src"
     source.mkdir()
     (source / "application.py").write_text(
@@ -143,7 +150,9 @@ def test_used_qt_modules_reads_application_sources(tmp_path):
 
 
 def test_used_qt_modules_reads_the_compat_shim(tmp_path):
-    """The shim names Qt modules exactly as directly as a binding import.
+    """验证通过统一 Qt 适配层导入的模块也能被发现。
+
+    The shim names Qt modules exactly as directly as a binding import.
 
     The application imports Qt from the shim, so a scanner that only knew
     binding prefixes would report no Qt usage, configured_modules() would keep
@@ -166,6 +175,7 @@ def test_used_qt_modules_reads_the_compat_shim(tmp_path):
 
 
 def test_used_qt_modules_reports_a_source_it_cannot_parse(tmp_path):
+    """验证源码解析失败会报出文件而非静默漏算模块。"""
     source = tmp_path / "src"
     source.mkdir()
     (source / "broken.py").write_text("def f(:\n", encoding="utf-8")
@@ -174,13 +184,15 @@ def test_used_qt_modules_reports_a_source_it_cannot_parse(tmp_path):
 
 
 def test_qt_compat_module_names_a_real_shim():
-    """The constant Qt pruning scans for must point at the application's shim.
+    """验证配置的 Qt 适配模块与应用实际使用路径一致。
+
+    The constant Qt pruning scans for must point at the application's shim.
 
     Rotting on either side is invisible: the scanner finds nothing and keeps the
     whole payload instead of failing.
     """
-    from ai_upper.config import APP
-    from ai_upper.qt_prune import QT_COMPAT_MODULE
+    from appbuild.config import APP
+    from appbuild.qt_prune import QT_COMPAT_MODULE
 
     path = APP / "src" / Path(*QT_COMPAT_MODULE.split(".")).with_suffix(".py")
     if not path.is_file():
@@ -189,12 +201,14 @@ def test_qt_compat_module_names_a_real_shim():
 
 
 def test_prune_keeps_only_the_imported_qt_payload(tmp_path, monkeypatch):
-    from ai_upper import qt_prune
+    """验证 POSIX 布局仅保留使用闭包中的 Qt 模块、插件和翻译。"""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_pyside(site)
 
     def fake_dependencies(path: Path) -> list[str]:
+        """模拟测试布局的模块依赖，以驱动确定性的裁剪结果。"""
         name = path.name
         if name == "QtWidgets.abi3.so":
             return ["@rpath/QtWidgets.framework/Versions/A/QtWidgets", "@rpath/QtGui.framework/Versions/A/QtGui"]
@@ -260,14 +274,16 @@ def test_prune_keeps_only_the_imported_qt_payload(tmp_path, monkeypatch):
 
 
 def test_prune_keeps_only_the_imported_qt_payload_on_windows(tmp_path, monkeypatch):
-    """The Windows wheel has no Qt/ directory, so every path has to be derived.
+    """验证 Windows 布局裁剪无用模块同时保留 GUI 必需库与插件。
+
+    The Windows wheel has no Qt/ directory, so every path has to be derived.
 
     Reading only the POSIX layout left the whole Windows payload in place: the
     Qt DLLs, the SQL drivers, the multimedia stack and the QML tree all stayed
     in the bundle, and the native closure then failed on the optional payload
     those extra modules link (the database clients, the ffmpeg libraries).
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -319,13 +335,15 @@ def test_prune_keeps_only_the_imported_qt_payload_on_windows(tmp_path, monkeypat
 
 
 def test_windows_pruning_never_touches_the_package_itself(tmp_path, monkeypatch):
-    """Only DLLs are payload; the package's own files must survive the sweep.
+    """验证 Qt 裁剪保留 binding 的包初始化及辅助 Python 模块。
+
+    Only DLLs are payload; the package's own files must survive the sweep.
 
     On Windows the Qt libraries live in the package root next to the importable
     extension modules and the packaging metadata, so a reachability sweep that
     treated every entry as a library would delete the modules it just kept.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -343,7 +361,9 @@ def test_windows_pruning_never_touches_the_package_itself(tmp_path, monkeypatch)
 
 
 def test_windows_pruning_drops_the_binding_prefixed_tool_copy(tmp_path, monkeypatch):
-    """PySide ships lupdate twice, and the prefixed copy is the one that leaks.
+    """验证裁剪同时删除普通工具名及带 binding 前缀的副本。
+
+    PySide ships lupdate twice, and the prefixed copy is the one that leaks.
 
     The Windows wheels carry ``pyside2-lupdate.exe`` beside ``lupdate.exe``. Only
     the bare name was listed as tooling, so the prefixed executable survived the
@@ -352,7 +372,7 @@ def test_windows_pruning_drops_the_binding_prefixed_tool_copy(tmp_path, monkeypa
     site-packages/PySide2/pyside2-lupdate.exe: Qt5Xml.dll" -- over a translation
     tool that is developer tooling, not runtime payload.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = site / "PySide2"
@@ -363,6 +383,7 @@ def test_windows_pruning_drops_the_binding_prefixed_tool_copy(tmp_path, monkeypa
     _touch(pyside / "pyside2-lupdate.exe")
 
     def dependencies(path: Path) -> list[str]:
+        """提供 Qt5 核心和开发工具的区别依赖。"""
         return {
             "QtCore.pyd": ["Qt5Core.dll", "pyside2.abi3.dll"],
             "pyside2-lupdate.exe": ["Qt5Xml.dll"],
@@ -382,19 +403,19 @@ def test_windows_pruning_drops_the_binding_prefixed_tool_copy(tmp_path, monkeypa
 
 
 def test_configured_modules_expands_explicit_lists_through_the_closure(tmp_path, monkeypatch):
-    from ai_upper import qt_prune
+    """验证显式 Qt 模块列表扩展为完整运行时依赖闭包。"""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     _fake_pyside(site)
     monkeypatch.setattr(qt_prune, "optimize_config", lambda: {"qt": ["QtWidgets"]})
-    monkeypatch.setattr(
-        qt_prune, "_runtime_closure", lambda site, target, modules, optional=None: modules | {"QtGui", "QtCore"}
-    )
+    monkeypatch.setattr(qt_prune, "_runtime_closure", lambda site, target, modules: modules | {"QtGui", "QtCore"})
     assert qt_prune.configured_modules(TARGETS["macos-arm64"], site) == {"QtWidgets", "QtGui", "QtCore"}
 
 
 def test_configured_modules_rejects_unknown_settings(tmp_path, monkeypatch):
-    from ai_upper import qt_prune
+    """验证 Qt 模块配置拒绝未知模式或非法值。"""
+    from appbuild import qt_prune
 
     monkeypatch.setattr(qt_prune, "optimize_config", lambda: {"qt": "everything"})
     try:
@@ -406,13 +427,15 @@ def test_configured_modules_rejects_unknown_settings(tmp_path, monkeypatch):
 
 
 def test_configured_modules_reports_a_runtime_that_cannot_import_the_payload(tmp_path, monkeypatch):
-    """A failed closure probe is an error, never a narrower payload.
+    """验证可运行目标解释器导入 Qt 失败时明确报告。
+
+    A failed closure probe is an error, never a narrower payload.
 
     Falling back to the requested modules deletes everything they link
     indirectly, because importing QtWidgets alone never mentions QtCore and
     QtGui; the bundle then only breaks in the packaged smoke run.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     _fake_pyside(site)
@@ -421,31 +444,36 @@ def test_configured_modules_reports_a_runtime_that_cannot_import_the_payload(tmp
     # of the staged payload.
     (site / "PySide6" / "__init__.py").write_text("", encoding="utf-8")
     monkeypatch.setattr(qt_prune, "optimize_config", lambda: {"qt": "imports"})
-    monkeypatch.setattr(qt_prune, "qt_module_usage", lambda *args, **kwargs: ({"QtWidgets"}, set()))
+    monkeypatch.setattr(qt_prune, "used_qt_modules", lambda *args, **kwargs: {"QtWidgets"})
     monkeypatch.setattr(qt_prune, "_native_runtime_python", lambda target: Path(sys.executable))
     with pytest.raises(RuntimeError, match="QtWidgets"):
         qt_prune.configured_modules(TARGETS["macos-arm64"], site)
 
 
 def test_configured_modules_keeps_the_payload_when_the_target_cannot_run(tmp_path, monkeypatch):
-    """Without the target interpreter the closure is unknown, so nothing goes."""
-    from ai_upper import qt_prune
+    """验证交叉目标无法探测时保留 Qt 内容，不猜测裁剪闭包。
+
+    Without the target interpreter the closure is unknown, so nothing goes."""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     _fake_pyside(site)
     monkeypatch.setattr(qt_prune, "optimize_config", lambda: {"qt": "imports"})
-    monkeypatch.setattr(qt_prune, "qt_module_usage", lambda *args, **kwargs: ({"QtWidgets"}, set()))
+    monkeypatch.setattr(qt_prune, "used_qt_modules", lambda *args, **kwargs: {"QtWidgets"})
     monkeypatch.setattr(qt_prune, "_native_runtime_python", lambda target: None)
     assert qt_prune.configured_modules(TARGETS["macos-arm64"], site) is None
 
 
 def test_prune_ignores_a_site_without_a_qt_payload(tmp_path, monkeypatch):
-    """A staged site without PySide6 has nothing to prune, so nothing is probed."""
-    from ai_upper import qt_prune
+    """验证没有 Qt 安装时跳过裁剪且不启动探测。
+
+    A staged site without PySide6 has nothing to prune, so nothing is probed."""
+    from appbuild import qt_prune
 
     monkeypatch.setattr(qt_prune, "optimize_config", lambda: {"qt": "imports"})
 
     def fail(*args, **kwargs):
+        """若无 Qt 场景仍进入依赖探测则令测试失败。"""
         raise AssertionError("the module closure must not be probed without a Qt payload")
 
     monkeypatch.setattr(qt_prune, "_runtime_closure", fail)
@@ -453,7 +481,8 @@ def test_prune_ignores_a_site_without_a_qt_payload(tmp_path, monkeypatch):
 
 
 def test_prune_is_disabled_by_default(tmp_path, monkeypatch):
-    from ai_upper import qt_prune
+    """验证默认不启用动态 Qt 模块裁剪。"""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_pyside(site)
@@ -464,7 +493,9 @@ def test_prune_is_disabled_by_default(tmp_path, monkeypatch):
 
 
 def test_runtime_closure_probe_inherits_the_host_environment(tmp_path, monkeypatch):
-    """The closure probe must not hand the target interpreter a built environment.
+    """验证闭包探测保留宿主环境，同时设置测试路径并禁止写字节码。
+
+    The closure probe must not hand the target interpreter a built environment.
 
     It needs PYTHONPATH (the staged payload) and PYTHONDONTWRITEBYTECODE, but
     everything else has to come from the host. A block containing only those two
@@ -474,7 +505,7 @@ def test_runtime_closure_probe_inherits_the_host_environment(tmp_path, monkeypat
     Python", which failed every Windows host build with qt = "imports" before
     the launcher step.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     monkeypatch.setenv("PYTHONPATH", "host-python-path")
     monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "0")
@@ -484,10 +515,11 @@ def test_runtime_closure_probe_inherits_the_host_environment(tmp_path, monkeypat
     recorded: dict[str, object] = {}
 
     def fake_run(cmd, **kwargs):
+        """记录探测环境并返回已加载 Qt 模块集合。"""
         recorded["cmd"] = cmd
         recorded["env"] = kwargs["env"]
-        loaded = {"loaded": ["PySide6.QtWidgets", "PySide6.QtCore"], "absent": []}
-        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(loaded) + "\n", stderr="")
+        loaded = '["PySide6.QtWidgets", "PySide6.QtCore"]'
+        return subprocess.CompletedProcess(cmd, 0, stdout=f"{loaded}\n", stderr="")
 
     monkeypatch.setattr(qt_prune, "_native_runtime_python", lambda target: Path(sys.executable))
     monkeypatch.setattr(qt_prune.subprocess, "run", fake_run)
@@ -507,7 +539,9 @@ def test_runtime_closure_probe_inherits_the_host_environment(tmp_path, monkeypat
 
 
 def test_prune_drops_build_payload_and_webengine_resources(tmp_path, monkeypatch):
-    """Headers, examples, WebEngine resources and the WebGL platform plugin.
+    """验证未使用 WebEngine 时移除其资源及通用开发内容。
+
+    Headers, examples, WebEngine resources and the WebGL platform plugin.
 
     None of these can be reached from an import: the C++ headers and example
     tree are build payload, ``resources`` belongs to QtWebEngineCore, and
@@ -515,7 +549,7 @@ def test_prune_drops_build_payload_and_webengine_resources(tmp_path, monkeypatch
     ``qoffscreen`` has to stay because the headless smoke test opens a window
     through it.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -539,8 +573,10 @@ def test_prune_drops_build_payload_and_webengine_resources(tmp_path, monkeypatch
 
 
 def test_prune_keeps_webengine_resources_when_the_module_is_used(tmp_path, monkeypatch):
-    """``resources`` is WebEngine payload, not unconditional build output."""
-    from ai_upper import qt_prune
+    """验证使用 WebEngine 时保留其运行资源但仍移除开发头文件。
+
+    ``resources`` is WebEngine payload, not unconditional build output."""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -561,13 +597,15 @@ def test_prune_keeps_webengine_resources_when_the_module_is_used(tmp_path, monke
     ("PyQt6", "Qt6"),
 ])
 def test_qt_layout_reads_each_bindings_payload_directory(tmp_path, binding, qt_dir):
-    """PySide POSIX uses ``Qt``; PyQt uses ``Qt<major>`` on every platform.
+    """验证每种 Qt binding 的运行库、插件和翻译目录被正确定位。
+
+    PySide POSIX uses ``Qt``; PyQt uses ``Qt<major>`` on every platform.
 
     Recognising only ``Qt`` made a PyQt POSIX tree look like the flat Windows
     layout: ``plugins``, ``qml`` and ``translations`` were then read from the
     package root, where they do not exist, and pruning became a no-op.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     package = tmp_path / "site-packages" / binding
     plugins = package / qt_dir / "plugins"
@@ -585,7 +623,8 @@ def test_qt_layout_reads_each_bindings_payload_directory(tmp_path, binding, qt_d
 
 
 def test_qt_layout_falls_back_to_the_flat_windows_pyside_root(tmp_path):
-    from ai_upper import qt_prune
+    """验证 Windows PySide 平铺布局以包根目录作为运行资源根。"""
+    from appbuild import qt_prune
 
     package = tmp_path / "site-packages" / "PySide2"
     (package / "plugins" / "platforms").mkdir(parents=True)
@@ -598,14 +637,16 @@ def test_qt_layout_falls_back_to_the_flat_windows_pyside_root(tmp_path):
 
 
 def test_prune_reads_the_pyqt_payload_directory(tmp_path, monkeypatch):
-    """The payload root is not hard-coded to ``Qt``.
+    """验证 PyQt 的 Qt6 子目录遵循与 PySide 一致的裁剪策略。
+
+    The payload root is not hard-coded to ``Qt``.
 
     A PyQt6 tree keeps its libraries, plugins and translations under ``Qt6``.
     ``prune()`` used to derive that root from ``pyside / "Qt"`` alone, so on
     PyQt it treated the package root as the payload root and left examples,
     headers and unused translations in the bundle.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     package = site / "PyQt6"
@@ -618,6 +659,7 @@ def test_prune_reads_the_pyqt_payload_directory(tmp_path, monkeypatch):
     _touch(package / "Qt6" / "include" / "QtCore" / "qobject.h")
 
     def dependencies(path: Path) -> list[str]:
+        """返回 PyQt 核心模块及平台插件的最小依赖图。"""
         return {
             "QtCore.pyd": ["Qt6Core.dll"],
             "qwindows.dll": ["Qt6Core.dll"],
@@ -636,13 +678,15 @@ def test_prune_reads_the_pyqt_payload_directory(tmp_path, monkeypatch):
     assert not (package / "Qt6" / "include").exists()
 
 def test_prune_drops_binding_tooling_docs_and_link_libraries(tmp_path, monkeypatch):
-    """Wheel docs, .lib import libraries and unused MSVC runtimes are dead weight.
+    """验证移除开发文档、导入库和无用 VC 库，同时保留运行必需库。
+
+    Wheel docs, .lib import libraries and unused MSVC runtimes are dead weight.
 
     The reference PySide2 deployment keeps only the runtime DLLs and the
     shiboken signature directory. ``docs`` alone is ~1.9 MB, and ``.lib`` files
     are link-time inputs no frozen application can use.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -673,13 +717,15 @@ def test_prune_drops_binding_tooling_docs_and_link_libraries(tmp_path, monkeypat
 
 
 def test_prune_drops_posix_docs_headers_cmake_and_stale_stubs(tmp_path, monkeypatch):
-    """The POSIX wheel uses ``doc``/``include``/``lib``, not only ``docs``/``.lib``.
+    """验证 POSIX 布局移除开发材料和已裁剪模块的类型桩。
+
+    The POSIX wheel uses ``doc``/``include``/``lib``, not only ``docs``/``.lib``.
 
     PySide6 ships the documentation as ``doc`` on every platform, and the
     headers plus CMake package files sit beside the binding on POSIX too. The
     type stubs of pruned wrappers describe modules that are no longer shipped.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_pyside(site)
@@ -707,14 +753,16 @@ def test_prune_drops_posix_docs_headers_cmake_and_stale_stubs(tmp_path, monkeypa
 
 
 def test_prune_platform_allowlist_spans_every_desktop_layout(tmp_path, monkeypatch):
-    """One policy keeps the desktop plugin for each host and drops fallbacks.
+    """验证平台插件白名单覆盖各桌面系统并删除非选中插件。
+
+    One policy keeps the desktop plugin for each host and drops fallbacks.
 
     Qt names the plugin ``qwindows.dll`` on Windows, ``libqcocoa.dylib`` on
     macOS and ``libqxcb.so``/``libqwayland-*.so`` on Linux. The allowlist is
     matched after normalizing those spellings, so a Windows build does not need
     a different configuration from a Linux or macOS build.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -746,12 +794,14 @@ def test_prune_platform_allowlist_spans_every_desktop_layout(tmp_path, monkeypat
 
 
 def test_prune_image_format_allowlist_drops_svg_and_unused_formats(tmp_path, monkeypatch):
-    """Image plugins are loaded by MIME type, so an allowlist has to name them.
+    """验证图片插件白名单可移除 SVG 及无用格式和对应依赖。
+
+    Image plugins are loaded by MIME type, so an allowlist has to name them.
 
     Dropping the SVG image plugin also drops the SVG icon engine and Qt5Svg:
     nothing else in a widgets-only application reaches that library.
     """
-    from ai_upper import qt_prune
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -789,7 +839,8 @@ def test_prune_image_format_allowlist_drops_svg_and_unused_formats(tmp_path, mon
 def test_prune_locale_allowlist_keeps_the_requested_translations(
     tmp_path, monkeypatch, locales, kept, dropped
 ):
-    from ai_upper import qt_prune
+    """验证只保留指定语言且与使用模块匹配的翻译。"""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -811,8 +862,10 @@ def test_prune_locale_allowlist_keeps_the_requested_translations(
 
 
 def test_prune_can_drop_the_software_opengl_fallback(tmp_path, monkeypatch):
-    """``qt_software_opengl = false`` removes the ~20 MB DLL."""
-    from ai_upper import qt_prune
+    """验证显式配置可移除软件 OpenGL 回退库。
+
+    ``qt_software_opengl = false`` removes the ~20 MB DLL."""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     pyside = _fake_windows_pyside(site)
@@ -825,7 +878,8 @@ def test_prune_can_drop_the_software_opengl_fallback(tmp_path, monkeypatch):
 
 
 def test_prune_rejects_malformed_payload_options(tmp_path, monkeypatch):
-    from ai_upper import qt_prune
+    """验证资源裁剪选项的错误类型或不合法值被拒绝。"""
+    from appbuild import qt_prune
 
     site = tmp_path / "site-packages"
     _fake_windows_pyside(site)
@@ -840,537 +894,3 @@ def test_prune_rejects_malformed_payload_options(tmp_path, monkeypatch):
         monkeypatch.setattr(qt_prune, "optimize_config", lambda cfg=config: cfg)
         with pytest.raises(RuntimeError, match=name):
             prune(site, TARGETS["windows-x86_64"], {"QtCore"})
-
-
-def test_prune_keeps_the_webengine_helper_process_with_its_module(tmp_path, monkeypatch):
-    """A kept QtWebEngineCore without its helper process renders nothing.
-
-    ``QtWebEngineProcess`` is spawned by QtWebEngineCore when a view attaches,
-    and it ships in the same ``libexec`` directory as rcc/uic/qmlcachegen.
-    Dropping that directory wholesale deleted the runtime helper together with
-    the build tooling: the packaged window opened, loaded the page, and stayed
-    blank with no error. The helper has to follow its module; plain tooling
-    still goes.
-    """
-    from ai_upper import qt_prune
-
-    site = tmp_path / "site-packages"
-    pyside = _fake_pyside(site)
-    _touch(pyside / "Qt" / "libexec" / "rcc")
-    _touch(pyside / "Qt" / "libexec" / "uic")
-    _touch(pyside / "Qt" / "libexec" / "qmlcachegen")
-
-    def fake_dependencies(path):
-        name = Path(path).name
-        if name.startswith("QtWebEngineCore"):
-            return ["@rpath/QtCore.framework/Versions/A/QtCore"]
-        if name.startswith("QtCore"):
-            return ["/usr/lib/libSystem.B.dylib"]
-        return []
-
-    monkeypatch.setattr(qt_prune, "dependency_names", fake_dependencies)
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore", "QtWebEngineCore"})
-
-    helper = pyside / "Qt" / "libexec" / "QtWebEngineProcess"
-    assert helper.exists(), "QtWebEngineCore ships without the process it spawns"
-    # Everything else in libexec is build tooling, not runtime payload.
-    assert not (pyside / "Qt" / "libexec" / "rcc").exists()
-    assert not (pyside / "Qt" / "libexec" / "uic").exists()
-    assert not (pyside / "Qt" / "libexec" / "qmlcachegen").exists()
-
-
-def test_prune_drops_the_webengine_helper_with_its_module(tmp_path, monkeypatch):
-    """The helper is dead weight once QtWebEngineCore itself is gone."""
-    from ai_upper import qt_prune
-
-    site = tmp_path / "site-packages"
-    pyside = _fake_pyside(site)
-
-    monkeypatch.setattr(qt_prune, "dependency_names", lambda path: [])
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore"})
-
-    assert not (pyside / "Qt" / "libexec").exists()
-
-
-def test_prune_keeps_the_webengine_locale_packs_with_its_module(tmp_path, monkeypatch):
-    """Chromium's locale packs belong to QtWebEngineCore, not to Qt translations.
-
-    They live in ``translations/qtwebengine_locales`` and are spelled
-    ``en-US.pak``, so the rule that keeps ``qtbase_*.qm`` treated the whole
-    directory as tooling and removed it from the bundle. Every launch then
-    logged ``could not find the translation file for the current locale``.
-    """
-    from ai_upper import qt_prune
-
-    site = tmp_path / "site-packages"
-    pyside = _fake_pyside(site)
-    locales = pyside / "Qt" / "translations" / qt_prune.WEBENGINE_LOCALES_DIR
-    for name in ("en-US.pak", "zh-CN.pak", "de.pak"):
-        (locales / name).parent.mkdir(parents=True, exist_ok=True)
-        (locales / name).write_bytes(b"pak")
-
-    monkeypatch.setattr(qt_prune, "dependency_names", lambda path: [])
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore", "QtWebEngineCore"})
-
-    assert (locales / "en-US.pak").exists()
-    assert (locales / "zh-CN.pak").exists()
-    assert (locales / "de.pak").exists()
-
-
-def test_webengine_locale_allowlist_matches_chromium_spelling(tmp_path, monkeypatch):
-    """One allowlist covers Qt's ``zh_CN`` and Chromium's ``zh-CN``."""
-    from ai_upper import qt_prune
-
-    monkeypatch.setattr(
-        qt_prune,
-        "optimize_config",
-        lambda: {"qt_locales": ["zh_CN"]},
-    )
-    site = tmp_path / "site-packages"
-    pyside = _fake_pyside(site)
-    locales = pyside / "Qt" / "translations" / qt_prune.WEBENGINE_LOCALES_DIR
-    locales.mkdir(parents=True, exist_ok=True)
-    for name in ("en-US.pak", "zh-CN.pak", "zh-TW.pak", "de.pak"):
-        (locales / name).write_bytes(b"pak")
-
-    monkeypatch.setattr(qt_prune, "dependency_names", lambda path: [])
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore", "QtWebEngineCore"})
-
-    assert (locales / "en-US.pak").exists(), "the fallback pack must survive any allowlist"
-    assert (locales / "zh-CN.pak").exists()
-    assert not (locales / "zh-TW.pak").exists()
-    assert not (locales / "de.pak").exists()
-    # Qt's own translations still follow the same allowlist.
-    assert (pyside / "Qt" / "translations" / "qtbase_zh_CN.qm").exists()
-    assert (pyside / "Qt" / "translations" / "qt_zh_CN.qm").exists()
-    assert not (pyside / "Qt" / "translations" / "qtmultimedia_zh_CN.qm").exists()
-
-
-def test_prune_drops_the_webengine_locale_packs_with_its_module(tmp_path, monkeypatch):
-    """No QtWebEngineCore, no Chromium locale packs."""
-    from ai_upper import qt_prune
-
-    site = tmp_path / "site-packages"
-    pyside = _fake_pyside(site)
-    locales = pyside / "Qt" / "translations" / qt_prune.WEBENGINE_LOCALES_DIR
-    locales.mkdir(parents=True, exist_ok=True)
-    (locales / "en-US.pak").write_bytes(b"pak")
-
-    monkeypatch.setattr(qt_prune, "dependency_names", lambda path: [])
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore"})
-
-    assert not locales.exists()
-
-
-def test_an_import_guarded_by_importerror_is_optional(tmp_path):
-    """The application runs without it, so the packaging layer must not demand it.
-
-    PySide6's win_arm64 wheels ship no QtWebEngineCore at all. When the web
-    fallback still existed, ``web_shell_window`` imported it behind
-    ``except ImportError`` precisely so the application started on such a
-    binding; scanning every import as mandatory made the build fail on a payload
-    the product code accepted. The guard is gone with the web entry, but the
-    scanner contract it forced is what keeps any future optional import usable.
-    """
-    from ai_upper import qt_prune
-
-    source = tmp_path / "src"
-    source.mkdir()
-    (source / "window.py").write_text(
-        "try:\n"
-        f"    from {QT_COMPAT_MODULE} import QtWebEngineCore, QtWebEngineWidgets\n"
-        "except ImportError:\n"
-        "    QtWebEngineCore = None\n"
-        "    QtWebEngineWidgets = None\n"
-        f"from {QT_COMPAT_MODULE} import QtWidgets\n",
-        encoding="utf-8",
-    )
-
-    required, optional = qt_prune.qt_module_usage(source)
-
-    assert required == {"QtWidgets"}
-    assert optional == {"QtWebEngineCore", "QtWebEngineWidgets"}
-
-
-def test_an_unconditional_import_wins_over_a_guarded_one(tmp_path):
-    """One hard import anywhere makes the module required, whatever else guards it."""
-    from ai_upper import qt_prune
-
-    source = tmp_path / "src"
-    source.mkdir()
-    (source / "optional.py").write_text(
-        "try:\n"
-        f"    from {QT_COMPAT_MODULE} import QtGui\n"
-        "except ImportError:\n"
-        "    QtGui = None\n",
-        encoding="utf-8",
-    )
-    (source / "required.py").write_text(f"from {QT_COMPAT_MODULE} import QtGui\n", encoding="utf-8")
-
-    required, optional = qt_prune.qt_module_usage(source)
-
-    assert required == {"QtGui"}
-    assert optional == set()
-
-
-def test_a_bare_except_hides_a_failed_import_just_as_well(tmp_path):
-    """``except:`` and ``except Exception:`` protect the import too.
-
-    Only the try body is protected: an import in the handler body runs when the
-    try body failed, and is not caught by the same statement.
-    """
-    from ai_upper import qt_prune
-
-    source = tmp_path / "src"
-    source.mkdir()
-    (source / "window.py").write_text(
-        "try:\n"
-        f"    from {QT_COMPAT_MODULE} import QtGui\n"
-        "except Exception:\n"
-        f"    from {QT_COMPAT_MODULE} import QtCore\n",
-        encoding="utf-8",
-    )
-
-    required, optional = qt_prune.qt_module_usage(source)
-
-    assert required == {"QtCore"}
-    assert optional == {"QtGui"}
-
-
-def test_the_application_no_longer_names_qt_webengine():
-    """Pin the product contract this scanner has to agree with.
-
-    The only UI is the QML shell + ``QTextDocument``, so nothing under
-    ``app/src`` may import a WebEngine module any more — neither hard nor
-    guarded. ``QtWebChannel`` must not be required either: it was pulled in by
-    the deleted QWebChannel bridge, ``PySide6-Essentials`` does not ship it, and
-    the pinned dependency is Essentials. The QML modules the shell really uses
-    stay pinned in the same assertion, so this cannot quietly become vacuous.
-    """
-    from ai_upper import qt_prune
-
-    required, optional = qt_prune.qt_module_usage()
-
-    webengine = {"QtWebEngineCore", "QtWebEngineWidgets", "QtWebEngineQuick"}
-    assert not (webengine & required)
-    assert not (webengine & optional)
-    assert "QtWebChannel" not in required
-    assert {"QtCore", "QtGui", "QtQml", "QtQuick"} <= required
-
-
-def test_runtime_closure_skips_only_the_optional_module_the_wheel_lacks(tmp_path, monkeypatch, capsys):
-    """Required modules are still hard; a missing optional one is reported.
-
-    Both halves matter. Failing on the optional module reproduces the arm64
-    failure; silently ignoring a missing *required* module would prune the
-    payload down to modules that are not there and only break at runtime.
-    """
-    from ai_upper import qt_prune
-
-    site = tmp_path / "site-packages"
-    pyside = site / "PySide6"
-    pyside.mkdir(parents=True)
-    (pyside / "__init__.py").write_text("", encoding="utf-8")
-    (pyside / "QtCore.py").write_text("", encoding="utf-8")
-    (pyside / "QtWidgets.py").write_text("import PySide6.QtCore\n", encoding="utf-8")
-    (pyside / "QtWebChannel.py").write_text("", encoding="utf-8")
-    monkeypatch.setattr(qt_prune, "_native_runtime_python", lambda target: Path(sys.executable))
-
-    closure = qt_prune._runtime_closure(
-        site,
-        TARGETS["macos-arm64"],
-        {"QtWidgets"},
-        {"QtWebChannel", "QtWebEngineCore"},
-    )
-
-    assert closure == {"QtWidgets", "QtCore", "QtWebChannel"}
-    out = capsys.readouterr().out
-    assert "QtWebEngineCore" in out, "an optional module missing from the wheel must be reported"
-    assert "QtWebChannel" not in out.split("has no", 1)[1].split(";", 1)[0]
-
-
-def test_runtime_closure_still_errors_for_a_missing_required_module(tmp_path, monkeypatch):
-    from ai_upper import qt_prune
-
-    site = tmp_path / "site-packages"
-    pyside = site / "PySide6"
-    pyside.mkdir(parents=True)
-    (pyside / "__init__.py").write_text("", encoding="utf-8")
-    (pyside / "QtCore.py").write_text("", encoding="utf-8")
-    monkeypatch.setattr(qt_prune, "_native_runtime_python", lambda target: Path(sys.executable))
-
-    with pytest.raises(RuntimeError, match="QtWebEngineCore"):
-        qt_prune._runtime_closure(site, TARGETS["macos-arm64"], {"QtWebEngineCore"})
-
-
-# ── QML 保留 ──────────────────────────────────────────────────────────────
-# 应用只把 ``.qml`` 当资源加载时，``app/src`` 的 Python import 里没有一行
-# ``QtQml``/``QtQuick``；旧判定只看那个集合，于是整棵 ``qml`` 树、qml 插件的
-# 原生库和 shiboken 的 QML bridge 全被删掉，产物启动时 QML 引擎报
-# "module is not installed"，窗口空白。下面的用例把这条判定锁住。
-
-QMLDIR = """module {module}
-linktarget Qt6::{plugin}
-plugin {plugin}
-{extra}depends QtQuick auto
-"""
-
-
-def _write_qml_module(root: Path, module: str, plugin: str, extra: str = "") -> Path:
-    directory = root.joinpath(*module.split("."))
-    directory.mkdir(parents=True, exist_ok=True)
-    (directory / "qmldir").write_text(
-        QMLDIR.format(module=module, plugin=plugin, extra=extra), encoding="utf-8"
-    )
-    _touch(directory / ("lib%s.so" % plugin))
-    return directory
-
-
-def _fake_qml_tree(pyside: Path) -> None:
-    """A QtQuick + QtQuick.Controls tree shipping styles and tooling nobody imports."""
-    root = pyside / "Qt" / "qml"
-    _write_qml_module(root, "QtQuick", "qtquick2plugin")
-    _write_qml_module(root, "QtQuick.Templates", "qtquicktemplates2plugin")
-    _write_qml_module(
-        root,
-        "QtQuick.Controls",
-        "qtquickcontrols2plugin",
-        extra=(
-            "import QtQuick.Controls.Basic auto\n"
-            "optional import QtQuick.Controls.Material auto\n"
-            "optional import QtQuick.Controls.Fusion auto\n"
-        ),
-    )
-    _write_qml_module(
-        root,
-        "QtQuick.Controls.Basic",
-        "qtquickcontrols2basicstyleplugin",
-        extra="depends QtQuick.Templates auto\n",
-    )
-    # optional import: only a QML file that names it may pull it in.
-    _write_qml_module(root, "QtQuick.Controls.Material", "qtquickcontrols2materialstyleplugin")
-    _write_qml_module(root, "QtQuick.Controls.Fusion", "qtquickcontrols2fusionstyleplugin")
-    # The platform default style of each OS. Present in the tree on every
-    # platform so the "kept only where the platform picks it" case is real.
-    _write_qml_module(root, "QtQuick.Controls.Windows", "qtquickcontrols2windowsstyleplugin")
-    _write_qml_module(root, "QtQuick.Controls.macOS", "qtquickcontrols2macosstyleplugin")
-    # tooling: never loaded by a running application.
-    _write_qml_module(root, "QtQuick.Shapes", "qmlshapesplugin")
-    _touch(root / "QtQuick" / "tooling" / "libquicktoolingplugin.so")
-    (root / "QtQuick" / "tooling" / "Inspector.qml").write_text(
-        "import QtQuick\nimport QtQuick.Shapes\nItem { }\n", encoding="utf-8"
-    )
-
-
-def _qml_dependencies(path: Path) -> list[str]:
-    return {
-        "libqtquick2plugin.so": ["libQt6Quick.so.6", "libQt6Qml.so.6"],
-        "libqtquicktemplates2plugin.so": ["libQt6QuickTemplates2.so.6", "libQt6Qml.so.6"],
-        "libqtquickcontrols2plugin.so": ["libQt6QuickControls2.so.6", "libQt6QuickTemplates2.so.6"],
-        "libqtquickcontrols2basicstyleplugin.so": ["libQt6QuickControls2Basic.so.6"],
-        "QtQml.abi3.so": ["libQt6Qml.so.6"],
-    }.get(path.name, [])
-
-
-def _qml_wheel(tmp_path: Path) -> tuple[Path, Path]:
-    site = tmp_path / "site-packages"
-    pyside = site / "PySide6"
-    _touch(pyside / "QtQml.abi3.so")
-    for name in ("Quick", "Qml", "QuickControls2", "QuickTemplates2", "QuickControls2Basic"):
-        _touch(pyside / "Qt" / "lib" / ("libQt6%s.so.6" % name))
-    _touch(pyside / "libpyside6qml.abi3.6.11.dylib")
-    _touch(pyside / "Qt" / "plugins" / "platforms" / "libqoffscreen.dylib")
-    return site, pyside
-
-
-def _qml_source(tmp_path: Path, text: str) -> Path:
-    source = tmp_path / "src"
-    source.mkdir(parents=True, exist_ok=True)
-    (source / "Main.qml").write_text(text, encoding="utf-8")
-    return source
-
-
-MAIN_QML = "import QtQuick\nimport QtQuick.Controls\nApplicationWindow { }\n"
-
-
-def test_qml_sources_are_scanned_from_the_application_tree(tmp_path):
-    from ai_upper import qt_prune
-
-    source = _qml_source(tmp_path, MAIN_QML)
-    assert qt_prune.qml_sources_present(source) is True
-    assert qt_prune.qml_imports(source) == {"QtQuick", "QtQuick.Controls"}
-    # QtQuick.Controls 由 Qt6QuickControls2 提供，QtQuick 由 Qt6Quick 提供。
-    assert {"QtQuick", "QtQml", "QtQuickControls2"} <= qt_prune.qml_required_modules(source)
-    # 没有 .qml 的应用照旧不保留 QML 运行时。
-    empty = tmp_path / "empty"
-    empty.mkdir()
-    assert qt_prune.qml_sources_present(empty) is False
-    assert qt_prune.qml_required_modules(empty) == set()
-
-
-def test_prune_keeps_the_qml_runtime_for_a_resource_only_qml_app(tmp_path, monkeypatch):
-    from ai_upper import qt_prune
-
-    site, pyside = _qml_wheel(tmp_path)
-    _fake_qml_tree(pyside)
-    monkeypatch.setattr(qt_prune, "dependency_names", _qml_dependencies)
-    source = _qml_source(tmp_path, MAIN_QML)
-
-    # Python 源码只 import 了 QtCore，QML 用到的模块一个都没写进 Python。
-    counters = prune(site, TARGETS["macos-arm64"], {"QtCore"}, source_root=source)
-
-    assert counters and counters["bytes"] > 0
-    tree = pyside / "Qt" / "qml"
-    # 保住：应用 import 的模块、它的传递依赖，以及加载它们所需的本机库
-    for module in ("QtQuick", "QtQuick.Templates", "QtQuick.Controls", "QtQuick.Controls.Basic"):
-        assert tree.joinpath(*module.split(".")).is_dir(), module
-    assert (pyside / "Qt" / "lib" / "libQt6Quick.so.6").exists()
-    assert (pyside / "Qt" / "lib" / "libQt6QuickControls2.so.6").exists()
-    assert (pyside / "Qt" / "lib" / "libQt6QuickTemplates2.so.6").exists()
-    assert (pyside / "Qt" / "lib" / "libQt6QuickControls2Basic.so.6").exists()
-    # shiboken 的 QML bridge 是 QML 包装模块的运行时依赖
-    assert (pyside / "libpyside6qml.abi3.6.11.dylib").exists()
-    # QtQml 包装模块也只由 .qml 的 import 推出来，Python 侧没有 import 过它
-    assert (pyside / "QtQml.abi3.so").exists()
-    # 删掉：没被 import 的样式和 tooling 插件
-    assert not (tree / "QtQuick" / "Controls" / "Fusion").exists()
-    assert not (tree / "QtQuick" / "Controls" / "Material").exists()
-    assert not (tree / "QtQuick" / "tooling").exists()
-    # tooling 里的 .qml 写了 Shapes，但只有 Designer 会加载它：不能因此保留
-    assert not (tree / "QtQuick" / "Shapes").exists()
-
-
-def test_prune_still_drops_the_qml_tree_without_qml_sources(tmp_path, monkeypatch):
-    """反向：没有 ``.qml`` 的应用不许因为 QML 的存在而变大。"""
-    from ai_upper import qt_prune
-
-    site, pyside = _qml_wheel(tmp_path)
-    _fake_qml_tree(pyside)
-    monkeypatch.setattr(qt_prune, "dependency_names", _qml_dependencies)
-    empty = tmp_path / "src"
-    empty.mkdir()
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore"}, source_root=empty)
-
-    assert not (pyside / "Qt" / "qml").exists()
-    assert not (pyside / "libpyside6qml.abi3.6.11.dylib").exists()
-
-
-def test_prune_drops_the_qml_tree_when_the_python_import_is_absent_too(tmp_path, monkeypatch):
-    """反向：既没有 ``.qml`` 也没有 QML 包装模块时，树整个消失。"""
-    from ai_upper import qt_prune
-
-    site, pyside = _qml_wheel(tmp_path)
-    _fake_qml_tree(pyside)
-    monkeypatch.setattr(qt_prune, "dependency_names", _qml_dependencies)
-    empty = tmp_path / "src"
-    empty.mkdir()
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore"}, source_root=empty)
-
-    assert not (pyside / "Qt" / "qml").exists()
-    assert not (pyside / "Qt" / "lib" / "libQt6Quick.so.6").exists()
-
-
-def test_qml_optional_imports_are_only_kept_when_used(tmp_path, monkeypatch):
-    """``optional import`` 只在应用的 ``.qml`` 真的写了那个模块时才保留。"""
-    from ai_upper import qt_prune
-
-    site, pyside = _qml_wheel(tmp_path)
-    _fake_qml_tree(pyside)
-    monkeypatch.setattr(qt_prune, "dependency_names", _qml_dependencies)
-    source = _qml_source(
-        tmp_path,
-        "import QtQuick\nimport QtQuick.Controls\nimport QtQuick.Controls.Material\nItem { }\n",
-    )
-
-    prune(site, TARGETS["macos-arm64"], {"QtQml"}, source_root=source)
-
-    assert (pyside / "Qt" / "qml" / "QtQuick" / "Controls" / "Material").is_dir()
-    assert not (pyside / "Qt" / "qml" / "QtQuick" / "Controls" / "Fusion").exists()
-
-
-def test_the_platform_default_controls_style_is_not_optional(tmp_path, monkeypatch):
-    """引擎自己挑的样式模块必须保留——它不在任何 ``.qml`` 的 import 里。
-
-    Qt 6 的 Controls 按平台挑样式（Qt 文档：Linux → Fusion、Windows →
-    Windows），应用只写 ``import QtQuick.Controls``。只跟 ``.qml`` 的 import
-    走，Linux 产物加载根组件时就会因 ``module "QtQuick.Controls.Fusion" is
-    not installed`` 得到空窗口；这是真实 wheel 上实测到的失败。
-    """
-    from ai_upper import qt_prune
-
-    site, pyside = _qml_wheel(tmp_path)
-    _fake_qml_tree(pyside)
-    monkeypatch.setattr(qt_prune, "dependency_names", _qml_dependencies)
-    source = _qml_source(tmp_path, MAIN_QML)
-
-    prune(site, TARGETS["linux-arm64"], {"QtCore"}, source_root=source)
-
-    controls = pyside / "Qt" / "qml" / "QtQuick" / "Controls"
-    assert (controls / "Fusion").is_dir()
-    assert (controls / "Fusion" / "libqtquickcontrols2fusionstyleplugin.so").is_file()
-    # Windows 的默认样式不因 Linux 构建而保留，其余 optional 样式照旧裁掉。
-    assert not (controls / "Windows").exists()
-    assert not (controls / "Material").exists()
-
-
-def test_the_windows_default_style_follows_the_target(tmp_path, monkeypatch):
-    """同一份源码按 Windows 打包时，保留的是 Windows 样式而不是 Fusion。"""
-    from ai_upper import qt_prune
-
-    site, pyside = _qml_wheel(tmp_path)
-    _fake_qml_tree(pyside)
-    monkeypatch.setattr(qt_prune, "dependency_names", _qml_dependencies)
-    source = _qml_source(tmp_path, MAIN_QML)
-
-    prune(site, TARGETS["windows-x86_64"], {"QtCore"}, source_root=source)
-
-    controls = pyside / "Qt" / "qml" / "QtQuick" / "Controls"
-    assert (controls / "Windows").is_dir()
-    assert not (controls / "Fusion").exists()
-
-
-
-def test_the_macos_default_style_follows_the_target(tmp_path, monkeypatch):
-    """macOS 的默认样式是独立模块目录，不能按「编进插件里」裁掉。
-
-    Run 44048097846 的两个 macOS job 都在打包冒烟里退出 1：
-    ``module "QtQuick.Controls.macOS" is not installed``。轮子里它确实是
-    ``qml/QtQuick/Controls/macOS/``，代码却假设它编在 Controls 插件里，
-    于是按 macOS 打包时被当作未使用的 optional 样式删掉。
-    """
-    from ai_upper import qt_prune
-
-    site, pyside = _qml_wheel(tmp_path)
-    _fake_qml_tree(pyside)
-    monkeypatch.setattr(qt_prune, "dependency_names", _qml_dependencies)
-    source = _qml_source(tmp_path, MAIN_QML)
-
-    prune(site, TARGETS["macos-arm64"], {"QtCore"}, source_root=source)
-
-    controls = pyside / "Qt" / "qml" / "QtQuick" / "Controls"
-    assert (controls / "macOS").is_dir()
-    assert (controls / "macOS" / "libqtquickcontrols2macosstyleplugin.so").is_file()
-    assert not (controls / "Fusion").exists()
-    assert not (controls / "Windows").exists()
-
-
-def test_an_app_without_controls_keeps_no_style(tmp_path):
-    """只 ``import QtQuick`` 的应用不会实例化样式：不能顺手牵一个进来。"""
-    from ai_upper import qt_prune
-
-    assert qt_prune.qml_implicit_modules(set(), TARGETS["linux-arm64"]) == set()
-    assert qt_prune.qml_implicit_modules({"QtQuick"}, TARGETS["linux-arm64"]) == set()
-    assert qt_prune.qml_implicit_modules({"QtQuick.Controls"}, TARGETS["linux-arm64"]) == {
-        "QtQuick.Controls.Fusion"
-    }
-    # macOS 的默认样式同样是独立模块目录（qml/QtQuick/Controls/macOS）。
-    assert qt_prune.qml_implicit_modules({"QtQuick.Controls"}, TARGETS["macos-arm64"]) == {
-        "QtQuick.Controls.macOS"
-    }

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — MCP tools for the desktop worker: stdio and Streamable HTTP.
 """MCP tools for the desktop worker: stdio and Streamable HTTP.
 
 Lifecycle/transport: modelcontextprotocol.io/specification/2025-06-18/basic.

@@ -27,7 +27,7 @@ import threading
 from dataclasses import dataclass
 from typing import Any, Callable, Optional
 
-from mvvm.core import BaseViewModel, ObservableProperty, PropertyFactory, RelayCommand
+from mvvm.core import BaseViewModel, ObservableProperty, RelayCommand
 from mvvm.models.chat_models import Message, TextPart, ToolUsePart
 from mvvm.models.chat_models import now_ms
 from mvvm.services.chat_session_store import ChatSessionStore
@@ -164,26 +164,26 @@ class ChatViewModel(BaseViewModel):
 
     # ── 属性 ──────────────────────────────────────────────────────────────
     def _initialize_properties(self) -> None:
-        self.title_property = PropertyFactory.create("", "title")
+        self.title_property = ObservableProperty("")
         self._register_property("title", self.title_property)
 
-        self.transcript_property = PropertyFactory.create([], "transcript")
+        self.transcript_property = ObservableProperty([])
         self._register_property("transcript", self.transcript_property)
 
-        self.input_text_property = PropertyFactory.create("", "input_text")
+        self.input_text_property = ObservableProperty("")
         self._register_property("input_text", self.input_text_property)
 
-        self.status_property = PropertyFactory.create(tr('legacy.b796f2d4ca85'), "status")
+        self.status_property = ObservableProperty(tr('legacy.b796f2d4ca85'))
         self._register_property("status", self.status_property)
 
-        self.error_property = PropertyFactory.create("", "error")
+        self.error_property = ObservableProperty("")
         self._register_property("error", self.error_property)
 
         self.busy_property = ObservableProperty(False)
         self._register_property("busy", self.busy_property)
 
         # 正在流式输出的助手正文（未落盘）。界面把它画在时间线末尾，回合结束时清空。
-        self.streaming_property = PropertyFactory.create("", "streaming")
+        self.streaming_property = ObservableProperty("")
         self._register_property("streaming", self.streaming_property)
 
         # 当前进行中的待办清单（`todo_write` 写会话边车后同步到这里，界面画胶囊条）。

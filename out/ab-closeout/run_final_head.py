@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Export the current HEAD under .tmp, verify sources, run the whole suite.
 """Export the current HEAD under .tmp, verify sources, run the whole suite.
 
 The original workspace's unchanged branding test scans historical .tmp trees.

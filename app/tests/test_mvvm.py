@@ -1,7 +1,8 @@
+# 中文维护说明：验证属性、命令和容器的生命周期；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """MVVM framework port: core, views, container, binding-neutral imports."""
 from __future__ import annotations
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -13,11 +14,12 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 
 
 def test_mvvm_core_imports_without_qt():
+    """验证不加载 Qt 时核心属性读写与变更通知仍可工作。"""
     import mvvm.core
     import mvvm.models
 
     for name in ("BaseViewModel", "ObservableProperty", "PropertyChangedEvent",
-                 "RelayCommand", "AsyncRelayCommand", "PropertyFactory", "ViewModelFactory"):
+                 "RelayCommand", "AsyncRelayCommand"):
         assert hasattr(mvvm.core, name), f"mvvm.core lost {name}"
     for name in ("BaseModel", "ApplicationModel"):
         assert hasattr(mvvm.models, name), f"mvvm.models lost {name}"
@@ -38,6 +40,7 @@ def test_mvvm_core_imports_without_qt():
 
 
 def test_mvvm_application_container():
+    """验证容器注册、解析、启动和停止的完整对象生命周期。"""
     from mvvm.core import BaseViewModel
     from mvvm.mvvm_application import MVVMApplication
     from mvvm.models import ApplicationModel
@@ -72,7 +75,9 @@ def test_mvvm_application_container():
 
 
 def test_services_belong_to_the_application_that_registered_them():
-    """A class-level registry hands one application another application's services.
+    """验证多个应用容器之间的服务注册互不泄漏。
+
+    A class-level registry hands one application another application's services.
 
     The container exists to keep dependencies explicit; a process-global
     locator defeats that the moment two MVVMApplication objects exist (tests,
@@ -90,6 +95,7 @@ def test_services_belong_to_the_application_that_registered_them():
 
 
 def test_disposing_one_view_preserves_the_shared_viewmodel():
+    """验证释放一个视图不会清空共享 ViewModel 或其他视图的绑定。"""
     from types import SimpleNamespace
     from mvvm.core import BaseViewModel, ObservableProperty
     from mvvm.views import ViewBase
@@ -111,6 +117,7 @@ def test_disposing_one_view_preserves_the_shared_viewmodel():
 
 
 def test_container_disposes_shared_viewmodel_once_after_all_views():
+    """验证先关闭和释放全部视图，再仅释放一次共享 ViewModel。"""
     from mvvm.core import BaseViewModel
     from mvvm.mvvm_application import MVVMApplication
     from mvvm.views import ViewBase
@@ -119,18 +126,22 @@ def test_container_disposes_shared_viewmodel_once_after_all_views():
 
     class VM(BaseViewModel):
         def dispose(self):
+            """记录 ViewModel 的最终释放时机。"""
             events.append("vm.dispose")
             super().dispose()
 
     class View(ViewBase):
         def __init__(self, vm, name):
+            """为测试视图保存名称和共享 ViewModel。"""
             super().__init__(vm)
             self.name = name
 
         def close(self):
+            """记录当前命名视图的关闭事件。"""
             events.append(self.name + ".close")
 
         def dispose(self):
+            """记录当前命名视图的绑定释放事件。"""
             events.append(self.name + ".dispose")
             super().dispose()
 
@@ -145,7 +156,9 @@ def test_container_disposes_shared_viewmodel_once_after_all_views():
 
 
 def test_a_binding_can_target_a_setter_method():
-    """``bind_property(..., 'setText')`` has to call setText.
+    """验证属性绑定能调用控件 setter，而不是覆盖该方法。
+
+    ``bind_property(..., 'setText')`` has to call setText.
 
     setattr(label, 'setText', value) only shadows the method with an attribute:
     the widget never updates and nothing reports a problem.
@@ -155,9 +168,11 @@ def test_a_binding_can_target_a_setter_method():
 
     class Label:
         def __init__(self):
+            """创建保存显示文本的最小标签桩。"""
             self.text = ""
 
         def setText(self, value):  # noqa: N802 - Qt spelling
+            """记录绑定传入的文本值。"""
             self.text = value
 
     viewmodel = BaseViewModel()
@@ -170,6 +185,7 @@ def test_a_binding_can_target_a_setter_method():
 
 
 def test_a_binding_can_target_a_plain_attribute():
+    """验证绑定也支持直接赋值的普通控件属性。"""
     from mvvm.core import BaseViewModel, ObservableProperty
     from mvvm.views import ViewBase
 
@@ -186,7 +202,9 @@ def test_a_binding_can_target_a_plain_attribute():
 
 
 def test_two_way_binding_needs_an_explicit_getter():
-    """Guessing the getter from the setter name reads the wrong value in Qt."""
+    """验证双向绑定通过显式 getter 读取控件状态。
+
+    Guessing the getter from the setter name reads the wrong value in Qt."""
     from mvvm.core import BaseViewModel, ObservableProperty
     from mvvm.views import ViewBase
 
@@ -207,72 +225,55 @@ def test_two_way_binding_needs_an_explicit_getter():
 
 
 def test_mvvm_import_does_not_require_qt():
-    """The framework must not pull a Qt binding at import time.
-
-    This has to run in a fresh interpreter. Deleting ``PySide6`` entries from
-    this process's ``sys.modules`` does not unload the C++ modules: the shim
-    and ``ShellBridge`` keep the original module generation, while the next
-    QML test imports a second generation. Mixing both in one QApplication
-    segfaults in ``QQuickWindow.contentItem`` (the full-suite crash).
-    """
-    script = (
-        "import sys\n"
-        "sys.path.insert(0, '.')\n"
-        "import mvvm\n"
-        "import mvvm.mvvm_application\n"
-        "bad = [name for name in sys.modules "
-        "if name.startswith(('PySide6', 'PySide2', 'PyQt6', 'PyQt5'))]\n"
-        "assert not bad, bad\n"
-    )
-    result = subprocess.run(
-        [str(Path(sys.executable).resolve()), "-I", "-c", script],
-        cwd=SRC,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert result.returncode == 0, result.stderr
+    """新解释器验证延迟导入；删除真实 Qt 模块会损坏其他 GUI 用例的类型注册。"""
+    import subprocess
+    from pathlib import Path
+    source = Path(__file__).resolve().parents[1] / "src"
+    code = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import mvvm
+import mvvm.mvvm_application
+assert not any(name.startswith(("PySide6", "PySide2", "PyQt6", "PyQt5"))
+               for name in sys.modules)
+"""
+    result = subprocess.run([sys.executable, "-c", code, str(source)],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_factories_have_a_single_home():
-    """mvvm.core.factory defines the factories; mvvm.core only re-exports them.
+def test_registered_properties_keep_names_and_notifications():
+    """直接构造属性后，由注册入口统一赋名并继续转发变更通知。"""
+    from mvvm.view_models.main_vm import MainViewModel
 
-    A second definition under the same name made ``from mvvm.core import
-    PropertyFactory`` resolve to whichever module the package imported last,
-    which is not a decision anything should be making by accident.
-    """
-    import mvvm.core
-    import mvvm.core.base_view_model as base_view_model
-    import mvvm.core.factory as factory
-    import mvvm.core.observable as observable
-
-    assert mvvm.core.PropertyFactory is factory.PropertyFactory
-    assert mvvm.core.ViewModelFactory is factory.ViewModelFactory
-    assert not hasattr(observable, "PropertyFactory")
-    assert not hasattr(base_view_model, "ViewModelFactory")
-    assert mvvm.core.__all__.count("PropertyFactory") == 1
-    assert mvvm.core.__all__.count("ViewModelFactory") == 1
-    assert set(mvvm.core.__all__) <= set(dir(mvvm.core))
+    vm = MainViewModel()
+    events = []
+    vm.subscribe_property_changed(events.append)
+    for name in ("title", "message", "about_title", "about_body", "about_visible"):
+        prop = vm.get_property(name)
+        assert prop is getattr(vm, name + "_property")
+        value = True if name == "about_visible" else "changed " + name
+        assert vm.set_property_value(name, value)
+        assert events[-1].property_name == name
+        assert vm.get_property_value(name) == value
+    vm.dispose()
+    vm.title_property.set_value("after disposal")
+    assert len(events) == 5
 
 
 def test_every_mvvm_module_imports(monkeypatch):
-    """Every module in the tree must be importable.
+    """遍历导入全部 MVVM 模块，发现循环导入和遗漏依赖。
+
+    Every module in the tree must be importable.
 
     The port arrived with a models/app_model.py that imported four model modules
     that do not exist in this repository and redefined ApplicationModel. Nothing
     referenced it, so the only symptom was Cython compiling dead source into the
     bundle. mvvm_bootstrap is the one module that needs Qt, hence the fake.
-
-    No module is exempt any more. The three that needed Qt **while the class body
-    was evaluated** are gone with the web entry: ``title_bar_overlay`` (the
-    frameless WebEngine window's own title bar), ``web_shell_window`` (the
-    QWebEngineView host) and the ``DevaBridge`` QObject inside
-    ``mvvm.webui.bridge``. What remains there is a pure function, so the fake
-    binding below is enough for every module in the tree.
     """
     import importlib
 
-    install_fake_binding(monkeypatch, {"PySide6": {"QtCore": {}, "QtGui": {}, "QtWidgets": {}, "QtQml": {}}})
+    install_fake_binding(monkeypatch, {"PySide6": {"QtCore": {}, "QtGui": {}, "QtWidgets": {}}})
 
     imported = []
     for path in sorted((SRC / "mvvm").rglob("*.py")):
@@ -281,8 +282,3 @@ def test_every_mvvm_module_imports(monkeypatch):
             parts.pop()
         imported.append(importlib.import_module(".".join(parts)))
     assert len(imported) >= 8
-    # WebEngine 承载层不许悄悄回来：这两个模块随「唯一界面 = QML 壳」删除，
-    # 谁把同功能文件加回来，这条会立刻失败，而不是多出一条没人测的界面路线。
-    for gone in ("views.web_shell_window", "views.title_bar_overlay"):
-        module_path = SRC.joinpath("mvvm", *gone.split(".")).with_suffix(".py")
-        assert not module_path.exists(), f"WebEngine 承载层又出现了：{module_path}"

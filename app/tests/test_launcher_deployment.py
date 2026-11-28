@@ -1,3 +1,5 @@
+# 中文维护说明：验证launcher 部署和路径定位；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """Compile the real launcher helpers and exercise deployment path semantics."""
 from __future__ import annotations
 
@@ -13,6 +15,7 @@ import pytest
 
 @pytest.mark.parametrize("mode", ["embedded", "crash", "sidecar"])
 def test_bootstrap_only_imports_failure_and_sidecar_helpers_when_needed(tmp_path, mode):
+    """检查启动代码将异常及旁路辅助模块的导入延迟到实际使用。"""
     launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
     body = launcher.read_text(encoding="utf-8").split('R"PYUPPER(', 1)[1].split(')PYUPPER"', 1)[0]
     report = tmp_path / "crash.log"
@@ -50,6 +53,7 @@ def test_bootstrap_only_imports_failure_and_sidecar_helpers_when_needed(tmp_path
 
 @pytest.fixture(scope="module")
 def launcher_probe(tmp_path_factory):
+    """编译真实启动器路径探针，供搬迁和 Unicode 路径测试。"""
     root = tmp_path_factory.mktemp("launcher-paths") / "安装 目录"
     root.mkdir()
     launcher = Path(__file__).parents[2] / "launcher" / "src"
@@ -67,7 +71,7 @@ def launcher_probe(tmp_path_factory):
     include = sysconfig.get_path("include")
     env = None
     if os.name == "nt":
-        from test_third_party import _windows_extension_compiler
+        from test_wheels import _windows_extension_compiler
 
         try:
             compiler, _library, env = _windows_extension_compiler()
@@ -88,6 +92,7 @@ def launcher_probe(tmp_path_factory):
 
 
 def test_launcher_uses_loaded_image_even_with_an_unrelated_argv0(launcher_probe, tmp_path):
+    """验证启动器路径来自已加载映像而非可伪造的 argv0。"""
     result = subprocess.run(
         ["unrelated-name"], executable=str(launcher_probe), cwd=tmp_path,
         capture_output=True, text=True, encoding="utf-8", check=True, timeout=10,
@@ -97,6 +102,7 @@ def test_launcher_uses_loaded_image_even_with_an_unrelated_argv0(launcher_probe,
 
 @pytest.mark.skipif(os.name == "nt", reason="POSIX PATH lookup and symlink entry")
 def test_launcher_resolves_path_and_symlink_launches(launcher_probe, tmp_path):
+    """验证从 PATH 或符号链接启动仍定位实际映像。"""
     link = tmp_path / "renamed"
     link.symlink_to(launcher_probe)
     env = dict(os.environ, PATH=str(tmp_path))
@@ -111,19 +117,20 @@ def test_launcher_resolves_path_and_symlink_launches(launcher_probe, tmp_path):
 
 @pytest.mark.parametrize("override", [False, True])
 def test_launcher_cache_paths_preserve_unicode(launcher_probe, tmp_path, override):
+    """验证原生缓存路径保留中文及其他 Unicode 字符。"""
     home = tmp_path / "用户 目录"
     env = dict(os.environ)
-    env.pop("AI_UPPER_EGG_CACHE", None)
+    env.pop("APPBUILD_EGG_CACHE", None)
     env.update(HOME=str(home), LOCALAPPDATA=str(home), XDG_CACHE_HOME=str(home))
     if override:
         expected = home / "指定 缓存"
-        env["AI_UPPER_EGG_CACHE"] = str(expected)
+        env["APPBUILD_EGG_CACHE"] = str(expected)
     elif os.name == "nt":
-        expected = home / "ai_upper" / "cache" / "eggs"
+        expected = home / "appbuild" / "cache" / "eggs"
     elif sys.platform == "darwin":
-        expected = home / "Library" / "Caches" / "ai_upper" / "eggs"
+        expected = home / "Library" / "Caches" / "appbuild" / "eggs"
     else:
-        expected = home / "ai_upper" / "eggs"
+        expected = home / "appbuild" / "eggs"
     result = subprocess.run(
         [str(launcher_probe)], env=env, cwd=tmp_path, capture_output=True,
         text=True, encoding="utf-8", check=True, timeout=10,
@@ -132,7 +139,9 @@ def test_launcher_cache_paths_preserve_unicode(launcher_probe, tmp_path, overrid
 
 
 def test_launcher_falls_back_when_the_cache_root_is_not_writable(tmp_path):
-    """An unwritable cache must not stop the application from starting.
+    """检查启动器会探测缓存写权限并选择可用备用目录。
+
+    An unwritable cache must not stop the application from starting.
 
     The per-user cache directory can exist and still be unwritable: a read-only
     home, a roaming profile, a container without a writable $HOME. The launcher

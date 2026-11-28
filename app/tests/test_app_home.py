@@ -91,60 +91,60 @@ def test_services_and_entries_share_one_data_home(tmp_path, monkeypatch):
     assert SecretsVault()._home == expected  # 密钥库不对外暴露 home，直接看落点
 
 
-def test_packager_reads_a_legacy_configuration_section(monkeypatch):
+def test_packager_reads_the_appbuild_configuration_section(monkeypatch):
     """改名前的 `[tool.py_upper]` 工作副本还能直接构建。"""
-    import ai_upper.config as config
+    import appbuild.config as config
 
     monkeypatch.setattr(config, "load_app_config", lambda: {
         "project": {"version": "0.17.33"},
-        "tool": {"py_upper": {"app": {"name": "Legacy App", "identifier": "com.example.legacy"}}},
+        "tool": {"appbuild": {"app": {"name": "Legacy App", "identifier": "com.example.legacy"}}},
     })
     assert config.app_name() == "Legacy App"
     assert config.app_identifier() == "com.example.legacy"
 
 
 def test_the_current_section_wins_over_the_legacy_one(monkeypatch):
-    import ai_upper.config as config
+    import appbuild.config as config
 
     monkeypatch.setattr(config, "load_app_config", lambda: {
         "project": {"version": "0.17.33"},
         "tool": {
             "py_upper": {"app": {"name": "Legacy App"}},
-            "ai_upper": {"app": {"name": "Current App"}},
+            "appbuild": {"app": {"name": "Current App"}},
         },
     })
     assert config.app_name() == "Current App"
 
 
-def test_packager_falls_back_to_the_new_name(tmp_path, monkeypatch):
-    import ai_upper.config as config
+def test_packager_uses_the_product_name(tmp_path, monkeypatch):
+    import appbuild.config as config
 
-    monkeypatch.setattr(config, "load_app_config", lambda: {"project": {"version": "0.17.33"}, "tool": {}})
+    monkeypatch.setattr(config, "load_app_config", lambda: {"project": {"version": "0.17.33"}, "tool": {"appbuild": {"app": {"name": "ai_upper"}}}})
     assert config.app_name() == "ai_upper"
 
 
-def test_paths_reads_the_legacy_name_variable(monkeypatch):
+def test_paths_reads_the_launcher_name_variable(monkeypatch):
     from utils import paths
 
     monkeypatch.delenv(paths.APP_NAME_ENV, raising=False)
-    monkeypatch.setenv("PY_UPPER_APP_NAME", "Legacy Name")
+    monkeypatch.setenv("APPBUILD_APP_NAME", "Legacy Name")
     assert paths.app_name() == "Legacy Name"
 
 
-def test_paths_reads_the_legacy_bundle_home(monkeypatch, tmp_path):
+def test_paths_reads_the_launcher_bundle_home(monkeypatch, tmp_path):
     from utils import paths
 
     monkeypatch.delenv(paths.BUNDLE_HOME_ENV, raising=False)
-    monkeypatch.setenv("PY_UPPER_HOME", str(tmp_path))
+    monkeypatch.setenv("APPBUILD_HOME", str(tmp_path))
     assert paths.bundle_home() == tmp_path.resolve()
 
 
-def test_paths_reads_a_legacy_app_name_section(tmp_path, monkeypatch):
+def test_paths_reads_the_appbuild_name_section(tmp_path, monkeypatch):
     from utils import paths
 
     project = tmp_path / "app" / "pyproject.toml"
     project.parent.mkdir(parents=True)
-    project.write_text('[tool.py_upper.app]\nname = "Legacy Name"\n', encoding="utf-8")
+    project.write_text('[tool.appbuild.app]\nname = "Legacy Name"\n', encoding="utf-8")
     module = project.parent / "src" / "utils" / "paths.py"
     module.parent.mkdir(parents=True)
     module.write_text("", encoding="utf-8")
@@ -153,32 +153,31 @@ def test_paths_reads_a_legacy_app_name_section(tmp_path, monkeypatch):
     assert paths._declared_app_name() == "Legacy Name"
 
 
-def test_lock_reads_the_legacy_file_but_writes_the_new_one(tmp_path, monkeypatch):
-    from ai_upper import lock as lock_module
+def test_input_lock_reads_the_template_lock_marker(tmp_path, monkeypatch):
+    from appbuild import input_lock as lock_module
 
-    legacy = tmp_path / "py_upper.lock.json"
-    legacy.write_text('{"format": 5}', encoding="utf-8")
-    monkeypatch.setattr(lock_module, "LOCK", tmp_path / "ai_upper.lock.json")
-    monkeypatch.setattr(lock_module, "LEGACY_LOCK", legacy)
+    lock = tmp_path / "appbuild.lock.json"
+    lock.write_text('{"format": 5}', encoding="utf-8")
+    monkeypatch.setattr(lock_module, "LOCK", lock)
 
-    assert lock_module.lock_path() == legacy
+    assert lock_module._marker(tmp_path, lock.name) == {"format": 5}
 
 
-def test_egg_loader_reads_the_legacy_cache_variable(monkeypatch, tmp_path):
-    from ai_upper import egg_loader
+def test_egg_loader_reads_the_template_cache_variable(monkeypatch, tmp_path):
+    from appbuild import egg_loader
 
-    monkeypatch.delenv("AI_UPPER_EGG_CACHE", raising=False)
-    monkeypatch.setenv("PY_UPPER_EGG_CACHE", str(tmp_path / "cache"))
+    monkeypatch.delenv("APPBUILD_EGG_CACHE", raising=False)
+    monkeypatch.setenv("APPBUILD_EGG_CACHE", str(tmp_path / "cache"))
     assert egg_loader._cache_root() == str(tmp_path / "cache")
 
 
-def test_cached_runtime_still_counts_after_the_rename(tmp_path, monkeypatch):
+def test_cached_runtime_uses_the_template_marker(tmp_path, monkeypatch):
     """旧名标记的运行时缓存要照旧命中：否则每次构建重下几百 MB 并解压 zstd。"""
-    from ai_upper import runtime
+    from appbuild import runtime
 
     out = tmp_path / "runtimes" / "linux-arm64" / "3.13.5"
     out.mkdir(parents=True)
-    (out / ".py_upper-runtime.json").write_text(
+    (out / ".appbuild-runtime.json").write_text(
         json.dumps({
             "format": 1, "provider": "pbs", "tag": "20250723",
             "target": "linux-arm64", "python": runtime.python_version(),
@@ -188,16 +187,16 @@ def test_cached_runtime_still_counts_after_the_rename(tmp_path, monkeypatch):
     monkeypatch.setattr(runtime, "target_runtime_dir", lambda target: out)
     monkeypatch.setattr(runtime, "pbs_release", lambda: "")
 
-    target = type("Target", (), {"key": "linux-arm64"})()
+    target = __import__("appbuild.config", fromlist=["TARGETS"]).TARGETS["linux-arm64"]
     assert runtime.ensure_pbs_runtime(target) == out
 
 
-def test_cached_sdk_still_counts_after_the_rename(tmp_path, monkeypatch):
-    from ai_upper import pbs
+def test_cached_sdk_uses_the_template_marker(tmp_path, monkeypatch):
+    from appbuild import pbs
 
     out = tmp_path / "sdk"
     out.mkdir()
-    (out / ".py_upper-sdk.json").write_text(
+    (out / ".appbuild-sdk.json").write_text(
         json.dumps({
             "format": 2, "provider": "pbs", "tag": "20250723",
             "target": "linux-arm64", "python": pbs.python_version(),
@@ -206,18 +205,16 @@ def test_cached_sdk_still_counts_after_the_rename(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(pbs, "pbs_sdk_dir", lambda target: out)
 
-    target = type("Target", (), {"key": "linux-arm64"})()
+    target = __import__("appbuild.config", fromlist=["TARGETS"]).TARGETS["linux-arm64"]
     assert pbs.ensure_pbs_sdk(target) == out
 
 
-def test_marker_reads_the_new_name_first(tmp_path):
-    from ai_upper.fs import marker_file
+def test_input_marker_reads_data_and_distinguishes_absence(tmp_path):
+    from appbuild.input_lock import _marker
 
-    (tmp_path / ".py_upper-runtime.json").write_text("{}", encoding="utf-8")
-    assert marker_file(tmp_path, ".ai_upper-runtime.json", ".py_upper-runtime.json").name == ".py_upper-runtime.json"
-    (tmp_path / ".ai_upper-runtime.json").write_text("{}", encoding="utf-8")
-    assert marker_file(tmp_path, ".ai_upper-runtime.json", ".py_upper-runtime.json").name == ".ai_upper-runtime.json"
-    assert marker_file(tmp_path / "empty", ".ai_upper-runtime.json", ".py_upper-runtime.json") is None
+    (tmp_path / ".appbuild-runtime.json").write_text('{"source": "pbs"}', encoding="utf-8")
+    assert _marker(tmp_path, ".appbuild-runtime.json") == {"source": "pbs"}
+    assert _marker(tmp_path / "empty", ".appbuild-runtime.json") == {}
 
 
 def test_repository_keeps_no_stale_old_name(tmp_path):
@@ -225,10 +222,10 @@ def test_repository_keeps_no_stale_old_name(tmp_path):
     root = Path(__file__).parents[2]
     allowed = {
         "README.md",
-        "tools/ai_upper/config.py",
-        "tools/ai_upper/egg_loader.py",
-        "tools/ai_upper/lock.py",
-        "tools/ai_upper/third_party.py",
+        "tools/appbuild/config.py",
+        "tools/appbuild/egg_loader.py",
+        "tools/appbuild/input_lock.py",
+        "tools/appbuild/wheels.py",
         "app/src/utils/app_home.py",
         "app/src/utils/paths.py",
         "launcher/src/AiUpper.cpp",

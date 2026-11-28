@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — One-time legacy layout migration; existing shared values always win.
 """One-time legacy layout migration; existing shared values always win."""
 from locale_runtime import tr
 import json

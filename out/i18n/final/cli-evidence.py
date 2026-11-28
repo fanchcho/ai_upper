@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Safe actual CLI invocations, captured separately from this evidence runner.
 """Safe actual CLI invocations, captured separately from this evidence runner."""
 import json,os,subprocess,sys
 from pathlib import Path

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Original relay open/msg/close envelopes; payloads stay end-to-end encrypted.
 """Original relay open/msg/close envelopes; payloads stay end-to-end encrypted."""
 import json
 import time

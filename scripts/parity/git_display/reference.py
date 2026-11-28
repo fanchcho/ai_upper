@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — reference
 import os,subprocess,time
 from pathlib import Path
 r=Path.cwd(); env=os.environ.copy();env.update(DISPLAY=':193',AI_UPPER_HOME='/tmp/ai-upper-git-css-reference',LD_LIBRARY_PATH=':'.join(str(r/p) for p in ['.tmp/extensions-complete/runtime/usr/lib/aarch64-linux-gnu','.tmp/icon-dpi/runtime/usr/lib/aarch64-linux-gnu','.tmp/wm/usr/lib/aarch64-linux-gnu']),TMPDIR=str(r/'.tmp/git-display'))

@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — service, test_scope_and_keys, test_mcp_crud
 import asyncio
 import json
 import threading

@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Inspect actual rendered blocks/line boxes, retaining source and target evidence.
 """Inspect actual rendered blocks/line boxes, retaining source and target evidence."""
 import json,os,sys
 from pathlib import Path

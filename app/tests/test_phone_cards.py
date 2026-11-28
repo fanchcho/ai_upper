@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — test_mobile_card_answer_cannot_cross_scope_or_replay
 from types import SimpleNamespace
 import threading
 import time

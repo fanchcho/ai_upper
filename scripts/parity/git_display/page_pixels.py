@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Actual screenshot samples; no image scaling, compositing or color replacement.
 """Actual screenshot samples; no image scaling, compositing or color replacement."""
 import json
 from pathlib import Path

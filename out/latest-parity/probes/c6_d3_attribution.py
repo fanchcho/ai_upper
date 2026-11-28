@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — count
 import sys
 sys.path.insert(0,'/home/agent/shared_workspace/ai_upper/scripts/parity')
 from pngread import read_png

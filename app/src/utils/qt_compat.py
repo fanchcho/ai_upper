@@ -1,3 +1,5 @@
+# 中文维护说明：延迟选择可用 Qt binding 并统一 Signal、Slot 与事件循环入口；不在导入适配模块时加载全部 Qt。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """Qt binding abstraction: PySide6, PySide2, PyQt6, PyQt5 behind one import.
 
 Applications import Qt classes from here:
@@ -23,7 +25,6 @@ the Qt5 bindings only as ``exec_`` -- so ``exec_loop`` is the one place that
 tells them apart.
 """
 from __future__ import annotations
-from locale_runtime import tr
 
 import importlib
 from types import ModuleType
@@ -32,7 +33,7 @@ from typing import TYPE_CHECKING, Any
 # The names the TYPE_CHECKING block resolves for editors. Runtime lookup goes
 # through __getattr__ and covers every Qt<Module>, binding or not, so this is
 # the IDE surface rather than the set of importable names.
-__all__ = ["QtCore", "QtGui", "QtWidgets", "Signal", "Slot", "enum_member", "exec_loop"]
+__all__ = ["QtCore", "QtGui", "QtWidgets", "Signal", "Slot", "exec_loop"]
 
 if TYPE_CHECKING:  # IDE/static: editors resolve completion and types here.
     from PySide6 import QtCore as QtCore, QtGui as QtGui, QtWidgets as QtWidgets  # type: ignore # noqa
@@ -54,15 +55,19 @@ _CANDIDATES = (
 
 
 def qt_binding() -> str:
-    """Return the installed binding's top-level package name."""
+    """返回首次探测选定的 Qt binding 包名，并缓存到进程结束。
+
+    Return the installed binding's top-level package name."""
     return _load_binding()[0]
 
 
 def qt_major() -> int:
+    """返回当前 binding 的 Qt 主版本。"""
     return int(_load_binding()[1])
 
 
 def _load_binding() -> tuple[str, str]:
+    """按候选顺序选择唯一 binding；全部不可导入时抛出 ImportError。"""
     global _binding
     if _binding is not None:
         return _binding
@@ -75,18 +80,20 @@ def _load_binding() -> tuple[str, str]:
         _binding = (name, major)
         return _binding
     raise ImportError(
-        tr('legacy.60b5f3f7e216')
+        "No Qt binding found; install one of PySide6, PyQt6, PySide2, PyQt5 "
+        "(development: pip install PySide6)"
     )
 
 
 def _binding_module(submodule: str) -> ModuleType:
+    """按需导入并缓存选定 binding 的子模块；缺失时附加明确诊断。"""
     binding, _ = _load_binding()
     key = f"{binding}.{submodule}"
     if key not in _modules:
         try:
             _modules[key] = importlib.import_module(key)
         except ImportError as exc:
-            raise ImportError(tr('legacy.998a243fc8e7' ,p0=binding, p2=repr(submodule), p4=exc)) from exc
+            raise ImportError(f"{binding} has no submodule {submodule!r}: {exc}") from exc
     return _modules[key]
 
 
@@ -100,6 +107,7 @@ class _QtModule:
     __slots__ = ("_submodule",)
 
     def __init__(self, submodule: str) -> None:
+        """保存子模块名并立即验证可导入性，使拼写错误在导入处暴露。"""
         self._submodule = submodule
         # Resolve the probe now rather than at first attribute access: a
         # mistyped module then fails at the import that names it, exactly where
@@ -107,26 +115,32 @@ class _QtModule:
         _binding_module(submodule)
 
     def __getattr__(self, name: str) -> Any:
+        """从真实 Qt 模块读取属性；缺少属性转换为带 binding 信息的 ImportError。"""
         module = _binding_module(self._submodule)
         try:
             return getattr(module, name)
         except AttributeError as exc:
             raise ImportError(
-                tr('legacy.7f00bfbf3768' ,p0=module.__name__, p2=repr(name), p4=qt_binding(), p6=qt_major())
+                f"{module.__name__} has no {name!r} "
+                f"(binding {qt_binding()}, Qt {qt_major()})"
             ) from exc
 
     def __dir__(self) -> list[str]:
+        """返回真实模块成员供补全；binding 不可用时返回空列表。"""
         try:
             return dir(_binding_module(self._submodule))
         except ImportError:
             return []
 
     def __repr__(self) -> str:
+        """显示代理子模块及已解析 binding，便于调试延迟导入。"""
         return f"<qt_compat {self._submodule} via {_binding[0] if _binding else 'unresolved'}>"
 
 
 def __getattr__(name: str) -> Any:
-    """Forward any ``Qt*`` name to the detected binding as a submodule.
+    """将 Qt 开头的属性解析为子模块代理；其他名称保留普通 AttributeError。
+
+    Forward any ``Qt*`` name to the detected binding as a submodule.
 
     Submodules are resolved by name instead of being listed, so
     ``from utils.qt_compat import QtNetwork`` works exactly like
@@ -137,11 +151,13 @@ def __getattr__(name: str) -> Any:
     """
     if name.startswith("Qt"):
         return _QtModule(name)
-    raise AttributeError(tr('legacy.102f95aabbc6' ,p1=repr(__name__), p3=repr(name)))
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def _qt_factory(*names: str) -> Any:
-    """The first of ``names`` the detected binding's QtCore actually provides.
+    """探测 QtCore 实际提供的工厂名称，统一 PySide 和 PyQt 的命名差异。
+
+    The first of ``names`` the detected binding's QtCore actually provides.
 
     The two binding families spell the signal and slot factories differently
     and neither ships the other's spelling: PySide has ``Signal``/``Slot``, PyQt
@@ -153,34 +169,16 @@ def _qt_factory(*names: str) -> Any:
         factory = getattr(module, name, None)
         if factory is not None:
             return factory
-    raise ImportError(tr('legacy.ab8bbfc0513e' ,p0=qt_binding(), p2=names))
-
-
-def enum_member(parent: Any, name: str) -> Any:
-    """Resolve an enum member under the spelling the detected binding uses.
-
-    Qt6 bindings (PySide6 >= 6.x, PyQt6) promote enums to real Python enums and
-    also keep scoped-compatible aliases on the class; Qt5 exposes them flat.
-    ``enum_member(QtCore.Qt, "Horizontal")`` returns ``Qt.Orientation.Horizontal`` when
-    the flat name only exists inside a scoped enum; PySide6 also keeps flat
-    aliases, so the direct attribute is preferred when present.
-    """
-    scoped = getattr(parent, name, None)
-    if scoped is not None:
-        return scoped
-    for attribute in dir(parent):
-        holder = getattr(parent, attribute, None)
-        member = getattr(holder, name, None)
-        if member is not None:
-            return member
-    raise AttributeError(tr('legacy.3e4a29f8ba1d' ,p0=repr(parent), p2=repr(name)))
+    raise ImportError(f"{qt_binding()}.QtCore provides none of {names}")
 
 
 def Signal(*args: Any, **kwargs: Any) -> Any:
+    """调用当前 binding 的 Signal 工厂，参数原样转交。"""
     return _qt_factory("Signal", "pyqtSignal")(*args, **kwargs)
 
 
 def Slot(*args: Any, **kwargs: Any) -> Any:
+    """调用当前 binding 的 Slot 装饰器工厂，参数原样转交。"""
     return _qt_factory("Slot", "pyqtSlot")(*args, **kwargs)
 
 
@@ -192,7 +190,9 @@ _EVENT_LOOP_ENTRIES = ("exec", "exec_")
 
 
 def exec_loop(target: Any, *args: Any, **kwargs: Any) -> Any:
-    """Run ``target``'s blocking event loop under the name it actually ships.
+    """调用对象实际提供的阻塞事件循环入口，并原样返回退出结果。
+
+    Run ``target``'s blocking event loop under the name it actually ships.
 
     Application code that writes either spelling is bound to one Qt major: a
     PySide2 bundle builds its window and then dies with ``AttributeError:
@@ -208,5 +208,18 @@ def exec_loop(target: Any, *args: Any, **kwargs: Any) -> Any:
         if method is not None:
             return method(*args, **kwargs)
     raise AttributeError(
-        tr('legacy.3630ff484185' ,p0=type(target).__name__, p2=qt_binding(), p4=qt_major())
+        f"{type(target).__name__} has neither exec nor exec_ "
+        f"(binding {qt_binding()}, Qt {qt_major()})"
     )
+
+
+def enum_member(parent: Any, name: str) -> Any:
+    """为保留的产品控件解析 Qt5 平铺枚举与 Qt6 作用域枚举。"""
+    member = getattr(parent, name, None)
+    if member is not None:
+        return member
+    for attribute in dir(parent):
+        member = getattr(getattr(parent, attribute, None), name, None)
+        if member is not None:
+            return member
+    raise AttributeError("%r has no enum member %r" % (parent, name))

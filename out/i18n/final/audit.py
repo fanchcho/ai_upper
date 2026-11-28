@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Recheck the frozen review and current Python/QML inventory; unknowns fail closed.
 """Recheck the frozen review and current Python/QML inventory; unknowns fail closed."""
 import ast,collections,csv,json,re,sys
 from pathlib import Path

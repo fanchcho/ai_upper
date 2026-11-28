@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — ext, test_details_and_restart, test_secret_and_delete
 import json
 import pytest
 from mvvm.services.extension_settings import ExtensionSettings

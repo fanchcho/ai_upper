@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 中文维护说明：模块职责 — Read-only measurements for the still-open parity items.
 """Read-only measurements for the still-open parity items.
 
 No QML / deva files are modified. Values are measured from the checked-in

@@ -1,3 +1,5 @@
+# 中文维护说明：保存模型、视图和服务的注册关系；停止时逐项尝试清理并汇总失败。
+# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 """MVVM Application Container
 协调 Model、View 和 ViewModel 的交互
 """
@@ -18,6 +20,7 @@ class ServiceLocator:
     """
 
     def __init__(self) -> None:
+        """创建实例级服务表，避免不同应用容器共享注册状态。"""
         self._services: Dict[str, Any] = {}
 
     def register_service(self, service_name: str, service_instance: Any) -> None:
@@ -40,6 +43,7 @@ class MVVMApplication:
     """MVVM 应用容器：持有 root model、ViewModel/View 注册表与生命周期"""
 
     def __init__(self, model: Optional[ApplicationModel] = None) -> None:
+        """持有根模型并建立应用独占的视图、ViewModel 和服务容器。"""
         self.model = model or ApplicationModel()
         self.viewmodels: Dict[str, BaseViewModel] = {}
         self.views: Dict[str, ViewBase] = {}
@@ -92,13 +96,20 @@ class MVVMApplication:
         self._cleanup()
 
     def _cleanup(self) -> None:
-        for view in self.views.values():
-            view.close()
-            view.dispose()
-        for viewmodel in self.viewmodels.values():
-            viewmodel.dispose()
+        """先清空注册表再逐项关闭视图与释放 ViewModel；收集异常后统一报告。"""
+        views, viewmodels = list(self.views.values()), list(self.viewmodels.values())
         self.views.clear()
         self.viewmodels.clear()
+        errors = []
+        callbacks = [callback for view in views for callback in (view.close, view.dispose)]
+        callbacks.extend(viewmodel.dispose for viewmodel in viewmodels)
+        for callback in callbacks:
+            try:
+                callback()
+            except Exception as exc:
+                errors.append(exc)
+        if errors:
+            raise RuntimeError("Application cleanup failed") from errors[0]
 
     @property
     def is_running(self) -> bool:
@@ -106,4 +117,5 @@ class MVVMApplication:
         return self._is_running
 
     def __repr__(self) -> str:
+        """显示注册的视图和 ViewModel 数量，供生命周期诊断。"""
         return f"MVVMApplication(viewmodels={len(self.viewmodels)}, views={len(self.views)})"

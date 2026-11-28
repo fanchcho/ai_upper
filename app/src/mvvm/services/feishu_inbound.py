@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Feishu long connection protocol, matching the original SDK Frame wire schema.
 """Feishu long connection protocol, matching the original SDK Frame wire schema."""
 import asyncio,json,threading,time
 from urllib.parse import urlsplit,parse_qs

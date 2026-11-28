@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — run
 import os,sys,subprocess,json
 from pathlib import Path
 mode=sys.argv[1];results=[]

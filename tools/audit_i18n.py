@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Reproducible catalogue/key audit; Python literals are candidates, not UI counts.
 """Reproducible catalogue/key audit; Python literals are candidates, not UI counts."""
 import ast
 import json

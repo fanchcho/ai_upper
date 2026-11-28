@@ -1,3 +1,4 @@
+# 中文维护说明：模块职责 — Actual QML config-management roundtrip. Does not claim external bot connectivity.
 """Actual QML config-management roundtrip. Does not claim external bot connectivity."""
 import json,os,sys,uuid
 from pathlib import Path

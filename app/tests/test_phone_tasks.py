@@ -1,3 +1,4 @@
+# 中文维护说明：回归验证 — test_phone_completed_task_resume_and_unknown_action_refused
 from types import SimpleNamespace
 from mvvm.services.phone_tasks import task_action
 
