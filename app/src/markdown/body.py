@@ -255,6 +255,10 @@ class BodyDocument:
 
     def detach(self) -> None:
         """QML 控件销毁时调用：高亮器回到自有文档，内容重绘一遍。"""
+        for viewport in self._viewports:
+            viewport.setParentItem(None)
+            viewport.deleteLater()
+        self._viewports = []
         for grid in self._grids:
             grid.setParentItem(None)
             grid.deleteLater()

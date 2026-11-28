@@ -122,3 +122,32 @@ def test_window_reuses_document_invalidates_edit_and_releases_eviction(qapp, tmp
         ticker.stop()
         w.close()
         engine.deleteLater()
+
+
+def test_first_cached_document_detaches_initial_overlays(qapp, tmp_path, monkeypatch):
+    """首个缓存文档替换 QML 自有文档前，旧绘制项必须离开场景树。"""
+    import test_qml_context_menu as fixture
+    from shiboken6 import isValid
+
+    window, bridge, _, _, ticker, engine = fixture._build_window(tmp_path, monkeypatch)
+    ticker.stop()
+    window.hide()
+    try:
+        initial = bridge._body
+        initial.set_markdown('```text\n' + 'wide ' * 200 + '\n```')
+        initial.attach(bridge._document)
+        overlays = list(initial._viewports)
+        assert overlays, 'the initial document must own a code viewport'
+        old_target = bridge._document.textDocument()
+        assert bridge._display_cache.current is None
+        bridge.openSession('parity-000')
+        bridge._render_executor.shutdown(wait=True)
+        bridge._finish_prepared_render()
+        assert not isValid(old_target), 'Qt releases its original document on replacement'
+        assert all(item.parentItem() is None for item in overlays)
+        assert not initial._viewports
+        assert initial.highlighter.document() is initial.document
+        assert bridge._document.textDocument() is bridge._display_cache.current.target
+    finally:
+        window.close()
+        engine.deleteLater()

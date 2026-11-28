@@ -282,6 +282,11 @@ jobs:
           output = log_path.read_text(encoding="utf-8", errors="replace")
           print(output)
           if result.returncode:
+              # 公共 Actions API 不开放原始日志；保留编译与加载错误到检查注解。
+              sys.path.insert(0, str(Path("app/src").resolve()))
+              sys.path.insert(0, str(Path("tools").resolve()))
+              import ci_tail
+              ci_tail.main(["--log", str(log_path), "--title", "Full integration build failure"])
               raise SystemExit(result.returncode)
           readiness = "GUI OK " if sample else "QML OK "
           if run_gui and not any(line.startswith(readiness) for line in output.splitlines()):

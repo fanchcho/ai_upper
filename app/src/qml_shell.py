@@ -2714,6 +2714,9 @@ class ShellBridge(QtCore.QObject):
             if self._display_key is not None:
                 from markdown.cache import Display
                 old = self._body
+                if self._display_cache.current is None:
+                    # Qt 会删除初始自有文档；先解除尚未纳入缓存的绘制项与高亮器。
+                    old.detach()
                 self._body = type(old)(style=old.style, content_width=old.content_width)
                 self._body.set_image_resolver(_load_image)
                 target = QtGui.QTextDocument()
