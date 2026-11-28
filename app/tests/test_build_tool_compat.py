@@ -39,6 +39,29 @@ def test_every_build_tool_module_imports():
         importlib.import_module(name)
 
 
+def test_native_catalogues_load_on_target_python(monkeypatch):
+    """Exercise runtime resource APIs on every real compatibility interpreter."""
+    import importlib
+    import json
+    from types import SimpleNamespace
+
+    import locales
+    import native_i18n
+
+    expected = native_i18n.MESSAGES
+    assert native_i18n.LANGUAGE_NAMES == ('简体中文', 'English')
+    assert expected['en'].keys() == expected['zh-CN'].keys()
+    calls = []
+
+    def read_data(name):
+        calls.append(name)
+        return json.dumps(expected[Path(name).stem], ensure_ascii=False).encode('utf-8')
+
+    monkeypatch.setattr(locales, '__loader__', SimpleNamespace(read_data=read_data))
+    assert importlib.reload(native_i18n).MESSAGES == expected
+    assert calls == ['locales/zh-CN.json', 'locales/en.json']
+
+
 def _defers_annotations(tree) -> bool:
     return any(
         isinstance(node, ast.ImportFrom)

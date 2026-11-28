@@ -1,6 +1,6 @@
 """Shared catalogue; unknown keys follow Deva's literal-key fallback."""
 import json
-from importlib.resources import files
+from importlib import resources
 
 SUPPORTED = ('zh-CN', 'en')
 def load_messages():
@@ -10,7 +10,10 @@ def load_messages():
     if hasattr(loader, "read_data"):
         return {locale: json.loads(loader.read_data("locales/" + locale + ".json"))
                 for locale in SUPPORTED}
-    return {locale: json.loads(files('locales').joinpath(locale + '.json').read_text(encoding='utf-8'))
+    if not hasattr(resources, 'files'):  # Python 3.8 bundled runtime.
+        return {locale: json.loads(resources.read_text('locales', locale + '.json', encoding='utf-8'))
+                for locale in SUPPORTED}
+    return {locale: json.loads(resources.files('locales').joinpath(locale + '.json').read_text(encoding='utf-8'))
             for locale in SUPPORTED}
 
 
