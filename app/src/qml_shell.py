@@ -2891,12 +2891,18 @@ def _select_page(window: Any) -> str:
 
 
 def _pump(app: Any, predicate: Any, timeout: float) -> bool:
+    from utils.qt_compat import exec_loop
+
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         app.processEvents()
         if predicate():
             return True
-        time.sleep(0.02)
+        # Run the native dispatcher while waiting: sleeping after processEvents
+        # starves macOS' animation driver (QML Timer / Flickable animations).
+        loop = QtCore.QEventLoop()
+        QtCore.QTimer.singleShot(20, loop.quit)
+        exec_loop(loop)
     return predicate()
 
 

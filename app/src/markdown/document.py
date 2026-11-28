@@ -198,12 +198,27 @@ def _font_for(families: tuple, pixel_size: int, bold: bool, italic: bool) -> Any
 
 
 @lru_cache(maxsize=64)
-def _line_spacing(families: tuple, pixel_size: int) -> float:
-    """字体行距（``QFontMetricsF.lineSpacing()``），只取决于字体族与像素大小。"""
-    font = QFont()
-    font.setFamilies(list(families))
-    font.setPixelSize(pixel_size)
+def _line_spacing(font: Any) -> float:
+    """Cache metrics by the complete font, including inherited style/stretch."""
     return QFontMetricsF(font).lineSpacing()
+
+
+_font_cache_app = None
+
+
+def _invalidate_font_caches(*args):
+    _font_for.cache_clear()
+    _line_spacing.cache_clear()
+
+
+def _watch_font_changes():
+    global _font_cache_app
+    app = QGuiApplication.instance()
+    if app is not None and app is not _font_cache_app:
+        _invalidate_font_caches()
+        app.fontDatabaseChanged.connect(_invalidate_font_caches)
+        app.fontChanged.connect(_invalidate_font_caches)
+        _font_cache_app = app
 
 
 ALIGN_LEFT = Qt.AlignmentFlag.AlignLeft if QT_AVAILABLE else 1
@@ -466,6 +481,8 @@ class _Renderer:
 
     def __init__(self, document: Any, style: BodyStyle, content_width: float,
                  image_resolver: Optional[Any]) -> None:
+        if QT_AVAILABLE:
+            _watch_font_changes()
         self.doc = document
         self.style = style
         self.palette = style.palette
@@ -508,7 +525,10 @@ class _Renderer:
         """
         if QGuiApplication.instance() is None:
             return factor * 100.0
-        spacing = _line_spacing(tuple(self.style.sans), max(1, int(round(px))))
+        font = QFont()
+        font.setFamilies(list(self.style.sans))
+        font.setPixelSize(max(1, int(round(px))))
+        spacing = _line_spacing(font)
         if spacing <= 0:
             return factor * 100.0
         return (px * factor) / spacing * 100.0

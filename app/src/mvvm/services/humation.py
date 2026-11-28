@@ -12,7 +12,7 @@ class Humation:
         self.engine = QtQml.QJSEngine()
         path = assets_root() / 'humation' / 'runtime.js'
         if not path.exists(): path = Path(__file__).resolve().parents[3] / 'assets/humation/runtime.js'
-        source = path.read_text()
+        source = path.read_text(encoding='utf-8')
         result = self.engine.evaluate('var globalThis = this; Array.prototype.flatMap = function(f) { return [].concat.apply([], this.map(f)); };\n' + source)
         if result.isError(): raise ValueError(result.toString())
         self.cache = {}

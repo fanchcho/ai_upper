@@ -596,6 +596,24 @@ def test_font_and_line_height_caches_are_keyed_on_their_inputs(qapp):
     assert info.hits == 1 and info.misses == 2
 
 
+def test_line_height_cache_tracks_application_font_changes(qapp):
+    renderer = _Renderer(QtGui.QTextDocument(), BodyStyle(), 676.0, None)
+    original = QtGui.QFont(qapp.font())
+    try:
+        renderer.line_height(14.0, 1.65)
+        changed = QtGui.QFont(original)
+        changed.setStretch(150)
+        qapp.setFont(changed)
+        assert _line_spacing.cache_info().currsize == 0
+        font = QtGui.QFont()
+        font.setFamilies(list(BodyStyle().sans))
+        font.setPixelSize(14)
+        actual = QtGui.QFontMetricsF(font).lineSpacing() * renderer.line_height(14.0, 1.65) / 100
+        assert actual == pytest.approx(14.0 * 1.65, rel=1e-9)
+    finally:
+        qapp.setFont(original)
+
+
 # ── 段错误守卫 ───────────────────────────────────────────────────────────
 SEGFAULT_MARKDOWN = """# 标题
 

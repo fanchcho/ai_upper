@@ -35,7 +35,7 @@ class Interactions:
         with self.lock:
             rows = []
             for path in sorted(self.directory.glob('*.json')):
-                row = json.loads(path.read_text())
+                row = json.loads(path.read_text(encoding='utf-8'))
                 if row['session'] == session and row['outcome'] == 'pending':
                     if time.time() >= row['expires']:
                         row['outcome'] = 'timeout'; self._write(row)
@@ -46,7 +46,7 @@ class Interactions:
         with self.lock:
             path = self._path(request_id)
             if not path.exists(): return False
-            row = json.loads(path.read_text())
+            row = json.loads(path.read_text(encoding='utf-8'))
             allowed = (('approved', 'denied', 'cancelled') if row['kind'] == 'approval'
                        else ('approve', 'keep', 'ignore', 'cancelled') if row['kind'] == 'plan'
                        else ('skipped', 'cancelled') if row['kind'] == 'mount'
@@ -63,7 +63,7 @@ class Interactions:
         with self.lock:
             path = self._path(request_id)
             if path.exists():
-                row = json.loads(path.read_text())
+                row = json.loads(path.read_text(encoding='utf-8'))
                 if row['fingerprint'] != fingerprint:
                     raise ValueError(tr('legacy.929ee7b311bd'))
             else:
@@ -72,7 +72,7 @@ class Interactions:
                 self._write(row)
         while True:
             with self.lock:
-                row = json.loads(path.read_text())
+                row = json.loads(path.read_text(encoding='utf-8'))
                 if cancelled and cancelled():
                     row['outcome'] = 'cancelled'; self._write(row)
                 elif row['outcome'] == 'pending' and time.time() >= row['expires']:

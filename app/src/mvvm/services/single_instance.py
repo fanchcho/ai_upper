@@ -25,11 +25,25 @@ def SingleInstance(home, parent=None):
                     raise RuntimeError('Existing instance activation failed: ' + client.errorString())
                 if client.write(b'activate\n') != len(b'activate\n'):
                     raise RuntimeError('Activation write failed: ' + client.errorString())
+                # Use readyRead through Qt's event dispatcher on named pipes.
+                # Synchronous wait notifications can race pipe completion on
+                # Windows. The peer stays connected until we consume the reply.
+                loop = QtCore.QEventLoop()
+                timer = QtCore.QTimer()
+                timer.setSingleShot(True)
+                timer.timeout.connect(loop.quit)
+                def ready():
+                    if client.canReadLine():
+                        loop.quit()
+                client.readyRead.connect(ready)
+                client.errorOccurred.connect(loop.quit)
+                timer.start(10000)
                 client.flush()
-                # A named pipe may finish writing before waitForBytesWritten()
-                # starts. Confirm delivery with a reply, not a write notification.
-                # The owner may still be loading QML before its event loop starts.
-                if not client.canReadLine() and not client.waitForReadyRead(10000):
+                if not client.canReadLine():
+                    from utils.qt_compat import exec_loop
+                    exec_loop(loop)
+                timer.stop()
+                if not client.canReadLine():
                     raise RuntimeError('Activation acknowledgement failed: ' + client.errorString())
                 if bytes(client.readLine()) != b'activated\n':
                     raise RuntimeError('Invalid activation acknowledgement')
@@ -60,8 +74,8 @@ def SingleInstance(home, parent=None):
                 self._show_window()
                 socket.write(b'activated\n')
                 socket.flush()
-            # disconnectFromServer drains queued replies before closing.
-            socket.disconnectFromServer()
+            else:
+                socket.disconnectFromServer()
 
         def _show_window(self):
             if self.window is not None and self.pending:

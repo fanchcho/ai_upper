@@ -2184,7 +2184,7 @@ ApplicationWindow {
     Timer {
         id: peekHide
         interval: 150
-        onTriggered: { if (!window._sidePeekHover) window.sidePeek = false }
+        onTriggered: { if (!window._sidePeekHover && !railChats.hovered) window.sidePeek = false }
     }
 
     RewindPanel { id: rewindPanel; anchors.fill: parent; z: 500 }

@@ -73,6 +73,6 @@ def test_non_ascii_skill_order_matches_chromium_fixture(tmp_path):
     for i, name in enumerate(names):
         folder = tmp_path / 'skills' / f'skill-{i}'
         folder.mkdir(parents=True)
-        (folder / 'SKILL.md').write_text(f'---\nname: {name}\n---\nBody')
+        (folder / 'SKILL.md').write_text(f'---\nname: {name}\n---\nBody', encoding='utf-8')
     assert [row['name'] for row in SkillStore(tmp_path).list_skills() if row['source'] != 'builtin'] == [
         'ä', 'alpha', 'Álpha', 'éclair', 'Zulu', '中文', '日本語']

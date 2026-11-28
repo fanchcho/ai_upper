@@ -42,7 +42,9 @@ def test_code_scroll_is_local_and_vertical_wheel_still_scrolls_body(qapp, tmp_pa
         assert first.contentX == 120
         assert second.contentX == 0
         assert scroller.property("contentY") == before_y
-        wheel(-10000, 0)
+        # Font fallback changes glyph widths across platforms. Send more than
+        # this document's measured width, then still require the exact limit.
+        wheel(-int(first.contentWidth + first.width()), 0)
         assert first.contentX == pytest.approx(first.contentWidth-first.width())
         assert second.contentX == 0
         if evidence:
