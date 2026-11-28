@@ -249,7 +249,7 @@ Item {
                         width: optText.implicitWidth + 24
                         height: 24
                         radius: Theme.radiusSm
-                        color: index === row.current ? Theme.bg : "transparent"
+                        color: index === row.current ? Theme.bgElevated : "transparent"
                         // deva .cf-seg__opt.is-on 使用同一 --shadow；只给选中项投影。
                         SoftShadow {
                             target: segmentOption
