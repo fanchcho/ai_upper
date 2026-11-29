@@ -1393,6 +1393,19 @@ class ShellBridge(QtCore.QObject):
                 self.extensionsChanged.emit()
         except (OSError, ValueError): self.extensionsChanged.emit()
 
+    def _extension_personas(self):
+        from functools import cmp_to_key
+        from mvvm.services.extension_settings import ExtensionSettings
+        records = shared_store().list_personas()
+        config = ExtensionSettings(self._settings, self._vault).read('config.json')
+        order = config.get('personas', {}).get('order', [])
+        rank = {key: index for index, key in enumerate(order)}
+        collator = QtCore.QCollator(QtCore.QLocale('en_US'))
+        def compare(a, b):
+            ra, rb = rank.get(a['id'], len(order)), rank.get(b['id'], len(order))
+            return ra - rb if ra != rb else collator.compare(a['name'], b['name'])
+        return sorted(records, key=cmp_to_key(compare))
+
     @QtCore.Slot(str, str, str, str, result=str)
     def extensionAction(self, action, kind, key, payload):
         from mvvm.services.extension_settings import ExtensionSettings
@@ -1424,6 +1437,8 @@ class ShellBridge(QtCore.QObject):
                 self._extension_runtime().retry(key)
             elif action not in ('detail', 'retry'): raise ValueError('Unknown extension operation')
             item = service.detail(kind, key)
+            rank = {p['id']: i for i, p in enumerate(self._extension_personas())}
+            item['personas'].sort(key=lambda p: rank[p['id']])
             if kind == 'mcp': item.update(self._extension_runtime().view(key))
             return json.dumps({'ok': True, 'item': item})
         except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -1478,7 +1493,7 @@ class ShellBridge(QtCore.QObject):
                     "note": translate(self.locale, "extensions.status." + self._extension_runtime().view(key)["status"])
                         if server.get("enabled") is True else "",
                 })
-        personas = {p['id']: p for p in shared_store().list_personas()}
+        personas = {p['id']: p for p in self._extension_personas()}
         for row in rows:
             row['pickedRoles'] = [key for key in personas if key in (row.get('roles') or [])]
             row['roleAvatars'] = {key: personas.get(key, {}).get('avatarImage','') for key in row.get('roles') or []}

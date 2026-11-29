@@ -27,3 +27,16 @@ def test_role_stack_and_summary_follow_roster(qapp, tmp_path, monkeypatch):
         assert detail.rolesSummary() == 'Alpha, Bravo and 3 more'
     finally:
         t.stop();w.close();e.deleteLater();_pump(qapp,.1)
+
+
+def test_role_menu_collation_and_manual_order(qapp, tmp_path, monkeypatch):
+    w,b,s,v,t,e = _build_window(tmp_path, monkeypatch, 'chat')
+    try:
+        from mvvm.services.plugin_identity import shared_store
+        records = [shared_store().upsert({'name': name, 'prompt': 'test'})
+                   for name in ['Deva', 'analyst', 'designer']]
+        assert [p['name'] for p in b._extension_personas()] == ['analyst', 'designer', 'Deva']
+        s.set_config({'personas': {'order': [records[0]['id']]}})
+        assert [p['name'] for p in b._extension_personas()] == ['Deva', 'analyst', 'designer']
+    finally:
+        t.stop();w.close();e.deleteLater();_pump(qapp,.1)
