@@ -331,6 +331,11 @@ jobs:
           python tools/ci_run.py --log product-install.log -- python -m pip install -r app/requirements.txt
 
       # 每个平台与目标配置都执行完整测试；专项继续保留。
+      - name: Record font backend metrics
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tests/app/font_geometry_probe.py
+
       - name: Unit tests
         env:
           AI_UPPER_HOME: ${{ runner.temp }}/ai-upper-unit

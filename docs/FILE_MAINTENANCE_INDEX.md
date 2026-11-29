@@ -7735,3 +7735,4 @@
 | [tests/app/fixtures/fonts/Noto-LICENSE.txt](../tests/app/fixtures/fonts/Noto-LICENSE.txt) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
 | [tests/app/fixtures/fonts/NotoSansCJKsc-Regular.otf](../tests/app/fixtures/fonts/NotoSansCJKsc-Regular.otf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
 | [tests/app/fixtures/fonts/manifest.json](../tests/app/fixtures/fonts/manifest.json) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/font_geometry_probe.py](../tests/app/font_geometry_probe.py) | 记录 Qt 字体后端和表格设计度量，供跨平台失败取证。 | 测试诊断 |
