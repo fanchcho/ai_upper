@@ -40,7 +40,19 @@ class _CellSurface(QtQuick.QQuickPaintedItem):
     def __init__(self, parent, document, style):
         super().__init__(parent)
         self.document = document
-        self.setWidth(document.textWidth()); self.setHeight(document.size().height())
+        # A compressed column can be narrower than one indivisible glyph.
+        # Keep wrapping at the column width, but retain its complete ink in
+        # the cell's padding. Integral backing extents avoid texture rescaling.
+        from fractions import Fraction
+        alignment = Fraction(self.window().devicePixelRatio()).limit_denominator(64).denominator
+        right = document.textWidth()
+        block = document.begin()
+        while block.isValid():
+            for i in range(block.layout().lineCount()):
+                right = max(right, block.layout().lineAt(i).naturalTextRect().right())
+            block = block.next()
+        self.setWidth(math.ceil(right/alignment)*alignment)
+        self.setHeight(math.ceil(document.size().height()/alignment)*alignment)
         self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
         from .inline import attach_inline_boxes, browser_font_metrics
         block = document.begin()
