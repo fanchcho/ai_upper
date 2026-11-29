@@ -42,9 +42,17 @@ def test_rectangle_mouse_selection_excludes_next_row_first_cell(qapp, tmp_path, 
         ticker.stop(); window.close(); engine.deleteLater()
 
 
-def test_multiblock_cell_retains_fractional_lines_and_paragraph_text(qapp):
-    from markdown.document import render_markdown
+@pytest.mark.parametrize('hinted', [False, True])
+def test_multiblock_cell_retains_fractional_lines_and_paragraph_text(qapp, monkeypatch, hinted):
+    from markdown.document import render_markdown, _Renderer
     from markdown.table_rows import prepare_table_rows, ROW_DATA
+    if hinted:
+        original = _Renderer.font
+        def hinted_font(self, *args, **kwargs):
+            font = original(self, *args, **kwargs)
+            font.setHintingPreference(QtGui.QFont.PreferFullHinting)
+            return font
+        monkeypatch.setattr(_Renderer, 'font', hinted_font)
     doc = QtGui.QTextDocument()
     render_markdown(doc, '| A | B |\n| --- | --- |\n| one | two |', content_width=300)
     doc.setTextWidth(300)

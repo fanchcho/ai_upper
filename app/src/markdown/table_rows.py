@@ -20,6 +20,27 @@ def _cell_document(fragment, width, scale):
     cursor.setPosition(0)
     cursor.setPosition(min(4, doc.characterCount()-1), QtGui.QTextCursor.KeepAnchor)
     cursor.removeSelectedText()
+    # Column max-content widths use design advances. Full horizontal hinting
+    # can round a fitting word beyond that width (e.g. 23.6875 -> 24 px) and
+    # add a spurious line. Keep cell shaping in the same design metric space.
+    runs = []
+    block = doc.begin()
+    while block.isValid():
+        iterator = block.begin()
+        while not iterator.atEnd():
+            fragment = iterator.fragment()
+            if fragment.isValid():
+                fmt = fragment.charFormat()
+                font = fmt.font()
+                font.setHintingPreference(QtGui.QFont.PreferNoHinting)
+                fmt.setFont(font)
+                runs.append((fragment.position(), fragment.length(), fmt))
+            iterator += 1
+        block = block.next()
+    for start, length, fmt in runs:
+        cursor.setPosition(start)
+        cursor.setPosition(start + length, QtGui.QTextCursor.KeepAnchor)
+        cursor.setCharFormat(fmt)
     block = doc.begin()
     while block.isValid():
         fmt = block.blockFormat()
