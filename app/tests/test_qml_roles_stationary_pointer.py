@@ -17,7 +17,14 @@ def test_end_survives_scroll_under_stationary_pointer(qapp, tmp_path, monkeypatc
         trigger=w.findChild(QObject,'extensionRolesTrigger')
         _click(w,trigger);_pump(qapp,.3)
         popup=next(o for o in w.findChildren(QObject,'extensionRolesPopup') if o.property('opened'))
-        assert popup.property('contentItem').property('contentY') == 0
+        scroll = popup.property('contentItem')
+        assert scroll.property('contentY') == 0
+        # CSS overflow includes the 6px padding; only the 1px border is outside.
+        assert scroll.property('height') == popup.property('height') - 2
+        content = next(o for o in scroll.childItems()[0].childItems() if o.property('focus'))
+        assert content.property('y') == 6
+        assert content.property('width') == popup.property('width') - 16
+        assert scroll.property('contentHeight') == content.property('height') + 12
         QTest.mouseMove(w,QPoint(600,490));_pump(qapp,.2)
         for key,row in [(Qt.Key_Home,0),(Qt.Key_Down,1),(Qt.Key_Up,0),(Qt.Key_End,7),(Qt.Key_Home,0)]:
             QTest.keyClick(w,key);_pump(qapp,.3)

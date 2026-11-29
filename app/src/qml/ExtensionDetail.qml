@@ -153,13 +153,14 @@ Item {
                         x = Math.max(12, Math.min(point.x, overlay.width - width - 12)) - point.x
                     }
                     onAboutToShow: place()
-                    padding: 7
+                    // CSS: the border stays outside overflow; padding scrolls with its contents.
+                    padding: 1
                     height: Math.min(320, room, rolesContent.height + 14)
                     function ensureActiveVisible() {
                         if (!opened) return
                         var row = activeRow > 0 ? roleOptions.itemAt(activeRow - 1) : null
-                        var top = row ? row.y : 0
-                        var bottom = row ? row.y + row.height : 48.75
+                        var top = row ? rolesContent.y + row.y : 0
+                        var bottom = row ? rolesContent.y + row.y + row.height : rolesContent.y + 48.75
                         if (top < rolesScroll.contentY) rolesScroll.contentY = top
                         else if (bottom > rolesScroll.contentY + rolesScroll.height)
                             rolesScroll.contentY = bottom - rolesScroll.height
@@ -207,11 +208,12 @@ Item {
                         id: rolesScroll
                         onHeightChanged: if (rolesPopup.opened) { contentY = 0; Qt.callLater(rolesPopup.ensureActiveVisible) }
                         clip: true
-                        contentHeight: rolesContent.height
+                        contentHeight: rolesContent.height + 12
                         boundsBehavior: Flickable.StopAtBounds
-                        ScrollBar.vertical: SettingsScrollBar {}
+                        ScrollBar.vertical: ExtensionScrollBar {}
                         Column {
-                        id: rolesContent; focus: true; width: rolesScroll.width
+                        id: rolesContent; focus: true; x: 6; y: 6
+                        width: rolesScroll.width - (rolesScroll.contentHeight > rolesScroll.height ? 14 : 12)
                         Keys.onPressed: function(event) {
                             var last = (root.item.personas || []).length
                             if (event.key === Qt.Key_Down) rolesPopup.activeRow = Math.min(last, rolesPopup.activeRow + 1)
