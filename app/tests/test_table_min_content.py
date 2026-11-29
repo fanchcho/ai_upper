@@ -43,3 +43,13 @@ def test_compressed_columns_wrap_even_with_outer_border_room(qapp):
         block = block.next()
     assert [r['height'] for r in rows] == [34.4375, 77.3125, 77.3125]
     assert all(r['independent'] for r in rows)
+
+def test_ink_overhang_does_not_wrap_a_fitting_preferred_cell(qapp):
+    from markdown.table_rows import prepare_table_rows
+    doc = QtGui.QTextDocument()
+    render_markdown(doc, '| A | B | C |\n| --- | --- | --- |\n| one | two | three |\n| four | five | six |', content_width=600)
+    doc.setTextWidth(600)
+    prepare_table_rows(doc, 1)
+    cell = doc._fractional_cells[0][2][0]
+    assert cell.toPlainText() == 'four'
+    assert cell.begin().layout().lineCount() == 1

@@ -32,6 +32,23 @@ def _cell_document(fragment, width, scale):
     from .inline import prepare_inline_boxes
     prepare_inline_boxes(doc)
     doc.setTextWidth(max(1, width-21*scale))
+    # Qt's wrap-anywhere includes the last glyph's right ink bearing. CSS
+    # wraps by advance, allowing ink to extend into padding. If every block's
+    # advance fits, keep the unwrapped layout; never enlarge the column to
+    # accommodate an overhanging glyph.
+    wrapped = doc.defaultTextOption()
+    unwrapped = QtGui.QTextOption(wrapped)
+    unwrapped.setWrapMode(QtGui.QTextOption.NoWrap)
+    doc.setDefaultTextOption(unwrapped)
+    doc.documentLayout().documentSize()
+    block = doc.begin()
+    fits = True
+    while block.isValid():
+        for i in range(block.layout().lineCount()):
+            fits = fits and block.layout().lineAt(i).horizontalAdvance() <= doc.textWidth()
+        block = block.next()
+    if not fits:
+        doc.setDefaultTextOption(wrapped)
     doc.documentLayout().documentSize()
     return doc
 
