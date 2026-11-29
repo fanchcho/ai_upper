@@ -546,14 +546,7 @@ Item {
                             }
                         }
                     }
-                    SettingsButton {
-                        objectName: "modelsCustomNetwork"
-                        anchors.right: addBtn.left
-                        anchors.rightMargin: 8
-                        height: 28
-                        text: I18n.t("native.message29")
-                        onClicked: root.paneRequested("custom-model")
-                    }
+                    
                 }
 
                 Rectangle {

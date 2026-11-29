@@ -8,7 +8,9 @@ def test_custom_model_editor_hides_secret(qapp,tmp_path,monkeypatch):
     w,bridge,ticker,engine=_build_window(tmp_path,monkeypatch)
     try:
         w.setProperty('page','settings-models'); _pump(qapp)
-        _click_item(w,_find_item(w.contentItem(),'modelsCustomNetwork')); _pump(qapp)
+        assert _find_item(w.contentItem(),'modelsCustomNetwork') is None
+        # Retained internal page is exercised without a user-facing launcher.
+        w.setProperty('page','settings-custom-model'); _pump(qapp)
         root=w.contentItem()
         _find_item(root,'pluginBaseUrl').setProperty('text','https://example.test/v1')
         _find_item(root,'pluginModelName').setProperty('text','custom:model')
