@@ -8,5 +8,8 @@ def test_reference_entry_set(qapp, tmp_path, monkeypatch):
     try:
         assert w.findChild(QObject, 'chatManagePersonas') is None
         assert w.findChild(QObject, 'railRoster') is not None
+        w.setProperty('page', 'settings-extensions'); _pump(qapp,.3)
+        assert w.findChild(QObject, 'extensionsManageMcp') is None
+        assert w.findChild(QObject, 'extensionsImportSkill') is None
     finally:
         t.stop(); w.close(); e.deleteLater(); _pump(qapp,.1)

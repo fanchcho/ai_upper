@@ -1336,12 +1336,7 @@ Item {
                 font.weight: 700
             }
 
-            SettingsButton {
-                objectName: "extensionsManageMcp"
-                anchors.right: parent.right; anchors.rightMargin: 20; y: 12
-                text: I18n.t("finish.mcp")
-                onClicked: root.paneRequested("mcp")
-            }
+            
             
 
             Text {
