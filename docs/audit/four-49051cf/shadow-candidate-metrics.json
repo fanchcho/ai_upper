@@ -1,0 +1,169 @@
+[
+  {
+    "variant": "pad53",
+    "dark": false,
+    "tail": {
+      "max": 1,
+      "ge2": 0,
+      "bbox": null
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 68,
+      "bbox": [
+        100,
+        50,
+        540,
+        370
+      ]
+    }
+  },
+  {
+    "variant": "blur-1",
+    "dark": false,
+    "tail": {
+      "max": 1,
+      "ge2": 0,
+      "bbox": null
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 68,
+      "bbox": [
+        100,
+        50,
+        540,
+        370
+      ]
+    }
+  },
+  {
+    "variant": "blur-2",
+    "dark": false,
+    "tail": {
+      "max": 1,
+      "ge2": 0,
+      "bbox": null
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 68,
+      "bbox": [
+        100,
+        50,
+        540,
+        370
+      ]
+    }
+  },
+  {
+    "variant": "alpha8",
+    "dark": false,
+    "tail": {
+      "max": 1,
+      "ge2": 0,
+      "bbox": null
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 68,
+      "bbox": [
+        100,
+        50,
+        540,
+        370
+      ]
+    }
+  },
+  {
+    "variant": "pad53",
+    "dark": true,
+    "tail": {
+      "max": 2,
+      "ge2": 280,
+      "bbox": [
+        0,
+        0,
+        140,
+        2
+      ]
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 2986,
+      "bbox": [
+        77,
+        35,
+        563,
+        401
+      ]
+    }
+  },
+  {
+    "variant": "blur-1",
+    "dark": true,
+    "tail": {
+      "max": 2,
+      "ge2": 280,
+      "bbox": [
+        0,
+        0,
+        140,
+        2
+      ]
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 2986,
+      "bbox": [
+        77,
+        35,
+        563,
+        401
+      ]
+    }
+  },
+  {
+    "variant": "blur-2",
+    "dark": true,
+    "tail": {
+      "max": 1,
+      "ge2": 0,
+      "bbox": null
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 66,
+      "bbox": [
+        100,
+        50,
+        540,
+        370
+      ]
+    }
+  },
+  {
+    "variant": "alpha8",
+    "dark": true,
+    "tail": {
+      "max": 2,
+      "ge2": 280,
+      "bbox": [
+        0,
+        0,
+        140,
+        2
+      ]
+    },
+    "whole": {
+      "max": 30,
+      "ge2": 2986,
+      "bbox": [
+        77,
+        35,
+        563,
+        401
+      ]
+    }
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "same_as_prior_manifest": true,
+  "current": {
+    "head": "63e5e18eee900f4b78dc91329dc78689376e3af8",
+    "status": "?? .tmp/\n?? en-US-10-1.bdic\n?? out/DESKTOP-FIXES.md\n?? out/DESKTOP-UNIMPLEMENTED.md\n?? out/DEVA-DOT-DEVA-AUDIT.md\n",
+    "built_files": {
+      "apps/desktop/out/mobile/index.html": "2b89aa57f5280a9134bf63b3fb393c56b1157814867be0b491a94f80257c3e8e",
+      "apps/desktop/out/mobile/favicon.svg": "d0eb27a9d9e312ecb4f45033e5f0410f4e47b50a118cf20ce8dc9751f8fee3c6",
+      "apps/desktop/out/mobile/icon-512.png": "0b86e8260db06c2a9b8dfc0a9ec129ba5e7e00e79978ce342c023a69f087334a",
+      "apps/desktop/out/mobile/apple-touch-icon.png": "2e33c655d18ff77de0c84b39989a0ab6873a58f553e1b20e1a39adb3b8879d8e",
+      "apps/desktop/out/mobile/manifest.webmanifest": "22acb5a8e90130c09b62d944774dca79fe82ca0f23d4561dd4701152844f66a3",
+      "apps/desktop/out/mobile/icon-maskable-512.png": "fe27a7ec33880e391d39886877a5a43529650c6b1eb46801649d950db1a9a717",
+      "apps/desktop/out/mobile/icon-192.png": "1338f0309814cf9d95b1dab6bcc214b250efa1d08665f53b4f181e8c9fe63d7a",
+      "apps/desktop/out/mobile/sw.js": "5397e5a76217ebff4807b60378ffef380eb8e35b8d7cf497aa379b66b197c76e",
+      "apps/desktop/out/preload/index.js": "b6898975d665e53a352a26d72d36065f4ef1628023d8b8191dab12ac02873e48",
+      "apps/desktop/out/main/pty-host.js": "d47d2a9a6b68f009794bbd67df33dca134dba1e7007c7f4621d8c17166f77b9e",
+      "apps/desktop/out/main/index.js": "39c0a3f8dab587e3e58a0f5b096ca6161444097633323a20a027e481565dbc66",
+      "apps/desktop/out/renderer/index.html": "c9d8588129391b5778b1801017ba35c03f8c9efa49faad1f32c6035e95d039f6",
+      "apps/desktop/out/renderer/browser.html": "52a2e4942d5bb7473355404888dde8ccc68d39557c045c426acd62d47c0f4a04",
+      "apps/desktop/out/renderer/assets/BotsPane-CRHOfjx-.js": "d495655fb2f35a751a97a28f934477aa0aa32f692fc2d64d24bbd114fef8d6e8",
+      "apps/desktop/out/renderer/assets/index-Dwx-VNbW.js": "92d919020471c930cf8ca66641d57748ac03dade8f1ccd55502aa3691489e1b4",
+      "apps/desktop/out/renderer/assets/lock-GmmaMy8n.js": "2aede5d4384b2ebc7ec84a6651b51922bbf9c02440ebda1d21a20d5a6d57047b",
+      "apps/desktop/out/renderer/assets/browser-cKYL56II.js": "78363fe39abd06b024a53ff13d8e47378ff285ef4bd04f78cde116fb6c307a1e",
+      "apps/desktop/out/renderer/assets/browser-C_iNvXeT.css": "494e2ed6fa11e3484e7d68d1c06cba90176b8d439a5db0ba3a380b4930c87ae5",
+      "apps/desktop/out/renderer/assets/BotsPane-CeJrcu3x.css": "cbaf9a2415c46ef6b049c985ea16d3af398549093d503cd8c08f4fd68ed688c9",
+      "apps/desktop/out/renderer/assets/feishu-PHOsC_GZ.svg": "d6dd2c4c46d07f02e5fc2c04096aee643fcffac526fe6d0e3ddd5102235400a3",
+      "apps/desktop/out/renderer/assets/text-AWOHt_Jw.js": "fe56fb89514cf5e41601d962f5c30feecdbf6cc04c945599ad1510985ade89d7",
+      "apps/desktop/out/renderer/assets/SettingsPane-t8QhLamM.js": "f4f7ee99f8844df2aa188830a2c28df9d2dadb80fc447c45ab93f395e2961926",
+      "apps/desktop/out/renderer/assets/text-Dc4KZwzJ.css": "466bc46db64e260f23d8ea2de6200e3f8842b690843dfcb83013c7bd44a0c602",
+      "apps/desktop/out/renderer/assets/index-cefUGVMR.css": "6671099c495591922f6f634d3d15281e08480a30a9e3f5a4e9bec9850283e440",
+      "apps/desktop/out/renderer/assets/TasksPane-BJVzUhrQ.js": "1454bbd96c6203af92284101d4a48bdfc53a9f4b233ed41e09b92a5dd4a66356",
+      "apps/desktop/out/mobile/assets/index-DZOF62qh.css": "2f8f0c021f65c1e412989ac1cfcd12eeed76d8530f0412032bbfef12812bc2b1",
+      "apps/desktop/out/mobile/assets/index-2mdsnZY5.js": "25ae0942c68e2a6cec10afb48e7a1b8e79393ab5913b2db6f08759e284728ebf",
+      "apps/desktop/out/mobile/assets/jsQR-tA3cbLsn.js": "33432b556a19f8b1354b03693473ba1753dc26d022a569acaa0f2e796857d1e6"
+    }
+  }
+}

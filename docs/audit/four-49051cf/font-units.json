@@ -1,0 +1,57 @@
+[
+  {
+    "text": "README.md",
+    "unitsPerEm": 2048,
+    "advanceUnits": [
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233
+    ],
+    "unrounded_width": 73.9871484375,
+    "css_fixed_width": 73.984375,
+    "target": 73.984375,
+    "delta": 0.0
+  },
+  {
+    "text": "src/",
+    "unitsPerEm": 2048,
+    "advanceUnits": [
+      1233,
+      1233,
+      1233,
+      1233
+    ],
+    "unrounded_width": 39.549843749999994,
+    "css_fixed_width": 39.546875,
+    "target": 39.546875,
+    "delta": 0.0
+  },
+  {
+    "text": "package.json",
+    "unitsPerEm": 2048,
+    "advanceUnits": [
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233,
+      1233
+    ],
+    "unrounded_width": 94.64953125,
+    "css_fixed_width": 94.65625,
+    "target": 94.640625,
+    "delta": 0.015625
+  }
+]

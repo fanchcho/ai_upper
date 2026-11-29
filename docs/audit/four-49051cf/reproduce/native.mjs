@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const out='/home/agent/shared_workspace/pc/ai_upper/docs/audit/four-49051cf';
+const pages=await(await fetch('http://127.0.0.1:9351/json/list')).json();const ws=new WebSocket(pages.find(p=>p.url.includes('renderer/index')).webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let seq=0;const pending=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){pending.get(m.id)(m);pending.delete(m.id)}};
+const call=(method,params={})=>new Promise(r=>{const id=++seq;pending.set(id,r);ws.send(JSON.stringify({id,method,params}))});
+const wait=()=>new Promise(r=>setTimeout(r,900));
+async function ev(expression){const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.result?.exceptionDetails)throw Error(JSON.stringify(r));return r}
+async function shot(theme,page){await wait();const name=`${out}/deva-49051cf2e4-${theme}-${page}`;fs.writeFileSync(name+'.json',JSON.stringify(await ev('JSON.stringify({url:location.href,text:document.body.innerText,geometry:[...document.querySelectorAll(".select,.select-menu,.cf-avstack,.cf-setrow,.md")].map(x=>({cls:x.className,rect:x.getBoundingClientRect().toJSON(),color:getComputedStyle(x).color,bg:getComputedStyle(x).backgroundColor,shadow:getComputedStyle(x).boxShadow}))})')));const r=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(name+'.png',Buffer.from(r.result.data,'base64'));console.log(name)}
+for(const dark of [true,false]) for(const checked of [true,false]) for(const scale of [1,2]) for(const phase of [0,.5,1]) {
+ await call('Emulation.setDeviceMetricsOverride',{width:80*scale,height:30*scale,deviceScaleFactor:1,mobile:false});
+ await ev(`document.body.innerHTML='<div style="position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(${scale});color-scheme:${dark?'dark':'light'}"><input type="checkbox" disabled ${checked?'checked':''} style="position:absolute;left:${phase}px;top:${phase}px;margin:0;padding:0;width:13px;height:13px;appearance:auto"></div>';document.body.style.cssText='margin:0;background:${dark?'#1e1e20':'white'}'`);await wait();let im=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${out}/native-${dark}-${checked}-${scale}-${phase}.png`,Buffer.from(im.result.data,'base64'));
+}
+ws.close();

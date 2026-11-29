@@ -1,0 +1,12 @@
+{
+  "head": "49051cf2e4f36e2466628e2b7e84dc2e16ffae31",
+  "exit_code": 0,
+  "wall_seconds": 694.4640285200439,
+  "tests": 1626,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 8,
+  "junit_seconds": 693.392,
+  "pytest_summary_seconds": 693.45,
+  "passed": 1618
+}

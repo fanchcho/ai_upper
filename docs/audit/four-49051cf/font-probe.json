@@ -1,0 +1,30 @@
+[
+  {
+    "hint": "HintingPreference.PreferDefaultHinting",
+    "font": "DejaVu Sans Mono",
+    "metrics": 59.484375,
+    "raw": 61.875,
+    "rawAscent": 10.609375
+  },
+  {
+    "hint": "HintingPreference.PreferNoHinting",
+    "font": "DejaVu Sans Mono",
+    "metrics": 59.484375,
+    "raw": 61.875,
+    "rawAscent": 10.609375
+  },
+  {
+    "hint": "HintingPreference.PreferVerticalHinting",
+    "font": "DejaVu Sans Mono",
+    "metrics": 59.484375,
+    "raw": 61.875,
+    "rawAscent": 10.609375
+  },
+  {
+    "hint": "HintingPreference.PreferFullHinting",
+    "font": "DejaVu Sans Mono",
+    "metrics": 63.0,
+    "raw": 63.0,
+    "rawAscent": 11.0
+  }
+]

@@ -1,0 +1,1604 @@
+[
+  {
+    "theme": "dark",
+    "original_rows": [
+      {
+        "tag": "TR",
+        "text": "\u6587\u4ef6\t\u7c7b\u578b\t\u8bf4\u660e",
+        "rect": {
+          "x": 488.5,
+          "y": 86.984375,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 789.171875,
+          "bottom": 121.421875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TR",
+        "text": "README.md\t\u6587\u6863\t\u9879\u76ee\u7528\u9014\u4e0e\u8fd0\u884c\u65b9\u5f0f",
+        "rect": {
+          "x": 488.5,
+          "y": 121.421875,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 789.171875,
+          "bottom": 155.859375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TR",
+        "text": "src/\t\u76ee\u5f55\t\u6e90\u4ee3\u7801",
+        "rect": {
+          "x": 488.5,
+          "y": 155.859375,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 789.171875,
+          "bottom": 190.296875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TR",
+        "text": "package.json\t\u914d\u7f6e\t\u4f9d\u8d56\u6e05\u5355",
+        "rect": {
+          "x": 488.5,
+          "y": 190.296875,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 789.171875,
+          "bottom": 224.734375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      }
+    ],
+    "original_cells": [
+      {
+        "tag": "TH",
+        "text": "\u6587\u4ef6",
+        "rect": {
+          "x": 488.5,
+          "y": 86.984375,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 604.140625,
+          "bottom": 121.421875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgb(37, 37, 40)",
+          "lineHeight": "21.45px",
+          "font": "600 13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TH",
+        "text": "\u7c7b\u578b",
+        "rect": {
+          "x": 604.140625,
+          "y": 86.984375,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 651.15625,
+          "bottom": 121.421875,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgb(37, 37, 40)",
+          "lineHeight": "21.45px",
+          "font": "600 13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TH",
+        "text": "\u8bf4\u660e",
+        "rect": {
+          "x": 651.15625,
+          "y": 86.984375,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 789.171875,
+          "bottom": 121.421875,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgb(37, 37, 40)",
+          "lineHeight": "21.45px",
+          "font": "600 13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "README.md",
+        "rect": {
+          "x": 488.5,
+          "y": 121.421875,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 604.140625,
+          "bottom": 155.859375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u6587\u6863",
+        "rect": {
+          "x": 604.140625,
+          "y": 121.421875,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 651.15625,
+          "bottom": 155.859375,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u9879\u76ee\u7528\u9014\u4e0e\u8fd0\u884c\u65b9\u5f0f",
+        "rect": {
+          "x": 651.15625,
+          "y": 121.421875,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 789.171875,
+          "bottom": 155.859375,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "src/",
+        "rect": {
+          "x": 488.5,
+          "y": 155.859375,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 604.140625,
+          "bottom": 190.296875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(255, 255, 255, 0.06)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u76ee\u5f55",
+        "rect": {
+          "x": 604.140625,
+          "y": 155.859375,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 651.15625,
+          "bottom": 190.296875,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(255, 255, 255, 0.06)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u6e90\u4ee3\u7801",
+        "rect": {
+          "x": 651.15625,
+          "y": 155.859375,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 789.171875,
+          "bottom": 190.296875,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(255, 255, 255, 0.06)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "package.json",
+        "rect": {
+          "x": 488.5,
+          "y": 190.296875,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 604.140625,
+          "bottom": 224.734375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u914d\u7f6e",
+        "rect": {
+          "x": 604.140625,
+          "y": 190.296875,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 651.15625,
+          "bottom": 224.734375,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u4f9d\u8d56\u6e05\u5355",
+        "rect": {
+          "x": 651.15625,
+          "y": 190.296875,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 789.171875,
+          "bottom": 224.734375,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(47, 47, 51)",
+          "borderLeft": "1px solid rgb(47, 47, 51)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      }
+    ],
+    "qml_blocks": [
+      {
+        "text": "You",
+        "x": 488.0,
+        "y": -217.84375,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -194.125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -193.125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u5e2e\u6211\u770b\u770b\u8fd9\u4e2a\u76ee\u5f55\u91cc\u6709\u4ec0\u4e48\uff0c\u5e76\u8bf4\u660e README \u7684\u7528\u9014\u3002",
+        "x": 488.0,
+        "y": -168.125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "Assistant",
+        "x": 488.0,
+        "y": -129.03125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -105.3125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -104.3125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u6211\u5148\u770b\u4e00\u4e0b\u76ee\u5f55\uff0c\u7136\u540e\u628a\u7ed3\u679c\u6574\u7406\u6210\u8868\u683c\u3002",
+        "x": 488.0,
+        "y": -79.3125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "python",
+        "x": 501.5,
+        "y": -50.71875,
+        "w": 649.0,
+        "h": 13.0
+      },
+      {
+        "text": "def list_dir(path):",
+        "x": 489.5,
+        "y": -32.71875,
+        "w": 649.0,
+        "h": 14.0
+      },
+      {
+        "text": "    return sorted(os.listdir(path))",
+        "x": 489.5,
+        "y": -13.28125,
+        "w": 649.0,
+        "h": 14.0
+      },
+      {
+        "text": "",
+        "x": 1164.0,
+        "y": -9.21875,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "const value = [\"item-00\", \"item-01\", \"item-02\", \"item-03\", \"item-04\", \"item-05\", \"item-06\", \"item-07\", \"item-08\", \"item-09\", \"item-10\", \"item-11\", \"item-12\", \"item-13\", \"item-14\", \"item-15\", \"item-16\", \"item-17\", \"item-18\", \"item-19\", \"item-20\", \"item-21\", \"item-22\", \"item-23\"];",
+        "x": 488.0,
+        "y": 7.78125,
+        "w": 696.0,
+        "h": 63.1875
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u6587\u4ef6",
+        "x": 488.0,
+        "y": 98.71875,
+        "w": 111.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u7c7b\u578b",
+        "x": 600.0,
+        "y": 98.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u8bf4\u660e",
+        "x": 647.0,
+        "y": 98.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u2002README.md\u2002",
+        "x": 488.0,
+        "y": 132.71875,
+        "w": 111.0,
+        "h": 16.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u6587\u6863",
+        "x": 600.0,
+        "y": 132.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u9879\u76ee\u7528\u9014\u4e0e\u8fd0\u884c\u65b9\u5f0f",
+        "x": 647.0,
+        "y": 132.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u2002src/\u2002",
+        "x": 488.0,
+        "y": 166.71875,
+        "w": 111.0,
+        "h": 16.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u76ee\u5f55",
+        "x": 600.0,
+        "y": 166.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u6e90\u4ee3\u7801",
+        "x": 647.0,
+        "y": 166.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u2002package.json\u2002",
+        "x": 488.0,
+        "y": 200.71875,
+        "w": 111.0,
+        "h": 16.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u914d\u7f6e",
+        "x": 600.0,
+        "y": 200.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u4f9d\u8d56\u6e05\u5355",
+        "x": 647.0,
+        "y": 200.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u8981\u70b9\uff1a",
+        "x": 488.0,
+        "y": 237.0625,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t1.\t\u5148\u8bfb README",
+        "x": 488.0,
+        "y": 272.15625,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t2.\t\u518d\u770b\u4f9d\u8d56",
+        "x": 488.0,
+        "y": 297.25,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t3.\t\u6700\u540e\u8dd1\u6d4b\u8bd5",
+        "x": 488.0,
+        "y": 322.34375,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2022\t\u65e0\u5e8f\u9879\u4e00",
+        "x": 488.0,
+        "y": 357.4375,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2022\t\u65e0\u5e8f\u9879\u4e8c",
+        "x": 488.0,
+        "y": 382.53125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2611\t\u5df2\u5b8c\u6210",
+        "x": 488.0,
+        "y": 407.625,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2610\t\u672a\u5b8c\u6210",
+        "x": 488.0,
+        "y": 432.71875,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": 467.8125,
+        "w": 3.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u5f15\u7528\u7b2c\u4e00\u5c42",
+        "x": 503.0,
+        "y": 469.8125,
+        "w": 681.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 503.0,
+        "y": 504.90625,
+        "w": 3.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u5d4c\u5957\u5f15\u7528\u7b2c\u4e8c\u5c42",
+        "x": 518.0,
+        "y": 506.90625,
+        "w": 666.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 1184.0,
+        "y": 514.90625,
+        "w": 681.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u200b",
+        "x": 488.0,
+        "y": 533.8125,
+        "w": 696.0,
+        "h": 2.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": 549.8125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u200b",
+        "x": 488.0,
+        "y": 550.8125,
+        "w": 696.0,
+        "h": 2.0
+      },
+      {
+        "text": "\u53c2\u89c1\u9879\u76ee\u8bf4\u660e\u3002",
+        "x": 488.0,
+        "y": 566.8125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\ufffc\u793a\u610f\u56fe",
+        "x": 488.0,
+        "y": 601.90625,
+        "w": 696.0,
+        "h": 21.0
+      }
+    ],
+    "qml_frames": [
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": -194.125,
+        "w": 696.0,
+        "h": 1.0,
+        "children": []
+      },
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": -105.3125,
+        "w": 696.0,
+        "h": 1.0,
+        "children": []
+      },
+      {
+        "quote": false,
+        "x": 501.5,
+        "y": -50.71875,
+        "w": 676.0,
+        "h": 64.0,
+        "children": []
+      },
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": 98.71875,
+        "w": 297.0,
+        "h": 160.0,
+        "children": []
+      },
+      {
+        "quote": true,
+        "x": 488.0,
+        "y": 467.8125,
+        "w": 696.0,
+        "h": 78.0,
+        "children": [
+          {
+            "quote": true,
+            "x": 503.0,
+            "y": 504.90625,
+            "w": 681.0,
+            "h": 39.0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": 549.8125,
+        "w": 696.0,
+        "h": 1.0,
+        "children": []
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "original_rows": [
+      {
+        "tag": "TR",
+        "text": "\u6587\u4ef6\t\u7c7b\u578b\t\u8bf4\u660e",
+        "rect": {
+          "x": 488.5,
+          "y": 86.984375,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 789.171875,
+          "bottom": 121.421875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TR",
+        "text": "README.md\t\u6587\u6863\t\u9879\u76ee\u7528\u9014\u4e0e\u8fd0\u884c\u65b9\u5f0f",
+        "rect": {
+          "x": 488.5,
+          "y": 121.421875,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 789.171875,
+          "bottom": 155.859375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TR",
+        "text": "src/\t\u76ee\u5f55\t\u6e90\u4ee3\u7801",
+        "rect": {
+          "x": 488.5,
+          "y": 155.859375,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 789.171875,
+          "bottom": 190.296875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TR",
+        "text": "package.json\t\u914d\u7f6e\t\u4f9d\u8d56\u6e05\u5355",
+        "rect": {
+          "x": 488.5,
+          "y": 190.296875,
+          "width": 300.671875,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 789.171875,
+          "bottom": 224.734375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "0px none rgb(128, 128, 128)",
+          "borderLeft": "0px none rgb(128, 128, 128)",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      }
+    ],
+    "original_cells": [
+      {
+        "tag": "TH",
+        "text": "\u6587\u4ef6",
+        "rect": {
+          "x": 488.5,
+          "y": 86.984375,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 604.140625,
+          "bottom": 121.421875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgb(247, 247, 248)",
+          "lineHeight": "21.45px",
+          "font": "600 13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TH",
+        "text": "\u7c7b\u578b",
+        "rect": {
+          "x": 604.140625,
+          "y": 86.984375,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 651.15625,
+          "bottom": 121.421875,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgb(247, 247, 248)",
+          "lineHeight": "21.45px",
+          "font": "600 13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TH",
+        "text": "\u8bf4\u660e",
+        "rect": {
+          "x": 651.15625,
+          "y": 86.984375,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 86.984375,
+          "right": 789.171875,
+          "bottom": 121.421875,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgb(247, 247, 248)",
+          "lineHeight": "21.45px",
+          "font": "600 13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "README.md",
+        "rect": {
+          "x": 488.5,
+          "y": 121.421875,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 604.140625,
+          "bottom": 155.859375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u6587\u6863",
+        "rect": {
+          "x": 604.140625,
+          "y": 121.421875,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 651.15625,
+          "bottom": 155.859375,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u9879\u76ee\u7528\u9014\u4e0e\u8fd0\u884c\u65b9\u5f0f",
+        "rect": {
+          "x": 651.15625,
+          "y": 121.421875,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 121.421875,
+          "right": 789.171875,
+          "bottom": 155.859375,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "src/",
+        "rect": {
+          "x": 488.5,
+          "y": 155.859375,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 604.140625,
+          "bottom": 190.296875,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0.043)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u76ee\u5f55",
+        "rect": {
+          "x": 604.140625,
+          "y": 155.859375,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 651.15625,
+          "bottom": 190.296875,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0.043)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u6e90\u4ee3\u7801",
+        "rect": {
+          "x": 651.15625,
+          "y": 155.859375,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 155.859375,
+          "right": 789.171875,
+          "bottom": 190.296875,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0.043)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "package.json",
+        "rect": {
+          "x": 488.5,
+          "y": 190.296875,
+          "width": 115.640625,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 604.140625,
+          "bottom": 224.734375,
+          "left": 488.5
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u914d\u7f6e",
+        "rect": {
+          "x": 604.140625,
+          "y": 190.296875,
+          "width": 47.015625,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 651.15625,
+          "bottom": 224.734375,
+          "left": 604.140625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      },
+      {
+        "tag": "TD",
+        "text": "\u4f9d\u8d56\u6e05\u5355",
+        "rect": {
+          "x": 651.15625,
+          "y": 190.296875,
+          "width": 138.015625,
+          "height": 34.4375,
+          "top": 190.296875,
+          "right": 789.171875,
+          "bottom": 224.734375,
+          "left": 651.15625
+        },
+        "style": {
+          "border": "1px solid rgb(230, 230, 234)",
+          "borderLeft": "1px solid rgb(230, 230, 234)",
+          "padding": "6px 10px",
+          "background": "rgba(0, 0, 0, 0)",
+          "lineHeight": "21.45px",
+          "font": "13px / 21.45px -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", Roboto, Helvetica, Arial, sans-serif",
+          "margin": "0px",
+          "borderSpacing": "2px 2px",
+          "radius": "0px",
+          "appearance": "none",
+          "verticalAlign": "middle"
+        }
+      }
+    ],
+    "qml_blocks": [
+      {
+        "text": "You",
+        "x": 488.0,
+        "y": -217.84375,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -194.125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -193.125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u5e2e\u6211\u770b\u770b\u8fd9\u4e2a\u76ee\u5f55\u91cc\u6709\u4ec0\u4e48\uff0c\u5e76\u8bf4\u660e README \u7684\u7528\u9014\u3002",
+        "x": 488.0,
+        "y": -168.125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "Assistant",
+        "x": 488.0,
+        "y": -129.03125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -105.3125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": -104.3125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u6211\u5148\u770b\u4e00\u4e0b\u76ee\u5f55\uff0c\u7136\u540e\u628a\u7ed3\u679c\u6574\u7406\u6210\u8868\u683c\u3002",
+        "x": 488.0,
+        "y": -79.3125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "python",
+        "x": 501.5,
+        "y": -50.71875,
+        "w": 649.0,
+        "h": 13.0
+      },
+      {
+        "text": "def list_dir(path):",
+        "x": 489.5,
+        "y": -32.71875,
+        "w": 649.0,
+        "h": 14.0
+      },
+      {
+        "text": "    return sorted(os.listdir(path))",
+        "x": 489.5,
+        "y": -13.28125,
+        "w": 649.0,
+        "h": 14.0
+      },
+      {
+        "text": "",
+        "x": 1164.0,
+        "y": -9.21875,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "const value = [\"item-00\", \"item-01\", \"item-02\", \"item-03\", \"item-04\", \"item-05\", \"item-06\", \"item-07\", \"item-08\", \"item-09\", \"item-10\", \"item-11\", \"item-12\", \"item-13\", \"item-14\", \"item-15\", \"item-16\", \"item-17\", \"item-18\", \"item-19\", \"item-20\", \"item-21\", \"item-22\", \"item-23\"];",
+        "x": 488.0,
+        "y": 7.78125,
+        "w": 696.0,
+        "h": 63.1875
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u6587\u4ef6",
+        "x": 488.0,
+        "y": 98.71875,
+        "w": 111.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u7c7b\u578b",
+        "x": 600.0,
+        "y": 98.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u8bf4\u660e",
+        "x": 647.0,
+        "y": 98.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u2002README.md\u2002",
+        "x": 488.0,
+        "y": 132.71875,
+        "w": 111.0,
+        "h": 16.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u6587\u6863",
+        "x": 600.0,
+        "y": 132.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u9879\u76ee\u7528\u9014\u4e0e\u8fd0\u884c\u65b9\u5f0f",
+        "x": 647.0,
+        "y": 132.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u2002src/\u2002",
+        "x": 488.0,
+        "y": 166.71875,
+        "w": 111.0,
+        "h": 16.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u76ee\u5f55",
+        "x": 600.0,
+        "y": 166.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u6e90\u4ee3\u7801",
+        "x": 647.0,
+        "y": 166.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u2002package.json\u2002",
+        "x": 488.0,
+        "y": 200.71875,
+        "w": 111.0,
+        "h": 16.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u914d\u7f6e",
+        "x": 600.0,
+        "y": 200.71875,
+        "w": 46.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u200b\u00a0\u00a0\u00a0\u4f9d\u8d56\u6e05\u5355",
+        "x": 647.0,
+        "y": 200.71875,
+        "w": 137.0,
+        "h": 19.0
+      },
+      {
+        "text": "\u8981\u70b9\uff1a",
+        "x": 488.0,
+        "y": 237.0625,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t1.\t\u5148\u8bfb README",
+        "x": 488.0,
+        "y": 272.15625,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t2.\t\u518d\u770b\u4f9d\u8d56",
+        "x": 488.0,
+        "y": 297.25,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t3.\t\u6700\u540e\u8dd1\u6d4b\u8bd5",
+        "x": 488.0,
+        "y": 322.34375,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2022\t\u65e0\u5e8f\u9879\u4e00",
+        "x": 488.0,
+        "y": 357.4375,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2022\t\u65e0\u5e8f\u9879\u4e8c",
+        "x": 488.0,
+        "y": 382.53125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2611\t\u5df2\u5b8c\u6210",
+        "x": 488.0,
+        "y": 407.625,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\t\u2610\t\u672a\u5b8c\u6210",
+        "x": 488.0,
+        "y": 432.71875,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": 467.8125,
+        "w": 3.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u5f15\u7528\u7b2c\u4e00\u5c42",
+        "x": 503.0,
+        "y": 469.8125,
+        "w": 681.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 503.0,
+        "y": 504.90625,
+        "w": 3.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u5d4c\u5957\u5f15\u7528\u7b2c\u4e8c\u5c42",
+        "x": 518.0,
+        "y": 506.90625,
+        "w": 666.0,
+        "h": 21.0
+      },
+      {
+        "text": "",
+        "x": 1184.0,
+        "y": 514.90625,
+        "w": 681.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u200b",
+        "x": 488.0,
+        "y": 533.8125,
+        "w": 696.0,
+        "h": 2.0
+      },
+      {
+        "text": "",
+        "x": 488.0,
+        "y": 549.8125,
+        "w": 696.0,
+        "h": 17.0
+      },
+      {
+        "text": "\u200b",
+        "x": 488.0,
+        "y": 550.8125,
+        "w": 696.0,
+        "h": 2.0
+      },
+      {
+        "text": "\u53c2\u89c1\u9879\u76ee\u8bf4\u660e\u3002",
+        "x": 488.0,
+        "y": 566.8125,
+        "w": 696.0,
+        "h": 21.0
+      },
+      {
+        "text": "\ufffc\u793a\u610f\u56fe",
+        "x": 488.0,
+        "y": 601.90625,
+        "w": 696.0,
+        "h": 21.0
+      }
+    ],
+    "qml_frames": [
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": -194.125,
+        "w": 696.0,
+        "h": 1.0,
+        "children": []
+      },
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": -105.3125,
+        "w": 696.0,
+        "h": 1.0,
+        "children": []
+      },
+      {
+        "quote": false,
+        "x": 501.5,
+        "y": -50.71875,
+        "w": 676.0,
+        "h": 64.0,
+        "children": []
+      },
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": 98.71875,
+        "w": 297.0,
+        "h": 160.0,
+        "children": []
+      },
+      {
+        "quote": true,
+        "x": 488.0,
+        "y": 467.8125,
+        "w": 696.0,
+        "h": 78.0,
+        "children": [
+          {
+            "quote": true,
+            "x": 503.0,
+            "y": 504.90625,
+            "w": 681.0,
+            "h": 39.0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "quote": false,
+        "x": 488.0,
+        "y": 549.8125,
+        "w": 696.0,
+        "h": 1.0,
+        "children": []
+      }
+    ]
+  }
+]

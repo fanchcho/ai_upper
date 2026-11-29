@@ -1,0 +1,552 @@
+[
+  {
+    "theme": "dark",
+    "type": "CODE",
+    "index": 0,
+    "target": [
+      499,
+      129.921875,
+      73.984375,
+      18
+    ],
+    "current": [
+      499.015625,
+      131.8125,
+      71.484375,
+      18.0
+    ],
+    "delta": [
+      0.015625,
+      1.890625,
+      -2.5,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "type": "CODE",
+    "index": 1,
+    "target": [
+      499,
+      164.359375,
+      39.546875,
+      18
+    ],
+    "current": [
+      499.015625,
+      165.8125,
+      38.4375,
+      18.0
+    ],
+    "delta": [
+      0.015625,
+      1.453125,
+      -1.109375,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "type": "CODE",
+    "index": 2,
+    "target": [
+      499,
+      198.796875,
+      94.640625,
+      18
+    ],
+    "current": [
+      499.015625,
+      199.8125,
+      91.3125,
+      18.0
+    ],
+    "delta": [
+      0.015625,
+      1.015625,
+      -3.328125,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "type": "INPUT",
+    "index": 0,
+    "target": [
+      513,
+      413.296875,
+      13,
+      13
+    ],
+    "current": [
+      513.0,
+      413.125,
+      13.0,
+      13.0
+    ],
+    "delta": [
+      0.0,
+      -0.171875,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "type": "INPUT",
+    "index": 1,
+    "target": [
+      513,
+      438.390625,
+      13,
+      13
+    ],
+    "current": [
+      513.0,
+      438.21875,
+      13.0,
+      13.0
+    ],
+    "delta": [
+      0.0,
+      -0.171875,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.25",
+    "type": "inlineCodeBox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.25",
+    "type": "inlineCodeBox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.25",
+    "type": "inlineCodeBox",
+    "index": 2,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.25",
+    "type": "taskCheckbox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.25",
+    "type": "taskCheckbox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.5",
+    "type": "inlineCodeBox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.5",
+    "type": "inlineCodeBox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.5",
+    "type": "inlineCodeBox",
+    "index": 2,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.5",
+    "type": "taskCheckbox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "dark",
+    "dpi": "1.5",
+    "type": "taskCheckbox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "light",
+    "type": "CODE",
+    "index": 0,
+    "target": [
+      499,
+      129.921875,
+      73.984375,
+      18
+    ],
+    "current": [
+      499.015625,
+      131.8125,
+      71.484375,
+      18.0
+    ],
+    "delta": [
+      0.015625,
+      1.890625,
+      -2.5,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "type": "CODE",
+    "index": 1,
+    "target": [
+      499,
+      164.359375,
+      39.546875,
+      18
+    ],
+    "current": [
+      499.015625,
+      165.8125,
+      38.4375,
+      18.0
+    ],
+    "delta": [
+      0.015625,
+      1.453125,
+      -1.109375,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "type": "CODE",
+    "index": 2,
+    "target": [
+      499,
+      198.796875,
+      94.640625,
+      18
+    ],
+    "current": [
+      499.015625,
+      199.8125,
+      91.3125,
+      18.0
+    ],
+    "delta": [
+      0.015625,
+      1.015625,
+      -3.328125,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "type": "INPUT",
+    "index": 0,
+    "target": [
+      513,
+      413.296875,
+      13,
+      13
+    ],
+    "current": [
+      513.0,
+      413.125,
+      13.0,
+      13.0
+    ],
+    "delta": [
+      0.0,
+      -0.171875,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "type": "INPUT",
+    "index": 1,
+    "target": [
+      513,
+      438.390625,
+      13,
+      13
+    ],
+    "current": [
+      513.0,
+      438.21875,
+      13.0,
+      13.0
+    ],
+    "delta": [
+      0.0,
+      -0.171875,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.25",
+    "type": "inlineCodeBox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.25",
+    "type": "inlineCodeBox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.25",
+    "type": "inlineCodeBox",
+    "index": 2,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.25",
+    "type": "taskCheckbox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.25",
+    "type": "taskCheckbox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1600,
+      1025
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.5",
+    "type": "inlineCodeBox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.5",
+    "type": "inlineCodeBox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.5",
+    "type": "inlineCodeBox",
+    "index": 2,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.5",
+    "type": "taskCheckbox",
+    "index": 0,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  },
+  {
+    "theme": "light",
+    "dpi": "1.5",
+    "type": "taskCheckbox",
+    "index": 1,
+    "logical_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "screenshot_size": [
+      1920,
+      1230
+    ]
+  }
+]
