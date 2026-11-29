@@ -33,7 +33,7 @@ _API_SEGMENTS = {"openai", "anthropic", "google"}
 
 # 应用版本号的唯一来源：About 页与 User-Agent 都只读这里。
 # 值与 Deva 基线 `apps/desktop/package.json` 一致；源码态没有安装 dist-info 时也必须有确定值。
-APP_VERSION = "0.1.16"
+APP_VERSION = "0.1.17"
 
 
 def app_version() -> str:
