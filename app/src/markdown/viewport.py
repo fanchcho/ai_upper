@@ -116,49 +116,59 @@ class TableGridOverlay(QtQuick.QQuickItem):
         self.widthChanged.connect(self._resize_surface)
         self.heightChanged.connect(self._resize_surface)
         self._resize_surface()
+        if self.window():
+            self.window().afterAnimating.connect(self._align_surface)
+            self._align_surface()
 
     def _resize_surface(self):
-        from fractions import Fraction
-        window = self.window()
-        scale = window.devicePixelRatio() if window else 1.0
-        alignment = Fraction(scale).limit_denominator(64).denominator
-        # Leave a whole device-aligned guard band for border coverage that
-        # begins before the integer CSS box after scroll-layer rasterization.
-        self._surface.setX(-alignment)
-        self._surface.setY(-alignment)
-        self._surface.setWidth((math.ceil(self.width()/alignment)+2)*alignment)
-        self._surface.setHeight((math.ceil(self.height()/alignment)+2)*alignment)
         self._surface.update()
 
     def paint(self, painter):
-        painter.setRenderHint(QtGui.QPainter.Antialiasing, True)
-        painter.translate(-self._surface.x(), -self._surface.y())
+        from .grid_raster import grid_image
         window = self.window()
         scale = window.devicePixelRatio() if window else 1.0
+        scene = self.mapToScene(QtCore.QPointF())
         ancestor = self.parentItem()
+        layer = QtCore.QPointF()
         while ancestor is not None:
             if ancestor.inherits('QQuickFlickable'):
-                point = ancestor.mapToScene(QtCore.QPointF())
-                painter.translate(math.floor(point.x()*scale)/scale-point.x(),
-                                  math.floor(point.y()*scale)/scale-point.y())
+                # Chromium 130 ComputeLCDTextPreference: low-density LCD
+                # text stays in the root layer; high density allows scrolling
+                # content to own a raster layer. This selects a layer, never
+                # a border coordinate or an empirically fitted pixel offset.
+                if scale >= 1.5:
+                    layer = ancestor.mapToScene(QtCore.QPointF())
                 break
             ancestor = ancestor.parentItem()
-        painter.setPen(QtCore.Qt.NoPen)
-        painter.setBrush(self._color)
-        ox = self.x()
-        oy = self.y()
-        width = self.width()
-        height = self.height()
-        for y in self._row_lines:
-            # Collapsed CSS borders are centred on the row boundary; their
-            # painted leading edge is boundary - borderWidth/2. Rounding that
-            # edge is floor(boundary), not round(boundary).
-            local = min(max(math.floor(y) - oy, 0), height - 1)
-            painter.fillRect(QtCore.QRectF(0, local, width, 1), self._color)
-        for x in self._col_lines:
-            local = min(round(x) - ox, width - 1)
-            if 0 <= local <= width - 1:
-                painter.fillRect(QtCore.QRectF(local, 0, 1, height), self._color)
+        origin = self.parentItem().mapToScene(QtCore.QPointF())
+        key = (origin.x(), origin.y(), layer.x(), layer.y(), scale,
+               tuple(self._row_lines), tuple(self._col_lines), self.x(), self.y(),
+               self.width(), self.height(), self._color.rgba())
+        if key != getattr(self, '_raster_key', None):
+            self._raster = grid_image(origin, layer, scale, self._row_lines,
+                                      self._col_lines, self.x(), self.y(),
+                                      self.width(), self.height(), self._color)
+            self._raster_key = key
+        image, bounds = self._raster
+        painter.drawImage(QtCore.QPointF(bounds.x()/scale-scene.x()-self._surface.x(),
+                                        bounds.y()/scale-scene.y()-self._surface.y()), image)
+
+    def _align_surface(self):
+        window = self.window()
+        if not window:
+            return
+        scale = window.devicePixelRatio()
+        scene = self.mapToScene(QtCore.QPointF())
+        x = math.floor(scene.x()*scale)-2
+        y = math.floor(scene.y()*scale)-2
+        self._surface.setX(x/scale-scene.x())
+        self._surface.setY(y/scale-scene.y())
+        self._surface.setWidth((math.ceil((scene.x()+self.width())*scale)-x+2)/scale)
+        self._surface.setHeight((math.ceil((scene.y()+self.height())*scale)-y+2)/scale)
+        key = (scale, scene.x(), scene.y(), self.width(), self.height())
+        if key != getattr(self, "_surface_key", None):
+            self._surface_key = key
+            self._surface.update()
 
 
 class TableCellBackground(QtQuick.QQuickPaintedItem):
