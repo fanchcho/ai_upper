@@ -26,6 +26,10 @@ def test_inline_css_boxes_and_disabled_tasks(qapp, tmp_path, monkeypatch, dark):
         assert len(tasks) == len(bullets) == 2
         assert [(x.width(), x.height(), x.checked) for x in tasks] == [(13, 13, True), (13, 13, False)]
         assert tasks[0].x() == 25  # 21px list indent + UA left margin 4
+        task_block = doc.find('done').block()
+        # True Chromium DOM: 23.1px line-height -> baseline 16, x-height 8;
+        # checkbox top is baseline - 8/2 - 13/2 = 5.5 within the line.
+        assert tasks[0].y() - doc.documentLayout().blockBoundingRect(task_block).y() == 5.5
         assert 'code' in doc.toPlainText() and 'done' in doc.toPlainText()
         code = codes[0]
         image = QtGui.QImage(int(code.width()) + 1, int(code.height()) + 1, QtGui.QImage.Format_ARGB32)

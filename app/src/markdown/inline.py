@@ -184,7 +184,10 @@ def attach_inline_boxes(quick_document, document, style):
             metrics = QtGui.QFontMetricsF(font)
             line_height = block.blockFormat().lineHeight()
             ascent, descent = round(metrics.ascent()), round(metrics.descent())
-            baseline = rect.y() + (line_height - ascent - descent) / 2 + ascent
+            # Blink floors half-leading to a device-independent CSS pixel before
+            # placing the baseline (verified at 1x/2x and fractional phases).
+            import math
+            baseline = rect.y() + math.floor((line_height - ascent - descent) / 2) + ascent
             # CSS vertical-align:middle aligns the control centre to baseline
             # minus half the parent's x-height, not the line box's centre.
             top = baseline - metrics.xHeight() / 2 - 6.5
