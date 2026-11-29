@@ -5,8 +5,56 @@ copy uses the original .md-inline box (1px border, 1px/5px padding, 4px radius)
 and the Linux Electron disabled checkbox (13px, 2px radius). No glyph replaces
 an interactive control: Markdown task inputs are disabled in the reference.
 """
+import math
+import struct
 from utils.qt_compat import QtCore, QtGui, QtQuick
 from .document import INLINE_CODE_PROPERTY, TASK_CHECKED_PROPERTY, css_color
+
+
+CODE_METRICS_PROPERTY = int(QtGui.QTextFormat.UserProperty) + 82
+
+
+def browser_font_metrics(font, device_scale=1.0):
+    """Blink Linux ascent borrowing and hinted/unhinted x-height.
+
+    FontMetrics::AscentDescentWithHacks borrows one ascent pixel when
+    subpixel positioning rounds descent down. This is font-derived, not a
+    page-position adjustment. Linux enables it above device scale 1.
+    """
+    raw = QtGui.QRawFont.fromFont(font)
+    ascent, descent = math.floor(raw.ascent()+.5), math.floor(raw.descent()+.5)
+    xheight = raw.xHeight()
+    if device_scale > 1:
+        if descent < raw.descent() and ascent >= 1:
+            ascent -= 1
+            descent += 1
+        glyph = raw.glyphIndexesForString('x')[0]
+        xheight = raw.pathForGlyph(glyph).boundingRect().height()
+    return ascent, descent, xheight
+
+
+def code_metrics(font, text, pixels):
+    """Unhinted font-unit advances, truncated to CSS's 1/64px layout unit.
+
+    The ASCII mono run has no contextual shaping. Other scripts keep Qt's
+    shaping path; converting Unicode characters directly to glyphs loses it.
+    """
+    if not text or not text.isascii():
+        return None
+    raw = QtGui.QRawFont.fromFont(font)
+    raw.setPixelSize(pixels)
+    head, hhea, hmtx = (bytes(raw.fontTable(t)) for t in ('head', 'hhea', 'hmtx'))
+    if not head or not hhea or not hmtx:
+        return None
+    units = struct.unpack_from('>H', head, 18)[0]
+    count = struct.unpack_from('>H', hhea, 34)[0]
+    glyphs = raw.glyphIndexesForString(text)
+    if not all(glyphs):
+        return None
+    advances = [struct.unpack_from('>H', hmtx, min(g, count-1)*4)[0] * pixels / units
+                for g in glyphs]
+    return {'text': text, 'pixels': pixels, 'advances': advances,
+            'width': math.floor(sum(advances) * 64) / 64}
 
 
 def prepare_inline_boxes(document):
@@ -47,6 +95,16 @@ def prepare_inline_boxes(document):
         dpi = document.documentLayout().paintDevice()
         dpi = dpi.logicalDpiY() if dpi else 96.0
         font.setPointSizeF(float(fmt.property(INLINE_CODE_PROPERTY)) * 72.0 / dpi)
+        selection = QtGui.QTextCursor(document)
+        selection.setPosition(start + 1)
+        selection.setPosition(start + length - 1, QtGui.QTextCursor.KeepAnchor)
+        info = code_metrics(font, selection.selectedText(), float(fmt.property(INLINE_CODE_PROPERTY)))
+        if info:
+            info['color'] = fmt.foreground().color().name(QtGui.QColor.HexArgb)
+            natural = QtGui.QFontMetricsF(font).horizontalAdvance(info['text'])
+            font.setLetterSpacing(QtGui.QFont.AbsoluteSpacing, (info['width'] - natural) / len(info['text']))
+            fmt.setProperty(CODE_METRICS_PROPERTY, info)
+            fmt.setForeground(QtGui.QColor(0, 0, 0, 0))
         fmt.setFont(font)
         fmt.clearBackground()
         cursor.setPosition(start)
@@ -60,6 +118,13 @@ def prepare_inline_boxes(document):
                                   6.0 - QtGui.QFontMetricsF(font).horizontalAdvance('\u2002'))
         pad.setFont(pad_font)
         for pos in (start, start + length - 1):
+            side = 6.0
+            if info and pos != start:
+                side += info['width'] - QtGui.QFontMetricsF(font).horizontalAdvance(info['text'])
+            pad_font.setLetterSpacing(QtGui.QFont.AbsoluteSpacing,
+                                      side - QtGui.QFontMetricsF(QtGui.QFont(fmt.font())).horizontalAdvance('\u2002')
+                                      + font.letterSpacing())
+            pad.setFont(pad_font)
             cursor.setPosition(pos)
             cursor.setPosition(pos + 1, QtGui.QTextCursor.KeepAnchor)
             cursor.setCharFormat(pad)
@@ -67,7 +132,7 @@ def prepare_inline_boxes(document):
 
 
 class InlineCodeBox(QtQuick.QQuickPaintedItem):
-    def __init__(self, parent, rect, palette):
+    def __init__(self, parent, rect, palette, font=None, info=None):
         super().__init__(parent)
         self.setObjectName('inlineCodeBox')
         self.setX(rect.x()); self.setY(rect.y())
@@ -76,12 +141,27 @@ class InlineCodeBox(QtQuick.QQuickPaintedItem):
         self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
         self._background = css_color(palette.bg_inset)
         self._border = css_color(palette.border)
+        self._font, self._metrics = font, info
 
     def paint(self, painter):
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         painter.setBrush(self._background)
         painter.setPen(QtGui.QPen(self._border, 1))
         painter.drawRoundedRect(self.boundingRect().adjusted(.5, .5, -.5, -.5), 3.5, 3.5)
+        if self._metrics:
+            info = self._metrics
+            raw = QtGui.QRawFont.fromFont(self._font)
+            raw.setPixelSize(info['pixels'])
+            run = QtGui.QGlyphRun()
+            run.setRawFont(raw)
+            run.setGlyphIndexes(raw.glyphIndexesForString(info['text']))
+            positions, x = [], 6.0
+            for advance in info['advances']:
+                positions.append(QtCore.QPointF(x, 2 + round(raw.ascent())))
+                x += advance
+            run.setPositions(positions)
+            painter.setPen(QtGui.QColor(info['color']))
+            painter.drawGlyphRun(QtCore.QPointF(), run)
 
 
 class TaskCheckbox(QtQuick.QQuickPaintedItem):
@@ -161,8 +241,9 @@ def attach_inline_boxes(quick_document, document, style):
                 runs[-1][1] += run.length
             else:
                 runs.append([run.start, run.start + run.length, run.format.font(),
-                             float(run.format.property(INLINE_CODE_PROPERTY))])
-        for start, end, font, css_px in runs:
+                             float(run.format.property(INLINE_CODE_PROPERTY)),
+                             run.format.property(CODE_METRICS_PROPERTY)])
+        for start, end, font, css_px, info in runs:
             # Blink's inline border box uses rounded primary-font bounds,
             # independently of the line's CJK fallback glyph extents.
             raw = QtGui.QRawFont.fromFont(font)
@@ -177,7 +258,7 @@ def attach_inline_boxes(quick_document, document, style):
                 baseline = rect.y() + line.y() + line.ascent()
                 box = QtCore.QRectF(rect.x() + x1, baseline - ascent - 2,
                                    x2 - x1, ascent + descent + 4)
-                result.append(InlineCodeBox(parent, box, style.palette))
+                result.append(InlineCodeBox(parent, box, style.palette, font, info))
         if block.blockFormat().hasProperty(TASK_CHECKED_PROPERTY) and text_layout.lineCount():
             line = text_layout.lineAt(0)
             font = block.charFormat().font()
