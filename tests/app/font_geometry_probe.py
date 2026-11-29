@@ -22,6 +22,8 @@ def measure():
     result = {'platform': sys.platform, 'qt': QtCore.qVersion(),
               'font': raw.familyName(),
               'head_sha256': hashlib.sha256(bytes(raw.fontTable('head'))).hexdigest(),
+              'table_sha256': {tag: hashlib.sha256(bytes(raw.fontTable(tag))).hexdigest()
+                               for tag in ('hhea', 'hmtx', 'glyf', 'loca')},
               'raw_metrics': [raw.ascent(), raw.descent(), raw.xHeight()],
               'metrics': {str(d): browser_font_metrics(font, d) for d in (1, 1.25, 1.5)}}
     doc = QtGui.QTextDocument()

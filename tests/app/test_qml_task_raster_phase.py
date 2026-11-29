@@ -27,8 +27,10 @@ def test_checkbox_snaps_css_phase_before_scale(qapp, scale, phase):
 
 
 @pytest.mark.parametrize('dpi', [1,1.25,1.5])
-def test_font_metrics_follow_linux_subpixel_descent_rule(qapp,dpi):
+def test_font_metrics_follow_pinned_backend_reference(qapp,dpi):
+    from pinned_fonts import backend_metrics
     font=QtGui.QFont('DejaVu Sans');font.setPixelSize(14)
     ascent,descent,xheight=browser_font_metrics(font,dpi)
-    assert (ascent,descent)==((13,3) if dpi==1 else (12,4))
-    assert xheight==(8 if dpi==1 else 7.65625)
+    expected = backend_metrics()['metrics'][str(dpi)]
+    assert (ascent,descent)==tuple(expected[:2])
+    assert xheight==expected[2]

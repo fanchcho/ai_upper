@@ -39,7 +39,8 @@ def test_real_transcript_fractional_table_and_inline_boxes(qapp, tmp_path, monke
         tasks = [o for o in bridge._body._inline_boxes if o.objectName() == 'taskCheckbox']
         assert codes[0].mapToScene(QtCore.QPointF()) == QtCore.QPointF(499,129.921875)
         assert codes[0].width() == 73.984375
-        assert tasks[0].mapToScene(QtCore.QPointF()) == QtCore.QPointF(513,413.296875)
+        from pinned_fonts import backend_metrics
+        assert tasks[0].mapToScene(QtCore.QPointF()) == QtCore.QPointF(513,backend_metrics()['transcript_task_y'])
         # Select through the first two table data rows; text remains native.
         cursor = doc.find('README.md')
         end = doc.find('src/').selectionEnd()

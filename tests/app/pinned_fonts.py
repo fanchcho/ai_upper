@@ -2,8 +2,15 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 _loaded = False
+
+
+def backend_metrics():
+    """已审核的 Qt 6.11 后端精确参考；未知平台必须失败。"""
+    path = Path(__file__).with_name('fixtures') / 'font_backend_metrics.json'
+    return json.loads(path.read_text(encoding='utf-8'))[sys.platform]
 
 
 def install():
