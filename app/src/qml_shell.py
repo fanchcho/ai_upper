@@ -841,7 +841,7 @@ class ShellBridge(QtCore.QObject):
         下次重绘就是新的，空态不会停在开机那一刻的旧列表。
         """
         try:
-            records = shared_store().list_personas()
+            records = self._extension_personas()
         except OSError:
             return []
         return [

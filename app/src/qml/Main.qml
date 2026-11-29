@@ -1126,7 +1126,7 @@ ApplicationWindow {
                 width: Math.min(740, quickStart.width - 40)
                 // 原版 `justify-content: center` 把标题+提示+网格整体居中：
                 // 内容总高 30 + (6+19.5) + 24 + 卡片高，实测标题行盒上沿 315.25。
-                y: Math.round((parent.height - height) / 2)
+                y: (parent.height - height) / 2
                 spacing: 0
 
                 Text {
@@ -1162,51 +1162,46 @@ ApplicationWindow {
                     lineHeightMode: Text.FixedHeight
                 }
 
-                // `.cf-quick__grid`：margin-top 24、flex wrap 居中、gap 16。
-                // 卡片 130 宽。QML 没有 flex-wrap，用 Grid 按可用宽算列数再整块居中：
-                // 一行能放几列 = floor((可用宽 + 16) / (130 + 16))，等于 CSS 的折行结果。
-                // 单行（当前花名册 2 人）与原版逐像素一致；折成多行时 CSS 的最后一行
-                // 也会居中，Grid 靠左——这是 QML 无 flexbox 的已知残差。
-                Grid {
+                // CSS flex-wrap: centre each line and stretch only within that line.
+                Item {
                     id: quickGrid
                     readonly property int gap: 16
                     readonly property int cardW: 130
-                    readonly property int avail: parent.width
-                    // 一行最多能排几列（= CSS flex-wrap 的折行容量）。
-                    readonly property int capacity: Math.max(1, Math.floor((avail + gap) / (cardW + gap)))
-                    // 只有一行时按实际卡片数收紧宽度，`horizontalCenter` 才能把整行摆到
-                    // 容器正中；否则 2 张卡会贴在第 1、2 列（实测左移 219px）。
-                    columns: Math.max(1, Math.min(quickRepeater.count, capacity))
-                    rowSpacing: gap
-                    columnSpacing: gap
-                    width: columns * cardW + (columns - 1) * gap
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    topPadding: 24
-                    // 原版网格是 flex，默认 `align-items: stretch`：同一行的卡片等高，
-                    // 高度取该行最高那张（实测 150 = 内容 116 + 上下 padding 32 + 边框 2，
-                    // 由 CJK 名称 19px 行盒撑起；纯拉丁名称时是 146）。QML 的 Grid 不会拉伸
-                    // 子项，所以这里显式取「同行最高」。
-                    readonly property real cellHeight: {
-                        var m = 0
-                        for (var i = 0; i < quickRepeater.count; ++i) {
-                            var item = quickRepeater.itemAt(i)
-                            if (item)
-                                m = Math.max(m, item.naturalHeight)
+                    readonly property int capacity: Math.max(1, Math.floor((width + gap) / (cardW + gap)))
+                    readonly property int rows: Math.ceil(quickRepeater.count / capacity)
+                    width: parent.width
+                    function rowHeight(row) {
+                        var h = 0
+                        for (var i = row * capacity; i < Math.min((row + 1) * capacity, quickRepeater.count); ++i) {
+                            var card = quickRepeater.itemAt(i)
+                            if (card) h = Math.max(h, card.naturalHeight)
                         }
-                        return m
+                        return h
                     }
+                    function rowTop(row) {
+                        var top = 24
+                        for (var i = 0; i < row; ++i) top += rowHeight(i) + gap
+                        return top
+                    }
+                    height: rows ? rowTop(rows - 1) + rowHeight(rows - 1) : 24
 
                     Repeater {
                         id: quickRepeater
                         model: window.quickStartPersonas
                         delegate: Rectangle {
                             required property var modelData
+                            required property int index
+                            objectName: "quickStartCard_" + modelData.id
+                            readonly property int row: Math.floor(index / quickGrid.capacity)
+                            readonly property int rowCount: Math.min(quickGrid.capacity, quickRepeater.count - row * quickGrid.capacity)
+                            x: (quickGrid.width - rowCount * width - (rowCount - 1) * quickGrid.gap) / 2 + (index % quickGrid.capacity) * (width + quickGrid.gap)
+                            y: quickGrid.rowTop(row)
                             // 原版 `.cf-qcard`：宽 130、padding 16/12、1px 边框（border-box）。
                             // 内容盒宽 = 130 - 2×1(边框) - 2×12(padding) = 104。
                             width: 130
                             // 内容自然高（Column + 上下 padding 32 + 边框 2）；实际高度按行拉伸。
                             readonly property real naturalHeight: cardColumn.height + 34
-                            height: quickGrid.cellHeight
+                            height: quickGrid.rowHeight(row)
                             radius: Theme.radiusLg
                             color: cardHover.hovered ? Theme.bgHover : Theme.bgPanel
                             border.width: 1
