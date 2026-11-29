@@ -290,7 +290,13 @@ def attach_inline_boxes(quick_document, document, style):
                 baseline = rect.y() + line.y() + line.ascent()
                 box = QtCore.QRectF(rect.x() + x1, baseline - ascent - 2,
                                    x2 - x1, ascent + descent + 4)
-                result.append(InlineCodeBox(parent, box, style.palette, font, info))
+                segment = info
+                if info and (lo > start or hi < end):
+                    text = info['text'][max(0, lo-start-1):min(len(info['text']), hi-start-1)]
+                    segment = code_metrics(font, text, css_px)
+                    if segment:
+                        segment['color'] = info['color']
+                result.append(InlineCodeBox(parent, box, style.palette, font, segment))
         if block.blockFormat().hasProperty(TASK_CHECKED_PROPERTY) and text_layout.lineCount():
             line = text_layout.lineAt(0)
             font = block.charFormat().font()
