@@ -1,0 +1,13 @@
+a2d6365 审计正文闭环：归档双主题实拍、量化实验与全量测试证据
+a863e46 修复正文分块：保留首表格继承的段后距
+9a496c8 对齐正文行内盒子：CSS 圆角边框与禁用任务框
+259c056 修复正文几何：按 CSS 盒模型分配视口与单元格边框
+38bbc27 修复正文：恢复表格段距与引用后分隔线布局
+6277a2e 对齐原版：移除 扩展页 MCP 管理 入口（底层能力保留）
+?? docs/audit/close-45f073ad59/
+?? docs/audit/close-b2b1844e6d/
+?? docs/audit/close-b2e253aafc/
+?? docs/audit/entries-6277a2e490/
+?? docs/audit/entries-b2e253a/
+?? docs/audit/post-template-58010845c3/
+a2d6365a04eecdadc41e6a0d71e1a16dbf4385c4

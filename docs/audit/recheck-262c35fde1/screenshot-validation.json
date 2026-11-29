@@ -1,0 +1,102 @@
+[
+  {
+    "page": "正文",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "首启七角色",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "首启七角色",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "empty",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "settings-general",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "settings-models",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "settings-extensions",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "settings-about",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "skill-detail",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "roles-popup",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "secret-saved",
+    "theme": "dark",
+    "valid_size": true
+  },
+  {
+    "page": "empty",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "settings-general",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "settings-models",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "settings-extensions",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "settings-about",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "skill-detail",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "roles-popup",
+    "theme": "light",
+    "valid_size": true
+  },
+  {
+    "page": "secret-saved",
+    "theme": "light",
+    "valid_size": true
+  }
+]

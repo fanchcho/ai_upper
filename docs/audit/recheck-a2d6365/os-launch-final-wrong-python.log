@@ -1,0 +1,17 @@
+BUS unix:path=/home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365/os-runtime/dbus-nY794KfUEI,guid=dfecac82e3ca536724fef5226b0b96c6
+KEYRING 0 GNOME_KEYRING_CONTROL=/home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365/os-runtime/keyring
+ 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import keyring; print('BACKEND',keyring.get_keyring());keyring.set_password('ai-upper-isolated','probe','fixture'); assert keyring.get_password('ai-upper-isolated','probe')=='fixture';print('REAL_OS_ROUNDTRIP_OK');keyring.delete_password('ai-upper-isolated','probe')
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'keyring'
+Traceback (most recent call last):
+  File "/home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365/os-launch.py", line 13, in <module>
+    exec(compile(s,'os-launch','exec'))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "os-launch", line 18, in <module>
+  File "/opt/hermes/tools/python-3.14.9+20261021-linux-arm64/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/hermes/.venv/bin/python', '-c', "import keyring; print('BACKEND',keyring.get_keyring());keyring.set_password('ai-upper-isolated','probe','fixture'); assert keyring.get_password('ai-upper-isolated','probe')=='fixture';print('REAL_OS_ROUNDTRIP_OK');keyring.delete_password('ai-upper-isolated','probe')"]' returned non-zero exit status 1.

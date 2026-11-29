@@ -1,0 +1,18 @@
+{
+  "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+  "command": [
+    "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "--basetemp=/tmp/ai-upper-recheck/.tmp/final-pytest",
+    "--junitxml=/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-262c35fde1/pytest.xml"
+  ],
+  "environment": {
+    "AI_UPPER_HOME": "/tmp/ai-upper-recheck/.tmp/final-home",
+    "TMPDIR": "/home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365",
+    "LD_LIBRARY_PATH": "/home/agent/shared_workspace/pc/ai_upper/.tmp/wm/usr/lib/aarch64-linux-gnu",
+    "QT_QPA_PLATFORM": "offscreen"
+  }
+}

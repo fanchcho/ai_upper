@@ -1,0 +1,14 @@
+[
+  {
+    "role": "electron",
+    "pid": 295667,
+    "signal": "SIGTERM",
+    "command": "/home/agent/shared_workspace/pc/ai_upper/.tmp/extensions-complete/browser/node_modules/electron/dist/electron --no-sandbox --disable-gpu --remote-debugging-port=9347 --user-data-dir=/home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365/profile /home/agent/shared_workspace/deva/apps/desktop/out/main/index.js"
+  },
+  {
+    "role": "xvfb",
+    "pid": 292361,
+    "signal": "SIGTERM",
+    "command": "/home/agent/shared_workspace/pc/ai_upper/.tmp/wm/usr/bin/Xvfb :186 -screen 0 1400x900x24 -ac"
+  }
+]

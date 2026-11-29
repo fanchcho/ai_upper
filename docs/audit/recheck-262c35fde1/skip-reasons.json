@@ -1,0 +1,50 @@
+[
+  {
+    "name": "test_windows_launcher_does_not_ask_for_the_python_import_library",
+    "class": "app.tests.test_build_tool_compat",
+    "message": "the auto-link pragma belongs to the Windows pyconfig.h",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_build_tool_compat.py:1996: the auto-link pragma belongs to the Windows pyconfig.h"
+  },
+  {
+    "name": "test_packaged_launcher_streams_reach_the_caller",
+    "class": "app.tests.test_build_tool_compat",
+    "message": "handle inheritance for GUI-subsystem children belongs to Windows",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_build_tool_compat.py:2053: handle inheritance for GUI-subsystem children belongs to Windows"
+  },
+  {
+    "name": "test_local_build_end_to_end_with_third_party_dependency",
+    "class": "app.tests.test_e2e_local",
+    "message": "set APPBUILD_E2E=1 to run the full local build E2E",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_e2e_local.py:481: set APPBUILD_E2E=1 to run the full local build E2E"
+  },
+  {
+    "name": "test_local_build_embeds_application_owned_native_libraries",
+    "class": "app.tests.test_e2e_local",
+    "message": "set APPBUILD_E2E=1 to run the full local build E2E",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_e2e_local.py:520: set APPBUILD_E2E=1 to run the full local build E2E"
+  },
+  {
+    "name": "test_studio_contract_not_available[Studio user/profile: authenticated identity and profile namespace injection into the desktop runtime]",
+    "class": "app.tests.test_plugin_host_requirements",
+    "message": "无应用内宿主接口，需要 Studio user/profile: authenticated identity and profile namespace injection into the desktop runtime",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: 无应用内宿主接口，需要 Studio user/profile: authenticated identity and profile namespace injection into the desktop runtime"
+  },
+  {
+    "name": "test_studio_contract_not_available[contract1]",
+    "class": "app.tests.test_plugin_host_requirements",
+    "message": "无应用内宿主接口，需要 Studio approval/interaction RPC envelopes and cross-runtime resume callbacks (local QML controller is implemented and tested separately)",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: 无应用内宿主接口，需要 Studio approval/interaction RPC envelopes and cross-runtime resume callbacks (local QML controller is implemented and tested separately)"
+  },
+  {
+    "name": "test_studio_contract_not_available[Attachments: assetId resolver, authorizedRoots, expiresAt, and delivery acknowledgment API]",
+    "class": "app.tests.test_plugin_host_requirements",
+    "message": "无应用内宿主接口，需要 Attachments: assetId resolver, authorizedRoots, expiresAt, and delivery acknowledgment API",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: 无应用内宿主接口，需要 Attachments: assetId resolver, authorizedRoots, expiresAt, and delivery acknowledgment API"
+  },
+  {
+    "name": "test_studio_contract_not_available[contract3]",
+    "class": "app.tests.test_plugin_host_requirements",
+    "message": "无应用内宿主接口，需要 SDK/installer: Studio plugin registration, RPC context, plugin lifecycle and signed release distribution",
+    "text": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: 无应用内宿主接口，需要 SDK/installer: Studio plugin registration, RPC context, plugin lifecycle and signed release distribution"
+  }
+]

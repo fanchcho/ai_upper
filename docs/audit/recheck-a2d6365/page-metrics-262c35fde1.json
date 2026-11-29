@@ -1,0 +1,516 @@
+[
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "before",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 230,
+    "pixels_ge2": 57097,
+    "ratio": 0.054398818597560974,
+    "bbox_local": [
+      0,
+      9,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "before",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 208,
+    "pixels_ge2": 31788,
+    "ratio": 0.0860996749729144,
+    "bbox_local": [
+      4,
+      0,
+      704,
+      511
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 230,
+    "pixels_ge2": 42920,
+    "ratio": 0.04089176829268293,
+    "bbox_local": [
+      0,
+      12,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "after",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 208,
+    "pixels_ge2": 20653,
+    "ratio": 0.055939869989165766,
+    "bbox_local": [
+      8,
+      11,
+      704,
+      513
+    ]
+  },
+  {
+    "page": "首启七角色",
+    "theme": "dark",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-seven.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-quick-seven-pair.png",
+    "crop": null,
+    "max_channel_diff": 255,
+    "pixels_ge2": 90010,
+    "ratio": 0.08575647865853658,
+    "bbox_local": [
+      0,
+      12,
+      1269,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "before",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 248,
+    "pixels_ge2": 56118,
+    "ratio": 0.05346608231707317,
+    "bbox_local": [
+      0,
+      9,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "before",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 224,
+    "pixels_ge2": 31756,
+    "ratio": 0.08601300108342362,
+    "bbox_local": [
+      4,
+      0,
+      704,
+      511
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 248,
+    "pixels_ge2": 41967,
+    "ratio": 0.03998380335365854,
+    "bbox_local": [
+      0,
+      12,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "after",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 224,
+    "pixels_ge2": 20562,
+    "ratio": 0.055693391115926326,
+    "bbox_local": [
+      8,
+      11,
+      704,
+      513
+    ]
+  },
+  {
+    "page": "首启七角色",
+    "theme": "light",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-seven.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-quick-seven-pair.png",
+    "crop": null,
+    "max_channel_diff": 255,
+    "pixels_ge2": 89264,
+    "ratio": 0.08504573170731708,
+    "bbox_local": [
+      0,
+      12,
+      1269,
+      810
+    ]
+  },
+  {
+    "page": "empty",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-empty.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-empty-pair.png",
+    "crop": null,
+    "max_channel_diff": 230,
+    "pixels_ge2": 12597,
+    "ratio": 0.01200171493902439,
+    "bbox_local": [
+      0,
+      12,
+      1269,
+      810
+    ]
+  },
+  {
+    "page": "settings-general",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-general.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-settings-general-pair.png",
+    "crop": null,
+    "max_channel_diff": 218,
+    "pixels_ge2": 16128,
+    "ratio": 0.015365853658536585,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "settings-models",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-models.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-settings-models-pair.png",
+    "crop": null,
+    "max_channel_diff": 218,
+    "pixels_ge2": 10420,
+    "ratio": 0.009927591463414634,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "settings-extensions",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-extensions.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-settings-extensions-pair.png",
+    "crop": null,
+    "max_channel_diff": 218,
+    "pixels_ge2": 14650,
+    "ratio": 0.013957698170731708,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "settings-about",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-about.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-settings-about-pair.png",
+    "crop": null,
+    "max_channel_diff": 218,
+    "pixels_ge2": 10510,
+    "ratio": 0.010013338414634147,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "skill-detail",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-skill-detail.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-skill-detail-pair.png",
+    "crop": null,
+    "max_channel_diff": 218,
+    "pixels_ge2": 15070,
+    "ratio": 0.014357850609756098,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "roles-popup",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-roles-popup.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-roles-popup-pair.png",
+    "crop": null,
+    "max_channel_diff": 218,
+    "pixels_ge2": 26685,
+    "ratio": 0.025423971036585367,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "secret-saved",
+    "theme": "dark",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/os/deva-saved-dark.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/os/dark-secret-real-os-saved.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-dark-secret-saved-pair.png",
+    "crop": null,
+    "max_channel_diff": 218,
+    "pixels_ge2": 28667,
+    "ratio": 0.027312309451219513,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "empty",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-empty.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-empty-pair.png",
+    "crop": null,
+    "max_channel_diff": 248,
+    "pixels_ge2": 11686,
+    "ratio": 0.011133765243902439,
+    "bbox_local": [
+      0,
+      12,
+      1269,
+      810
+    ]
+  },
+  {
+    "page": "settings-general",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-general.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-settings-general-pair.png",
+    "crop": null,
+    "max_channel_diff": 224,
+    "pixels_ge2": 16097,
+    "ratio": 0.015336318597560976,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "settings-models",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-models.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-settings-models-pair.png",
+    "crop": null,
+    "max_channel_diff": 216,
+    "pixels_ge2": 12708,
+    "ratio": 0.012107469512195122,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "settings-extensions",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-extensions.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-settings-extensions-pair.png",
+    "crop": null,
+    "max_channel_diff": 216,
+    "pixels_ge2": 17024,
+    "ratio": 0.016219512195121952,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "settings-about",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-about.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-settings-about-pair.png",
+    "crop": null,
+    "max_channel_diff": 131,
+    "pixels_ge2": 12742,
+    "ratio": 0.01213986280487805,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "skill-detail",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-skill-detail.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-skill-detail-pair.png",
+    "crop": null,
+    "max_channel_diff": 224,
+    "pixels_ge2": 17275,
+    "ratio": 0.016458650914634148,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "roles-popup",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-roles-popup.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-roles-popup-pair.png",
+    "crop": null,
+    "max_channel_diff": 254,
+    "pixels_ge2": 27926,
+    "ratio": 0.026606326219512196,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "secret-saved",
+    "theme": "light",
+    "scope": "full",
+    "phase": "after",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/os/deva-saved-light.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/os/light-secret-real-os-saved.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/recheck-a2d6365/262c35fde1-light-secret-saved-pair.png",
+    "crop": null,
+    "max_channel_diff": 224,
+    "pixels_ge2": 31411,
+    "ratio": 0.029926638719512195,
+    "bbox_local": [
+      0,
+      0,
+      1280,
+      810
+    ]
+  }
+]

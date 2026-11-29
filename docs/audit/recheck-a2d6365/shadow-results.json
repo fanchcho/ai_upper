@@ -1,0 +1,47 @@
+[
+  {
+    "phase": "0",
+    "solid_electron": [
+      126,
+      126,
+      126
+    ],
+    "solid_qml": [
+      126,
+      126,
+      126
+    ],
+    "tail_max_diff": 1,
+    "full_max_diff": 30
+  },
+  {
+    "phase": "0.5",
+    "solid_electron": [
+      126,
+      126,
+      126
+    ],
+    "solid_qml": [
+      126,
+      126,
+      126
+    ],
+    "tail_max_diff": 1,
+    "full_max_diff": 30
+  },
+  {
+    "phase": "1",
+    "solid_electron": [
+      126,
+      126,
+      126
+    ],
+    "solid_qml": [
+      126,
+      126,
+      126
+    ],
+    "tail_max_diff": 1,
+    "full_max_diff": 30
+  }
+]

@@ -1,0 +1,29 @@
+38bbc27 修复正文：恢复表格段距与引用后分隔线布局
+ app/src/markdown/document.py               | 27 ++++++++++++++++++-
+ app/src/qml/Main.qml                       |  6 +++--
+ app/tests/test_markdown_geometry_parity.py | 42 ++++++++++++++++++++++++++++++
+ 3 files changed, 72 insertions(+), 3 deletions(-)
+
+259c056 修复正文几何：按 CSS 盒模型分配视口与单元格边框
+ app/src/markdown/body.py            |  2 +-
+ app/src/markdown/viewport.py        | 37 +++++++++++++++++++++++++++++++-----
+ app/src/qml/Main.qml                | 15 ++++++++-------
+ app/tests/test_qml_body_geometry.py | 38 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 79 insertions(+), 13 deletions(-)
+
+9a496c8 对齐正文行内盒子：CSS 圆角边框与禁用任务框
+ app/src/markdown/body.py           |  16 ++++
+ app/src/markdown/document.py       |  18 +++-
+ app/src/markdown/inline.py         | 187 +++++++++++++++++++++++++++++++++++++
+ app/src/markdown/viewport.py       |  62 +++++++++++-
+ app/tests/test_qml_inline_boxes.py |  44 +++++++++
+ 5 files changed, 319 insertions(+), 8 deletions(-)
+
+a863e46 修复正文分块：保留首表格继承的段后距
+ app/src/markdown/document.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+262c35f 对齐原版：关于页版本文案使用 fg-subtle
+ app/src/qml/SettingsModal.qml          |  2 +-
+ app/tests/test_qml_settings_overlay.py | 25 +++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)

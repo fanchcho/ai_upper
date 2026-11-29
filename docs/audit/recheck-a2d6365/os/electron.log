@@ -1,0 +1,17 @@
+[299342:1129/110848.975755:ERROR:bus.cc(407)] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[299342:1129/110849.643898:ERROR:bus.cc(407)] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[299342:1129/110849.643979:ERROR:bus.cc(407)] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+
+(electron:299342): GLib-GIO-CRITICAL **: 11:08:49.645: g_settings_schema_source_lookup: assertion 'source != NULL' failed
+
+DevTools listening on ws://127.0.0.1:9348/devtools/browser/a5202b18-40e6-4aa2-92ec-bd81a18b6d89
+
+(electron:299342): GLib-GIO-CRITICAL **: 11:08:49.863: g_settings_schema_source_lookup: assertion 'source != NULL' failed
+
+(electron:299342): GLib-GIO-CRITICAL **: 11:08:49.873: g_settings_schema_source_lookup: assertion 'source != NULL' failed
+[window] 首显兜底触发：did-finish-load
+[299342:1129/110904.035880:ERROR:network_service_instance_impl.cc(613)] Network service crashed, restarting service.
+[299342:1129/110904.042796:ERROR:zygote_communication_linux.cc(297)] Failed to send GetTerminationStatus message to zygote
+[299342:1129/110904.046498:ERROR:zygote_communication_linux.cc(297)] Failed to send GetTerminationStatus message to zygote
+[299342:1129/110904.050142:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=1002
+[299342:1129/110904.052471:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=1002

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "app/src/markdown/document.py",
+    "unchanged_since_initial": true,
+    "sha256": "5c90964f3e0496ff789526d4dde9f6c7b7ff8f01b4d433244f0e458ce83f9f54"
+  },
+  {
+    "path": "app/src/markdown/inline.py",
+    "unchanged_since_initial": true,
+    "sha256": "97678751d2da961b779103b463e7d1a02f255f102cdfa8d97043a8279ee76507"
+  },
+  {
+    "path": "app/src/markdown/viewport.py",
+    "unchanged_since_initial": true,
+    "sha256": "e22c7a2ecdf4fb5c99b87c64488b77ab5f9db84f051ffe8a610bb8aafb22864c"
+  },
+  {
+    "path": "app/src/qml/ExtensionDetail.qml",
+    "unchanged_since_initial": true,
+    "sha256": "c2333ca3fe6ea69ab4c8a2fc198bef8f1a07b93a929cbe1fa77861304b47113d"
+  },
+  {
+    "path": "app/src/qml/Main.qml",
+    "unchanged_since_initial": true,
+    "sha256": "1bb5f63887de0ea3b06652570ee46697daf2ccb8882b6998df98934c61d90318"
+  }
+]

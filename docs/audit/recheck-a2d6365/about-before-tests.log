@@ -1,0 +1,70 @@
+...FF                                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_about_version_uses_reference_subtle_color[dark-#71717a] _________
+
+qapp = <PySide6.QtGui.QGuiApplication(0x19b86460) at 0xffffa5c4e8c0>
+tmp_path = PosixPath('/tmp/ai-upper-recheck/.tmp/about-before/test_about_version_uses_refere0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff9ec0ecf0>
+theme = 'dark', expected = '#71717a'
+
+    @pytest.mark.parametrize("theme,expected", [("dark", "#71717a"), ("light", "#8a8a94")])
+    def test_about_version_uses_reference_subtle_color(qapp, tmp_path, monkeypatch, theme, expected):
+        """Deva .cf-about__ver uses --fg-subtle in both themes."""
+        window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
+        try:
+            bridge._settings.set_config({"theme": theme})
+            bridge._apply_theme()
+            window.setProperty("page", "settings-about")
+            _pump(qapp, 0.6)
+    
+            def walk(item):
+                yield item
+                for child in item.childItems():
+                    yield from walk(child)
+    
+            version = next(item for item in walk(window.contentItem())
+                           if str(item.property("text") or "").startswith("Version "))
+            assert version.isVisible()
+>           assert version.property("color").name() == expected
+E           AssertionError: assert '#a1a1aa' == '#71717a'
+E             
+E             - #71717a
+E             + #a1a1aa
+
+app/tests/test_qml_settings_overlay.py:115: AssertionError
+________ test_about_version_uses_reference_subtle_color[light-#8a8a94] _________
+
+qapp = <PySide6.QtGui.QGuiApplication(0x19b86460) at 0xffffa5c4e8c0>
+tmp_path = PosixPath('/tmp/ai-upper-recheck/.tmp/about-before/test_about_version_uses_refere1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffa7ca3240>
+theme = 'light', expected = '#8a8a94'
+
+    @pytest.mark.parametrize("theme,expected", [("dark", "#71717a"), ("light", "#8a8a94")])
+    def test_about_version_uses_reference_subtle_color(qapp, tmp_path, monkeypatch, theme, expected):
+        """Deva .cf-about__ver uses --fg-subtle in both themes."""
+        window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
+        try:
+            bridge._settings.set_config({"theme": theme})
+            bridge._apply_theme()
+            window.setProperty("page", "settings-about")
+            _pump(qapp, 0.6)
+    
+            def walk(item):
+                yield item
+                for child in item.childItems():
+                    yield from walk(child)
+    
+            version = next(item for item in walk(window.contentItem())
+                           if str(item.property("text") or "").startswith("Version "))
+            assert version.isVisible()
+>           assert version.property("color").name() == expected
+E           AssertionError: assert '#5c5c66' == '#8a8a94'
+E             
+E             - #8a8a94
+E             + #5c5c66
+
+app/tests/test_qml_settings_overlay.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED app/tests/test_qml_settings_overlay.py::test_about_version_uses_reference_subtle_color[dark-#71717a]
+FAILED app/tests/test_qml_settings_overlay.py::test_about_version_uses_reference_subtle_color[light-#8a8a94]
+2 failed, 3 passed in 29.26s

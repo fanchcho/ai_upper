@@ -1,0 +1,15 @@
+INITIAL runtime {'status': 'connected', 'tools': [{'name': 'echo', 'description': 'Echo input'}, {'name': 'read_file', 'description': 'Read a file from the workspace and return the complete contents with line numbers for review.'}, {'name': 'list_files', 'description': 'List workspace files'}], 'lastError': ''}
+VISIBLE list states ['Connected', 'Connection failed']
+MCP detail wheel -0.0 -> 185.0 height 673.5 view 489.0
+INITIAL_MENU 320.0 -0.0 318.0
+KEY 16777232 activeRow 0 opened True
+KEY 16777237 activeRow 1 opened True
+KEY 16777235 activeRow 0 opened True
+KEY 16777233 activeRow 7 opened True
+KEY 16777232 activeRow 0 opened True
+KEY 16777237 activeRow 1 opened True
+KEY 16777220 activeRow 1 opened True
+ENTER persisted ['reviewer', 'writer', 'tester', 'designer', 'analyst'] -> ['reviewer', 'writer', 'tester', 'designer']
+KEY 16777232 activeRow 0 opened True
+KEY 16777220 activeRow 0 opened False
+ALL PERSONAS Enter persisted null and closed

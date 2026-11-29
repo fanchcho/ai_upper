@@ -1,0 +1,9 @@
+file:///home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365/empty-two.mjs:6
+async function ev(expression){const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.result?.exceptionDetails)throw Error(JSON.stringify(r));return r}
+                                                                                                                                                           ^
+
+Error: {"id":3,"result":{"result":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: missing ) after argument list","objectId":"5782595884416491479.15.1"},"exceptionDetails":{"exceptionId":2,"text":"Uncaught","lineNumber":0,"columnNumber":23,"scriptId":"26","exception":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: missing ) after argument list","objectId":"5782595884416491479.15.2"}}}}
+    at ev (file:///home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365/empty-two.mjs:6:156)
+    at async file:///home/agent/shared_workspace/pc/ai_upper/.tmp/recheck-a2d6365/empty-two.mjs:9:80
+
+Node.js v24.22.1

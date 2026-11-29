@@ -1,0 +1,77 @@
+{
+  "about_before_exit": 1,
+  "about_after_exit": 0,
+  "os_final_exit": 0,
+  "qml_capture_exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "seven_capture_exits": [
+    0,
+    0
+  ],
+  "menu_dark_end7": true,
+  "menu_light_end7": true,
+  "same_rgba_tail": [
+    {
+      "phase": "0",
+      "solid_electron": [
+        126,
+        126,
+        126
+      ],
+      "solid_qml": [
+        126,
+        126,
+        126
+      ],
+      "tail_max_diff": 1,
+      "full_max_diff": 30
+    },
+    {
+      "phase": "0.5",
+      "solid_electron": [
+        126,
+        126,
+        126
+      ],
+      "solid_qml": [
+        126,
+        126,
+        126
+      ],
+      "tail_max_diff": 1,
+      "full_max_diff": 30
+    },
+    {
+      "phase": "1",
+      "solid_electron": [
+        126,
+        126,
+        126
+      ],
+      "solid_qml": [
+        126,
+        126,
+        126
+      ],
+      "tail_max_diff": 1,
+      "full_max_diff": 30
+    }
+  ],
+  "tracked_worktree_clean": true
+}

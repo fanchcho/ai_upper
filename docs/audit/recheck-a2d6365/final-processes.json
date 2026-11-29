@@ -1,0 +1,14 @@
+[
+  {
+    "script": "final-run.py",
+    "pid": 297104
+  },
+  {
+    "script": "shots.py",
+    "pid": 297105
+  },
+  {
+    "script": "quick-shots.py",
+    "pid": 297106
+  }
+]

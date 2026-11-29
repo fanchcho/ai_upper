@@ -1,0 +1,242 @@
+[
+  {
+    "theme": "dark",
+    "element": "extensionRolesTrigger",
+    "reference": {
+      "x": 469,
+      "y": 327.5,
+      "width": 510,
+      "height": 32,
+      "top": 327.5,
+      "right": 979,
+      "bottom": 359.5,
+      "left": 469
+    },
+    "qml": {
+      "name": "extensionRolesTrigger",
+      "text": "",
+      "x": 469.0,
+      "y": 327.5,
+      "w": 510.0,
+      "h": 32.0,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.0,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "dark",
+    "element": "Popup",
+    "reference": {
+      "x": 469,
+      "y": 365.5,
+      "width": 510,
+      "height": 199.75,
+      "top": 365.5,
+      "right": 979,
+      "bottom": 565.25,
+      "left": 469
+    },
+    "qml": {
+      "name": "Popup",
+      "text": "",
+      "x": 469.0,
+      "y": 365.5,
+      "w": 510.0,
+      "h": 199.75,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.0,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "dark",
+    "element": "settings-bottom-corners",
+    "coordinates": [
+      [
+        280,
+        689
+      ],
+      [
+        281,
+        688
+      ],
+      [
+        290,
+        680
+      ],
+      [
+        999,
+        689
+      ]
+    ],
+    "qml": [
+      [
+        17,
+        17,
+        19
+      ],
+      [
+        17,
+        17,
+        19
+      ],
+      [
+        25,
+        25,
+        25
+      ],
+      [
+        14,
+        14,
+        16
+      ]
+    ],
+    "reference": [
+      [
+        18,
+        18,
+        18
+      ],
+      [
+        17,
+        17,
+        18
+      ],
+      [
+        25,
+        25,
+        25
+      ],
+      [
+        14,
+        14,
+        15
+      ]
+    ]
+  },
+  {
+    "theme": "light",
+    "element": "extensionRolesTrigger",
+    "reference": {
+      "x": 469,
+      "y": 327.5,
+      "width": 510,
+      "height": 32,
+      "top": 327.5,
+      "right": 979,
+      "bottom": 359.5,
+      "left": 469
+    },
+    "qml": {
+      "name": "extensionRolesTrigger",
+      "text": "",
+      "x": 469.0,
+      "y": 327.5,
+      "w": 510.0,
+      "h": 32.0,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.0,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "element": "Popup",
+    "reference": {
+      "x": 469,
+      "y": 365.5,
+      "width": 510,
+      "height": 199.75,
+      "top": 365.5,
+      "right": 979,
+      "bottom": 565.25,
+      "left": 469
+    },
+    "qml": {
+      "name": "Popup",
+      "text": "",
+      "x": 469.0,
+      "y": 365.5,
+      "w": 510.0,
+      "h": 199.75,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.0,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "element": "settings-bottom-corners",
+    "coordinates": [
+      [
+        280,
+        689
+      ],
+      [
+        281,
+        688
+      ],
+      [
+        290,
+        680
+      ],
+      [
+        999,
+        689
+      ]
+    ],
+    "qml": [
+      [
+        137,
+        137,
+        138
+      ],
+      [
+        137,
+        137,
+        138
+      ],
+      [
+        240,
+        240,
+        242
+      ],
+      [
+        142,
+        142,
+        142
+      ]
+    ],
+    "reference": [
+      [
+        138,
+        138,
+        138
+      ],
+      [
+        137,
+        137,
+        137
+      ],
+      [
+        240,
+        240,
+        242
+      ],
+      [
+        142,
+        142,
+        142
+      ]
+    ]
+  }
+]

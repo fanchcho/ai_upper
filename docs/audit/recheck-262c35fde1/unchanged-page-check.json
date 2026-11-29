@@ -1,0 +1,98 @@
+[
+  {
+    "theme": "dark",
+    "page": "chat",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "dark",
+    "page": "empty",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "dark",
+    "page": "settings-general",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "dark",
+    "page": "settings-models",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "dark",
+    "page": "settings-extensions",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "dark",
+    "page": "skill-detail",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "dark",
+    "page": "roles-popup",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "dark",
+    "page": "quick-seven",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "chat",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "empty",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "settings-general",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "settings-models",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "settings-extensions",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "skill-detail",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "roles-popup",
+    "bbox": null,
+    "max": 0
+  },
+  {
+    "theme": "light",
+    "page": "quick-seven",
+    "bbox": null,
+    "max": 0
+  }
+]

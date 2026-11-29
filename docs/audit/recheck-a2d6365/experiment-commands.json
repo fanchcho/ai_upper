@@ -1,0 +1,23 @@
+[
+  {
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/body-6277a2e490/row-experiment.py"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/body-6277a2e490/table-box-experiment.py"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/body-6277a2e490/outer-border-experiment.py"
+    ],
+    "exit": 0
+  }
+]

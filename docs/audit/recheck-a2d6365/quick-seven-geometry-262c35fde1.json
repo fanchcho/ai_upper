@@ -1,0 +1,408 @@
+[
+  {
+    "theme": "dark",
+    "index": 0,
+    "name": "analyst",
+    "reference": {
+      "x": 461,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 591,
+      "bottom": 459.75,
+      "left": 461
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 607.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "analyst"
+    },
+    "dx": 146.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "dark",
+    "index": 1,
+    "name": "designer",
+    "reference": {
+      "x": 607,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 737,
+      "bottom": 459.75,
+      "left": 607
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 753.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "designer"
+    },
+    "dx": 146.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "dark",
+    "index": 2,
+    "name": "Deva",
+    "reference": {
+      "x": 753,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 883,
+      "bottom": 459.75,
+      "left": 753
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 461.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "Deva"
+    },
+    "dx": -292.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "dark",
+    "index": 3,
+    "name": "reviewer",
+    "reference": {
+      "x": 899,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 1029,
+      "bottom": 459.75,
+      "left": 899
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 899.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "reviewer"
+    },
+    "dx": 0.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "dark",
+    "index": 4,
+    "name": "tester",
+    "reference": {
+      "x": 1045,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 1175,
+      "bottom": 459.75,
+      "left": 1045
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 1045.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "tester"
+    },
+    "dx": 0.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "dark",
+    "index": 5,
+    "name": "writer",
+    "reference": {
+      "x": 680,
+      "y": 475.75,
+      "width": 130,
+      "height": 150,
+      "top": 475.75,
+      "right": 810,
+      "bottom": 625.75,
+      "left": 680
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 461.0,
+      "y": 477.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "writer"
+    },
+    "dx": -219.0,
+    "dy": 1.75,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "dark",
+    "index": 6,
+    "name": "小码酱",
+    "reference": {
+      "x": 826,
+      "y": 475.75,
+      "width": 130,
+      "height": 150,
+      "top": 475.75,
+      "right": 956,
+      "bottom": 625.75,
+      "left": 826
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 607.0,
+      "y": 477.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "小码酱"
+    },
+    "dx": -219.0,
+    "dy": 1.75,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "index": 0,
+    "name": "analyst",
+    "reference": {
+      "x": 461,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 591,
+      "bottom": 459.75,
+      "left": 461
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 607.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "analyst"
+    },
+    "dx": 146.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "light",
+    "index": 1,
+    "name": "designer",
+    "reference": {
+      "x": 607,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 737,
+      "bottom": 459.75,
+      "left": 607
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 753.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "designer"
+    },
+    "dx": 146.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "light",
+    "index": 2,
+    "name": "Deva",
+    "reference": {
+      "x": 753,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 883,
+      "bottom": 459.75,
+      "left": 753
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 461.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "Deva"
+    },
+    "dx": -292.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "light",
+    "index": 3,
+    "name": "reviewer",
+    "reference": {
+      "x": 899,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 1029,
+      "bottom": 459.75,
+      "left": 899
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 899.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "reviewer"
+    },
+    "dx": 0.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "light",
+    "index": 4,
+    "name": "tester",
+    "reference": {
+      "x": 1045,
+      "y": 313.75,
+      "width": 130,
+      "height": 146,
+      "top": 313.75,
+      "right": 1175,
+      "bottom": 459.75,
+      "left": 1045
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 1045.0,
+      "y": 311.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "tester"
+    },
+    "dx": 0.0,
+    "dy": -2.25,
+    "dw": 0.0,
+    "dh": 4.0
+  },
+  {
+    "theme": "light",
+    "index": 5,
+    "name": "writer",
+    "reference": {
+      "x": 680,
+      "y": 475.75,
+      "width": 130,
+      "height": 150,
+      "top": 475.75,
+      "right": 810,
+      "bottom": 625.75,
+      "left": 680
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 461.0,
+      "y": 477.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "writer"
+    },
+    "dx": -219.0,
+    "dy": 1.75,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "index": 6,
+    "name": "小码酱",
+    "reference": {
+      "x": 826,
+      "y": 475.75,
+      "width": 130,
+      "height": 150,
+      "top": 475.75,
+      "right": 956,
+      "bottom": 625.75,
+      "left": 826
+    },
+    "qml": {
+      "name": "",
+      "text": "",
+      "x": 607.0,
+      "y": 477.5,
+      "w": 130.0,
+      "h": 150.0,
+      "visible": true,
+      "persona": "小码酱"
+    },
+    "dx": -219.0,
+    "dy": 1.75,
+    "dw": 0.0,
+    "dh": 0.0
+  }
+]

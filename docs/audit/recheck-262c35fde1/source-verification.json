@@ -1,0 +1,67 @@
+[
+  {
+    "command": [
+      "pwd",
+      "-P"
+    ],
+    "exit": 0,
+    "stdout": "/home/agent/shared_workspace/pc/ai_upper\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "exit": 0,
+    "stdout": "/home/agent/shared_workspace/pc/ai_upper\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "262c35fde1967ddd6476955d0bbba1afb5395975\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exit": 0,
+    "stdout": "develop\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "a863e46134",
+      "a2d6365",
+      "--",
+      "app"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "a2d6365",
+      "262c35f",
+      "--",
+      "app"
+    ],
+    "exit": 0,
+    "stdout": "diff --git a/app/src/qml/SettingsModal.qml b/app/src/qml/SettingsModal.qml\nindex a52074d..c0b1f05 100644\n--- a/app/src/qml/SettingsModal.qml\n+++ b/app/src/qml/SettingsModal.qml\n@@ -1615,7 +1615,7 @@ Item {\n                 Text {\n                     anchors.horizontalCenter: parent.horizontalCenter\n                     text: (labels.version || I18n.t(\"settings.version\")) + \" \" + root.appVersion\n-                    color: Theme.fgMuted\n+                    color: Theme.fgSubtle\n                     font.family: Theme.sansFamily\n                     font.pixelSize: 12\n                 }\ndiff --git a/app/tests/test_qml_settings_overlay.py b/app/tests/test_qml_settings_overlay.py\nindex 9c036e3..e9d4b43 100644\n--- a/app/tests/test_qml_settings_overlay.py\n+++ b/app/tests/test_qml_settings_overlay.py\n@@ -94,5 +94,30 @@ def test_about_pane_includes_its_content_heading(qapp, tmp_path, monkeypatch):\n         engine.deleteLater()\n \n \n+@pytest.mark.parametrize(\"theme,expected\", [(\"dark\", \"#71717a\"), (\"light\", \"#8a8a94\")])\n+def test_about_version_uses_reference_subtle_color(qapp, tmp_path, monkeypatch, theme, expected):\n+    \"\"\"Deva .cf-about__ver uses --fg-subtle in both themes.\"\"\"\n+    window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)\n+    try:\n+        bridge._settings.set_config({\"theme\": theme})\n+        bridge._apply_theme()\n+        window.setProperty(\"page\", \"settings-about\")\n+        _pump(qapp, 0.6)\n+\n+        def walk(item):\n+            yield item\n+            for child in item.childItems():\n+                yield from walk(child)\n+\n+        version = next(item for item in walk(window.contentItem())\n+                       if str(item.property(\"text\") or \"\").startswith(\"Version \"))\n+        assert version.isVisible()\n+        assert version.property(\"color\").name() == expected\n+    finally:\n+        ticker.stop()\n+        window.close()\n+        engine.deleteLater()\n+\n+\n if __name__ == \"__main__\":\n     raise SystemExit(pytest.main([__file__, \"-q\"]))\n",
+    "stderr": ""
+  }
+]

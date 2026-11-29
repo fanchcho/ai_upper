@@ -1,0 +1,166 @@
+[
+  {
+    "name": "qml-262c35fde1-dark-chat",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-chat",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-dark-empty",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-empty",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-dark-settings-general",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-settings-general",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-dark-settings-models",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-settings-models",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-dark-settings-extensions",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-settings-extensions",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-dark-settings-about",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-settings-about",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-dark-skill-detail",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/qml-detail-retry.py",
+      "skill-detail"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-skill-detail",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-dark-roles-popup",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/qml-detail-retry.py",
+      "roles-popup"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-dark-roles-popup",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-chat",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-chat",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-empty",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-empty",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-settings-general",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-settings-general",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-settings-models",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-settings-models",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-settings-extensions",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-settings-extensions",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-settings-about",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-settings-about",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-skill-detail",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/qml-detail-retry.py",
+      "skill-detail"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-skill-detail",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-262c35fde1-light-roles-popup",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/qml-detail-retry.py",
+      "roles-popup"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-262c35fde1-light-roles-popup",
+    "head": "262c35fde1967ddd6476955d0bbba1afb5395975",
+    "exit_code": 0
+  }
+]
