@@ -7722,3 +7722,16 @@
 
 | [tools/ci_scope.py](../tools/ci_scope.py) | 分别解析官方构建器版本与固定产品依赖支持的解释器交集。 | 文件内中文说明 |
 | [tests/tools/test_ci_scope.py](../tests/tools/test_ci_scope.py) | 验证宿主覆盖、产品依赖交集和无可用版本时的严格失败。 | 文件内中文说明 |
+
+| [tests/app/pinned_fonts.py](../tests/app/pinned_fonts.py) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVu-core-LICENSE.txt](../tests/app/fixtures/fonts/DejaVu-core-LICENSE.txt) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVu-mono-LICENSE.txt](../tests/app/fixtures/fonts/DejaVu-mono-LICENSE.txt) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVuSans-Bold.ttf](../tests/app/fixtures/fonts/DejaVuSans-Bold.ttf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVuSans.ttf](../tests/app/fixtures/fonts/DejaVuSans.ttf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVuSansMono-Bold.ttf](../tests/app/fixtures/fonts/DejaVuSansMono-Bold.ttf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVuSansMono-BoldOblique.ttf](../tests/app/fixtures/fonts/DejaVuSansMono-BoldOblique.ttf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVuSansMono-Oblique.ttf](../tests/app/fixtures/fonts/DejaVuSansMono-Oblique.ttf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/DejaVuSansMono.ttf](../tests/app/fixtures/fonts/DejaVuSansMono.ttf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/Noto-LICENSE.txt](../tests/app/fixtures/fonts/Noto-LICENSE.txt) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/NotoSansCJKsc-Regular.otf](../tests/app/fixtures/fonts/NotoSansCJKsc-Regular.otf) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
+| [tests/app/fixtures/fonts/manifest.json](../tests/app/fixtures/fonts/manifest.json) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |

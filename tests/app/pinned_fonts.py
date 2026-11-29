@@ -1,0 +1,27 @@
+"""测试专用字体输入：验证资产哈希、实际加载族和正文栈；不进入发行源码。"""
+import hashlib
+import json
+from pathlib import Path
+
+_loaded = False
+
+
+def install():
+    """显式加载固定文件；回退到系统字体必须报错而不能跳过。"""
+    global _loaded
+    from PySide6.QtGui import QFont, QFontDatabase, QFontInfo
+    from markdown import document
+    if not _loaded:
+        root = Path(__file__).with_name('fixtures') / 'fonts'
+        for entry in json.loads((root / 'manifest.json').read_text(encoding='utf-8')):
+            path = root / entry['file']
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == entry['sha256'], str(path)
+            handle = QFontDatabase.addApplicationFont(str(path))
+            assert handle >= 0, 'pinned font load failed: ' + str(path)
+            assert entry['family'] in QFontDatabase.applicationFontFamilies(handle)
+        for family in ('DejaVu Sans', 'DejaVu Sans Mono', 'Noto Sans CJK SC'):
+            assert QFontInfo(QFont(family)).family() == family, 'pinned font fallback: ' + family
+        _loaded = True
+    document.SANS_STACK = ('DejaVu Sans', 'Noto Sans CJK SC')
+    document.MONO_STACK = ('DejaVu Sans Mono',)
+    document._invalidate_font_caches()

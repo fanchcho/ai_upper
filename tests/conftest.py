@@ -78,3 +78,12 @@ def _restore_product_environment():
             os.environ.pop(name, None)
         else:
             os.environ[name] = value
+
+
+@pytest.fixture(autouse=True)
+def _pinned_reference_fonts(request):
+    """仅真实 QML 用例固定测试字体；无 Qt 的构建器测试不导入 GUI。"""
+    if "qapp" in request.fixturenames:
+        request.getfixturevalue("qapp")
+        from pinned_fonts import install
+        install()

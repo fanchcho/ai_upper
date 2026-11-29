@@ -65,6 +65,8 @@ def _seed_sessions(store: ChatSessionStore, count: int = 120) -> None:
 
 
 def _build_window(tmp_path, monkeypatch):
+    from pinned_fonts import install
+    install()
     from PySide6.QtCore import QUrl
     from PySide6.QtQml import QQmlApplicationEngine
 

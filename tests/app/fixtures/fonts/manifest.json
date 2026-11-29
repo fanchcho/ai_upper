@@ -1,0 +1,44 @@
+[
+  {
+    "file": "DejaVuSans-Bold.ttf",
+    "family": "DejaVu Sans",
+    "sha256": "e2ea0660bb4a28bc19d5e8f5e9280e789753bd3c23065e5742d920bae7398dc4",
+    "source": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-9_all.deb"
+  },
+  {
+    "file": "DejaVuSans.ttf",
+    "family": "DejaVu Sans",
+    "sha256": "bb01e8ee9284e494256d4d34e8db8613b3a78148721250bfee91a875bccc3481",
+    "source": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-9_all.deb"
+  },
+  {
+    "file": "DejaVuSansMono-Bold.ttf",
+    "family": "DejaVu Sans Mono",
+    "sha256": "544a8eefe688d3ac65de9dbbf63125087d3603ba9edcf374117008d741effe03",
+    "source": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-9_all.deb"
+  },
+  {
+    "file": "DejaVuSansMono-BoldOblique.ttf",
+    "family": "DejaVu Sans Mono",
+    "sha256": "b70dba48110f5a0aa1878fdf2f41e620114842b54175fe86fb98f397d3557d46",
+    "source": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-9_all.deb"
+  },
+  {
+    "file": "DejaVuSansMono-Oblique.ttf",
+    "family": "DejaVu Sans Mono",
+    "sha256": "8dfb7493354ba799681873b086758a33920a3db303b1e1ae8ff71eb2e72a36ec",
+    "source": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-9_all.deb"
+  },
+  {
+    "file": "DejaVuSansMono.ttf",
+    "family": "DejaVu Sans Mono",
+    "sha256": "c00e833464994e92d5134a9a81bc692f4bc8d878189e25deb460b08fed0e9873",
+    "source": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-9_all.deb"
+  },
+  {
+    "file": "NotoSansCJKsc-Regular.otf",
+    "family": "Noto Sans CJK SC",
+    "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf"
+  }
+]
