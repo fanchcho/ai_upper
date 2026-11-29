@@ -3,7 +3,7 @@
 内容覆盖本轮要对比的正文形态：代码块（超长行 + 语言高亮）、表格、有序/无序/任务列表、
 嵌套引用、分隔线、链接、图片。
 
-用法: .venv/bin/python scripts/parity/make_pages_fixture.py <输出目录> [--sessions N]
+用法: .venv/bin/python scripts/parity/make_pages_fixture.py <输出目录> [--sessions N] [--now EPOCH_MILLISECONDS]
 """
 from __future__ import annotations
 
@@ -12,10 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-# 会话时间必须相对「生成时刻」，不能写死绝对时间：原版与 QML 两侧显示的都是相对时间
-# （useRelativeTime / time_label），写死 2026-11-14 那种绝对基准后，隔一天再截图，
-# 原版说「21 hr ago」而 QML 说「yesterday」——两边数据一样，差别只是跑图的时间过去了。
-# 这里把首条会话钉在「21 小时前」（离 24 小时边界还有 2 小时余量），其余按秒递减。
+# 默认相对当前时刻；审计使用 --now 固定两端时钟及数据，避免跨小时边界。
 BASE = int(time.time() * 1000) - 22 * 3600 * 1000
 
 LONG_LINE = "const value = [" + ", ".join('"item-%02d"' % i for i in range(24)) + "];"
@@ -74,6 +71,9 @@ def session(session_id, title, text, updated, messages=None):
 
 
 def main(argv):
+    global BASE
+    if "--now" in argv:
+        BASE = int(argv[argv.index("--now") + 1]) - 22 * 3600 * 1000
     out = Path(argv[1])
     count = 120
     if "--sessions" in argv:
