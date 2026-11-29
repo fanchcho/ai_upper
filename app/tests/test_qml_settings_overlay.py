@@ -94,5 +94,30 @@ def test_about_pane_includes_its_content_heading(qapp, tmp_path, monkeypatch):
         engine.deleteLater()
 
 
+@pytest.mark.parametrize("theme,expected", [("dark", "#71717a"), ("light", "#8a8a94")])
+def test_about_version_uses_reference_subtle_color(qapp, tmp_path, monkeypatch, theme, expected):
+    """Deva .cf-about__ver uses --fg-subtle in both themes."""
+    window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
+    try:
+        bridge._settings.set_config({"theme": theme})
+        bridge._apply_theme()
+        window.setProperty("page", "settings-about")
+        _pump(qapp, 0.6)
+
+        def walk(item):
+            yield item
+            for child in item.childItems():
+                yield from walk(child)
+
+        version = next(item for item in walk(window.contentItem())
+                       if str(item.property("text") or "").startswith("Version "))
+        assert version.isVisible()
+        assert version.property("color").name() == expected
+    finally:
+        ticker.stop()
+        window.close()
+        engine.deleteLater()
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))

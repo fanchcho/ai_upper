@@ -1615,7 +1615,7 @@ Item {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: (labels.version || I18n.t("settings.version")) + " " + root.appVersion
-                    color: Theme.fgMuted
+                    color: Theme.fgSubtle
                     font.family: Theme.sansFamily
                     font.pixelSize: 12
                 }
