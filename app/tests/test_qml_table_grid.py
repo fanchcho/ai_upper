@@ -64,3 +64,15 @@ def test_table_grid_paints_single_pixel_borders(qapp, tmp_path, monkeypatch):
         ticker.stop()
         window.close()
         engine.deleteLater()
+
+
+def test_nested_quotes_do_not_receive_table_grid(qapp, tmp_path, monkeypatch):
+    window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
+    try:
+        view = _find_item(window.contentItem(), 'bodyView')
+        bridge._body.set_markdown(TABLE_MD + '\n> Outer\n>\n> > Inner\n')
+        bridge._body.attach(view.property('textDocument'))
+        _pump(qapp, .3)
+        assert len(bridge._body._grids) == 1, 'only the GFM table owns a grid; quote layout tables do not'
+    finally:
+        ticker.stop(); window.close(); engine.deleteLater()

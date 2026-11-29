@@ -52,6 +52,7 @@ LINE_SEPARATOR = chr(0x2028)
 
 # QTextFormat.UserProperty == 0x100000；自增的块属性用来记代码块语言。
 CODE_LANGUAGE_PROPERTY = 0x100000 + 1
+QUOTE_TABLE_PROPERTY = 0x100000 + 2
 
 try:  # pragma: no cover - 取决于环境有无 Qt
     # Qt 只能经 utils.qt_compat 进入（app/tests/test_qt_compat.py 锁住这条）。
@@ -647,6 +648,7 @@ class _Renderer:
         对应原版 blockquote 的 border-left / padding-left。
         """
         table_fmt = QTextTableFormat()
+        table_fmt.setProperty(QUOTE_TABLE_PROPERTY, True)
         table_fmt.setBorder(0.0)
         table_fmt.setCellSpacing(0.0)
         table_fmt.setCellPadding(0.0)

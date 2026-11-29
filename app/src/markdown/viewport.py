@@ -1,7 +1,7 @@
 # 中文维护说明：模块职责 — Local viewports for overflowing code in the shared QML text document.
 """Local viewports for overflowing code in the shared QML text document."""
 from utils.qt_compat import QtCore, QtGui, QtQuick
-from .document import CODE_LANGUAGE_PROPERTY
+from .document import CODE_LANGUAGE_PROPERTY, QUOTE_TABLE_PROPERTY
 
 
 class CodeViewport(QtQuick.QQuickPaintedItem):
@@ -153,7 +153,7 @@ def attach_table_grids(quick_document, document, color):
     layout = document.documentLayout()
     overlays = []
     for table in _iter_tables(document.rootFrame()):
-        if _is_code_table(table):
+        if _is_code_table(table) or table.format().boolProperty(QUOTE_TABLE_PROPERTY):
             continue
         rows = table.rows()
         columns = table.columns()
