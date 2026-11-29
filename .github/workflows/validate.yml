@@ -75,6 +75,12 @@ jobs:
       matrix:
         python-version: ${{ fromJSON(needs.scope.outputs.versions) }}
     runs-on: ubuntu-22.04
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+      QML_DISABLE_DISK_CACHE: '1'
+      AI_UPPER_HOME: ${{ runner.temp }}/ai-upper-python-tests
+      XDG_CACHE_HOME: ${{ runner.temp }}/ai-upper-python-cache
     steps:
       - uses: actions/checkout@main
         with:
@@ -95,6 +101,11 @@ jobs:
         run: |
           python -m compileall -q tools/builder 2>&1 | tee imports.log
           python -c "import sys; sys.path.insert(0, 'tools'); import builder.config; import builder.compat; print(sys.version)" 2>&1 | tee -a imports.log
+      - name: Install Qt test system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 fonts-noto-cjk
+
       - name: Run full Python version tests
         shell: bash
         run: |
