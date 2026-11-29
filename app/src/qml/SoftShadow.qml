@@ -1,8 +1,7 @@
 import QtQuick
 
-// 软件光栅下的投影：`QT_QUICK_BACKEND=software` 时 QtQuick.Effects 的 MultiEffect 与
-// Qt5Compat 的 DropShadow 都**不出影**（实测灰底像素不变），只有 Canvas 的
-// ctx.shadowColor / shadowBlur / shadowOffsetY 生效。
+// 软件光栅投影：Canvas 上生成覆盖率 mask，三个 box pass 计算 Gaussian 近似，
+// 最后应用阴影颜色。避免原生 shadowBlur 提前量化颜色并截断尾部。
 //
 // 画法：把卡片自身的圆角矩形从画布里挖掉（evenodd 裁剪），只画「卡片外」那一圈，
 // 否则半透明阴影会叠在卡面上把它压暗。
@@ -26,8 +25,8 @@ Item {
     // plus the offset on either side; a fixed 38px canvas cuts dark tails.
     property real pad: Math.ceil(1.5 * blur + Math.abs(offsetY))
 
-    x: target ? target.x - pad : 0
-    y: target ? target.y - pad : 0
+    x: target ? Math.round(target.x) - pad : 0
+    y: target ? Math.round(target.y) - pad : 0
     width: target ? target.width + 2 * pad : 0
     height: target ? target.height + 2 * pad : 0
 
@@ -59,18 +58,78 @@ Item {
                 c.arcTo(box.x, box.y, box.x + box.w, box.y, box.r)
                 c.closePath()
             }
-            // 只保留画布内、卡片外的那一圈
+            // Build an opaque mask first, then blur its coverage. Keeping
+            // coverage and shadow colour separate avoids Canvas shadowBlur's
+            // exponential filter and its early 8-bit colour quantization.
+            var w = Math.ceil(width), h = Math.ceil(height)
+            var values = new Float64Array(w * h)
+            for (var yy = 0; yy < h; ++yy) {
+                for (var xx = 0; xx < w; ++xx) {
+                    var x = xx + .5 - box.x, y = yy + .5 - box.y - root.offsetY
+                    if (x >= 0 && x < box.w && y >= 0 && y < box.h) {
+                        var dx = Math.max(box.r - x, x - (box.w - box.r), 0)
+                        var dy = Math.max(box.r - y, y - (box.h - box.r), 0)
+                        values[yy * w + xx] = dx * dx + dy * dy <= box.r * box.r ? 255 : 0
+                    }
+                }
+            }
+            var i
+
+            // Three box passes approximate the Gaussian with Skia's window
+            // plan. Even windows alternate their centres; round only after
+            // all three passes in each dimension, preserving low alpha tails.
+            var window = Math.max(1, Math.floor(root.blur / 2 * 3 * Math.sqrt(2 * Math.PI) / 4 + 0.5))
+            var sizes = [window, window, window % 2 ? window : window + 1]
+            function pass(input, size, horizontal, shift) {
+                var output = new Float64Array(input.length)
+                var length = horizontal ? w : h
+                var count = horizontal ? h : w
+                var left = Math.floor((size - 1) / 2) + shift
+                var right = size - left - 1
+                for (var row = 0; row < count; ++row) {
+                    var sum = 0
+                    var stride = horizontal ? 1 : w
+                    var base = horizontal ? row * w : row
+                    for (var pos = 0; pos <= right && pos < length; ++pos)
+                        sum += input[base + pos * stride]
+                    for (var col = 0; col < length; ++col) {
+                        output[base + col * stride] = sum / size
+                        if (col - left >= 0)
+                            sum -= input[base + (col - left) * stride]
+                        if (col + right + 1 < length)
+                            sum += input[base + (col + right + 1) * stride]
+                    }
+                }
+                return output
+            }
+            for (var axis = 0; axis < 2; ++axis) {
+                for (var stage = 0; stage < 3; ++stage)
+                    values = pass(values, sizes[stage], axis === 0,
+                                  window % 2 === 0 && stage === 1 ? 1 : 0)
+                for (i = 0; i < values.length; ++i)
+                    values[i] = Math.floor(values[i] + 0.5)
+            }
+            var alpha = Math.round(root.color.a * 255)
+            for (i = 0; i < values.length; ++i)
+                values[i] = Math.floor((values[i] * alpha + 127) / 255)
+            ctx.clearRect(0, 0, width, height)
             ctx.beginPath()
             ctx.rect(0, 0, width, height)
             ringPath(ctx)
             ctx.clip("evenodd")
-            ctx.shadowColor = root.color
-            ctx.shadowBlur = root.blur
-            ctx.shadowOffsetY = root.offsetY
-            ctx.fillStyle = "rgba(0,0,0,1)"
-            ctx.beginPath()
-            ringPath(ctx)
-            ctx.fill()
+            for (yy = 0; yy < h; ++yy) {
+                var start = 0, previous = values[yy*w]
+                for (xx = 1; xx <= w; ++xx) {
+                    var current = xx < w ? values[yy*w+xx] : -1
+                    if (current !== previous) {
+                        if (previous > 0) {
+                            ctx.fillStyle = Qt.rgba(root.color.r,root.color.g,root.color.b,previous/255)
+                            ctx.fillRect(start,yy,xx-start,1)
+                        }
+                        start=xx;previous=current
+                    }
+                }
+            }
         }
     }
 }
