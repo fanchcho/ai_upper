@@ -30,7 +30,7 @@ from test_qml_context_menu import _build_window, _find_item, _pump
 from qml_shell_sessions import transcript_markdown
 from mvvm.models.chat_models import Message
 app = QGuiApplication([])
-messages = [Message(**r) for r in json.loads(Path('tests/app/fixtures/body_geometry_messages.json').read_text())]
+messages = [Message(**r) for r in json.loads(Path('tests/app/fixtures/body_geometry_messages.json').read_text(encoding="utf-8"))]
 result = []
 for theme in ['dark', 'light']:
     patch = pytest.MonkeyPatch()

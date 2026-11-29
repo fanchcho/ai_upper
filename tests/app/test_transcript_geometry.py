@@ -23,7 +23,7 @@ def test_real_transcript_fractional_table_and_inline_boxes(qapp, tmp_path, monke
     window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
     try:
         view = _find_item(window.contentItem(), 'bodyView')
-        data = json.loads((Path(__file__).with_name('fixtures') / 'body_geometry_messages.json').read_text())
+        data = json.loads((Path(__file__).with_name('fixtures') / 'body_geometry_messages.json').read_text(encoding="utf-8"))
         messages = [Message(**row) for row in data]
         bridge._body.set_markdown(transcript_markdown(messages, lang='en'))
         doc = bridge._body.attach(view.property('textDocument'))
