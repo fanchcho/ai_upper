@@ -241,6 +241,8 @@ class BodyDocument:
         # Test stubs have no QQuickItem owner; actual QML keeps one shared document.
         if isinstance(quick_document, QtCore.QObject):
             from .inline import prepare_inline_boxes, attach_inline_boxes
+            from .table_rows import prepare_table_rows, attach_row_grids
+            prepare_table_rows(target, self.style.scale)
             prepare_inline_boxes(target)
             from .viewport import attach_code_viewports
             self._viewports = attach_code_viewports(
@@ -250,6 +252,7 @@ class BodyDocument:
             # 单元格边框根本不画。这里把 QML 副本的表格边框清零，用整像素 overlay 重画网格。
             self._grids = attach_table_grids(
                 quick_document, target, QtGui.QColor(self.palette.border), 10.0 * self.style.scale)
+            self._grids.extend(attach_row_grids(quick_document, target, QtGui.QColor(self.palette.border)))
             self._quote_bars = attach_quote_bars(
                 quick_document, target, QtGui.QColor(self.palette.border_strong))
             self._inline_boxes = attach_inline_boxes(quick_document, target, self.style)
