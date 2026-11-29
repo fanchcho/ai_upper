@@ -22,9 +22,9 @@ Item {
     property color color: Theme.shadow
     property real blur: Theme.dark ? 30 : 24
     property real offsetY: Theme.dark ? 8 : 6
-    // 外扩量：blur 30 的外沿 + 8px 偏移 + 余量 = 38（与输入卡片实测取值一致，
-    // 再小会让高斯尾部被画布边缘截断）。
-    property real pad: 38
+    // CSS blur radius maps to sigma=blur/2. Keep the three-sigma support
+    // plus the offset on either side; a fixed 38px canvas cuts dark tails.
+    property real pad: Math.ceil(1.5 * blur + Math.abs(offsetY))
 
     x: target ? target.x - pad : 0
     y: target ? target.y - pad : 0
@@ -33,6 +33,10 @@ Item {
 
     onWidthChanged: canvas.requestPaint()
     onHeightChanged: canvas.requestPaint()
+    onRadiusChanged: canvas.requestPaint()
+    onColorChanged: canvas.requestPaint()
+    onBlurChanged: canvas.requestPaint()
+    onOffsetYChanged: canvas.requestPaint()
     Connections {
         target: Theme
         function onDarkChanged() { canvas.requestPaint() }
