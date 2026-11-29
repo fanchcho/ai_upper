@@ -281,11 +281,11 @@ Item {
         id: generalPane
         Item {
             Rectangle {
-                // 原版 cf-set 实测：pane 内 (20, 54.5)，510×169（标题 h2 22.5 + 间距 16）。
+                // 原版 cf-set 实测：pane 内 (20, 54.5)，510×166（标题 h2 22.5 + 间距 16）。
                 x: 20
-                y: 55
+                y: 54.5
                 width: parent.width - 40
-                height: 169
+                height: 166
                 radius: Theme.radiusLg
                 color: "transparent"
                 border.width: 1
@@ -301,13 +301,13 @@ Item {
                 font.weight: 700
             }
             Column {
-                // 行：首行 57、其余 55（原版 cf-set__row 实测），整体贴着卡片内缘。
+                // 行：首行 54、其余 55（原版 cf-set__row 实测），整体贴着卡片内缘。
                 x: 21
-                y: 56
+                y: 55.5
                 width: parent.width - 42
                 SetRow {
                     width: parent.width
-                    rowHeight: 57
+                    rowHeight: 54
                     objectName: "settingsLanguageChoice"
                     label: I18n.t("settings.language")
                     options: [I18n.t("finish.language.chinese"), I18n.t("finish.language.english")]
