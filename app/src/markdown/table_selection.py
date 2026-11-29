@@ -22,7 +22,7 @@ class _Highlight(QtQuick.QQuickPaintedItem):
 class TableSelection(QtQuick.QQuickItem):
     selectionChanged = QtCore.Signal()
 
-    def __init__(self, parent, rect, widths, heights, texts):
+    def __init__(self, parent, rect, widths, heights, texts, documents=None, scale=1):
         super().__init__(parent)
         self.setObjectName('tableSelection')
         self.setPosition(rect.topLeft()); self.setSize(rect.size())
@@ -35,6 +35,8 @@ class TableSelection(QtQuick.QQuickItem):
         for height in heights:
             self._rows.append(self._rows[-1] + height)
         self._texts = texts
+        self._documents = documents
+        self._scale = scale
         self._anchor = self._end = None
         self._highlight = _Highlight(self)
 
@@ -70,6 +72,15 @@ class TableSelection(QtQuick.QQuickItem):
         self.parentItem().deselect()
         self.parentItem().setProperty('tableSelection', self)
         self._anchor = self._end = self._cell_at(event.position())
+        self._press_position = event.position()
+        row, column = self._anchor
+        if self._documents is None:
+            doc = self.parentItem().property('textDocument').textDocument()
+            point = self.position() + event.position()
+        else:
+            doc = self._documents[row][column]
+            point = event.position() - self.cellRect(row, column).topLeft() - QtCore.QPointF(11*self._scale, 6.5*self._scale)
+        self._link = doc.documentLayout().anchorAt(point)
         self.forceActiveFocus()
         self.setKeepMouseGrab(True)
         self.selectionChanged.emit(); self._highlight.update()
@@ -83,6 +94,13 @@ class TableSelection(QtQuick.QQuickItem):
     def mouseReleaseEvent(self, event):
         self.mouseMoveEvent(event)
         self.setKeepMouseGrab(False)
+        if (self._link and self._anchor == self._end
+                and (event.position()-self._press_position).manhattanLength()
+                < QtGui.QGuiApplication.styleHints().startDragDistance()):
+            self.deselect()
+            QtCore.QMetaObject.invokeMethod(self.parentItem(), 'linkActivated',
+                                           QtCore.Qt.DirectConnection,
+                                           QtCore.Q_ARG(str, self._link))
 
     def keyPressEvent(self, event):
         if event.matches(QtGui.QKeySequence.Copy):

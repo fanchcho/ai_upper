@@ -237,7 +237,8 @@ def attach_row_grids(quick_document, document, color, style):
                 contents=_CellContents(parent,rect,documents,data['widths'],data['heights'],style)
                 contents.setParent(grid);grid._backgrounds.append(contents)
             from .table_selection import TableSelection
-            grid._selection=TableSelection(parent,rect,data['widths'],data['heights'],texts)
+            grid._selection=TableSelection(parent,rect,data['widths'],data['heights'],texts,
+                                           documents if data['independent'] else None, data['scale'])
             grid._selection.setParent(grid)
             grids.append(grid)
         block=block.next()
