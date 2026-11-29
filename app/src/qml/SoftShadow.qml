@@ -61,14 +61,24 @@ Item {
             // Build an opaque mask first, then blur its coverage. Keeping
             // coverage and shadow colour separate avoids Canvas shadowBlur's
             // exponential filter and its early 8-bit colour quantization.
-            var w = Math.ceil(width), h = Math.ceil(height)
+            var actualWidth = Math.ceil(width), actualHeight = Math.ceil(height)
+            var window = Math.max(1, Math.floor(root.blur / 2 * 3 * Math.sqrt(2 * Math.PI) / 4 + 0.5))
+            var sizes = [window, window, window % 2 ? window : window + 1]
+            var support = (sizes[0] + sizes[1] + sizes[2] - 3) / 2
+            // Beyond the finite filter support, straight edges repeat exactly.
+            // Compute one centre pixel and stretch only that constant region.
+            var minimum = 2 * Math.ceil(pad + box.r + support + Math.abs(root.offsetY) + 2) + 1
+            var w = Math.min(actualWidth, minimum), h = Math.min(actualHeight, minimum)
+            var stretchX = actualWidth - w, stretchY = actualHeight - h
+            var centreX = Math.floor(w / 2), centreY = Math.floor(h / 2)
+            var maskWidth = box.w - stretchX, maskHeight = box.h - stretchY
             var values = new Float64Array(w * h)
             for (var yy = 0; yy < h; ++yy) {
                 for (var xx = 0; xx < w; ++xx) {
                     var x = xx + .5 - box.x, y = yy + .5 - box.y - root.offsetY
-                    if (x >= 0 && x < box.w && y >= 0 && y < box.h) {
-                        var dx = Math.max(box.r - x, x - (box.w - box.r), 0)
-                        var dy = Math.max(box.r - y, y - (box.h - box.r), 0)
+                    if (x >= 0 && x < maskWidth && y >= 0 && y < maskHeight) {
+                        var dx = Math.max(box.r - x, x - (maskWidth - box.r), 0)
+                        var dy = Math.max(box.r - y, y - (maskHeight - box.r), 0)
                         values[yy * w + xx] = dx * dx + dy * dy <= box.r * box.r ? 255 : 0
                     }
                 }
@@ -78,8 +88,6 @@ Item {
             // Three box passes approximate the Gaussian with Skia's window
             // plan. Even windows alternate their centres; round only after
             // all three passes in each dimension, preserving low alpha tails.
-            var window = Math.max(1, Math.floor(root.blur / 2 * 3 * Math.sqrt(2 * Math.PI) / 4 + 0.5))
-            var sizes = [window, window, window % 2 ? window : window + 1]
             function pass(input, size, horizontal, shift) {
                 var output = new Float64Array(input.length)
                 var length = horizontal ? w : h
@@ -124,7 +132,10 @@ Item {
                     if (current !== previous) {
                         if (previous > 0) {
                             ctx.fillStyle = Qt.rgba(root.color.r,root.color.g,root.color.b,previous/255)
-                            ctx.fillRect(start,yy,xx-start,1)
+                            var x1 = start + (start > centreX ? stretchX : 0)
+                            var x2 = xx + (xx > centreX ? stretchX : 0)
+                            var y1 = yy + (yy > centreY ? stretchY : 0)
+                            ctx.fillRect(x1,y1,x2-x1,yy === centreY ? 1+stretchY : 1)
                         }
                         start=xx;previous=current
                     }
