@@ -164,7 +164,18 @@ class InlineCodeBox(QtQuick.QQuickPaintedItem):
             painter.drawGlyphRun(QtCore.QPointF(), run)
 
 
-class TaskCheckbox(QtQuick.QQuickPaintedItem):
+class _CheckboxPaint(QtQuick.QQuickPaintedItem):
+    def __init__(self, owner):
+        super().__init__(owner)
+        self.owner = owner
+        self.setWidth(13); self.setHeight(13)
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+
+    def paint(self, painter):
+        self.owner.paint(painter)
+
+
+class TaskCheckbox(QtQuick.QQuickItem):
     def __init__(self, parent, rect, checked, dark):
         super().__init__(parent)
         self.setObjectName('taskCheckbox')
@@ -172,8 +183,29 @@ class TaskCheckbox(QtQuick.QQuickPaintedItem):
         self.setWidth(13); self.setHeight(13)
         self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
         self.checked, self.dark = checked, dark
+        self._painted = _CheckboxPaint(self)
+        self.xChanged.connect(self._align_paint)
+        self.yChanged.connect(self._align_paint)
+        self.parentChanged.connect(self._align_paint)
+        ancestor = self.parentItem()
+        while ancestor is not None:
+            ancestor.xChanged.connect(self._align_paint)
+            ancestor.yChanged.connect(self._align_paint)
+            ancestor = ancestor.parentItem()
+        self._align_paint()
+
+    def _align_paint(self):
+        # NativeTheme receives a rounded CSS control rect before transforms.
+        # Keep the DOM-equivalent logical box; only raster placement is snapped.
+        origin = self.mapToScene(QtCore.QPointF())
+        self._painted.setX(math.floor(origin.x() + .5) - origin.x())
+        self._painted.setY(math.floor(origin.y() + .5) - origin.y())
 
     def paint(self, painter):
+        transform = painter.worldTransform()
+        if transform.m11() and transform.m22():
+            x, y = transform.dx()/transform.m11(), transform.dy()/transform.m22()
+            painter.translate(math.floor(x+.5)-x, math.floor(y+.5)-y)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         fill = '#757575' if self.dark else '#d1d1d1'
         border = fill
@@ -264,14 +296,15 @@ def attach_inline_boxes(quick_document, document, style):
             font = block.charFormat().font()
             metrics = QtGui.QFontMetricsF(font)
             line_height = block.blockFormat().lineHeight()
-            ascent, descent = round(metrics.ascent()), round(metrics.descent())
+            window = parent.window()
+            ascent, descent, xheight = browser_font_metrics(font, window.devicePixelRatio() if window else 1)
             # Blink floors half-leading to a device-independent CSS pixel before
             # placing the baseline (verified at 1x/2x and fractional phases).
             import math
             baseline = rect.y() + math.floor((line_height - ascent - descent) / 2) + ascent
             # CSS vertical-align:middle aligns the control centre to baseline
             # minus half the parent's x-height, not the line box's centre.
-            top = baseline - metrics.xHeight() / 2 - 6.5
+            top = baseline - xheight / 2 - 6.5
             indent = block.blockFormat().leftMargin() + block.blockFormat().textIndent()
             result.append(TaskCheckbox(parent, QtCore.QRectF(rect.x() + indent + 25, top, 13, 13),
                                        block.blockFormat().boolProperty(TASK_CHECKED_PROPERTY), style.dark))
