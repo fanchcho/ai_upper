@@ -89,7 +89,7 @@ jobs:
       - name: Create the local configuration from the template
         run: python -c "import shutil; shutil.copyfile('app/pyproject.toml.example', 'app/pyproject.toml')"
       - name: Check maintenance documentation
-        run: python tools/check_comments.py
+        run: python tools/ci_run.py --log maintenance.log -- python tools/check_comments.py
       - name: Verify Build Tool imports
         shell: bash
         run: |
@@ -106,9 +106,9 @@ jobs:
           # to be installed explicitly.
           python -m pip install -U pip setuptools pytest wheel Cython PyYAML importlib-metadata
           # 完整产品测试树直接导入 QML/服务模块；必须安装声明的产品运行依赖。
-          python -m pip install -r app/requirements.txt
+          python tools/ci_run.py --log product-install.log -- python -m pip install -r app/requirements.txt
           python -m pip list --format=json > resolved-dependencies.json
-          python -m pytest -q -rs --junitxml=python-results.xml | tee python-tests.log
+          python tools/ci_run.py --log python-tests.log -- python -m pytest -q -rs --junitxml=python-results.xml
       - name: Test copied app for this Python version
         shell: bash
         run: python tools/check_app_tests.py | tee app-tests.log
@@ -118,6 +118,8 @@ jobs:
         with:
           name: python-tests-${{ matrix.python-version }}
           path: |
+            maintenance.log
+            product-install.log
             resolved-dependencies.json
             imports.log
             python-results.xml
@@ -283,7 +285,7 @@ jobs:
           ninja --version
 
       - name: Install product test dependencies
-        run: python -m pip install -r app/requirements.txt
+        run: python tools/ci_run.py --log product-install.log -- python -m pip install -r app/requirements.txt
 
       # 每个平台与目标配置都执行完整测试；专项继续保留。
       - name: Unit tests
@@ -474,6 +476,7 @@ jobs:
         with:
           name: native-tests-${{ matrix.artifact || matrix.target }}
           path: |
+            product-install.log
             translator.json
             unit-results.xml
             target-results.xml

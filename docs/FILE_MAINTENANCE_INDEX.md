@@ -7717,3 +7717,5 @@
 | [tests/app/test_task_checkbox_dpi.py](../tests/app/test_task_checkbox_dpi.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
 | [tests/app/test_task_checkbox_native_path.py](../tests/app/test_task_checkbox_native_path.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
 | [tests/app/test_transcript_geometry.py](../tests/app/test_transcript_geometry.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+
+| [tools/ci_run.py](../tools/ci_run.py) | 保留子命令退出码并发布 CI 失败证据 | 文件内说明 |
