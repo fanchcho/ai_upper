@@ -117,7 +117,7 @@ class TableGridOverlay(QtQuick.QQuickPaintedItem):
             local = min(max(round(y) - oy, 0), height - 1)
             painter.fillRect(QtCore.QRectF(0, local, width, 1), self._color)
         for x in self._col_lines:
-            local = round(x) - ox
+            local = min(round(x) - ox, width - 1)
             if 0 <= local <= width - 1:
                 painter.fillRect(QtCore.QRectF(local, 0, 1, height), self._color)
 
@@ -189,3 +189,48 @@ def attach_table_grids(quick_document, document, color):
         rect = QtCore.QRectF(left, top, right - left, bottom - top)
         overlays.append(TableGridOverlay(parent, rect, row_lines, col_lines, color))
     return overlays
+
+
+class QuoteBarOverlay(QtQuick.QQuickPaintedItem):
+    """QQuickTextEdit paints cell backgrounds only behind text, not its full height."""
+
+    def __init__(self, parent, rect, color):
+        super().__init__(parent)
+        self.setObjectName("quoteBar")
+        self.setX(rect.x()); self.setY(rect.y())
+        self.setWidth(rect.width()); self.setHeight(rect.height())
+        self._color = color
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+
+    def paint(self, painter):
+        painter.fillRect(self.boundingRect(), self._color)
+
+
+def attach_quote_bars(quick_document, document, color):
+    parent = quick_document.parent()
+    if not isinstance(parent, QtQuick.QQuickItem):
+        return []
+    layout = document.documentLayout()
+
+    def bounds(table):
+        bar = layout.blockBoundingRect(table.cellAt(0, 0).firstCursorPosition().block())
+        body = table.cellAt(0, 1)
+        block = body.firstCursorPosition().block()
+        bottom = bar.y()
+        while block.isValid() and block.position() <= body.lastCursorPosition().position():
+            if block.text():
+                rect = layout.blockBoundingRect(block)
+                fmt = block.blockFormat()
+                height = (fmt.lineHeight() * block.layout().lineCount()
+                          if fmt.lineHeightType() == QtGui.QTextBlockFormat.FixedHeight.value else rect.height())
+                bottom = max(bottom, rect.y() + height)
+            block = block.next()
+        for child in table.childFrames():
+            if isinstance(child, QtGui.QTextTable) and child.format().boolProperty(QUOTE_TABLE_PROPERTY):
+                bottom = max(bottom, bounds(child).bottom())
+        bottom += body.format().toTableCellFormat().bottomPadding()
+        return QtCore.QRectF(bar.x(), bar.y(), bar.width(), bottom - bar.y())
+
+    return [QuoteBarOverlay(parent, bounds(table), color)
+            for table in _iter_tables(document.rootFrame())
+            if table.format().boolProperty(QUOTE_TABLE_PROPERTY)]

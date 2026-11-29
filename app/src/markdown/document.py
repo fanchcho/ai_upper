@@ -815,8 +815,8 @@ class _Renderer:
         """按 max-content 语义算列宽（CSS ``.md table { width: max-content }``）。
 
         ``QTextDocument.idealWidth()`` 给出内容宽；列宽再加 CSS 的左右
-        ``padding: 10px`` 对应的文本缩进（20px）与 1px 边框（QText 的列宽
-        包含边框）。
+        ``padding: 10px`` 对应的文本缩进（20px）与 1px 折叠边框。
+        相邻单元格共享边框，不能每列重复计入两侧边框。
         结果封顶到 ``content_width``，超过时按比例压缩，避免表格撑破正文列。
         """
         if not header:
@@ -830,7 +830,7 @@ class _Renderer:
             char_fmt.setForeground(self.color(self.palette.fg))
             for column in range(min(columns, len(cells))):
                 measured = self._measure_cell_width(cells[column], char_fmt)
-                widths[column] = max(widths[column], measured + 20.0 * self.style.scale + 2.0)
+                widths[column] = max(widths[column], measured + 20.0 * self.style.scale + 1.0)
         total = sum(widths)
         if total > self.content_width and total > 0:
             factor = self.content_width / total

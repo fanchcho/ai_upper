@@ -82,6 +82,7 @@ class BodyDocument:
         self.content_width = float(content_width)
         self._viewports = []
         self._grids = []
+        self._quote_bars = []
         self._source = ""
         self._plain = False
         self._image_resolver: Optional[Callable[[str], Any]] = None
@@ -200,6 +201,10 @@ class BodyDocument:
             viewport.setParentItem(None)
             viewport.deleteLater()
         self._viewports = []
+        for bar in self._quote_bars:
+            bar.setParentItem(None)
+            bar.deleteLater()
+        self._quote_bars = []
         for grid in self._grids:
             grid.setParentItem(None)
             grid.deleteLater()
@@ -231,11 +236,13 @@ class BodyDocument:
             from .viewport import attach_code_viewports
             self._viewports = attach_code_viewports(
                 quick_document, target, QtGui.QColor(self.palette.code_bg))
-            from .viewport import attach_table_grids
+            from .viewport import attach_table_grids, attach_quote_bars
             # 表格网格：QQuickTextEdit 只画表格级边框且落在半像素上（1px 被光栅成两行），
             # 单元格边框根本不画。这里把 QML 副本的表格边框清零，用整像素 overlay 重画网格。
             self._grids = attach_table_grids(
                 quick_document, target, QtGui.QColor(self.palette.border))
+            self._quote_bars = attach_quote_bars(
+                quick_document, target, QtGui.QColor(self.palette.border_strong))
         return target
 
     def _copy_images(self, target: Any) -> None:
@@ -259,6 +266,10 @@ class BodyDocument:
             viewport.setParentItem(None)
             viewport.deleteLater()
         self._viewports = []
+        for bar in self._quote_bars:
+            bar.setParentItem(None)
+            bar.deleteLater()
+        self._quote_bars = []
         for grid in self._grids:
             grid.setParentItem(None)
             grid.deleteLater()

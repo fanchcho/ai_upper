@@ -76,3 +76,21 @@ def test_nested_quotes_do_not_receive_table_grid(qapp, tmp_path, monkeypatch):
         assert len(bridge._body._grids) == 1, 'only the GFM table owns a grid; quote layout tables do not'
     finally:
         ticker.stop(); window.close(); engine.deleteLater()
+
+
+def test_quote_bars_span_nested_content(qapp, tmp_path, monkeypatch):
+    window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
+    try:
+        view = _find_item(window.contentItem(), 'bodyView')
+        bridge._body.set_markdown('> Outer\n>\n> > Inner\n')
+        bridge._body.attach(view.property('textDocument'))
+        _pump(qapp, .3)
+        bars = bridge._body._quote_bars
+        assert len(bars) == 2
+        # CSS: each paragraph 14 * 1.65; 12px paragraph gap; 2px top/bottom per quote.
+        assert abs(bars[0].height() - (2 * 14 * 1.65 + 12 + 8)) < .1
+        assert abs(bars[1].height() - (14 * 1.65 + 4)) < .1
+        assert all(bar.width() == 3 for bar in bars)
+        assert bars[0].y() + bars[0].height() > bars[1].y() + bars[1].height()
+    finally:
+        ticker.stop(); window.close(); engine.deleteLater()
