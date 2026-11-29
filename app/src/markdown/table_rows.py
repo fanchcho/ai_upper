@@ -25,6 +25,7 @@ def prepare_table_rows(document, scale):
         if len(widths) != table.columns():
             continue
         rows = []
+        multiline = False
         for row in range(table.rows()):
             cells = []
             for col in range(table.columns()):
@@ -32,8 +33,15 @@ def prepare_table_rows(document, scale):
                 cursor = cell.firstCursorPosition()
                 cursor.setPosition(cell.lastCursorPosition().position(), QtGui.QTextCursor.KeepAnchor)
                 fragment = QtGui.QTextDocumentFragment(cursor)
+                # A tab row is valid for single-line max-content cells. Keep
+                # QTextTable for wrapped/multiblock cells so its independent
+                # column wrapping and selection remain available.
+                if cell.firstCursorPosition().block() != cell.lastCursorPosition().block():
+                    multiline = True
                 cells.append((fragment, cell.firstCursorPosition().blockFormat(), cell.format().background()))
             rows.append(cells)
+        if multiline or sum(widths) >= document.textWidth():
+            continue
         following_format = QtGui.QTextBlockFormat(document.findBlock(table.lastPosition()+1).blockFormat())
         top = table.format().topMargin()
         bottom = table.format().bottomMargin()
