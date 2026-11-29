@@ -96,7 +96,7 @@ ApplicationWindow {
     EditContextMenu {
         id: bodyMenu
         objectName: "bodyMenu"
-        target: bodyView
+        target: bodyView.tableSelection && bodyView.tableSelection.selectedText.length ? bodyView.tableSelection : bodyView
         editable: false
         onQuoteRequested: function(text) { window.quoteText = String(text || "").trim() }
         onDeleteTurnRequested: window.deleteLastTurn()
@@ -1310,6 +1310,8 @@ ApplicationWindow {
             TextEdit {
                 id: bodyView
                 objectName: "bodyView"
+                property var tableSelection: null
+                onSelectedTextChanged: if (selectionStart !== selectionEnd && tableSelection) tableSelection.deselect()
                 clip: true
                 // 消息头（头像列 32 + gap 12）之外是 696 的正文块；列宽 780 在正文栏内居中。
                 // .cf-msgs reserves an 8px gutter; its 780px inner border box

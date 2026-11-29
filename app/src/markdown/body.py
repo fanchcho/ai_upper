@@ -211,6 +211,8 @@ class BodyDocument:
             bar.deleteLater()
         self._quote_bars = []
         for grid in self._grids:
+            if hasattr(grid, "_selection"):
+                grid._selection.dispose()
             for background in grid._backgrounds:
                 background.setParentItem(None)
             grid.setParentItem(None)
@@ -252,7 +254,7 @@ class BodyDocument:
             # 单元格边框根本不画。这里把 QML 副本的表格边框清零，用整像素 overlay 重画网格。
             self._grids = attach_table_grids(
                 quick_document, target, QtGui.QColor(self.palette.border), 10.0 * self.style.scale)
-            self._grids.extend(attach_row_grids(quick_document, target, QtGui.QColor(self.palette.border)))
+            self._grids.extend(attach_row_grids(quick_document, target, QtGui.QColor(self.palette.border), self.style))
             self._quote_bars = attach_quote_bars(
                 quick_document, target, QtGui.QColor(self.palette.border_strong))
             from .viewport import attach_transcript_frames
@@ -292,6 +294,8 @@ class BodyDocument:
             bar.deleteLater()
         self._quote_bars = []
         for grid in self._grids:
+            if hasattr(grid, "_selection"):
+                grid._selection.dispose()
             for background in grid._backgrounds:
                 background.setParentItem(None)
             grid.setParentItem(None)
