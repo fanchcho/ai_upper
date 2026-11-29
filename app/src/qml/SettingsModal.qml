@@ -106,6 +106,7 @@ Item {
             // 左导航
             Rectangle {
                 id: nav
+                bottomLeftRadius: Theme.radiusLg - 1
                 width: 168
                 height: parent.height
                 color: Theme.bgInset
@@ -1370,7 +1371,7 @@ Item {
                 sourceComponent: Component {
                     ExtensionDetail {
                         item: extPane.selected || ({})
-                        Rectangle { anchors.fill: parent; color: Theme.bgPanel; z: -1 }
+                        Rectangle { anchors.fill: parent; color: Theme.bgPanel; bottomRightRadius: Theme.radiusLg - 1; z: -1 }
                         onBack: { extPane.selected = null; extPane.refresh() }
                     }
                 }
