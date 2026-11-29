@@ -24,4 +24,8 @@ def install():
         _loaded = True
     document.SANS_STACK = ('DejaVu Sans', 'Noto Sans CJK SC')
     document.MONO_STACK = ('DejaVu Sans Mono',)
+    # dataclass 构造器在定义时捕获默认值，必须同时注入测试默认参数。
+    document.BodyStyle.__init__.__defaults__ = (1.0, False, document.SANS_STACK, document.MONO_STACK)
+    assert document.BodyStyle().sans == document.SANS_STACK
+    assert document.BodyStyle().mono == document.MONO_STACK
     document._invalidate_font_caches()
