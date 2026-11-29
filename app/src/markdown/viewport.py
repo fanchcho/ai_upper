@@ -79,15 +79,22 @@ def attach_code_viewports(quick_document, document, background):
     return overlays
 
 
-class TableGridOverlay(QtQuick.QQuickPaintedItem):
-    """Crisp 1-px grid painted over a QML table at integer device pixels.
+class _GridSurface(QtQuick.QQuickPaintedItem):
+    def __init__(self, owner):
+        super().__init__(owner)
+        self.owner = owner
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
 
-    ``QQuickTextEdit`` only paints the *table-level* border (cell borders are not
-    drawn at all, verified with ``setBorder(0)`` → no grid).  That frame border
-    sits on a half-pixel document position, so a 1px border rasterises into two
-    solid rows (measured y217/y218 vs deva's single y224).  This overlay keeps
-    the document layout untouched and repaints the grid with ``fillRect`` on
-    rounded coordinates, one physical row/column per line.
+    def paint(self, painter):
+        self.owner.paint(painter)
+
+
+class TableGridOverlay(QtQuick.QQuickItem):
+    """Collapsed CSS borders over native, selectable table text.
+
+    Logical row boundaries retain the document's fractional fixed heights.
+    The 1px border's leading edge is rounded in CSS space, while the backing
+    texture has an integral physical extent to avoid stretching its pixels.
     """
 
     def __init__(self, parent, rect, row_lines, col_lines, color):
@@ -105,9 +112,37 @@ class TableGridOverlay(QtQuick.QQuickPaintedItem):
         self.setHeight(max(1, math.floor(row_lines[-1]) - math.floor(row_lines[0]) + 1))
         self.setZ(0.5)
         self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+        self._surface = _GridSurface(self)
+        self.widthChanged.connect(self._resize_surface)
+        self.heightChanged.connect(self._resize_surface)
+        self._resize_surface()
+
+    def _resize_surface(self):
+        from fractions import Fraction
+        window = self.window()
+        scale = window.devicePixelRatio() if window else 1.0
+        alignment = Fraction(scale).limit_denominator(64).denominator
+        # Leave a whole device-aligned guard band for border coverage that
+        # begins before the integer CSS box after scroll-layer rasterization.
+        self._surface.setX(-alignment)
+        self._surface.setY(-alignment)
+        self._surface.setWidth((math.ceil(self.width()/alignment)+2)*alignment)
+        self._surface.setHeight((math.ceil(self.height()/alignment)+2)*alignment)
+        self._surface.update()
 
     def paint(self, painter):
-        painter.setRenderHint(QtGui.QPainter.Antialiasing, False)
+        painter.setRenderHint(QtGui.QPainter.Antialiasing, True)
+        painter.translate(-self._surface.x(), -self._surface.y())
+        window = self.window()
+        scale = window.devicePixelRatio() if window else 1.0
+        ancestor = self.parentItem()
+        while ancestor is not None:
+            if ancestor.inherits('QQuickFlickable'):
+                point = ancestor.mapToScene(QtCore.QPointF())
+                painter.translate(math.floor(point.x()*scale)/scale-point.x(),
+                                  math.floor(point.y()*scale)/scale-point.y())
+                break
+            ancestor = ancestor.parentItem()
         painter.setPen(QtCore.Qt.NoPen)
         painter.setBrush(self._color)
         ox = self.x()
