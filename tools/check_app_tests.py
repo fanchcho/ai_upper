@@ -19,6 +19,12 @@ def _string_value(node):
     return node.s if old_string is not None and isinstance(node, old_string) else None
 
 
+def _skip_requires_base(skipped):
+    """JUnit message 是跳过原因；正文含测试路径，不能据路径判定依赖。"""
+    reason = skipped.get('message', '').lower()
+    return any(token in reason for token in ('基座', 'builder', 'launcher', 'require_base', 'base', 'tools'))
+
+
 def main():
     """静态检查边界后，在没有 tools/launcher 的副本实跑应用测试。"""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -62,7 +68,7 @@ def main():
         failures = sum(c.find('failure') is not None for c in cases)
         skips = [c.find('skipped') for c in cases if c.find('skipped') is not None]
         passed = len(cases) - errors - failures - len(skips)
-        forbidden = any(any(t in ET.tostring(s, encoding='unicode').lower() for t in ('基座', 'builder', 'launcher', 'require_base', 'base', 'tools')) for s in skips)
+        forbidden = any(_skip_requires_base(s) for s in skips)
         print(f'app-only: passed={passed}, skipped={len(skips)}, errors={errors}, failures={failures}, forbidden_skip={forbidden}')
         return int(errors != 0 or failures != 0 or passed <= 0 or forbidden)
 

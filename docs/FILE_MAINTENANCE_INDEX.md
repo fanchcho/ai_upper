@@ -7737,3 +7737,4 @@
 | [tests/app/fixtures/fonts/manifest.json](../tests/app/fixtures/fonts/manifest.json) | 测试固定字体与来源许可证；仅门禁使用，不进入发行包。 | 测试资产与说明 |
 | [tests/app/font_geometry_probe.py](../tests/app/font_geometry_probe.py) | 记录 Qt 字体后端和表格设计度量，供跨平台失败取证。 | 测试诊断 |
 | [tests/app/fixtures/font_backend_metrics.json](../tests/app/fixtures/font_backend_metrics.json) | 固定字体在 Qt 6.11 三平台的精确度量；由原始探针与定位公式审核。 | 测试参考 |
+| [tests/tools/test_check_app_tests.py](../tests/tools/test_check_app_tests.py) | 复制应用跳过原因门禁；拒绝基座依赖，避免测试文件名误报。 | 构建检查回归 |
