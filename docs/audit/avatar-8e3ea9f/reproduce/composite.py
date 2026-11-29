@@ -1,3 +1,4 @@
+# 中文维护说明：实现 composite 对应的产品渲染或验证职责；边界见下方模块说明。
 import base64,math,re,xml.etree.ElementTree as ET
 from PySide6.QtCore import QRectF,QBuffer,QIODevice
 from PySide6.QtGui import QImage,QPainter

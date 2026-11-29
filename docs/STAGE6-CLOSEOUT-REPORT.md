@@ -72,8 +72,8 @@
 ### 2.2 构建命令与产物
 
 ```text
-$ cd /home/agent/shared_workspace/py_upper && PATH=/tmp/ninja-bin:/tmp/buildtools/patchelf/bin:$PATH \
-    AI_UPPER_PYTHON=/home/agent/shared_workspace/py_upper/.venv/bin/python-real \
+$ cd /home/agent/shared_workspace/ai_upper && PATH=/tmp/ninja-bin:/tmp/buildtools/patchelf/bin:$PATH \
+    AI_UPPER_PYTHON=/home/agent/shared_workspace/ai_upper/.venv/bin/python-real \
     .venv/bin/python tools/build.py build --target linux-arm64
 [1/6] Runtime + SDK
 [2/6] Third-party dependencies
@@ -84,12 +84,12 @@ Third-party optimization: removed 559 files and 36 directories
 SMOKE PASS 5 modules (launcher registers merged bundles)
 [6/6] Target runtime smoke
 SMOKE PASS launcher
-READY: /home/agent/shared_workspace/py_upper/dist/ai_upper
+READY: /home/agent/shared_workspace/ai_upper/dist/ai_upper
 EXIT=0
 ```
 
-产物：**`/home/agent/shared_workspace/py_upper/dist/ai_upper`**（499 MB）。
-完整日志 `/home/agent/shared_workspace/py_upper/out/packaging/build8.log`。
+产物：**`/home/agent/shared_workspace/ai_upper/dist/ai_upper`**（499 MB）。
+完整日志 `/home/agent/shared_workspace/ai_upper/out/packaging/build8.log`。
 
 ### 2.3 产物内容核对（原始输出）
 
@@ -110,7 +110,7 @@ $ strings dist/ai_upper/ai_upper | grep -c "from deva_web import main"
 1
 ```
 
-完整输出 `/home/agent/shared_workspace/py_upper/out/packaging/bundle-check8.log`。
+完整输出 `/home/agent/shared_workspace/ai_upper/out/packaging/bundle-check8.log`。
 
 ### 2.4 产物启动（headless / offscreen）
 
@@ -118,13 +118,13 @@ $ strings dist/ai_upper/ai_upper | grep -c "from deva_web import main"
 $ rm -rf /tmp/pack-smoke && mkdir -p /tmp/pack-smoke
 $ DEVA_HOME=/tmp/pack-smoke DEVA_APP_HEADLESS=1 QT_QPA_PLATFORM=offscreen timeout 180 ./dist/ai_upper/ai_upper
 …
-DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/py_upper/dist/ai_upper/assets/renderer/index.html bridge=True
+DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/ai_upper/dist/ai_upper/assets/renderer/index.html bridge=True
 EXIT=0
 ```
 
 日志里仍可见的两条**非致命**输出：`Failed to connect to the bus … /run/dbus/system_bus_socket`
 （容器无 D-Bus）、`GPUInfo not initialized on GpuInfoUpdate`（`--disable-gpu` 下常规提示）。
-完整日志 `/home/agent/shared_workspace/py_upper/out/packaging/launch8.log`。
+完整日志 `/home/agent/shared_workspace/ai_upper/out/packaging/launch8.log`。
 
 ### 2.5 真跑产物才暴露的 4 个缺陷（源码态测试全绿；均已修 + 回归测试）
 
@@ -145,26 +145,26 @@ EXIT=0
 
 | 页面 | 原版截图（绝对路径） | 移植版截图（绝对路径） | raw | fuzz3 | maxd | 判定 |
 |---|---|---|---|---|---|---|
-| 01 首启页 | `/home/agent/shared_workspace/py_upper/out/parity/deva/01-first-run.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/01-first-run.png` | 409 | 1 | 9 | 已一致 |
-| 02 设置 › 通用 | `/home/agent/shared_workspace/py_upper/out/parity/deva/02-settings-general.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/02-settings-general.png` | 241599 | 1 | 9 | 已一致 |
-| 03 设置 › 模型 | `/home/agent/shared_workspace/py_upper/out/parity/deva/03-settings-models.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/03-settings-models.png` | 241446 | 1 | 9 | 已一致 |
-| 04 设置 › 扩展 | `/home/agent/shared_workspace/py_upper/out/parity/deva/04-settings-extensions.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/04-settings-extensions.png` | 241527 | 1 | 9 | 已一致 |
-| 05 设置 › 关于 | `/home/agent/shared_workspace/py_upper/out/parity/deva/05-settings-about.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/05-settings-about.png` | 241398 | 1 | 9 | 已一致 |
-| 06 关闭设置后主界面 | `/home/agent/shared_workspace/py_upper/out/parity/deva/06-after-settings.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/06-after-settings.png` | 409 | 1 | 9 | 已一致 |
-| 07 对话页（带 fixture） | `/home/agent/shared_workspace/py_upper/out/parity/deva/07-chat.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/07-chat.png` | 14033 | 1 | 9 | 已一致 |
+| 01 首启页 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/01-first-run.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/01-first-run.png` | 409 | 1 | 9 | 已一致 |
+| 02 设置 › 通用 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/02-settings-general.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/02-settings-general.png` | 241599 | 1 | 9 | 已一致 |
+| 03 设置 › 模型 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/03-settings-models.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/03-settings-models.png` | 241446 | 1 | 9 | 已一致 |
+| 04 设置 › 扩展 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/04-settings-extensions.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/04-settings-extensions.png` | 241527 | 1 | 9 | 已一致 |
+| 05 设置 › 关于 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/05-settings-about.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/05-settings-about.png` | 241398 | 1 | 9 | 已一致 |
+| 06 关闭设置后主界面 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/06-after-settings.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/06-after-settings.png` | 409 | 1 | 9 | 已一致 |
+| 07 对话页（带 fixture） | `/home/agent/shared_workspace/ai_upper/out/parity/deva/07-chat.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/07-chat.png` | 14033 | 1 | 9 | 已一致 |
 
 四项交互实跑截图（原版窗口 + 真渲染层 + 真 provider）：
 
-- 切模型：`/home/agent/shared_workspace/py_upper/out/e2e-live/01-model-before.png`、
-  `/home/agent/shared_workspace/py_upper/out/e2e-live/02-model-after.png`
-- 工具审批：`/home/agent/shared_workspace/py_upper/out/e2e-live/03-tool-inside.png`、
-  `/home/agent/shared_workspace/py_upper/out/e2e-live/04-tool-outside.png`
-- 中断：`/home/agent/shared_workspace/py_upper/out/e2e-live/05-abort-streaming.png`、
-  `/home/agent/shared_workspace/py_upper/out/e2e-live/06-abort-just-done.png`、
-  `/home/agent/shared_workspace/py_upper/out/e2e-live/07-abort-settled.png`
-- 重载：`/home/agent/shared_workspace/py_upper/out/e2e-live/08-reload.png`
+- 切模型：`/home/agent/shared_workspace/ai_upper/out/e2e-live/01-model-before.png`、
+  `/home/agent/shared_workspace/ai_upper/out/e2e-live/02-model-after.png`
+- 工具审批：`/home/agent/shared_workspace/ai_upper/out/e2e-live/03-tool-inside.png`、
+  `/home/agent/shared_workspace/ai_upper/out/e2e-live/04-tool-outside.png`
+- 中断：`/home/agent/shared_workspace/ai_upper/out/e2e-live/05-abort-streaming.png`、
+  `/home/agent/shared_workspace/ai_upper/out/e2e-live/06-abort-just-done.png`、
+  `/home/agent/shared_workspace/ai_upper/out/e2e-live/07-abort-settled.png`
+- 重载：`/home/agent/shared_workspace/ai_upper/out/e2e-live/08-reload.png`
 
-原始日志：`/home/agent/shared_workspace/py_upper/out/e2e-live/logs/{model,tools,abort,reload}.log`。
+原始日志：`/home/agent/shared_workspace/ai_upper/out/e2e-live/logs/{model,tools,abort,reload}.log`。
 
 ---
 
@@ -216,7 +216,7 @@ abd6e1f docs: 台账刷新到打包实测（新增 §1.14，三档与下一轮�
 ## 六、全量测试原始输出
 
 ```text
-$ cd /home/agent/shared_workspace/py_upper/app && ../.venv/bin/python -m pytest -q -rs
+$ cd /home/agent/shared_workspace/ai_upper/app && ../.venv/bin/python -m pytest -q -rs
 ........................................................................ [  7%]
 ...
 938 passed, 6 skipped in 22.66s
@@ -240,8 +240,8 @@ SKIPPED [1] tests/test_e2e_local.py:488: set AI_UPPER_E2E=1 to run the full loca
 SKIPPED [1] tests/test_web_e2e_stream.py:131: 端到端实跑需要真 provider：设 DEVA_E2E_PROVIDER=1 并提供 ANTHROPIC_BASE_URL / ANTHROPIC_API_KEY / ANTHROPIC_MODEL（或 DEVA_E2E_* 同名变量）
 ```
 
-原始日志：`/home/agent/shared_workspace/py_upper/out/packaging/pytest-full.log`、
-`/home/agent/shared_workspace/py_upper/out/packaging/pytest-full-patchelf.log`。
+原始日志：`/home/agent/shared_workspace/ai_upper/out/packaging/pytest-full.log`、
+`/home/agent/shared_workspace/ai_upper/out/packaging/pytest-full-patchelf.log`。
 
 **没有为了变绿做任何跳过或注释。** 两条 E2E skip 与一条 provider skip 需要外部条件
 （完整构建开关、真密钥），本轮不具备，如实保留。

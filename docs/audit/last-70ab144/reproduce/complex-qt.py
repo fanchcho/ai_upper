@@ -1,3 +1,4 @@
+# 中文维护说明：实现 complex-qt 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 from PySide6.QtGui import QGuiApplication,QImage,QPainter,QColor,QFont,QTextLayout
 from PySide6.QtCore import QRectF,QPointF,QByteArray

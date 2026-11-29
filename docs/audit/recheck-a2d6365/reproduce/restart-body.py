@@ -1,3 +1,4 @@
+# 中文维护说明：实现 restart-body 对应的产品渲染或验证职责；边界见下方模块说明。
 import subprocess,os,json,signal,time,resource,shutil
 from pathlib import Path
 R=Path.cwd();O=R/'docs/audit/recheck-a2d6365';p=json.loads((O/'processes.json').read_text());os.kill(p['electron'],signal.SIGTERM);time.sleep(2)

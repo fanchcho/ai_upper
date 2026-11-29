@@ -1,3 +1,4 @@
+# 中文维护说明：实现 grid_report 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import json,subprocess,shutil,hashlib
 from PIL import Image,ImageChops,ImageDraw

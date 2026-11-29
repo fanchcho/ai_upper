@@ -2,7 +2,7 @@
 import sys,json,uuid,hashlib,hmac
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
-sys.path[:0]=['app/src','app/tests','scripts/parity']
+sys.path[:0]=['app/src','tests/app','scripts/parity']
 from feature_parity_evidence import build,shot,find_item
 from test_qml_shell import text_stream
 from qml_shell import _pump

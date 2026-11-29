@@ -1,3 +1,4 @@
+# 中文维护说明：实现 finish 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import time,json,xml.etree.ElementTree as ET
 E=Path('docs/audit/last-70ab144').resolve();F=Path('docs/audit/last-20561b77b3').resolve()

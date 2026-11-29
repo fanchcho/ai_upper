@@ -1,3 +1,4 @@
+# 中文维护说明：实现 full 对应的产品渲染或验证职责；边界见下方模块说明。
 import time,subprocess,pathlib,os,json
 R=pathlib.Path.cwd();O=R/'docs/audit/avatar-8e3ea9f'
 e=os.environ.copy();e.update(AI_UPPER_HOME='/tmp/ai-upper-avatar/.tmp/full-home',TMPDIR=str(R/'.tmp/avatar-8e3ea9f'),LD_LIBRARY_PATH=str(R/'.tmp/wm/usr/lib/aarch64-linux-gnu'),QT_QPA_PLATFORM='offscreen',PATH=str(R/'.venv/bin')+':'+e['PATH'])

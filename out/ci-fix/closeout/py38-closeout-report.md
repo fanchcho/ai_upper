@@ -67,7 +67,7 @@ skip 明细见 `-rs`（`py38fix-final-pytest-*.log`）。无用例被删除或�
 
 ```
 BUILD_EXIT=0
-READY: /home/agent/shared_workspace/py_upper/dist/ai_upper
+READY: /home/agent/shared_workspace/ai_upper/dist/ai_upper
 SMOKE PASS 6 modules (launcher registers merged bundles)
 SMOKE PASS launcher
 ```

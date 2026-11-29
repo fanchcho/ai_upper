@@ -1,3 +1,4 @@
+# 中文维护说明：实现 source_values 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import re,json,xml.etree.ElementTree as ET,hashlib
 O=Path('docs/audit/avatar-8e3ea9f');ns='{http://www.w3.org/2000/svg}';rows=[]

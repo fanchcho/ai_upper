@@ -1,7 +1,7 @@
 # 中文维护说明：模块职责 — provider_probe
 import os,sys
 from pathlib import Path
-sys.path[:0]=['app/src','app/tests']
+sys.path[:0]=['app/src','tests/app']
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtCore import QPoint,Qt
 from PySide6.QtTest import QTest

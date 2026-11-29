@@ -1,3 +1,4 @@
+# 中文维护说明：实现 borderless 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import os,subprocess,shutil,time,json,resource
 R=Path.cwd();O=R/'docs/audit/gridchain-d24843a';home=Path('/tmp/ai-upper-recheck/.tmp/four-body');home.mkdir(exist_ok=True);(home/'personas').mkdir(exist_ok=True)

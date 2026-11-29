@@ -1,3 +1,4 @@
+# 中文维护说明：实现 os-launch 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 s=Path('scripts/parity/final_port/identical_os.py').read_text()
 s=s.replace("root=Path('.tmp/secret-service').resolve();runtime=root/'runtime';runtime.mkdir(exist_ok=True)","root=Path('.tmp/secret-service').resolve();runtime=Path('.tmp/recheck-a2d6365/os-runtime').resolve();runtime.mkdir(exist_ok=True)")

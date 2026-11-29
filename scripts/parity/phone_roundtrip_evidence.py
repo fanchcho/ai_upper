@@ -6,7 +6,7 @@ import atexit,json,os,sys,threading,uuid,subprocess,time
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,urlunsplit
-sys.path[:0]=['app/src','app/tests','scripts/parity']
+sys.path[:0]=['app/src','tests/app','scripts/parity']
 from feature_parity_evidence import build,shot,find_item
 from qml_shell import _pump
 from mvvm.services.chat_session_store import ChatSessionStore

@@ -1,3 +1,4 @@
+# 中文维护说明：实现 task-metrics 对应的产品渲染或验证职责；边界见下方模块说明。
 exec(open('.tmp/last-70ab144/measure.py').read().split('for theme in')[0])
 rows=[]
 for theme in ['dark','light']:

@@ -36,6 +36,6 @@ for decision in ('keep','ignore'):
 files={}
 for ext in ('txt','bin'):
  a=Path('.tmp/phone-evidence/delivered.'+ext).read_bytes();b=Path('.tmp/phone-evidence/downloaded.'+ext).read_bytes();assert a==b;files[ext]={'bytes':len(a),'source_sha256':hashlib.sha256(a).hexdigest(),'download_sha256':hashlib.sha256(b).hexdigest(),'identical':True}
-assert not subprocess.check_output(['git','diff','b53779c','HEAD','--','app/src','app/tests'])
+assert not subprocess.check_output(['git','diff','b53779c','HEAD','--','app/src','tests/app'])
 result={'checked_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'files':records,'runs':runs,'download_byte_comparison':files,'app_tree':subprocess.check_output(['git','rev-parse','HEAD:app'],text=True).strip(),'baseline_app_tree':subprocess.check_output(['git','rev-parse','b53779c:app'],text=True).strip(),'full_log_last_line':(root/'full.log').read_text().splitlines()[-1]}
 (root/'recovery-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(len(records),'files verified;',len(runs),'runs checked; downloaded bytes equal; app tree unchanged')

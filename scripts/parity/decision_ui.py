@@ -3,7 +3,7 @@ import sys,json,threading,time,uuid
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
-sys.path[:0]=['app/src','app/tests','scripts/parity']
+sys.path[:0]=['app/src','tests/app','scripts/parity']
 from feature_parity_evidence import build,shot,find_item
 from test_qml_shell import text_stream
 from qml_shell import _pump

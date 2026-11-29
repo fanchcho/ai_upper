@@ -1,3 +1,4 @@
+# 中文维护说明：实现 measure 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 from PIL import Image,ImageChops
 import json,math,subprocess

@@ -1,3 +1,4 @@
+# 中文维护说明：实现 inline 对应的产品渲染或验证职责；边界见下方模块说明。
 """QML decorations for CSS inline boxes, retaining selectable document text.
 
 The document's plain renderer remains a portable rich-text fallback. The QML

@@ -1,3 +1,4 @@
+# 中文维护说明：实现 experiments 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import subprocess,os,json
 R=Path.cwd();O=R/'docs/audit/recheck-a2d6365'

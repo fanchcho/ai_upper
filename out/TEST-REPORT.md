@@ -518,7 +518,7 @@ status 的代码块为空，表示 tracked 工作区干净。原 A/B/C 三个提
 修改 `app/tests/test_app_home.py`，使用 `git ls-files -z` 枚举 Git index 路径，再读取工作区真实内容；保留显式兼容白名单和旧名断言，排除 `.tmp/`、`out/` 等运行期目录。未清理 `.tmp/`，未导出源码快照来替代真实工作区验收。
 
 - 正常扫描命令：`AI_UPPER_HOME=/tmp/ai-upper-layout-clean .venv/bin/python -m pytest app/tests/test_app_home.py::test_repository_keeps_no_stale_old_name -q > out/layout-closeout/scan-clean.log 2>&1; rc=$?`；**1 passed in 0.09s，rc=0**。
-- 变异：新建 `app/src/brand_mutation_probe.py`，内容 `# py_upper deliberate mutation, removed after verification`，`git add` 后用同一测试（AI_UPPER_HOME=/tmp/ai-upper-layout-mutant）运行；**1 failed in 0.31s，rc=1**，原文 `AssertionError: ['app/src/brand_mutation_probe.py: py_upper']`。随后 `git rm -f` 移除该临时受控文件，未提交变异。
+- 变异：新建 `app/src/brand_mutation_probe.py`，内容 `# ai_upper deliberate mutation, removed after verification`，`git add` 后用同一测试（AI_UPPER_HOME=/tmp/ai-upper-layout-mutant）运行；**1 failed in 0.31s，rc=1**，原文 `AssertionError: ['app/src/brand_mutation_probe.py: ai_upper']`。随后 `git rm -f` 移除该临时受控文件，未提交变异。
 - 真实工作区全量命令：`AI_UPPER_HOME=/tmp/ai-upper-layout-full .venv/bin/python -m pytest app/tests -q > out/layout-closeout/full-step1.log 2>&1; rc=$?`；**1357 passed, 5 skipped in 211.83s (0:03:31)，0 failed，rc=0**。
 - 改前真实工作区 **1 failed / 1356 passed / 5 skipped / rc=1** → 改后 **0 failed / 1357 passed / 5 skipped / rc=0**。变异证明受控文件中的旧名仍被拒绝。
 

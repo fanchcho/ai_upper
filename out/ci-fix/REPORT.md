@@ -1043,13 +1043,13 @@ $ git rev-parse HEAD
 
 | 面 | 现状 |
 |---|---|
-| 包 / import | `tools/py_upper/` → `tools/ai_upper/`（`tools/py_upper` 已不存在）；测试文件 `test_py_upper_config.py` → `test_ai_upper_config.py` |
+| 包 / import | `tools/ai_upper/` → `tools/ai_upper/`（`tools/ai_upper` 已不存在）；测试文件 `test_ai_upper_config.py` → `test_ai_upper_config.py` |
 | 打包元数据 | `app/pyproject.toml`（模板同名）`[project] name = "ai_upper"`，版本 0.17.33 |
 | 产品名 | `[tool.ai_upper.app].name = "ai_upper"`（唯一真相源，编译进 launcher 为 `AI_UPPER_APP_NAME`） |
 | 可执行名 | Linux `dist/ai_upper/ai_upper`；Windows `dist/ai_upper/ai_upper.exe`；macOS `dist/ai_upper.app/Contents/MacOS/ai_upper` |
 | 窗口标题 | 运行日志实测 `DEVA WEB OK ... title='ai_upper'`（`out/packaging/launch11.log:18`） |
 | 配置 / 数据目录 | 数据根 `AI_UPPER_HOME` → 缺省 `~/.ai_upper`；旧名 `DEVA_HOME` / `~/.deva` 仍可读（`app/src/utils/app_home.py`）。构建侧锁文件 `ai_upper.lock.json`、运行时/SDK 缓存标记均回退读旧名（`tools/ai_upper/config.py:20-28`） |
-| 兼容层 | 旧配置段 `[tool.py_upper]` 仍被读、新段优先（`config.py:218-222`）；launcher 同时导出 `AI_UPPER_HOME` 与 `PY_UPPER_HOME`（`launcher/src/AiUpper.cpp:881,899`） |
+| 兼容层 | 旧配置段 `[tool.ai_upper]` 仍被读、新段优先（`config.py:218-222`）；launcher 同时导出 `AI_UPPER_HOME` 与 `PY_UPPER_HOME`（`launcher/src/AiUpper.cpp:881,899`） |
 | 最终产物 | `dist/ai_upper/`（目录式产物），内含 `ai_upper` 可执行、`bundle/ai_upper.dat`（8,112,793 B）、`assets/`、`runtime/`、`site-packages/` |
 
 本地全量 pytest（**HEAD 591c7e3**，本轮重跑，原始日志在 `out/ci-fix/closeout/`）：

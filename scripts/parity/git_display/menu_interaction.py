@@ -1,7 +1,7 @@
 # 中文维护说明：模块职责 — pump, git, item
 import os, sys, json, subprocess, tempfile
 from pathlib import Path
-ROOT=Path.cwd(); sys.path[:0]=[str(ROOT/'app/src'),str(ROOT/'app/tests'),str(ROOT/'scripts/parity')]
+ROOT=Path.cwd(); sys.path[:0]=[str(ROOT/'app/src'),str(ROOT/'tests/app'),str(ROOT/'scripts/parity')]
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QObject, QPointF, QPoint, Qt
 from PySide6.QtGui import QFontDatabase

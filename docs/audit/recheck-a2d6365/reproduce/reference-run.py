@@ -1,3 +1,4 @@
+# 中文维护说明：实现 reference-run 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import subprocess,shutil,json,os
 R=Path.cwd();O=R/'docs/audit/recheck-a2d6365';T=Path('/tmp/ai-upper-close-b2b1844e6d/.tmp');home=Path('/tmp/ai-upper-recheck/.tmp/reference')

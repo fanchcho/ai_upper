@@ -4,8 +4,8 @@ import os,json,subprocess,time,resource
 from pathlib import Path
 resource.setrlimit(resource.RLIMIT_CORE,(resource.RLIM_INFINITY,resource.RLIM_INFINITY))
 root=Path.cwd();out=root/'docs/audit/order-bisection'
-nodes=['app/'+l.strip() if l.startswith('tests/') else l.strip() for l in (root/'.tmp/migration/collection.log').read_text().splitlines() if l.startswith(('tests/','app/tests/')) and '::' in l]
-targets=['app/tests/test_bot_roundtrip.py::test_telegram_roundtrip_local','app/tests/test_qml_links.py::test_clicking_a_rendered_link_opens_it']
+nodes=['app/'+l.strip() if l.startswith('tests/') else l.strip() for l in (root/'.tmp/migration/collection.log').read_text().splitlines() if l.startswith(('tests/','tests/app/')) and '::' in l]
+targets=['tests/app/test_bot_roundtrip.py::test_telegram_roundtrip_local','tests/app/test_qml_links.py::test_clicking_a_rendered_link_opens_it']
 plan=[]
 for target in targets:
  i=nodes.index(target);prefix=nodes[:i];m=len(prefix)//2

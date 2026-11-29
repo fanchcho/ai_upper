@@ -1,3 +1,4 @@
+# 中文维护说明：实现 grid_raster 对应的产品渲染或验证职责；边界见下方模块说明。
 """Device-pixel coverage for a grid in a root or independent scroll layer."""
 import math
 from utils.qt_compat import QtCore, QtGui

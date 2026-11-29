@@ -1,3 +1,4 @@
+# 中文维护说明：实现 inspect-main 对应的产品渲染或验证职责；边界见下方模块说明。
 import sys,os,json,time
 time.time=lambda:1795915200.0
 from pathlib import Path

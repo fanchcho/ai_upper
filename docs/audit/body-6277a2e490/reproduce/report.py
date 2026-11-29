@@ -1,3 +1,4 @@
+# 中文维护说明：实现 report 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import subprocess,json,shutil,xml.etree.ElementTree as ET
 R=Path.cwd();E=R/'docs/audit/body-6277a2e490';head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();h=head[:10];O=R/f'docs/audit/body-{h}';O.mkdir(exist_ok=True)

@@ -1,7 +1,7 @@
 # 中文维护说明：模块职责 — tick
 import sys,uuid,json
 from pathlib import Path
-sys.path[:0]=['app/src','app/tests','scripts/parity']
+sys.path[:0]=['app/src','tests/app','scripts/parity']
 from feature_parity_evidence import build,find_item
 from test_qml_shell import text_stream
 from PySide6.QtGui import QGuiApplication

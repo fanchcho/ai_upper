@@ -5840,7 +5840,7 @@
   {
     "file": "app/src/utils/paths.py",
     "line": 24,
-    "source": "tool.py_upper.app",
+    "source": "tool.ai_upper.app",
     "status": "out_of_scope",
     "reason": "non-display data, identifier, protocol or internal expression"
   },
@@ -41862,14 +41862,14 @@
   {
     "file": "tools/ai_upper/config.py",
     "line": 28,
-    "source": ".py_upper-runtime.json",
+    "source": ".ai_upper-runtime.json",
     "status": "out_of_scope",
     "reason": "non-display data, identifier, protocol or internal expression"
   },
   {
     "file": "tools/ai_upper/config.py",
     "line": 29,
-    "source": ".py_upper-sdk.json",
+    "source": ".ai_upper-sdk.json",
     "status": "out_of_scope",
     "reason": "non-display data, identifier, protocol or internal expression"
   },
@@ -41939,7 +41939,7 @@
   {
     "file": "tools/ai_upper/config.py",
     "line": 23,
-    "source": "py_upper.lock.json",
+    "source": "ai_upper.lock.json",
     "status": "out_of_scope",
     "reason": "non-display data, identifier, protocol or internal expression"
   },
@@ -42009,7 +42009,7 @@
   {
     "file": "tools/ai_upper/config.py",
     "line": 222,
-    "source": "py_upper",
+    "source": "ai_upper",
     "status": "out_of_scope",
     "reason": "non-display data, identifier, protocol or internal expression"
   },

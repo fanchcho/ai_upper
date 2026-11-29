@@ -1,3 +1,4 @@
+# 中文维护说明：实现 table_before_replay 对应的产品渲染或验证职责；边界见下方模块说明。
 import sys,json,os,subprocess
 from pathlib import Path
 sys.path[:0]=[str(Path('app/src').resolve()),str(Path('app/tests').resolve())]

@@ -1,3 +1,4 @@
+# 中文维护说明：实现 layout_paths 对应的产品渲染或验证职责；边界见下方模块说明。
 import json
 from pathlib import Path
 from PySide6.QtCore import QObject,QSizeF,Slot

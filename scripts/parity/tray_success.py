@@ -2,7 +2,7 @@
 """F02/F03: real XEmbed system tray host on X11 (Xvfb) + QSystemTrayIcon."""
 import ctypes,json,os,sys,tempfile,time
 from pathlib import Path
-sys.path[:0]=['app/src','app/tests','scripts/parity']
+sys.path[:0]=['app/src','tests/app','scripts/parity']
 # Claim _NET_SYSTEM_TRAY_S0 before Qt starts.
 x=ctypes.CDLL('libX11.so.6');x.XOpenDisplay.restype=ctypes.c_void_p
 x.XInternAtom.argtypes=[ctypes.c_void_p,ctypes.c_char_p,ctypes.c_int];x.XInternAtom.restype=ctypes.c_ulong

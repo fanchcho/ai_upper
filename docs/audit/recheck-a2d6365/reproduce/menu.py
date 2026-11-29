@@ -1,3 +1,4 @@
+# 中文维护说明：实现 menu 对应的产品渲染或验证职责；边界见下方模块说明。
 import os,subprocess,pathlib
 R=pathlib.Path.cwd();O=R/'docs/audit/recheck-a2d6365/menu-a2d6365';O.mkdir(exist_ok=True)
 s=pathlib.Path('scripts/parity/extensions_roles_evidence.py').read_text().replace("Path('out/extensions-roles')",repr(O)).replace('.tmp/extensions-calibration/server.py','.tmp/recheck-a2d6365/server.py')

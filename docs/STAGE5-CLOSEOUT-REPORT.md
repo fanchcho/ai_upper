@@ -104,25 +104,25 @@ Xvfb 指针默认停在屏幕中心，正好压在首启页的「智谱 · GLM�
 
 | 页面 | 原版截图（绝对路径） | 移植版截图（绝对路径） | raw | fuzz3 | maxd | 判定 |
 |---|---|---|---|---|---|---|
-| 01 首启页（未配置提供方） | `/home/agent/shared_workspace/py_upper/out/parity/deva/01-first-run.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/01-first-run.png` | 409 | 1 | 9 | 已一致 |
-| 02 设置 › 通用 | `/home/agent/shared_workspace/py_upper/out/parity/deva/02-settings-general.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/02-settings-general.png` | 241599 | 1 | 9 | 已一致 |
-| 03 设置 › 模型 | `/home/agent/shared_workspace/py_upper/out/parity/deva/03-settings-models.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/03-settings-models.png` | 241446 | 1 | 9 | 已一致 |
-| 04 设置 › 扩展 | `/home/agent/shared_workspace/py_upper/out/parity/deva/04-settings-extensions.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/04-settings-extensions.png` | 241527 | 1 | 9 | 已一致 |
-| 05 设置 › 关于 | `/home/agent/shared_workspace/py_upper/out/parity/deva/05-settings-about.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/05-settings-about.png` | 241398 | 1 | 9 | 已一致 |
-| 06 关闭设置后的主界面 | `/home/agent/shared_workspace/py_upper/out/parity/deva/06-after-settings.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/06-after-settings.png` | 409 | 1 | 9 | 已一致 |
-| 07 对话页（带 fixture） | `/home/agent/shared_workspace/py_upper/out/parity/deva/07-chat.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/07-chat.png` | 14033 | 1 | 9 | 已一致 |
+| 01 首启页（未配置提供方） | `/home/agent/shared_workspace/ai_upper/out/parity/deva/01-first-run.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/01-first-run.png` | 409 | 1 | 9 | 已一致 |
+| 02 设置 › 通用 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/02-settings-general.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/02-settings-general.png` | 241599 | 1 | 9 | 已一致 |
+| 03 设置 › 模型 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/03-settings-models.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/03-settings-models.png` | 241446 | 1 | 9 | 已一致 |
+| 04 设置 › 扩展 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/04-settings-extensions.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/04-settings-extensions.png` | 241527 | 1 | 9 | 已一致 |
+| 05 设置 › 关于 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/05-settings-about.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/05-settings-about.png` | 241398 | 1 | 9 | 已一致 |
+| 06 关闭设置后的主界面 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/06-after-settings.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/06-after-settings.png` | 409 | 1 | 9 | 已一致 |
+| 07 对话页（带 fixture） | `/home/agent/shared_workspace/ai_upper/out/parity/deva/07-chat.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/07-chat.png` | 14033 | 1 | 9 | 已一致 |
 
 并排图（原版 / 移植版，同一台 Xvfb、同一窗口几何）：
 
 | 页面 | 原版 | 移植版 |
 |---|---|---|
-| 01 首启页 | ![01 原版](/home/agent/shared_workspace/py_upper/out/parity/deva/01-first-run.png) | ![01 移植版](/home/agent/shared_workspace/py_upper/out/parity/py/01-first-run.png) |
-| 02 设置 › 通用 | ![02 原版](/home/agent/shared_workspace/py_upper/out/parity/deva/02-settings-general.png) | ![02 移植版](/home/agent/shared_workspace/py_upper/out/parity/py/02-settings-general.png) |
-| 03 设置 › 模型 | ![03 原版](/home/agent/shared_workspace/py_upper/out/parity/deva/03-settings-models.png) | ![03 移植版](/home/agent/shared_workspace/py_upper/out/parity/py/03-settings-models.png) |
-| 04 设置 › 扩展 | ![04 原版](/home/agent/shared_workspace/py_upper/out/parity/deva/04-settings-extensions.png) | ![04 移植版](/home/agent/shared_workspace/py_upper/out/parity/py/04-settings-extensions.png) |
-| 05 设置 › 关于 | ![05 原版](/home/agent/shared_workspace/py_upper/out/parity/deva/05-settings-about.png) | ![05 移植版](/home/agent/shared_workspace/py_upper/out/parity/py/05-settings-about.png) |
-| 06 主界面 | ![06 原版](/home/agent/shared_workspace/py_upper/out/parity/deva/06-after-settings.png) | ![06 移植版](/home/agent/shared_workspace/py_upper/out/parity/py/06-after-settings.png) |
-| 07 对话页 | ![07 原版](/home/agent/shared_workspace/py_upper/out/parity/deva/07-chat.png) | ![07 移植版](/home/agent/shared_workspace/py_upper/out/parity/py/07-chat.png) |
+| 01 首启页 | ![01 原版](/home/agent/shared_workspace/ai_upper/out/parity/deva/01-first-run.png) | ![01 移植版](/home/agent/shared_workspace/ai_upper/out/parity/py/01-first-run.png) |
+| 02 设置 › 通用 | ![02 原版](/home/agent/shared_workspace/ai_upper/out/parity/deva/02-settings-general.png) | ![02 移植版](/home/agent/shared_workspace/ai_upper/out/parity/py/02-settings-general.png) |
+| 03 设置 › 模型 | ![03 原版](/home/agent/shared_workspace/ai_upper/out/parity/deva/03-settings-models.png) | ![03 移植版](/home/agent/shared_workspace/ai_upper/out/parity/py/03-settings-models.png) |
+| 04 设置 › 扩展 | ![04 原版](/home/agent/shared_workspace/ai_upper/out/parity/deva/04-settings-extensions.png) | ![04 移植版](/home/agent/shared_workspace/ai_upper/out/parity/py/04-settings-extensions.png) |
+| 05 设置 › 关于 | ![05 原版](/home/agent/shared_workspace/ai_upper/out/parity/deva/05-settings-about.png) | ![05 移植版](/home/agent/shared_workspace/ai_upper/out/parity/py/05-settings-about.png) |
+| 06 主界面 | ![06 原版](/home/agent/shared_workspace/ai_upper/out/parity/deva/06-after-settings.png) | ![06 移植版](/home/agent/shared_workspace/ai_upper/out/parity/py/06-after-settings.png) |
+| 07 对话页 | ![07 原版](/home/agent/shared_workspace/ai_upper/out/parity/deva/07-chat.png) | ![07 移植版](/home/agent/shared_workspace/ai_upper/out/parity/py/07-chat.png) |
 
 ### 2.4 残余差异（**不是零像素差**）
 
@@ -172,7 +172,7 @@ Xvfb 指针默认停在屏幕中心，正好压在首启页的「智谱 · GLM�
 ## 三、可复现命令（全部实跑过）
 
 ```bash
-cd /home/agent/shared_workspace/py_upper
+cd /home/agent/shared_workspace/ai_upper
 
 # 原版：启动 + 截图（第一轮空库 / 第二轮带 fixture）
 bash scripts/parity/deva_original_shots.sh /tmp/deva-shots      /tmp/deva-home

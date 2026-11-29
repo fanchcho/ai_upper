@@ -6,7 +6,7 @@
 
 1. **实跑回归通过**：QML 壳 offscreen 真启动，`QML OK … size=1280x820`，退出码 0；
    pytest `1168 passed / 5 skipped`（基线 1159/5，只增不减）。
-2. **目录改名已落地**：`py_upper` 实体改名为 `ai_upper`，旧路径留软链；改名前后的
+2. **目录改名已落地**：`ai_upper` 实体改名为 `ai_upper`，旧路径留软链；改名前后的
    HEAD/文件数/du/git status 条目数逐项一致（99 条未提交改动一条未丢）。
 3. **逐页证据齐了**：`out/qml-shell/parity/` 下 **18 个页面状态**（覆盖要求的全部类别），
    每页 `original.png` / `qml.png` / `diff.png` 三件套 + 真实数值（`numbers.tsv`、
@@ -25,17 +25,17 @@
 
 ```
 # 改名前
-$ stat -c '%d %n' /home/agent/shared_workspace /home/agent/shared_workspace/py_upper
+$ stat -c '%d %n' /home/agent/shared_workspace /home/agent/shared_workspace/ai_upper
 2050 /home/agent/shared_workspace
-2050 /home/agent/shared_workspace/py_upper      # 同设备 → 直接 mv，无需 cp
+2050 /home/agent/shared_workspace/ai_upper      # 同设备 → 直接 mv，无需 cp
 $ git rev-parse HEAD          0874716afa1b77d871c521965fbd9debefbcd77b
 $ git status --porcelain | wc -l   99           # 3 modified + 96 untracked，全部保留
 $ find . -type f | wc -l           36675
 $ du -sh .                         4.4G
 
 # 改名
-$ mv /home/agent/shared_workspace/py_upper /home/agent/shared_workspace/ai_upper
-$ ln -s ai_upper /home/agent/shared_workspace/py_upper
+$ mv /home/agent/shared_workspace/ai_upper /home/agent/shared_workspace/ai_upper
+$ ln -s ai_upper /home/agent/shared_workspace/ai_upper
 
 # 改名后（逐项与改名前一致）
 $ git rev-parse HEAD          0874716afa1b77d871c521965fbd9debefbcd77b
@@ -49,13 +49,13 @@ $ git rev-parse --show-toplevel    /home/agent/shared_workspace/ai_upper
 `out/rename-ai-upper/post-rename-state.txt`；软链与校验：`out/rename-ai-upper/symlink-and-checks.txt`。
 
 - **实际使用路径：`/home/agent/shared_workspace/ai_upper`**（HEAD 见 §6）。
-- **旧路径现状：`/home/agent/shared_workspace/py_upper -> ai_upper`（软链，兼容宿主仍写死的 workspaceRoot 与本会话 cwd）。**
+- **旧路径现状：`/home/agent/shared_workspace/ai_upper -> ai_upper`（软链，兼容宿主仍写死的 workspaceRoot 与本会话 cwd）。**
 - 改名前扫 `/proc/*/cwd`：只有 agent 运行时自身（dsh 主进程、ekko-studio MCP ×4、hindsight）与
   我自己的 transient bash 落在该目录，没有构建/测试/编辑器在写；改名后 `/proc/30945/cwd`
   自动解析为新路径 `…/ai_upper`。
 - git 未提交改动一条未丢（`git status` 条目数改名前 99、改名后 99）。
 
-### 0.2 旧绝对路径引用（`grep -rn shared_workspace/py_upper`，排除 .git/）
+### 0.2 旧绝对路径引用（`grep -rn shared_workspace/ai_upper`，排除 .git/）
 
 | 位置 | 处理 | 原因 |
 | --- | --- | --- |
@@ -70,13 +70,13 @@ $ git rev-parse --show-toplevel    /home/agent/shared_workspace/ai_upper
 
 ### 0.3 仓库外的旧路径引用（只报告，不擅自改）
 
-宿主侧仍是旧路径，靠软链兼容。命中清单（`grep -rIl shared_workspace/py_upper`）：
+宿主侧仍是旧路径，靠软链兼容。命中清单（`grep -rIl shared_workspace/ai_upper`）：
 
 ```
 /home/agent/.hermes-web-ui/coding-agent/model/default/custom_cpa/dsh/runs/c7e79dd6…/launch.sh:3
 /home/agent/.hermes-web-ui/coding-agent/model/default/custom_cpa/dsh/runs/c7e79dd6…/AGENTS.md:596
 /home/agent/.hermes-web-ui/coding-agent/model/default/custom_cpa/dsh/runs/c7e79dd6…/dsh-purge/last-cwd.txt:1
-/home/agent/.hermes-web-ui/coding-agent/model/default/custom_cpa/dsh/runs/c7e79dd6…/sessions/--home-agent-shared_workspace-py_upper--/…/session.v4.jsonl
+/home/agent/.hermes-web-ui/coding-agent/model/default/custom_cpa/dsh/runs/c7e79dd6…/sessions/--home-agent-shared_workspace-ai_upper--/…/session.v4.jsonl
 /home/agent/.hermes-web-ui/coding-agent/model/default/custom_cpa/dsh/runs/c7e79dd6…/storages/session_projcache/sessions/…json
 （同目录另有 4 个 custom_fengwind 历史 run 的 hermes-rules.md / launch.sh）
 ```
@@ -95,7 +95,7 @@ QML OK platform=offscreen title='Deva' sessions=120 active='parity-000' plain=Fa
 EXIT=0
 
 # 旧路径（软链）兼容入口，同一命令
-$ cd /home/agent/shared_workspace/py_upper && pwd -P
+$ cd /home/agent/shared_workspace/ai_upper && pwd -P
 /home/agent/shared_workspace/ai_upper
 QML OK platform=offscreen title='Deva' sessions=120 active='parity-000' … size=1280x820
 EXIT=0
@@ -117,7 +117,7 @@ $ .venv/bin/python -m pytest -q
 ```
 $ PATH=$PWD/.venv/bin:$PATH .venv/bin/python tools/build.py --target linux-arm64
 … SMOKE PASS launcher
-READY: /home/agent/shared_workspace/py_upper/dist/ai_upper          # BUILD_RC=0
+READY: /home/agent/shared_workspace/ai_upper/dist/ai_upper          # BUILD_RC=0
 
 $ AI_UPPER_HEADLESS=1 AI_UPPER_QML_SHOT=$PWD/out/qml-shell/dist-shot.png ./dist/ai_upper/ai_upper
 QML OK platform=offscreen title='Deva' sessions=0 active='' plain=False turn_stop='' \

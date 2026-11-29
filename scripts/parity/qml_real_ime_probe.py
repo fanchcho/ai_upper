@@ -5,7 +5,7 @@ The host assembly fixture stays idle; no model response is claimed.
 import os,sys,json,subprocess
 from pathlib import Path
 sys.path.append(str(Path('.venv/lib/python3.13/site-packages').resolve()))
-sys.path[:0]=['app/src','app/tests']
+sys.path[:0]=['app/src','tests/app']
 from PySide6.QtGui import QGuiApplication,QFontDatabase
 from PySide6.QtCore import QTimer,QPointF,qVersion
 from pytest import MonkeyPatch

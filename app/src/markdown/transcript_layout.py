@@ -1,3 +1,4 @@
+# 中文维护说明：实现 transcript_layout 对应的产品渲染或验证职责；边界见下方模块说明。
 """CSS message/quote/code frames used by structured conversation transcripts.
 
 Generated speaker headings are application chrome, not Markdown h2 elements.

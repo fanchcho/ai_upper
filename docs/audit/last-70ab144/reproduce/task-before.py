@@ -1,3 +1,4 @@
+# 中文维护说明：实现 task-before 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import subprocess
 O=Path('docs/audit/last-70ab144');paths=[Path('app/src/markdown/inline.py')];saved={p:p.read_bytes() for p in paths}

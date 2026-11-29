@@ -1,3 +1,4 @@
+# 中文维护说明：实现 table_selection 对应的产品渲染或验证职责；边界见下方模块说明。
 """Cell-based drag selection shared by tab rows and independently wrapped cells."""
 from bisect import bisect_right
 from utils.qt_compat import QtCore, QtGui, QtQuick

@@ -1,7 +1,7 @@
 # 中文维护说明：模块职责 — filter_evidence
 import os,sys,json
 from pathlib import Path
-sys.path[:0]=['scripts/parity','app/src','app/tests']
+sys.path[:0]=['scripts/parity','app/src','tests/app']
 from feature_parity_evidence import build,find_item,shot
 from qml_shell import _pump
 from test_qml_shell import text_stream

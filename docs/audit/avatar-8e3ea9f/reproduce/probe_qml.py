@@ -1,3 +1,4 @@
+# 中文维护说明：实现 probe_qml 对应的产品渲染或验证职责；边界见下方模块说明。
 import sys,os,json,time
 from pathlib import Path
 from urllib.parse import unquote

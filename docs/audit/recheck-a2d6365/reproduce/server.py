@@ -1,3 +1,4 @@
+# 中文维护说明：实现 server 对应的产品渲染或验证职责；边界见下方模块说明。
 import json,sys
 TOOLS=[{'name':'echo','description':'Echo input'}, {'name':'read_file','description':'Read a file from the workspace and return the complete contents with line numbers for review.'}, {'name':'list_files','description':'List workspace files'}]
 for line in sys.stdin:

@@ -1,3 +1,4 @@
+# 中文维护说明：实现 transcript 对应的产品渲染或验证职责；边界见下方模块说明。
 """Keep generated message boundaries without changing the Markdown string API."""
 
 

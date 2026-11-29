@@ -1,3 +1,4 @@
+# 中文维护说明：实现 physical_probe 对应的产品渲染或验证职责；边界见下方模块说明。
 import sys,os,json
 from pathlib import Path
 sys.path[:0]=[str(Path('app/src').resolve()),str(Path('.tmp/physical-2c3eb4b').resolve())]

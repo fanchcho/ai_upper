@@ -52,7 +52,7 @@ docs/BUILD-PROGRESS.md:886:$ find dist/ai_upper \( -name '*QtWebEngineCore*' -o 
 docs/BUILD-PROGRESS.md:887:dist/ai_upper/site-packages/PySide6/Qt/libexec/QtWebEngineProcess
 docs/BUILD-PROGRESS.md:888:dist/ai_upper/site-packages/PySide6/QtWebChannel.abi3.so
 docs/BUILD-PROGRESS.md:889:dist/ai_upper/site-packages/PySide6/QtWebEngineCore.abi3.so
-docs/BUILD-PROGRESS.md:916:DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/py_upper/dist/ai_upper/assets/renderer/index.html bridge=True
+docs/BUILD-PROGRESS.md:916:DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/ai_upper/dist/ai_upper/assets/renderer/index.html bridge=True
 docs/BUILD-PROGRESS.md:935:2. **`QtWebEngineProcess` 丢失 execute 位**：`third_party._extract_wheel()` 用
 docs/BUILD-PROGRESS.md:937:   产物启动日志 `LaunchProcess: failed to execvp: …/QtWebEngineProcess`，窗口空白。
 docs/BUILD-PROGRESS.md:944:   修：该目录按 `QtWebEngineCore` 归属判定，并单独走 `qt_locales` 允许清单
@@ -129,7 +129,7 @@ docs/STAGE6-CLOSEOUT-REPORT.md:90:$ find dist/ai_upper \( -name '*QtWebEngineCor
 docs/STAGE6-CLOSEOUT-REPORT.md:91:dist/ai_upper/site-packages/PySide6/Qt/libexec/QtWebEngineProcess
 docs/STAGE6-CLOSEOUT-REPORT.md:92:dist/ai_upper/site-packages/PySide6/QtWebChannel.abi3.so
 docs/STAGE6-CLOSEOUT-REPORT.md:93:dist/ai_upper/site-packages/PySide6/QtWebEngineCore.abi3.so
-docs/STAGE6-CLOSEOUT-REPORT.md:114:DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/py_upper/dist/ai_upper/assets/renderer/index.html bridge=True
+docs/STAGE6-CLOSEOUT-REPORT.md:114:DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/ai_upper/dist/ai_upper/assets/renderer/index.html bridge=True
 docs/STAGE6-CLOSEOUT-REPORT.md:127:| 2 | `QtWebEngineProcess` 丢 execute 位 | `LaunchProcess: failed to execvp: …/QtWebEngineProcess`，窗口空白 | `third_party._apply_wheel_mode()` 按 wheel `external_attr` 补 execute 位；测试 `test_wheel_execute_bits_survive_extraction` |
 docs/STAGE6-CLOSEOUT-REPORT.md:128:| 3 | Chromium locale pak 被当 Qt 翻译删掉 | 每次启动 `could not find the translation file for the current locale: en-US.pak` | `qt_prune` 把 `qtwebengine_locales` 按 `QtWebEngineCore` 归属判定，单独走允许清单（`zh_CN`↔`zh-CN` 归一，`en-US` 恒留）；3 条回归测试 |
 docs/audit/IPC-158-LEDGER.md:47:| 16 | `browser:live-start` | `tab: string` | `boolean`（`pageById(tab)` 不存在时同步 false，否则为 `startLive` 的 Promise 结果） | main/services/browser/host.ts:579（handle） | — | 无（未实现，不计入通过数） | 未实现 —— 实时帧推流走 Electron capturePage 定时器，QtWebEngine 无对位接口 |

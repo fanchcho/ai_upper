@@ -39,14 +39,14 @@
 | [app/src/utils/__init__.py](../app/src/utils/__init__.py) | 定义 app/src/utils 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
 | [app/src/utils/paths.py](../app/src/utils/paths.py) | 区分源码开发与打包运行的资源路径；安装目录可能只读，不用于保存用户数据。 | 文件内中文说明 |
 | [app/src/utils/qt_compat.py](../app/src/utils/qt_compat.py) | 延迟选择可用 Qt binding 并统一 Signal、Slot 与事件循环入口；不在导入适配模块时加载全部 Qt。 | 文件内中文说明 |
-| [app/tests/test_app.py](../app/tests/test_app.py) | 验证示例应用入口；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_async_lifecycle.py](../app/tests/test_async_lifecycle.py) | 验证异步任务取消与资源关闭；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_audit_regressions.py](../app/tests/test_audit_regressions.py) | 验证既有审查问题的回归边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_mvvm.py](../app/tests/test_mvvm.py) | 验证属性、命令和容器的生命周期；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_mvvm_example.py](../app/tests/test_mvvm_example.py) | 验证Model 到窗口的装配与事件绑定；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_optimization_fixes.py](../app/tests/test_optimization_fixes.py) | 验证缓存、签名、发布和关闭流程的整改边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_qt_compat.py](../app/tests/test_qt_compat.py) | 验证Qt binding 延迟导入和统一接口；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/conftest.py](../app/tests/conftest.py) | 为测试提供统一导入路径和假 Qt fixture；假对象验证装配，不能替代真实平台运行。 | 文件内中文说明 |
+| [tests/app/test_app.py](../tests/app/test_app.py) | 验证示例应用入口；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/app/test_async_lifecycle.py](../tests/app/test_async_lifecycle.py) | 验证异步任务取消与资源关闭；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_audit_regressions.py](../tests/tools/test_audit_regressions.py) | 验证既有审查问题的回归边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/app/test_mvvm.py](../tests/app/test_mvvm.py) | 验证属性、命令和容器的生命周期；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/app/test_mvvm_example.py](../tests/app/test_mvvm_example.py) | 验证Model 到窗口的装配与事件绑定；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_optimization_fixes.py](../tests/tools/test_optimization_fixes.py) | 验证缓存、签名、发布和关闭流程的整改边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/app/test_qt_compat.py](../tests/app/test_qt_compat.py) | 验证Qt binding 延迟导入和统一接口；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/app/conftest.py](../tests/app/conftest.py) | 为测试提供统一导入路径和假 Qt fixture；假对象验证装配，不能替代真实平台运行。 | 文件内中文说明 |
 | [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) | 中文项目文档：docs/ARCHITECTURE.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
 | [docs/CONFIGURATION_REFERENCE.md](../docs/CONFIGURATION_REFERENCE.md) | 中文项目文档：docs/CONFIGURATION_REFERENCE.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
 | [docs/DEVELOPMENT_GUIDE.md](../docs/DEVELOPMENT_GUIDE.md) | 中文项目文档：docs/DEVELOPMENT_GUIDE.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
@@ -64,74 +64,74 @@
 | [launcher/src/main.cpp](../launcher/src/main.cpp) | 适配操作系统进程入口；Windows 宽字符参数转换后再进入公共 launcher。 | 文件内中文说明 |
 | [launcher/src/sha3.h](../launcher/src/sha3.h) | 实现与 Python SHAKE-256 对齐的 Keccak 运算；当前目标为小端平台，修改时必须对照协议测试向量。 | 文件内中文说明 |
 | [pytest.ini](../pytest.ini) | 统一收集构建器与示例测试；需要真实构建的 E2E 由环境变量显式启用。 | 文件内中文说明 |
-| [app/tests/test_build_tool_compat.py](../app/tests/test_build_tool_compat.py) | 验证宿主版本、平台工具链和 CLI 配置契约；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_cache_leases.py](../app/tests/test_cache_leases.py) | 验证真实 C++ 缓存租约和淘汰行为；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_cython_dependencies.py](../app/tests/test_cython_dependencies.py) | 验证外部声明变更与增量输出一致性；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_doctor.py](../app/tests/test_doctor.py) | 验证构建环境诊断；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_e2e_local.py](../app/tests/test_e2e_local.py) | 验证本机 runtime 与 wheel 的完整打包及迁移启动；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_egg.py](../app/tests/test_egg.py) | 验证归档认证、读取和缓存安全边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_incremental_build.py](../app/tests/test_incremental_build.py) | 验证Cython 与原生编译的增量命中及失效；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_launcher_deployment.py](../app/tests/test_launcher_deployment.py) | 验证launcher 部署和路径定位；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_release.py](../app/tests/test_release.py) | 验证安装包生成、签名、公证及发布边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_memimporter_lifetime.py](../app/tests/test_memimporter_lifetime.py) | 编译原生探针验证内存模块释放顺序、引用计数及序号导出边界。 | 文件内中文说明 |
-| [app/tests/test_manifest.py](../app/tests/test_manifest.py) | 验证清单摘要和文件覆盖；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_merged_build.py](../app/tests/test_merged_build.py) | 验证多模块合并及注册符号；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_native_deployment.py](../app/tests/test_native_deployment.py) | 验证原生库闭包、架构和重定位；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_package.py](../app/tests/test_package.py) | 验证候选目录组装和发布替换；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_pbs.py](../app/tests/test_pbs.py) | 验证PBS 资产选择及 SDK 布局；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_config.py](../app/tests/test_config.py) | 验证应用配置默认值与校验；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_qt_prune.py](../app/tests/test_qt_prune.py) | 验证Qt 模块、插件和运行库裁剪；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_startup_bytecode.py](../app/tests/test_startup_bytecode.py) | 验证目标标准库字节码预编译；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_wheels.py](../app/tests/test_wheels.py) | 验证wheel 解包、路径安全与导入发现；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_trim.py](../app/tests/test_trim.py) | 验证删除规则、keep 优先级及裁剪预设；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [app/tests/test_verify.py](../app/tests/test_verify.py) | 验证静态检查及目标运行时 smoke；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_build_tool_compat.py](../tests/tools/test_build_tool_compat.py) | 验证宿主版本、平台工具链和 CLI 配置契约；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/builder/test_cache_leases.py](../tests/tools/builder/test_cache_leases.py) | 验证真实 C++ 缓存租约和淘汰行为；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_cython_dependencies.py](../tests/tools/test_cython_dependencies.py) | 验证外部声明变更与增量输出一致性；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_doctor.py](../tests/tools/test_doctor.py) | 验证构建环境诊断；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_e2e_local.py](../tests/tools/test_e2e_local.py) | 验证本机 runtime 与 wheel 的完整打包及迁移启动；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_egg.py](../tests/tools/test_egg.py) | 验证归档认证、读取和缓存安全边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_incremental_build.py](../tests/tools/test_incremental_build.py) | 验证Cython 与原生编译的增量命中及失效；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/builder/test_launcher_deployment.py](../tests/tools/builder/test_launcher_deployment.py) | 验证launcher 部署和路径定位；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_release.py](../tests/tools/test_release.py) | 验证安装包生成、签名、公证及发布边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/builder/test_memimporter_lifetime.py](../tests/tools/builder/test_memimporter_lifetime.py) | 编译原生探针验证内存模块释放顺序、引用计数及序号导出边界。 | 文件内中文说明 |
+| [tests/tools/test_manifest.py](../tests/tools/test_manifest.py) | 验证清单摘要和文件覆盖；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_merged_build.py](../tests/tools/test_merged_build.py) | 验证多模块合并及注册符号；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_native_deployment.py](../tests/tools/test_native_deployment.py) | 验证原生库闭包、架构和重定位；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_package.py](../tests/tools/test_package.py) | 验证候选目录组装和发布替换；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_pbs.py](../tests/tools/test_pbs.py) | 验证PBS 资产选择及 SDK 布局；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_config.py](../tests/tools/test_config.py) | 验证应用配置默认值与校验；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_qt_prune.py](../tests/tools/test_qt_prune.py) | 验证Qt 模块、插件和运行库裁剪；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/builder/test_startup_bytecode.py](../tests/tools/builder/test_startup_bytecode.py) | 验证目标标准库字节码预编译；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_wheels.py](../tests/tools/test_wheels.py) | 验证wheel 解包、路径安全与导入发现；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_trim.py](../tests/tools/test_trim.py) | 验证删除规则、keep 优先级及裁剪预设；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_verify.py](../tests/tools/test_verify.py) | 验证静态检查及目标运行时 smoke；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tools/__init__.py](../tools/__init__.py) | 定义 tools 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
 | [tools/build.py](../tools/build.py) | 解析构建命令并协调候选包验证、签名与发布；构建写入使用工作区互斥。 | 文件内中文说明 |
 | [tools/desktop_probe.py](../tools/desktop_probe.py) | 在指定真实 Qt 平台测量窗口 exposed 并保存截图；不得把 offscreen 当成物理显示延迟。 | 文件内中文说明 |
-| [tools/appbuild/__init__.py](../tools/appbuild/__init__.py) | 定义 tools/appbuild 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [tools/appbuild/_vendor/__init__.py](../tools/appbuild/_vendor/__init__.py) | 定义 tools/appbuild/_vendor 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [tools/appbuild/_vendor/tomli/__init__.py](../tools/appbuild/_vendor/tomli/__init__.py) | 定义 tools/appbuild/_vendor/tomli 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [tools/appbuild/_vendor/tomli/_parser.py](../tools/appbuild/_vendor/tomli/_parser.py) | 解析 TOML 文档并报告语法错误；此文件随 tomli 上游维护，保留版权与兼容行为。 | 文件内中文说明 |
-| [tools/appbuild/_vendor/tomli/_re.py](../tools/appbuild/_vendor/tomli/_re.py) | 解析 TOML 日期、时间和数字的正则匹配；保持时区与浮点解析的上游语义。 | 文件内中文说明 |
-| [tools/appbuild/_vendor/tomli/_types.py](../tools/appbuild/_vendor/tomli/_types.py) | 定义 TOML 解析器的内部类型别名；不增加运行时业务依赖。 | 文件内中文说明 |
-| [tools/appbuild/_vendor/tomli/py.typed](../tools/appbuild/_vendor/tomli/py.typed) | PEP 561 类型标记，必须保留原文件内容。 | 索引说明；保持格式或许可 |
-| [tools/appbuild/appdir.py](../tools/appbuild/appdir.py) | 在配置导入前确定应用根目录；支持命令行、环境变量和默认示例路径。 | 文件内中文说明 |
-| [tools/appbuild/compat.py](../tools/appbuild/compat.py) | 适配宿主 Python 的标准库差异；宿主版本与被打包的目标 Python 版本独立。 | 文件内中文说明 |
-| [tools/appbuild/config.py](../tools/appbuild/config.py) | 把应用 TOML 转为目标平台、ABI、路径和有效构建选项；路径以选定应用根为准。 | 文件内中文说明 |
-| [tools/appbuild/egg.py](../tools/appbuild/egg.py) | 生成认证归档及加载器配置；打包内嵌密钥仅增加读取成本，不能承担授权安全。 | 文件内中文说明 |
-| [tools/appbuild/egg_loader.py](../tools/appbuild/egg_loader.py) | 验证并加载应用归档；缓存需校验内容并持有租约，防止运行实例被淘汰。 | 文件内中文说明 |
-| [tools/appbuild/fs.py](../tools/appbuild/fs.py) | 复制、散列、退役构建目录和工作区互斥锁。 | 文件内中文说明 |
-| [tools/appbuild/release.py](../tools/appbuild/release.py) | 生成 Linux 安装包并签署 Windows/macOS 发布产物；扩展签名须先于归档。 | 文件内中文说明 |
-| [tools/appbuild/input_lock.py](../tools/appbuild/input_lock.py) | 记录和检查 runtime、SDK 与 wheel 输入；依赖可重放不等于产物字节级可复现。 | 文件内中文说明 |
-| [tools/appbuild/manifest.py](../tools/appbuild/manifest.py) | 生成运行时清单及构建来源信息，验证摘要与路径边界。 | 文件内中文说明 |
-| [tools/appbuild/native/__init__.py](../tools/appbuild/native/__init__.py) | 定义 tools/appbuild/native 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [tools/appbuild/native/bundle.py](../tools/appbuild/native/bundle.py) | 补齐原生依赖闭包并重定位加载路径；只操作候选目录，保留平台系统库边界。 | 文件内中文说明 |
-| [tools/appbuild/native/deps.py](../tools/appbuild/native/deps.py) | 解析 PE、ELF、Mach-O 依赖并解析加载路径；缺失非系统库时必须给出可定位错误。 | 文件内中文说明 |
-| [tools/appbuild/native/inspect.py](../tools/appbuild/native/inspect.py) | 按文件头识别原生格式与架构；不能只凭扩展名判断动态库。 | 文件内中文说明 |
-| [tools/appbuild/net.py](../tools/appbuild/net.py) | 下载公开构建输入并处理可重试错误；日志与公开请求不应携带账户凭据。 | 文件内中文说明 |
-| [tools/appbuild/package.py](../tools/appbuild/package.py) | 构建 launcher、组装候选包并生成发布清单；验证与发布替换由上层顺序协调。 | 文件内中文说明 |
-| [tools/appbuild/pbs.py](../tools/appbuild/pbs.py) | 解析 PBS 运行时和 SDK 资产并验证解包布局；宿主工具与目标产物不可混用。 | 文件内中文说明 |
-| [tools/appbuild/application_build.py](../tools/appbuild/application_build.py) | 执行 Cython 转换、原生编译和应用暂存；缓存键覆盖内容输入，依赖文件用于跟踪外部声明。 | 文件内中文说明 |
-| [tools/appbuild/qt_prune.py](../tools/appbuild/qt_prune.py) | 根据应用导入与显式配置裁剪 Qt 负载；动态导入与 QML 插件需显式保留。 | 文件内中文说明 |
-| [tools/appbuild/runtime.py](../tools/appbuild/runtime.py) | 选择 runtime 提供方并准备目标解释器；只裁剪复制树，不破坏共享原始 runtime。 | 文件内中文说明 |
-| [tools/appbuild/wheels.py](../tools/appbuild/wheels.py) | 按目标 ABI 获取 wheel 并安装到暂存目录；跨目标宿主 marker 求值存在边界。 | 文件内中文说明 |
-| [tools/appbuild/toolchain.py](../tools/appbuild/toolchain.py) | 选择原生 MSVC、Unix 或 Zig 工具链；编译器架构与目标 Python ABI 必须一致。 | 文件内中文说明 |
-| [tools/appbuild/trim.py](../tools/appbuild/trim.py) | 应用声明式删除与保留规则；keep 优先，预计算祖先集合避免重复扫描子树。 | 文件内中文说明 |
-| [tools/appbuild/vendor/memimporter/MIT-License.txt](../tools/appbuild/vendor/memimporter/MIT-License.txt) | 第三方 MIT 许可原文，不翻译替换法律文本。 | 索引说明；保持格式或许可 |
-| [tools/appbuild/vendor/memimporter/MPL2-License.txt](../tools/appbuild/vendor/memimporter/MPL2-License.txt) | 第三方 MPL 2.0 许可原文，不翻译替换法律文本。 | 索引说明；保持格式或许可 |
-| [tools/appbuild/vendor/memimporter/MemoryModule.c](../tools/appbuild/vendor/memimporter/MemoryModule.c) | 在 Windows 内存中映射 PE 镜像并处理重定位、导入和资源；第三方实现保留 MPL 原文与出处。 | 文件内中文说明 |
-| [tools/appbuild/vendor/memimporter/MemoryModule.h](../tools/appbuild/vendor/memimporter/MemoryModule.h) | 声明内存 PE 加载器句柄和回调；加载与释放必须使用配对接口，遵守上游许可。 | 文件内中文说明 |
-| [tools/appbuild/vendor/memimporter/MyLoadLibrary.c](../tools/appbuild/vendor/memimporter/MyLoadLibrary.c) | 把系统 DLL 与内存 DLL 统一为加载接口；链表引用计数负责共享模块的释放时机。 | 文件内中文说明 |
-| [tools/appbuild/vendor/memimporter/MyLoadLibrary.h](../tools/appbuild/vendor/memimporter/MyLoadLibrary.h) | 声明混合 DLL 加载入口；参数和句柄类型必须与 C 实现保持 ABI 一致。 | 文件内中文说明 |
-| [tools/appbuild/vendor/memimporter/_memimporter.c](../tools/appbuild/vendor/memimporter/_memimporter.c) | 桥接 CPython 扩展导入与内存 DLL 加载；涉及解释器内部接口，升级 Python 时需原生回归。 | 文件内中文说明 |
-| [tools/appbuild/vendor/memimporter/actctx.c](../tools/appbuild/vendor/memimporter/actctx.c) | 保存并激活 Windows DLL 的激活上下文；扩展加载后恢复原上下文，避免串扰。 | 文件内中文说明 |
-| [tools/appbuild/vendor/memimporter/actctx.h](../tools/appbuild/vendor/memimporter/actctx.h) | 声明激活上下文函数指针及共享状态；运行时检查可用性后才调用系统 API。 | 文件内中文说明 |
-| [tools/appbuild/verify.py](../tools/appbuild/verify.py) | 检查清单、架构与依赖并执行目标 import 和 launcher smoke；成功范围以实际运行步骤为准。 | 文件内中文说明 |
+| [tools/builder/__init__.py](../tools/builder/__init__.py) | 定义 tools/builder 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
+| [tools/builder/_vendor/__init__.py](../tools/builder/_vendor/__init__.py) | 定义 tools/builder/_vendor 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
+| [tools/builder/_vendor/tomli/__init__.py](../tools/builder/_vendor/tomli/__init__.py) | 定义 tools/builder/_vendor/tomli 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
+| [tools/builder/_vendor/tomli/_parser.py](../tools/builder/_vendor/tomli/_parser.py) | 解析 TOML 文档并报告语法错误；此文件随 tomli 上游维护，保留版权与兼容行为。 | 文件内中文说明 |
+| [tools/builder/_vendor/tomli/_re.py](../tools/builder/_vendor/tomli/_re.py) | 解析 TOML 日期、时间和数字的正则匹配；保持时区与浮点解析的上游语义。 | 文件内中文说明 |
+| [tools/builder/_vendor/tomli/_types.py](../tools/builder/_vendor/tomli/_types.py) | 定义 TOML 解析器的内部类型别名；不增加运行时业务依赖。 | 文件内中文说明 |
+| [tools/builder/_vendor/tomli/py.typed](../tools/builder/_vendor/tomli/py.typed) | PEP 561 类型标记，必须保留原文件内容。 | 索引说明；保持格式或许可 |
+| [tools/builder/appdir.py](../tools/builder/appdir.py) | 在配置导入前确定应用根目录；支持命令行、环境变量和默认示例路径。 | 文件内中文说明 |
+| [tools/builder/compat.py](../tools/builder/compat.py) | 适配宿主 Python 的标准库差异；宿主版本与被打包的目标 Python 版本独立。 | 文件内中文说明 |
+| [tools/builder/config.py](../tools/builder/config.py) | 把应用 TOML 转为目标平台、ABI、路径和有效构建选项；路径以选定应用根为准。 | 文件内中文说明 |
+| [tools/builder/egg.py](../tools/builder/egg.py) | 生成认证归档及加载器配置；打包内嵌密钥仅增加读取成本，不能承担授权安全。 | 文件内中文说明 |
+| [tools/builder/egg_loader.py](../tools/builder/egg_loader.py) | 验证并加载应用归档；缓存需校验内容并持有租约，防止运行实例被淘汰。 | 文件内中文说明 |
+| [tools/builder/fs.py](../tools/builder/fs.py) | 复制、散列、退役构建目录和工作区互斥锁。 | 文件内中文说明 |
+| [tools/builder/release.py](../tools/builder/release.py) | 生成 Linux 安装包并签署 Windows/macOS 发布产物；扩展签名须先于归档。 | 文件内中文说明 |
+| [tools/builder/input_lock.py](../tools/builder/input_lock.py) | 记录和检查 runtime、SDK 与 wheel 输入；依赖可重放不等于产物字节级可复现。 | 文件内中文说明 |
+| [tools/builder/manifest.py](../tools/builder/manifest.py) | 生成运行时清单及构建来源信息，验证摘要与路径边界。 | 文件内中文说明 |
+| [tools/builder/native/__init__.py](../tools/builder/native/__init__.py) | 定义 tools/builder/native 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
+| [tools/builder/native/bundle.py](../tools/builder/native/bundle.py) | 补齐原生依赖闭包并重定位加载路径；只操作候选目录，保留平台系统库边界。 | 文件内中文说明 |
+| [tools/builder/native/deps.py](../tools/builder/native/deps.py) | 解析 PE、ELF、Mach-O 依赖并解析加载路径；缺失非系统库时必须给出可定位错误。 | 文件内中文说明 |
+| [tools/builder/native/inspect.py](../tools/builder/native/inspect.py) | 按文件头识别原生格式与架构；不能只凭扩展名判断动态库。 | 文件内中文说明 |
+| [tools/builder/net.py](../tools/builder/net.py) | 下载公开构建输入并处理可重试错误；日志与公开请求不应携带账户凭据。 | 文件内中文说明 |
+| [tools/builder/package.py](../tools/builder/package.py) | 构建 launcher、组装候选包并生成发布清单；验证与发布替换由上层顺序协调。 | 文件内中文说明 |
+| [tools/builder/pbs.py](../tools/builder/pbs.py) | 解析 PBS 运行时和 SDK 资产并验证解包布局；宿主工具与目标产物不可混用。 | 文件内中文说明 |
+| [tools/builder/application_build.py](../tools/builder/application_build.py) | 执行 Cython 转换、原生编译和应用暂存；缓存键覆盖内容输入，依赖文件用于跟踪外部声明。 | 文件内中文说明 |
+| [tools/builder/qt_prune.py](../tools/builder/qt_prune.py) | 根据应用导入与显式配置裁剪 Qt 负载；动态导入与 QML 插件需显式保留。 | 文件内中文说明 |
+| [tools/builder/runtime.py](../tools/builder/runtime.py) | 选择 runtime 提供方并准备目标解释器；只裁剪复制树，不破坏共享原始 runtime。 | 文件内中文说明 |
+| [tools/builder/wheels.py](../tools/builder/wheels.py) | 按目标 ABI 获取 wheel 并安装到暂存目录；跨目标宿主 marker 求值存在边界。 | 文件内中文说明 |
+| [tools/builder/toolchain.py](../tools/builder/toolchain.py) | 选择原生 MSVC、Unix 或 Zig 工具链；编译器架构与目标 Python ABI 必须一致。 | 文件内中文说明 |
+| [tools/builder/trim.py](../tools/builder/trim.py) | 应用声明式删除与保留规则；keep 优先，预计算祖先集合避免重复扫描子树。 | 文件内中文说明 |
+| [tools/builder/vendor/memimporter/MIT-License.txt](../tools/builder/vendor/memimporter/MIT-License.txt) | 第三方 MIT 许可原文，不翻译替换法律文本。 | 索引说明；保持格式或许可 |
+| [tools/builder/vendor/memimporter/MPL2-License.txt](../tools/builder/vendor/memimporter/MPL2-License.txt) | 第三方 MPL 2.0 许可原文，不翻译替换法律文本。 | 索引说明；保持格式或许可 |
+| [tools/builder/vendor/memimporter/MemoryModule.c](../tools/builder/vendor/memimporter/MemoryModule.c) | 在 Windows 内存中映射 PE 镜像并处理重定位、导入和资源；第三方实现保留 MPL 原文与出处。 | 文件内中文说明 |
+| [tools/builder/vendor/memimporter/MemoryModule.h](../tools/builder/vendor/memimporter/MemoryModule.h) | 声明内存 PE 加载器句柄和回调；加载与释放必须使用配对接口，遵守上游许可。 | 文件内中文说明 |
+| [tools/builder/vendor/memimporter/MyLoadLibrary.c](../tools/builder/vendor/memimporter/MyLoadLibrary.c) | 把系统 DLL 与内存 DLL 统一为加载接口；链表引用计数负责共享模块的释放时机。 | 文件内中文说明 |
+| [tools/builder/vendor/memimporter/MyLoadLibrary.h](../tools/builder/vendor/memimporter/MyLoadLibrary.h) | 声明混合 DLL 加载入口；参数和句柄类型必须与 C 实现保持 ABI 一致。 | 文件内中文说明 |
+| [tools/builder/vendor/memimporter/_memimporter.c](../tools/builder/vendor/memimporter/_memimporter.c) | 桥接 CPython 扩展导入与内存 DLL 加载；涉及解释器内部接口，升级 Python 时需原生回归。 | 文件内中文说明 |
+| [tools/builder/vendor/memimporter/actctx.c](../tools/builder/vendor/memimporter/actctx.c) | 保存并激活 Windows DLL 的激活上下文；扩展加载后恢复原上下文，避免串扰。 | 文件内中文说明 |
+| [tools/builder/vendor/memimporter/actctx.h](../tools/builder/vendor/memimporter/actctx.h) | 声明激活上下文函数指针及共享状态；运行时检查可用性后才调用系统 API。 | 文件内中文说明 |
+| [tools/builder/verify.py](../tools/builder/verify.py) | 检查清单、架构与依赖并执行目标 import 和 launcher smoke；成功范围以实际运行步骤为准。 | 文件内中文说明 |
 | [tools/requirements.txt](../tools/requirements.txt) | 构建工具的 Python 依赖约束；目标应用依赖由应用配置独立声明。 | 文件内中文说明 |
 | [docs/COMMENTING_GUIDE.md](../docs/COMMENTING_GUIDE.md) | 中文注释格式、所有权与验证规则。 | 文件内说明 |
 | [docs/FILE_MAINTENANCE_INDEX.md](../docs/FILE_MAINTENANCE_INDEX.md) | 全文件维护说明索引；新增文件时同步登记。 | 文件内说明 |
 | [tools/check_comments.py](../tools/check_comments.py) | 只读检查代码中文说明与索引覆盖；不能替代语义审查。 | 文件内说明 |
-| [app/tests/test_cli_lock_help.py](../app/tests/test_cli_lock_help.py) | 验证构建占锁时帮助查询仍可用。 | 文件内说明 |
+| [tests/tools/test_cli_lock_help.py](../tests/tools/test_cli_lock_help.py) | 验证构建占锁时帮助查询仍可用。 | 文件内说明 |
 
 ## 产品扩展与既有资源
 
@@ -305,127 +305,127 @@
 | [app/src/web_pair/manifest.webmanifest](../app/src/web_pair/manifest.webmanifest) | 项目资源或说明文件 | 随对应职责变更维护 |
 | [app/src/web_pair/remote-crypto.ts](../app/src/web_pair/remote-crypto.ts) | 项目资源或说明文件 | 随对应职责变更维护 |
 | [app/src/web_pair/sw.js](../app/src/web_pair/sw.js) | 项目资源或说明文件 | 随对应职责变更维护 |
-| [app/tests/fake_qt_ui.py](../app/tests/fake_qt_ui.py) | 假 Qt 控件集：给 `test_deva_panes.py` 等视图测试用。 | 随对应职责变更维护 |
-| [app/tests/helpers_png.py](../app/tests/helpers_png.py) | 测试用的最小合法 PNG（1×1 红色）与其它图片夹具。 | 随对应职责变更维护 |
-| [app/tests/scripted_transport.py](../app/tests/scripted_transport.py) | 离线假传输：把适配器要吃的 SSE 字节精确喂进去，不需要真起 TLS 服务。 | 随对应职责变更维护 |
-| [app/tests/test_agent_task_cards.py](../app/tests/test_agent_task_cards.py) | F81：propose_agent/create_task 名片决定、角色与任务真实落盘。 | 随对应职责变更维护 |
-| [app/tests/test_anthropic_provider.py](../app/tests/test_anthropic_provider.py) | Anthropic 适配器的离线测试：SSE 解析、工具调用拼接、错误归一、取消、用量统计。 | 随对应职责变更维护 |
-| [app/tests/test_app_home.py](../app/tests/test_app_home.py) | 数据根目录与旧名兼容：改名不能丢用户配置，也不能让旧配置静默失效。 | 随对应职责变更维护 |
-| [app/tests/test_background_tasks.py](../app/tests/test_background_tasks.py) | F41：成员/后台任务列表、打开、取消的真实状态。 | 随对应职责变更维护 |
-| [app/tests/test_boot_i18n.py](../app/tests/test_boot_i18n.py) | Bootstrap remains usable before the app and its catalogue can be imported. | 随对应职责变更维护 |
-| [app/tests/test_bot_roundtrip.py](../app/tests/test_bot_roundtrip.py) | F63：本地 Telegram API 完整入站→主会话→出站往返（非公网）。 | 随对应职责变更维护 |
-| [app/tests/test_cache_pin.py](../app/tests/test_cache_pin.py) | F88：pin 会话在缓存淘汰中不被移除。 | 随对应职责变更维护 |
-| [app/tests/test_chat_session_store.py](../app/tests/test_chat_session_store.py) | 会话持久化：Deva 文件格式的读写、索引自愈、重启读回。 | 随对应职责变更维护 |
-| [app/tests/test_chat_sessions_vm.py](../app/tests/test_chat_sessions_vm.py) | 会话 ViewModel：左侧列表的增删改查，与聊天 ViewModel 的切换协作。 | 随对应职责变更维护 |
-| [app/tests/test_chat_streaming.py](../app/tests/test_chat_streaming.py) | 流式刷新与「停止」：回合跑在后台线程，增量经事件队列回到 UI 线程。 | 随对应职责变更维护 |
-| [app/tests/test_chat_vm.py](../app/tests/test_chat_vm.py) | 纵向切片：发送一条消息 → 假 provider 回复 → 工具调用被允许/被拒 → 持久化 → 重启读回。 | 随对应职责变更维护 |
-| [app/tests/test_chat_vm_compaction.py](../app/tests/test_chat_vm_compaction.py) | 把压缩接进对话回合：轮首自动压、轮中自动压、手动 `/compact`、界面事件。 | 随对应职责变更维护 |
-| [app/tests/test_chat_vm_todos.py](../app/tests/test_chat_vm_todos.py) | `todo_write` 接进对话回合：边车落盘、界面状态、跨轮提醒、用户取消。 | 随对应职责变更维护 |
-| [app/tests/test_ci_tail.py](../app/tests/test_ci_tail.py) | Tests for tools/ci_tail.py, the CI failure-text publisher. | 随对应职责变更维护 |
-| [app/tests/test_compaction.py](../app/tests/test_compaction.py) | 上下文压缩的离线测试（Deva `compaction.ts` 的移植）。 | 随对应职责变更维护 |
-| [app/tests/test_context_window.py](../app/tests/test_context_window.py) | 上下文窗口 / 输出上限的纯函数测试（对齐 Deva shared/context.ts）。 | 随对应职责变更维护 |
-| [app/tests/test_deliverables.py](../app/tests/test_deliverables.py) | 交付卡（`present_files`）：边车写入 + 四个操作 + 路径白名单。 | 随对应职责变更维护 |
-| [app/tests/test_deva_panes.py](../app/tests/test_deva_panes.py) | 三个面板的行为：会话列表、设置页，以及把它们装起来的主窗口。 | 随对应职责变更维护 |
-| [app/tests/test_display_cache.py](../app/tests/test_display_cache.py) | Display reuse, invalidation and bounded ownership in a real QML window. | 随对应职责变更维护 |
-| [app/tests/test_emoji_font.py](../app/tests/test_emoji_font.py) | Bundled emoji fallback must provide glyphs, not the font's .notdef box. | 随对应职责变更维护 |
-| [app/tests/test_extension_runtime.py](../app/tests/test_extension_runtime.py) | 代码模块 test_extension_runtime | 随对应职责变更维护 |
-| [app/tests/test_extension_settings.py](../app/tests/test_extension_settings.py) | 代码模块 test_extension_settings | 随对应职责变更维护 |
-| [app/tests/test_feishu_inbound.py](../app/tests/test_feishu_inbound.py) | 飞书入站：protobuf 帧编解码与缺凭据真实拒绝。 | 随对应职责变更维护 |
-| [app/tests/test_git_full.py](../app/tests/test_git_full.py) | F85：Git 面板完整常用操作的真实临时仓库验证。 | 随对应职责变更维护 |
-| [app/tests/test_git_panel.py](../app/tests/test_git_panel.py) | F85 Git 面板最小子集：真实 git 状态的 stage/commit/branch/log。 | 随对应职责变更维护 |
-| [app/tests/test_history_pagination.py](../app/tests/test_history_pagination.py) | F86：最后 10 轮初始、更早 10 轮加载、过期 revision 丢弃。 | 随对应职责变更维护 |
-| [app/tests/test_host_write.py](../app/tests/test_host_write.py) | 宿主 `ChatHost` 的写路径：会话生命周期、事件形状、压缩、待办、受信根。 | 随对应职责变更维护 |
-| [app/tests/test_humation_runtime.py](../app/tests/test_humation_runtime.py) | 代码模块 test_humation_runtime | 随对应职责变更维护 |
-| [app/tests/test_legacy_i18n.py](../app/tests/test_legacy_i18n.py) | 代码模块 test_legacy_i18n | 随对应职责变更维护 |
-| [app/tests/test_markdown_body.py](../app/tests/test_markdown_body.py) | ``markdown.body``：可复用的正文文档对象（渲染 + 高亮 + 主题 + 宽度）。 | 随对应职责变更维护 |
-| [app/tests/test_markdown_chunked.py](../app/tests/test_markdown_chunked.py) | 分块渲染（``document._render_chunked``）的保真与边界回归。 | 随对应职责变更维护 |
-| [app/tests/test_markdown_document.py](../app/tests/test_markdown_document.py) | ``markdown.document``：把解析树写进 ``QTextDocument`` 的渲染器。 | 随对应职责变更维护 |
-| [app/tests/test_markdown_highlight.py](../app/tests/test_markdown_highlight.py) | ``markdown.highlight``：按块属性里的语言标签做词法着色。 | 随对应职责变更维护 |
-| [app/tests/test_markdown_parser.py](../app/tests/test_markdown_parser.py) | ``markdown.parser``：纯 Python 的块级/行内解析（不 import Qt）。 | 随对应职责变更维护 |
-| [app/tests/test_model_view_and_todos.py](../app/tests/test_model_view_and_todos.py) | 模型视图（model-view.ts）、复读检测（repetition.ts）、待办清单（todos.ts）的离线测试。 | 随对应职责变更维护 |
-| [app/tests/test_native_i18n.py](../app/tests/test_native_i18n.py) | Catalogue parity and real QML live-language/persistence regression tests. | 随对应职责变更维护 |
-| [app/tests/test_openai_provider.py](../app/tests/test_openai_provider.py) | OpenAI Chat Completions 适配器离线测试。 | 随对应职责变更维护 |
-| [app/tests/test_phone_cards.py](../app/tests/test_phone_cards.py) | 代码模块 test_phone_cards | 随对应职责变更维护 |
-| [app/tests/test_phone_files.py](../app/tests/test_phone_files.py) | 代码模块 test_phone_files | 随对应职责变更维护 |
-| [app/tests/test_phone_install.py](../app/tests/test_phone_install.py) | 代码模块 test_phone_install | 随对应职责变更维护 |
-| [app/tests/test_phone_sessions.py](../app/tests/test_phone_sessions.py) | Phone authorization must use the same scope as its session list. | 随对应职责变更维护 |
-| [app/tests/test_phone_tasks.py](../app/tests/test_phone_tasks.py) | 代码模块 test_phone_tasks | 随对应职责变更维护 |
-| [app/tests/test_phone_uploads.py](../app/tests/test_phone_uploads.py) | 代码模块 test_phone_uploads | 随对应职责变更维护 |
-| [app/tests/test_plan_flow.py](../app/tests/test_plan_flow.py) | F32：exit_plan 工具真实阻塞、卡片点击决定、plans 边车写盘。 | 随对应职责变更维护 |
-| [app/tests/test_plugin_host_requirements.py](../app/tests/test_plugin_host_requirements.py) | Explicitly unverified Studio contracts; these skips are not implementation evidence. | 随对应职责变更维护 |
-| [app/tests/test_plugin_port.py](../app/tests/test_plugin_port.py) | 代码模块 test_plugin_port | 随对应职责变更维护 |
-| [app/tests/test_plugin_recovery.py](../app/tests/test_plugin_recovery.py) | 代码模块 test_plugin_recovery | 随对应职责变更维护 |
-| [app/tests/test_plugin_runtime.py](../app/tests/test_plugin_runtime.py) | 代码模块 test_plugin_runtime | 随对应职责变更维护 |
-| [app/tests/test_prepare_thread_affinity.py](../app/tests/test_prepare_thread_affinity.py) | Rich-text worker results must remain safe to lay out and dispose on the GUI thread. | 随对应职责变更维护 |
-| [app/tests/test_provider_adapters.py](../app/tests/test_provider_adapters.py) | SSE 分帧、思考等级映射、模型引用解析、服务商注册表的离线测试。 | 随对应职责变更维护 |
-| [app/tests/test_provider_headers.py](../app/tests/test_provider_headers.py) | 自定义请求头（Deva `shared/provider-headers.ts`）与 403 文案的离线测试。 | 随对应职责变更维护 |
-| [app/tests/test_provider_models_fetch.py](../app/tests/test_provider_models_fetch.py) | F67：从服务商拉取模型列表（provider:list-models）。 | 随对应职责变更维护 |
-| [app/tests/test_provider_setup.py](../app/tests/test_provider_setup.py) | 真实 provider 装配的离线测试：配置 → 解析 → 密钥 → 适配器，全程不发网络。 | 随对应职责变更维护 |
-| [app/tests/test_provider_tools.py](../app/tests/test_provider_tools.py) | Provider 归一化、假 provider 剧本、路径守卫与 read_file 工具。 | 随对应职责变更维护 |
-| [app/tests/test_py38_compat.py](../app/tests/test_py38_compat.py) | 守卫：应用与构建工具必须能在 Python 3.8 上 import 成功。 | 随对应职责变更维护 |
-| [app/tests/test_qml_activity_cards.py](../app/tests/test_qml_activity_cards.py) | F30：工具调用/工具结果/思考/子代理活动在 QML 正文真实渲染。 | 随对应职责变更维护 |
-| [app/tests/test_qml_attachments_drop.py](../app/tests/test_qml_attachments_drop.py) | 拖放与粘贴附件：原版 `fs:dropped-entries` / `fs:paste-attachment` 的 QML 对位。 | 随对应职责变更维护 |
-| [app/tests/test_qml_broken_image.py](../app/tests/test_qml_broken_image.py) | The native broken-image resource must actually render in QML, before bare alt. | 随对应职责变更维护 |
-| [app/tests/test_qml_capsules.py](../app/tests/test_qml_capsules.py) | F38/F40：输入框上方 Todo 胶囊与待插入队列。 | 随对应职责变更维护 |
-| [app/tests/test_qml_chat_files.py](../app/tests/test_qml_chat_files.py) | QML 入口的附件贴片 / 交付卡：数据投影、通道接线、路径白名单。 | 随对应职责变更维护 |
-| [app/tests/test_qml_chat_files_ui.py](../app/tests/test_qml_chat_files_ui.py) | QML 入口的附件贴片 / 交付卡：数据层判据 + 壳槽位的路径安全 + 回形针真实选文件。 | 随对应职责变更维护 |
-| [app/tests/test_qml_clipboard_files.py](../app/tests/test_qml_clipboard_files.py) | F47：剪贴板文件 URL 粘贴为附件（真实 QClipboard + QTest Ctrl+V）。 | 随对应职责变更维护 |
-| [app/tests/test_qml_code_scroll.py](../app/tests/test_qml_code_scroll.py) | Real horizontal/vertical wheel events on independent overflowing code blocks. | 随对应职责变更维护 |
-| [app/tests/test_qml_context_menu.py](../app/tests/test_qml_context_menu.py) | 会话右键菜单与删除确认框：真实 QML 窗口 + ``QTest.mouseClick``。 | 随对应职责变更维护 |
-| [app/tests/test_qml_context_ring.py](../app/tests/test_qml_context_ring.py) | 上下文圆环与容量卡片：真实点击 + QML 属性断言。 | 随对应职责变更维护 |
-| [app/tests/test_qml_edit_menu.py](../app/tests/test_qml_edit_menu.py) | 编辑区右键菜单：deva 主进程 index.ts:183-217 的原生 edit 菜单（剪切/复制/粘贴/全选）。 | 随对应职责变更维护 |
-| [app/tests/test_qml_extension_details.py](../app/tests/test_qml_extension_details.py) | Real mouse drill-down must not leave a modal/window alive after closing. | 随对应职责变更维护 |
-| [app/tests/test_qml_external_settings.py](../app/tests/test_qml_external_settings.py) | A stale QML selection must not overwrite Desktop/Studio config or session state. | 随对应职责变更维护 |
-| [app/tests/test_qml_git_panel.py](../app/tests/test_qml_git_panel.py) | F85：Git 面板真实键鼠保存身份、触发 AI 信息（无模型时 unverified）。 | 随对应职责变更维护 |
-| [app/tests/test_qml_icon_dpi.py](../app/tests/test_qml_icon_dpi.py) | Exercise offscreen rasterization in a fresh Qt process at each screen DPR. | 随对应职责变更维护 |
-| [app/tests/test_qml_ime_code.py](../app/tests/test_qml_ime_code.py) | F84 code path: synthetic preedit/commit events on the real QML composer. | 随对应职责变更维护 |
-| [app/tests/test_qml_insert.py](../app/tests/test_qml_insert.py) | F38：回合中插话进入模型边界队列，撤回取回原文。 | 随对应职责变更维护 |
-| [app/tests/test_qml_links.py](../app/tests/test_qml_links.py) | 正文链接点击：原版 `<a>` 由 Chromium 打开，QML 侧必须显式接 linkActivated。 | 随对应职责变更维护 |
-| [app/tests/test_qml_model_picker.py](../app/tests/test_qml_model_picker.py) | 输入区两个贴片的下拉：模型列表 / 思考等级（真实 ``QTest.mouseClick``）。 | 随对应职责变更维护 |
-| [app/tests/test_qml_packaging.py](../app/tests/test_qml_packaging.py) | QML 必须跟着打包产物走，且不能只留在源码树里。 | 随对应职责变更维护 |
-| [app/tests/test_qml_persona_management.py](../app/tests/test_qml_persona_management.py) | F52-F56：角色花名册资料卡、编辑、删除、头像、排序。 | 随对应职责变更维护 |
-| [app/tests/test_qml_plugin_settings.py](../app/tests/test_qml_plugin_settings.py) | 代码模块 test_qml_plugin_settings | 随对应职责变更维护 |
-| [app/tests/test_qml_profile.py](../app/tests/test_qml_profile.py) | F76：本机用户头像真实选择/清除并读写盘。 | 随对应职责变更维护 |
-| [app/tests/test_qml_quote_delete.py](../app/tests/test_qml_quote_delete.py) | F34/F35/F36：正文右键引用选中，以及删除最后一轮真实写盘。 | 随对应职责变更维护 |
-| [app/tests/test_qml_scrollbars.py](../app/tests/test_qml_scrollbars.py) | 会话侧栏 / 正文区滚动条：真实 QML ScrollBar 的几何、配色与滚动行为。 | 随对应职责变更维护 |
-| [app/tests/test_qml_session_switch.py](../app/tests/test_qml_session_switch.py) | Ordinary sidebar switching keeps body semantics without replacing unchanged lists. | 随对应职责变更维护 |
-| [app/tests/test_qml_settings_models.py](../app/tests/test_qml_settings_models.py) | 设置 › 模型 / 关于两页的数据投影（`mvvm.services.settings_models`）离线测试。 | 随对应职责变更维护 |
-| [app/tests/test_qml_settings_overlay.py](../app/tests/test_qml_settings_overlay.py) | 设置浮层：背景保持可见 + 左导航图标与只读原版逐项一致。 | 随对应职责变更维护 |
-| [app/tests/test_qml_settings_provider.py](../app/tests/test_qml_settings_provider.py) | 设置 › Models：服务商详情顶栏「删除」与其确认卡片的交互测试。 | 随对应职责变更维护 |
-| [app/tests/test_qml_settings_theme.py](../app/tests/test_qml_settings_theme.py) | Settings controls must switch on the existing window, including system changes. | 随对应职责变更维护 |
-| [app/tests/test_qml_shell.py](../app/tests/test_qml_shell.py) | QML 壳的数据投影与发送链路。 | 随对应职责变更维护 |
-| [app/tests/test_qml_side_peek.py](../app/tests/test_qml_side_peek.py) | F11：Esc 收回收起状态下的会话浮出列表。 | 随对应职责变更维护 |
-| [app/tests/test_qml_sidebar.py](../app/tests/test_qml_sidebar.py) | 侧栏会话行：按 deva CSS/DOM 取宽高、内边距、圆角与 hover/selected/active 三态底色。 | 随对应职责变更维护 |
-| [app/tests/test_qml_sidebar_collapse.py](../app/tests/test_qml_sidebar_collapse.py) | 会话列表收起：原版 Ctrl/Cmd+B 切换 + 收起后悬停「对话」图标 200ms 浮出（peek）。 | 随对应职责变更维护 |
-| [app/tests/test_qml_sidebar_resize.py](../app/tests/test_qml_sidebar_resize.py) | F27：会话侧栏宽度真实拖动并落盘。 | 随对应职责变更维护 |
-| [app/tests/test_qml_skill_import.py](../app/tests/test_qml_skill_import.py) | F70：扩展页真实点击导入 .md 技能并刷新列表。 | 随对应职责变更维护 |
-| [app/tests/test_qml_slash_menu.py](../app/tests/test_qml_slash_menu.py) | 输入框 `/` 指令联想：真实键盘输入 `/` 打开，Enter 执行 compact。 | 随对应职责变更维护 |
-| [app/tests/test_qml_stop_generation.py](../app/tests/test_qml_stop_generation.py) | 停止生成：原版 Composer 的停止键（busy 时同位置切成 Square 中性键）。 | 随对应职责变更维护 |
-| [app/tests/test_qml_table_grid.py](../app/tests/test_qml_table_grid.py) | 表格网格 overlay：QQuickTextEdit 不画单元格边框，且表格级 1px 会落在半像素上。 | 随对应职责变更维护 |
-| [app/tests/test_qml_terminal.py](../app/tests/test_qml_terminal.py) | F79：真实 bash QProcess 终端，输入命令并读回 stdout。 | 随对应职责变更维护 |
-| [app/tests/test_qml_tray.py](../app/tests/test_qml_tray.py) | 托盘/通知：无托盘平台必须打印真实不可用原因，不伪造成功（deva index.ts:235-272）。 | 随对应职责变更维护 |
-| [app/tests/test_qml_unread.py](../app/tests/test_qml_unread.py) | 未读红点：回合在非当前会话结束时标未读，打开该会话即清除。 | 随对应职责变更维护 |
-| [app/tests/test_qml_window_controls.py](../app/tests/test_qml_window_controls.py) | 标题栏窗口控件：真实 QML 窗口 + 像素几何 + ``QTest.mouseClick`` 状态断言。 | 随对应职责变更维护 |
-| [app/tests/test_qml_workspace_mount.py](../app/tests/test_qml_workspace_mount.py) | Workspace picker events, persistence, trust boundary and icon clipping regression. | 随对应职责变更维护 |
-| [app/tests/test_remote_bots_local.py](../app/tests/test_remote_bots_local.py) | F62-F63：机器人本地端点协议往返（真实 HTTP 请求/响应）。 | 随对应职责变更维护 |
-| [app/tests/test_responses_provider.py](../app/tests/test_responses_provider.py) | OpenAI Responses API 适配器离线测试。 | 随对应职责变更维护 |
-| [app/tests/test_role_memory.py](../app/tests/test_role_memory.py) | F56：角色记忆 v2 真实写盘/读回。 | 随对应职责变更维护 |
-| [app/tests/test_save_retry.py](../app/tests/test_save_retry.py) | F87：真实写失败（路径变目录）后的可见错误与重试落盘。 | 随对应职责变更维护 |
-| [app/tests/test_secrets_vault.py](../app/tests/test_secrets_vault.py) | 密钥存储：文件后端往返、篡改检测、keyring 不可用时的降级、权限与「明文不落盘」。 | 随对应职责变更维护 |
-| [app/tests/test_settings_external_edit.py](../app/tests/test_settings_external_edit.py) | The desktop model mirror must not lose edits made by another process. | 随对应职责变更维护 |
-| [app/tests/test_settings_service.py](../app/tests/test_settings_service.py) | 应用配置 `config.json`：顶层浅合并、None 删除、坏文件回落空、写失败必须抛出。 | 随对应职责变更维护 |
-| [app/tests/test_settings_vm.py](../app/tests/test_settings_vm.py) | 设置页 ViewModel：服务商 / 模型 / 密钥 / 默认模型的读写语义。 | 随对应职责变更维护 |
-| [app/tests/test_settings_write.py](../app/tests/test_settings_write.py) | 角色与技能的写路径：落盘语义、边界与「失败恒回 ok」口径。 | 随对应职责变更维护 |
-| [app/tests/test_single_instance.py](../app/tests/test_single_instance.py) | 单实例锁：第二个进程只唤起既有窗口后退出（deva main/index.ts:276-286）。 | 随对应职责变更维护 |
-| [app/tests/test_skill_import.py](../app/tests/test_skill_import.py) | F70：技能 .md/.zip 导入，校验目录、启用位与 zip-slip。 | 随对应职责变更维护 |
-| [app/tests/test_skill_store.py](../app/tests/test_skill_store.py) | 技能服务：目录扫描、frontmatter 解析、内置元技能、启用/角色配置语义。 | 随对应职责变更维护 |
-| [app/tests/test_subagents.py](../app/tests/test_subagents.py) | F80：五种内置子智能体类型、工具白名单与子会话派发。 | 随对应职责变更维护 |
-| [app/tests/test_tool_policy.py](../app/tests/test_tool_policy.py) | 工具权限判定（allow / deny）：分类、交互轮放行、挂载判据、密封轮拒绝、执行期守卫。 | 随对应职责变更维护 |
-| [app/tests/test_tools_full.py](../app/tests/test_tools_full.py) | 工具全集：`read_file`（文本 / 图片 / Office）、`list_dir`、`glob`、`grep`、`write_file`、 | 随对应职责变更维护 |
-| [app/tests/test_transcript_render.py](../app/tests/test_transcript_render.py) | 对话正文渲染：工具卡片、内联图片占位、待办胶囊文案（纯函数，不碰 Qt）。 | 随对应职责变更维护 |
-| [app/tests/test_update_download.py](../app/tests/test_update_download.py) | F75：更新包下载到临时文件，installUpdate 只对真实存在的文件打开。 | 随对应职责变更维护 |
-| [app/tests/test_update_install_gio.py](../app/tests/test_update_install_gio.py) | F75：无 xdg-open 时用 GIO 默认应用真实打开安装包。 | 随对应职责变更维护 |
-| [app/tests/test_web_pairing.py](../app/tests/test_web_pairing.py) | F62-F63：Web 安全配对本地入口（真实 HTTP 页面与一次性票据）。 | 随对应职责变更维护 |
+| [tests/app/fake_qt_ui.py](../tests/app/fake_qt_ui.py) | 假 Qt 控件集：给 `test_deva_panes.py` 等视图测试用。 | 随对应职责变更维护 |
+| [tests/app/helpers_png.py](../tests/app/helpers_png.py) | 测试用的最小合法 PNG（1×1 红色）与其它图片夹具。 | 随对应职责变更维护 |
+| [tests/app/scripted_transport.py](../tests/app/scripted_transport.py) | 离线假传输：把适配器要吃的 SSE 字节精确喂进去，不需要真起 TLS 服务。 | 随对应职责变更维护 |
+| [tests/app/test_agent_task_cards.py](../tests/app/test_agent_task_cards.py) | F81：propose_agent/create_task 名片决定、角色与任务真实落盘。 | 随对应职责变更维护 |
+| [tests/app/test_anthropic_provider.py](../tests/app/test_anthropic_provider.py) | Anthropic 适配器的离线测试：SSE 解析、工具调用拼接、错误归一、取消、用量统计。 | 随对应职责变更维护 |
+| [tests/tools/test_app_home.py](../tests/tools/test_app_home.py) | 数据根目录与旧名兼容：改名不能丢用户配置，也不能让旧配置静默失效。 | 随对应职责变更维护 |
+| [tests/app/test_background_tasks.py](../tests/app/test_background_tasks.py) | F41：成员/后台任务列表、打开、取消的真实状态。 | 随对应职责变更维护 |
+| [tests/tools/test_boot_i18n.py](../tests/tools/test_boot_i18n.py) | Bootstrap remains usable before the app and its catalogue can be imported. | 随对应职责变更维护 |
+| [tests/app/test_bot_roundtrip.py](../tests/app/test_bot_roundtrip.py) | F63：本地 Telegram API 完整入站→主会话→出站往返（非公网）。 | 随对应职责变更维护 |
+| [tests/app/test_cache_pin.py](../tests/app/test_cache_pin.py) | F88：pin 会话在缓存淘汰中不被移除。 | 随对应职责变更维护 |
+| [tests/app/test_chat_session_store.py](../tests/app/test_chat_session_store.py) | 会话持久化：Deva 文件格式的读写、索引自愈、重启读回。 | 随对应职责变更维护 |
+| [tests/app/test_chat_sessions_vm.py](../tests/app/test_chat_sessions_vm.py) | 会话 ViewModel：左侧列表的增删改查，与聊天 ViewModel 的切换协作。 | 随对应职责变更维护 |
+| [tests/app/test_chat_streaming.py](../tests/app/test_chat_streaming.py) | 流式刷新与「停止」：回合跑在后台线程，增量经事件队列回到 UI 线程。 | 随对应职责变更维护 |
+| [tests/app/test_chat_vm.py](../tests/app/test_chat_vm.py) | 纵向切片：发送一条消息 → 假 provider 回复 → 工具调用被允许/被拒 → 持久化 → 重启读回。 | 随对应职责变更维护 |
+| [tests/app/test_chat_vm_compaction.py](../tests/app/test_chat_vm_compaction.py) | 把压缩接进对话回合：轮首自动压、轮中自动压、手动 `/compact`、界面事件。 | 随对应职责变更维护 |
+| [tests/app/test_chat_vm_todos.py](../tests/app/test_chat_vm_todos.py) | `todo_write` 接进对话回合：边车落盘、界面状态、跨轮提醒、用户取消。 | 随对应职责变更维护 |
+| [tests/tools/test_ci_tail.py](../tests/tools/test_ci_tail.py) | Tests for tools/ci_tail.py, the CI failure-text publisher. | 随对应职责变更维护 |
+| [tests/app/test_compaction.py](../tests/app/test_compaction.py) | 上下文压缩的离线测试（Deva `compaction.ts` 的移植）。 | 随对应职责变更维护 |
+| [tests/app/test_context_window.py](../tests/app/test_context_window.py) | 上下文窗口 / 输出上限的纯函数测试（对齐 Deva shared/context.ts）。 | 随对应职责变更维护 |
+| [tests/app/test_deliverables.py](../tests/app/test_deliverables.py) | 交付卡（`present_files`）：边车写入 + 四个操作 + 路径白名单。 | 随对应职责变更维护 |
+| [tests/app/test_deva_panes.py](../tests/app/test_deva_panes.py) | 三个面板的行为：会话列表、设置页，以及把它们装起来的主窗口。 | 随对应职责变更维护 |
+| [tests/app/test_display_cache.py](../tests/app/test_display_cache.py) | Display reuse, invalidation and bounded ownership in a real QML window. | 随对应职责变更维护 |
+| [tests/app/test_emoji_font.py](../tests/app/test_emoji_font.py) | Bundled emoji fallback must provide glyphs, not the font's .notdef box. | 随对应职责变更维护 |
+| [tests/app/test_extension_runtime.py](../tests/app/test_extension_runtime.py) | 代码模块 test_extension_runtime | 随对应职责变更维护 |
+| [tests/app/test_extension_settings.py](../tests/app/test_extension_settings.py) | 代码模块 test_extension_settings | 随对应职责变更维护 |
+| [tests/app/test_feishu_inbound.py](../tests/app/test_feishu_inbound.py) | 飞书入站：protobuf 帧编解码与缺凭据真实拒绝。 | 随对应职责变更维护 |
+| [tests/app/test_git_full.py](../tests/app/test_git_full.py) | F85：Git 面板完整常用操作的真实临时仓库验证。 | 随对应职责变更维护 |
+| [tests/app/test_git_panel.py](../tests/app/test_git_panel.py) | F85 Git 面板最小子集：真实 git 状态的 stage/commit/branch/log。 | 随对应职责变更维护 |
+| [tests/tools/test_history_pagination.py](../tests/tools/test_history_pagination.py) | F86：最后 10 轮初始、更早 10 轮加载、过期 revision 丢弃。 | 随对应职责变更维护 |
+| [tests/app/test_host_write.py](../tests/app/test_host_write.py) | 宿主 `ChatHost` 的写路径：会话生命周期、事件形状、压缩、待办、受信根。 | 随对应职责变更维护 |
+| [tests/app/test_humation_runtime.py](../tests/app/test_humation_runtime.py) | 代码模块 test_humation_runtime | 随对应职责变更维护 |
+| [tests/app/test_legacy_i18n.py](../tests/app/test_legacy_i18n.py) | 代码模块 test_legacy_i18n | 随对应职责变更维护 |
+| [tests/app/test_markdown_body.py](../tests/app/test_markdown_body.py) | ``markdown.body``：可复用的正文文档对象（渲染 + 高亮 + 主题 + 宽度）。 | 随对应职责变更维护 |
+| [tests/app/test_markdown_chunked.py](../tests/app/test_markdown_chunked.py) | 分块渲染（``document._render_chunked``）的保真与边界回归。 | 随对应职责变更维护 |
+| [tests/app/test_markdown_document.py](../tests/app/test_markdown_document.py) | ``markdown.document``：把解析树写进 ``QTextDocument`` 的渲染器。 | 随对应职责变更维护 |
+| [tests/app/test_markdown_highlight.py](../tests/app/test_markdown_highlight.py) | ``markdown.highlight``：按块属性里的语言标签做词法着色。 | 随对应职责变更维护 |
+| [tests/app/test_markdown_parser.py](../tests/app/test_markdown_parser.py) | ``markdown.parser``：纯 Python 的块级/行内解析（不 import Qt）。 | 随对应职责变更维护 |
+| [tests/app/test_model_view_and_todos.py](../tests/app/test_model_view_and_todos.py) | 模型视图（model-view.ts）、复读检测（repetition.ts）、待办清单（todos.ts）的离线测试。 | 随对应职责变更维护 |
+| [tests/app/test_native_i18n.py](../tests/app/test_native_i18n.py) | Catalogue parity and real QML live-language/persistence regression tests. | 随对应职责变更维护 |
+| [tests/app/test_openai_provider.py](../tests/app/test_openai_provider.py) | OpenAI Chat Completions 适配器离线测试。 | 随对应职责变更维护 |
+| [tests/app/test_phone_cards.py](../tests/app/test_phone_cards.py) | 代码模块 test_phone_cards | 随对应职责变更维护 |
+| [tests/app/test_phone_files.py](../tests/app/test_phone_files.py) | 代码模块 test_phone_files | 随对应职责变更维护 |
+| [tests/app/test_phone_install.py](../tests/app/test_phone_install.py) | 代码模块 test_phone_install | 随对应职责变更维护 |
+| [tests/app/test_phone_sessions.py](../tests/app/test_phone_sessions.py) | Phone authorization must use the same scope as its session list. | 随对应职责变更维护 |
+| [tests/app/test_phone_tasks.py](../tests/app/test_phone_tasks.py) | 代码模块 test_phone_tasks | 随对应职责变更维护 |
+| [tests/app/test_phone_uploads.py](../tests/app/test_phone_uploads.py) | 代码模块 test_phone_uploads | 随对应职责变更维护 |
+| [tests/tools/test_plan_flow.py](../tests/tools/test_plan_flow.py) | F32：exit_plan 工具真实阻塞、卡片点击决定、plans 边车写盘。 | 随对应职责变更维护 |
+| [tests/tools/test_plugin_host_requirements.py](../tests/tools/test_plugin_host_requirements.py) | Explicitly unverified Studio contracts; these skips are not implementation evidence. | 随对应职责变更维护 |
+| [tests/app/test_plugin_port.py](../tests/app/test_plugin_port.py) | 代码模块 test_plugin_port | 随对应职责变更维护 |
+| [tests/app/test_plugin_recovery.py](../tests/app/test_plugin_recovery.py) | 代码模块 test_plugin_recovery | 随对应职责变更维护 |
+| [tests/app/test_plugin_runtime.py](../tests/app/test_plugin_runtime.py) | 代码模块 test_plugin_runtime | 随对应职责变更维护 |
+| [tests/app/test_prepare_thread_affinity.py](../tests/app/test_prepare_thread_affinity.py) | Rich-text worker results must remain safe to lay out and dispose on the GUI thread. | 随对应职责变更维护 |
+| [tests/app/test_provider_adapters.py](../tests/app/test_provider_adapters.py) | SSE 分帧、思考等级映射、模型引用解析、服务商注册表的离线测试。 | 随对应职责变更维护 |
+| [tests/app/test_provider_headers.py](../tests/app/test_provider_headers.py) | 自定义请求头（Deva `shared/provider-headers.ts`）与 403 文案的离线测试。 | 随对应职责变更维护 |
+| [tests/app/test_provider_models_fetch.py](../tests/app/test_provider_models_fetch.py) | F67：从服务商拉取模型列表（provider:list-models）。 | 随对应职责变更维护 |
+| [tests/app/test_provider_setup.py](../tests/app/test_provider_setup.py) | 真实 provider 装配的离线测试：配置 → 解析 → 密钥 → 适配器，全程不发网络。 | 随对应职责变更维护 |
+| [tests/app/test_provider_tools.py](../tests/app/test_provider_tools.py) | Provider 归一化、假 provider 剧本、路径守卫与 read_file 工具。 | 随对应职责变更维护 |
+| [tests/tools/test_py38_compat.py](../tests/tools/test_py38_compat.py) | 守卫：应用与构建工具必须能在 Python 3.8 上 import 成功。 | 随对应职责变更维护 |
+| [tests/app/test_qml_activity_cards.py](../tests/app/test_qml_activity_cards.py) | F30：工具调用/工具结果/思考/子代理活动在 QML 正文真实渲染。 | 随对应职责变更维护 |
+| [tests/app/test_qml_attachments_drop.py](../tests/app/test_qml_attachments_drop.py) | 拖放与粘贴附件：原版 `fs:dropped-entries` / `fs:paste-attachment` 的 QML 对位。 | 随对应职责变更维护 |
+| [tests/app/test_qml_broken_image.py](../tests/app/test_qml_broken_image.py) | The native broken-image resource must actually render in QML, before bare alt. | 随对应职责变更维护 |
+| [tests/app/test_qml_capsules.py](../tests/app/test_qml_capsules.py) | F38/F40：输入框上方 Todo 胶囊与待插入队列。 | 随对应职责变更维护 |
+| [tests/app/test_qml_chat_files.py](../tests/app/test_qml_chat_files.py) | QML 入口的附件贴片 / 交付卡：数据投影、通道接线、路径白名单。 | 随对应职责变更维护 |
+| [tests/app/test_qml_chat_files_ui.py](../tests/app/test_qml_chat_files_ui.py) | QML 入口的附件贴片 / 交付卡：数据层判据 + 壳槽位的路径安全 + 回形针真实选文件。 | 随对应职责变更维护 |
+| [tests/tools/test_qml_clipboard_files.py](../tests/tools/test_qml_clipboard_files.py) | F47：剪贴板文件 URL 粘贴为附件（真实 QClipboard + QTest Ctrl+V）。 | 随对应职责变更维护 |
+| [tests/app/test_qml_code_scroll.py](../tests/app/test_qml_code_scroll.py) | Real horizontal/vertical wheel events on independent overflowing code blocks. | 随对应职责变更维护 |
+| [tests/app/test_qml_context_menu.py](../tests/app/test_qml_context_menu.py) | 会话右键菜单与删除确认框：真实 QML 窗口 + ``QTest.mouseClick``。 | 随对应职责变更维护 |
+| [tests/app/test_qml_context_ring.py](../tests/app/test_qml_context_ring.py) | 上下文圆环与容量卡片：真实点击 + QML 属性断言。 | 随对应职责变更维护 |
+| [tests/app/test_qml_edit_menu.py](../tests/app/test_qml_edit_menu.py) | 编辑区右键菜单：deva 主进程 index.ts:183-217 的原生 edit 菜单（剪切/复制/粘贴/全选）。 | 随对应职责变更维护 |
+| [tests/app/test_qml_extension_details.py](../tests/app/test_qml_extension_details.py) | Real mouse drill-down must not leave a modal/window alive after closing. | 随对应职责变更维护 |
+| [tests/app/test_qml_external_settings.py](../tests/app/test_qml_external_settings.py) | A stale QML selection must not overwrite Desktop/Studio config or session state. | 随对应职责变更维护 |
+| [tests/tools/test_qml_git_panel.py](../tests/tools/test_qml_git_panel.py) | F85：Git 面板真实键鼠保存身份、触发 AI 信息（无模型时 unverified）。 | 随对应职责变更维护 |
+| [tests/app/test_qml_icon_dpi.py](../tests/app/test_qml_icon_dpi.py) | Exercise offscreen rasterization in a fresh Qt process at each screen DPR. | 随对应职责变更维护 |
+| [tests/tools/test_qml_ime_code.py](../tests/tools/test_qml_ime_code.py) | F84 code path: synthetic preedit/commit events on the real QML composer. | 随对应职责变更维护 |
+| [tests/app/test_qml_insert.py](../tests/app/test_qml_insert.py) | F38：回合中插话进入模型边界队列，撤回取回原文。 | 随对应职责变更维护 |
+| [tests/app/test_qml_links.py](../tests/app/test_qml_links.py) | 正文链接点击：原版 `<a>` 由 Chromium 打开，QML 侧必须显式接 linkActivated。 | 随对应职责变更维护 |
+| [tests/app/test_qml_model_picker.py](../tests/app/test_qml_model_picker.py) | 输入区两个贴片的下拉：模型列表 / 思考等级（真实 ``QTest.mouseClick``）。 | 随对应职责变更维护 |
+| [tests/tools/test_qml_packaging.py](../tests/tools/test_qml_packaging.py) | QML 必须跟着打包产物走，且不能只留在源码树里。 | 随对应职责变更维护 |
+| [tests/app/test_qml_persona_management.py](../tests/app/test_qml_persona_management.py) | F52-F56：角色花名册资料卡、编辑、删除、头像、排序。 | 随对应职责变更维护 |
+| [tests/app/test_qml_plugin_settings.py](../tests/app/test_qml_plugin_settings.py) | 代码模块 test_qml_plugin_settings | 随对应职责变更维护 |
+| [tests/tools/test_qml_profile.py](../tests/tools/test_qml_profile.py) | F76：本机用户头像真实选择/清除并读写盘。 | 随对应职责变更维护 |
+| [tests/tools/test_qml_quote_delete.py](../tests/tools/test_qml_quote_delete.py) | F34/F35/F36：正文右键引用选中，以及删除最后一轮真实写盘。 | 随对应职责变更维护 |
+| [tests/app/test_qml_scrollbars.py](../tests/app/test_qml_scrollbars.py) | 会话侧栏 / 正文区滚动条：真实 QML ScrollBar 的几何、配色与滚动行为。 | 随对应职责变更维护 |
+| [tests/app/test_qml_session_switch.py](../tests/app/test_qml_session_switch.py) | Ordinary sidebar switching keeps body semantics without replacing unchanged lists. | 随对应职责变更维护 |
+| [tests/app/test_qml_settings_models.py](../tests/app/test_qml_settings_models.py) | 设置 › 模型 / 关于两页的数据投影（`mvvm.services.settings_models`）离线测试。 | 随对应职责变更维护 |
+| [tests/app/test_qml_settings_overlay.py](../tests/app/test_qml_settings_overlay.py) | 设置浮层：背景保持可见 + 左导航图标与只读原版逐项一致。 | 随对应职责变更维护 |
+| [tests/app/test_qml_settings_provider.py](../tests/app/test_qml_settings_provider.py) | 设置 › Models：服务商详情顶栏「删除」与其确认卡片的交互测试。 | 随对应职责变更维护 |
+| [tests/app/test_qml_settings_theme.py](../tests/app/test_qml_settings_theme.py) | Settings controls must switch on the existing window, including system changes. | 随对应职责变更维护 |
+| [tests/app/test_qml_shell.py](../tests/app/test_qml_shell.py) | QML 壳的数据投影与发送链路。 | 随对应职责变更维护 |
+| [tests/tools/test_qml_side_peek.py](../tests/tools/test_qml_side_peek.py) | F11：Esc 收回收起状态下的会话浮出列表。 | 随对应职责变更维护 |
+| [tests/app/test_qml_sidebar.py](../tests/app/test_qml_sidebar.py) | 侧栏会话行：按 deva CSS/DOM 取宽高、内边距、圆角与 hover/selected/active 三态底色。 | 随对应职责变更维护 |
+| [tests/app/test_qml_sidebar_collapse.py](../tests/app/test_qml_sidebar_collapse.py) | 会话列表收起：原版 Ctrl/Cmd+B 切换 + 收起后悬停「对话」图标 200ms 浮出（peek）。 | 随对应职责变更维护 |
+| [tests/tools/test_qml_sidebar_resize.py](../tests/tools/test_qml_sidebar_resize.py) | F27：会话侧栏宽度真实拖动并落盘。 | 随对应职责变更维护 |
+| [tests/tools/test_qml_skill_import.py](../tests/tools/test_qml_skill_import.py) | F70：扩展页真实点击导入 .md 技能并刷新列表。 | 随对应职责变更维护 |
+| [tests/app/test_qml_slash_menu.py](../tests/app/test_qml_slash_menu.py) | 输入框 `/` 指令联想：真实键盘输入 `/` 打开，Enter 执行 compact。 | 随对应职责变更维护 |
+| [tests/app/test_qml_stop_generation.py](../tests/app/test_qml_stop_generation.py) | 停止生成：原版 Composer 的停止键（busy 时同位置切成 Square 中性键）。 | 随对应职责变更维护 |
+| [tests/app/test_qml_table_grid.py](../tests/app/test_qml_table_grid.py) | 表格网格 overlay：QQuickTextEdit 不画单元格边框，且表格级 1px 会落在半像素上。 | 随对应职责变更维护 |
+| [tests/tools/test_qml_terminal.py](../tests/tools/test_qml_terminal.py) | F79：真实 bash QProcess 终端，输入命令并读回 stdout。 | 随对应职责变更维护 |
+| [tests/app/test_qml_tray.py](../tests/app/test_qml_tray.py) | 托盘/通知：无托盘平台必须打印真实不可用原因，不伪造成功（deva index.ts:235-272）。 | 随对应职责变更维护 |
+| [tests/app/test_qml_unread.py](../tests/app/test_qml_unread.py) | 未读红点：回合在非当前会话结束时标未读，打开该会话即清除。 | 随对应职责变更维护 |
+| [tests/app/test_qml_window_controls.py](../tests/app/test_qml_window_controls.py) | 标题栏窗口控件：真实 QML 窗口 + 像素几何 + ``QTest.mouseClick`` 状态断言。 | 随对应职责变更维护 |
+| [tests/app/test_qml_workspace_mount.py](../tests/app/test_qml_workspace_mount.py) | Workspace picker events, persistence, trust boundary and icon clipping regression. | 随对应职责变更维护 |
+| [tests/app/test_remote_bots_local.py](../tests/app/test_remote_bots_local.py) | F62-F63：机器人本地端点协议往返（真实 HTTP 请求/响应）。 | 随对应职责变更维护 |
+| [tests/app/test_responses_provider.py](../tests/app/test_responses_provider.py) | OpenAI Responses API 适配器离线测试。 | 随对应职责变更维护 |
+| [tests/app/test_role_memory.py](../tests/app/test_role_memory.py) | F56：角色记忆 v2 真实写盘/读回。 | 随对应职责变更维护 |
+| [tests/tools/test_save_retry.py](../tests/tools/test_save_retry.py) | F87：真实写失败（路径变目录）后的可见错误与重试落盘。 | 随对应职责变更维护 |
+| [tests/app/test_secrets_vault.py](../tests/app/test_secrets_vault.py) | 密钥存储：文件后端往返、篡改检测、keyring 不可用时的降级、权限与「明文不落盘」。 | 随对应职责变更维护 |
+| [tests/app/test_settings_external_edit.py](../tests/app/test_settings_external_edit.py) | The desktop model mirror must not lose edits made by another process. | 随对应职责变更维护 |
+| [tests/app/test_settings_service.py](../tests/app/test_settings_service.py) | 应用配置 `config.json`：顶层浅合并、None 删除、坏文件回落空、写失败必须抛出。 | 随对应职责变更维护 |
+| [tests/app/test_settings_vm.py](../tests/app/test_settings_vm.py) | 设置页 ViewModel：服务商 / 模型 / 密钥 / 默认模型的读写语义。 | 随对应职责变更维护 |
+| [tests/app/test_settings_write.py](../tests/app/test_settings_write.py) | 角色与技能的写路径：落盘语义、边界与「失败恒回 ok」口径。 | 随对应职责变更维护 |
+| [tests/app/test_single_instance.py](../tests/app/test_single_instance.py) | 单实例锁：第二个进程只唤起既有窗口后退出（deva main/index.ts:276-286）。 | 随对应职责变更维护 |
+| [tests/app/test_skill_import.py](../tests/app/test_skill_import.py) | F70：技能 .md/.zip 导入，校验目录、启用位与 zip-slip。 | 随对应职责变更维护 |
+| [tests/app/test_skill_store.py](../tests/app/test_skill_store.py) | 技能服务：目录扫描、frontmatter 解析、内置元技能、启用/角色配置语义。 | 随对应职责变更维护 |
+| [tests/app/test_subagents.py](../tests/app/test_subagents.py) | F80：五种内置子智能体类型、工具白名单与子会话派发。 | 随对应职责变更维护 |
+| [tests/app/test_tool_policy.py](../tests/app/test_tool_policy.py) | 工具权限判定（allow / deny）：分类、交互轮放行、挂载判据、密封轮拒绝、执行期守卫。 | 随对应职责变更维护 |
+| [tests/app/test_tools_full.py](../tests/app/test_tools_full.py) | 工具全集：`read_file`（文本 / 图片 / Office）、`list_dir`、`glob`、`grep`、`write_file`、 | 随对应职责变更维护 |
+| [tests/app/test_transcript_render.py](../tests/app/test_transcript_render.py) | 对话正文渲染：工具卡片、内联图片占位、待办胶囊文案（纯函数，不碰 Qt）。 | 随对应职责变更维护 |
+| [tests/app/test_update_download.py](../tests/app/test_update_download.py) | F75：更新包下载到临时文件，installUpdate 只对真实存在的文件打开。 | 随对应职责变更维护 |
+| [tests/app/test_update_install_gio.py](../tests/app/test_update_install_gio.py) | F75：无 xdg-open 时用 GIO 默认应用真实打开安装包。 | 随对应职责变更维护 |
+| [tests/app/test_web_pairing.py](../tests/app/test_web_pairing.py) | F62-F63：Web 安全配对本地入口（真实 HTTP 页面与一次性票据）。 | 随对应职责变更维护 |
 | [audit-tools/gen_migration_plan.py](../audit-tools/gen_migration_plan.py) | 生成 docs/MIGRATION-PLAN.md：以 Deva 主进程实际注册的 158 个 IPC 通道为契约主轴。 | 随对应职责变更维护 |
 | [audit-tools/scan_deva_ipc.py](../audit-tools/scan_deva_ipc.py) | Scan Deva main-process IPC registrations (read-only) into /tmp/deva_ipc.json. | 随对应职责变更维护 |
 | [audit-tools/screenshot_app.py](../audit-tools/screenshot_app.py) | Audit helper: build the real MVVM window graph, screenshot main + about. | 随对应职责变更维护 |
@@ -4998,3 +4998,2722 @@
 | [scripts/qml_body_probe.py](../scripts/qml_body_probe.py) | 正文层（QTextDocument + QML TextEdit）功能实测：真操作、真取值，不只看样式。 | 随对应职责变更维护 |
 | [tools/audit_i18n.py](../tools/audit_i18n.py) | Reproducible catalogue/key audit; Python literals are candidates, not UI counts. | 随对应职责变更维护 |
 | [tools/ci_tail.py](../tools/ci_tail.py) | Turn the tail of a CI log into check-run annotations that survive GitHub's cap. | 随对应职责变更维护 |
+
+| [tests/tools/test_cli_lock_help.py](../tests/tools/test_cli_lock_help.py) | 验证构建占锁时帮助查询仍可用。 | 文件内说明 |
+
+## 应用层解耦与发行验证补充
+
+- [tests/app/test_audit_regressions_app.py](../tests/app/test_audit_regressions_app.py)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [tests/app/test_optimization_fixes_app.py](../tests/app/test_optimization_fixes_app.py)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_AUDIT.md](../docs/APP_LAYER_AUDIT.md)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_DEPENDENCY_REFS.txt](../docs/APP_LAYER_DEPENDENCY_REFS.txt)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_DESIGN.md](../docs/APP_LAYER_DESIGN.md)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_PREFLIGHT.md](../docs/APP_LAYER_PREFLIGHT.md)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_PREFLIGHT_EVIDENCE.txt](../docs/APP_LAYER_PREFLIGHT_EVIDENCE.txt)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_PREFLIGHT_INVENTORY.md](../docs/APP_LAYER_PREFLIGHT_INVENTORY.md)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_RESULT.md](../docs/APP_LAYER_RESULT.md)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [docs/APP_LAYER_VERIFICATION.txt](../docs/APP_LAYER_VERIFICATION.txt)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [tests/tools/test_app_contract.py](../tests/tools/test_app_contract.py)：应用层解耦的维护说明、边界验证或可追溯证据。
+- [tools/ci_release.py](../tools/ci_release.py)：验证真实发行包摘要与解包启动。
+
+- [docs/TEST_LAYOUT.md](../docs/TEST_LAYOUT.md)：根 tests 分类布局、迁移映射、防遗漏门禁与 launcher 分层覆盖。
+- [docs/TEST_LAYOUT_VERIFICATION.txt](../docs/TEST_LAYOUT_VERIFICATION.txt)：测试迁移的命令、原始输出及退出码。
+
+- [tools/check_app_tests.py](../tools/check_app_tests.py)：CI 复制 app 与 tests/app 的独立运行门禁，拒绝旧布局、基座依赖和缺基座跳过。
+
+- [tests/conftest.py](../tests/conftest.py)：固定共享 ROOT、tools 与 app/src 导入路径，不导入 builder。
+- [tests/tools/test_test_layout.py](../tests/tools/test_test_layout.py)：磁盘测试模块归属、真实收集集合与重复节点门禁。
+- [tests/tools/builder/test_launcher_contract.py](../tests/tools/builder/test_launcher_contract.py)：无需编译器的 CMake、编译定义与嵌入入口/smoke 生成契约。
+
+| [tools/ci_gui_dependencies.py](../tools/ci_gui_dependencies.py) | 使用目标解释器验证裁剪后 Qt/qasync 事件循环、pyserial 回环及 BLE 导入；不代替硬件实测。 | 文件内中文说明 |
+
+| [conftest.py](../conftest.py) | 全仓项目文件测试收集，不设置测试目录白名单。 |
+
+## 本轮模板全仓门禁补齐的既有文件索引
+
+| 文件 | 职责 | 维护依据 |
+| --- | --- | --- |
+| [app/src/markdown/grid_raster.py](../app/src/markdown/grid_raster.py) | 产品实现或资源；职责以文件内说明与调用路径为准 | 随对应职责变更维护 |
+| [app/src/markdown/inline.py](../app/src/markdown/inline.py) | 产品实现或资源；职责以文件内说明与调用路径为准 | 随对应职责变更维护 |
+| [app/src/markdown/table_rows.py](../app/src/markdown/table_rows.py) | 产品实现或资源；职责以文件内说明与调用路径为准 | 随对应职责变更维护 |
+| [app/src/markdown/table_selection.py](../app/src/markdown/table_selection.py) | 产品实现或资源；职责以文件内说明与调用路径为准 | 随对应职责变更维护 |
+| [app/src/markdown/transcript.py](../app/src/markdown/transcript.py) | 产品实现或资源；职责以文件内说明与调用路径为准 | 随对应职责变更维护 |
+| [app/src/markdown/transcript_layout.py](../app/src/markdown/transcript_layout.py) | 产品实现或资源；职责以文件内说明与调用路径为准 | 随对应职责变更维护 |
+| [app/src/mvvm/services/avatar_render.py](../app/src/mvvm/services/avatar_render.py) | 产品实现或资源；职责以文件内说明与调用路径为准 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/REPORT.md](../docs/audit/avatar-8e3ea9f/REPORT.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/absolute-capture.log](../docs/audit/avatar-8e3ea9f/absolute-capture.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/absolute-electron.log](../docs/audit/avatar-8e3ea9f/absolute-electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/artifact-sha256.json](../docs/audit/avatar-8e3ea9f/artifact-sha256.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/avatar-metrics.json](../docs/audit/avatar-8e3ea9f/avatar-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/before-preview.png](../docs/audit/avatar-8e3ea9f/before-preview.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/browser-version.json](../docs/audit/avatar-8e3ea9f/browser-version.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/clip-control-browser.png](../docs/audit/avatar-8e3ea9f/clip-control-browser.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/clip-control-qt.png](../docs/audit/avatar-8e3ea9f/clip-control-qt.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/clip-control.json](../docs/audit/avatar-8e3ea9f/clip-control.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/clip-control.svg](../docs/audit/avatar-8e3ea9f/clip-control.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/commit-status.txt](../docs/audit/avatar-8e3ea9f/commit-status.txt) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls-capture.log](../docs/audit/avatar-8e3ea9f/controls-capture.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls-electron.log](../docs/audit/avatar-8e3ea9f/controls-electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/absolute-measure.log](../docs/audit/avatar-8e3ea9f/controls/absolute-measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/absolute-results.json](../docs/audit/avatar-8e3ea9f/controls/absolute-results.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-analyst.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-designer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-general.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-tester.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-writer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-analyst.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-designer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-general.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-tester.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-writer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-analyst.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-designer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-general.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-tester.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-writer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-analyst.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-designer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-general.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-tester.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-writer.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-page.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-dark-analyst.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-dark-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-dark-designer.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-dark-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-dark-general.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-dark-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-dark-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-dark-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-dark-tester.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-dark-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-dark-writer.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-dark-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-dark-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-dark-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-light-analyst.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-light-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-light-designer.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-light-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-light-general.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-light-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-light-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-light-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-light-tester.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-light-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-light-writer.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-light-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-original-light-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/browser-original-light-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/matrix-page.json](../docs/audit/avatar-8e3ea9f/controls/matrix-page.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/matrix-vector.json](../docs/audit/avatar-8e3ea9f/controls/matrix-vector.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/matrix.json](../docs/audit/avatar-8e3ea9f/controls/matrix.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/page-results.json](../docs/audit/avatar-8e3ea9f/controls/page-results.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-analyst-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-analyst-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-analyst-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-analyst-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-designer-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-designer-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-designer-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-designer-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-general-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-general-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-general-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-general-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-reviewer-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-reviewer-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-reviewer-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-reviewer-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-tester-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-tester-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-tester-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-tester-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-writer-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-writer-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-writer-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-writer-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-xiaomajiang-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-xiaomajiang-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-dark-xiaomajiang-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-dark-xiaomajiang-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-analyst-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-analyst-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-analyst-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-analyst-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-designer-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-designer-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-designer-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-designer-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-general-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-general-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-general-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-general-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-reviewer-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-reviewer-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-reviewer-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-reviewer-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-tester-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-tester-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-tester-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-tester-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-writer-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-writer-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-writer-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-writer-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-xiaomajiang-1.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-xiaomajiang-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/paint-light-xiaomajiang-2.png](../docs/audit/avatar-8e3ea9f/controls/paint-light-xiaomajiang-2.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-analyst.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-designer.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-general.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-tester.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-writer.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-dark-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-analyst.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-designer.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-general.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-reviewer.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-tester.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-writer.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/controls/pair-absolute-light-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-dark-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-page.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-light-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-dark-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/pair-vector-light-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-page.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-page.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-0.75.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-0.75.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-0.5.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-0.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-1.png](../docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/results.json](../docs/audit/avatar-8e3ea9f/controls/results.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/source-equivalence.json](../docs/audit/avatar-8e3ea9f/controls/source-equivalence.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-0.5.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-0.5.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-0.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-0.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-1.svg](../docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-1.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-measure.log](../docs/audit/avatar-8e3ea9f/controls/vector-measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/controls/vector-results.json](../docs/audit/avatar-8e3ea9f/controls/vector-results.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-analyst.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-designer.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-general.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-quick-seven.json](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-quick-seven.png](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-reviewer.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-tester.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-writer.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-dark-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-analyst.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-designer.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-general.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-quick-seven.json](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-quick-seven.png](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-reviewer.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-tester.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-writer.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/deva-8e3ea9f20d-light-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-analyst.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-designer.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-general.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-quick-seven.json](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-quick-seven.png](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-reviewer.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-tester.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-writer.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-dark-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-analyst.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-designer.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-general.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-quick-seven.json](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-quick-seven.png](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-reviewer.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-tester.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-writer.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/deva-deb9cd1123-light-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-manifest-before.json](../docs/audit/avatar-8e3ea9f/deva-manifest-before.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/deva-readonly-check.json](../docs/audit/avatar-8e3ea9f/deva-readonly-check.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/electron-capture.log](../docs/audit/avatar-8e3ea9f/electron-capture.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/evidence-verification.json](../docs/audit/avatar-8e3ea9f/evidence-verification.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/fixture-integrity.json](../docs/audit/avatar-8e3ea9f/fixture-integrity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/open-findings.md](../docs/audit/avatar-8e3ea9f/open-findings.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/original-repeat.json](../docs/audit/avatar-8e3ea9f/original-repeat.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/overview-deb9cd1123-dark.png](../docs/audit/avatar-8e3ea9f/overview-deb9cd1123-dark.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/overview-deb9cd1123-light.png](../docs/audit/avatar-8e3ea9f/overview-deb9cd1123-light.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/page-measure.log](../docs/audit/avatar-8e3ea9f/page-measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-analyst.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-designer.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-general.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-quick-seven.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-reviewer.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-tester.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-writer.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-analyst.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-designer.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-general.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-quick-seven.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-reviewer.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-tester.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-writer.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-analyst.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-designer.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-general.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-quick-seven.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-reviewer.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-tester.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-writer.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-analyst.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-analyst.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-designer.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-designer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-general.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-quick-seven.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-reviewer.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-reviewer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-tester.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-tester.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-writer.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-writer.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-xiaomajiang.png](../docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-xiaomajiang.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pytest-full.log](../docs/audit/avatar-8e3ea9f/pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pytest-result.json](../docs/audit/avatar-8e3ea9f/pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/pytest.xml](../docs/audit/avatar-8e3ea9f/pytest.xml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-analyst.composed.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-analyst.composed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-analyst.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-designer.composed.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-designer.composed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-designer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-general.composed.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-general.composed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-general.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-reviewer.composed.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-reviewer.composed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-reviewer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-tester.composed.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-tester.composed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-tester.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-writer.composed.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-writer.composed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-writer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-xiaomajiang.composed.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-xiaomajiang.composed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven.json](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven.log](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-analyst.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-designer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-general.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-reviewer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-tester.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-writer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven.json](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven.log](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-analyst.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-designer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-general.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-reviewer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-tester.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-writer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven.json](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven.log](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-analyst.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-designer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-general.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-reviewer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-tester.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-writer.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven.json](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven.log](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven.png](../docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-analyst.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-designer.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-general.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-reviewer.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-tester.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-writer.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven.json](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven.log](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven.png](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-analyst.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-analyst.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-designer.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-designer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-general.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-general.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-reviewer.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-reviewer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-tester.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-tester.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-writer.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-writer.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-xiaomajiang.svg](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven-xiaomajiang.svg) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven.json](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven.log](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven.png](../docs/audit/avatar-8e3ea9f/qml-deb9cd1123-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/qt-version.txt](../docs/audit/avatar-8e3ea9f/qt-version.txt) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/repo-identity.json](../docs/audit/avatar-8e3ea9f/repo-identity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/absolute.mjs](../docs/audit/avatar-8e3ea9f/reproduce/absolute.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/absolute_measure.py](../docs/audit/avatar-8e3ea9f/reproduce/absolute_measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/absolute_reference.py](../docs/audit/avatar-8e3ea9f/reproduce/absolute_reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/compare_sources.py](../docs/audit/avatar-8e3ea9f/reproduce/compare_sources.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/composite.py](../docs/audit/avatar-8e3ea9f/reproduce/composite.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/controls.mjs](../docs/audit/avatar-8e3ea9f/reproduce/controls.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/controls_qt.py](../docs/audit/avatar-8e3ea9f/reproduce/controls_qt.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/controls_reference.py](../docs/audit/avatar-8e3ea9f/reproduce/controls_reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/fonts.conf](../docs/audit/avatar-8e3ea9f/reproduce/fonts.conf) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/full.py](../docs/audit/avatar-8e3ea9f/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/measure.py](../docs/audit/avatar-8e3ea9f/reproduce/measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/page_controls_measure.py](../docs/audit/avatar-8e3ea9f/reproduce/page_controls_measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/probe_clip.py](../docs/audit/avatar-8e3ea9f/reproduce/probe_clip.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/probe_qml.py](../docs/audit/avatar-8e3ea9f/reproduce/probe_qml.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/reference.mjs](../docs/audit/avatar-8e3ea9f/reproduce/reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/reference.py](../docs/audit/avatar-8e3ea9f/reproduce/reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/report.py](../docs/audit/avatar-8e3ea9f/reproduce/report.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/shots.py](../docs/audit/avatar-8e3ea9f/reproduce/shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/source_values.py](../docs/audit/avatar-8e3ea9f/reproduce/source_values.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/targeted.py](../docs/audit/avatar-8e3ea9f/reproduce/targeted.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/vector_measure.py](../docs/audit/avatar-8e3ea9f/reproduce/vector_measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/reproduce/vector_qt.py](../docs/audit/avatar-8e3ea9f/reproduce/vector_qt.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/skip-reasons.json](../docs/audit/avatar-8e3ea9f/skip-reasons.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/source-comparison.json](../docs/audit/avatar-8e3ea9f/source-comparison.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/source-values.json](../docs/audit/avatar-8e3ea9f/source-values.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/targeted-first.log](../docs/audit/avatar-8e3ea9f/targeted-first.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/targeted-result.json](../docs/audit/avatar-8e3ea9f/targeted-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/targeted.log](../docs/audit/avatar-8e3ea9f/targeted.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/test-command.json](../docs/audit/avatar-8e3ea9f/test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/two-electron.log](../docs/audit/avatar-8e3ea9f/two-electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/verified-quick-capture.json](../docs/audit/avatar-8e3ea9f/verified-quick-capture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/avatar-8e3ea9f/working-preview.png](../docs/audit/avatar-8e3ea9f/working-preview.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-body-mask.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-body-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-full-mask.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-full-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-after-mask.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-after-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-body-mask.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-body-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-full-mask.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-full-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-inlineCodeBox-0-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-inlineCodeBox-1-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-inlineCodeBox-2-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-quick-seven-mask.png](../docs/audit/body-6277a2e490/9a496c8131-dark-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-quick-seven-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-taskCheckbox-0-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-dark-taskCheckbox-1-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-dark-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-after-body-mask.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-after-body-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-after-full-mask.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-after-full-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-before-after-mask.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-before-after-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-before-body-mask.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-before-body-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-before-full-mask.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-chat-before-full-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-inlineCodeBox-0-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-inlineCodeBox-1-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-inlineCodeBox-2-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-quick-seven-mask.png](../docs/audit/body-6277a2e490/9a496c8131-light-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-quick-seven-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-taskCheckbox-0-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/9a496c8131-light-taskCheckbox-1-shape-pair.png](../docs/audit/body-6277a2e490/9a496c8131-light-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-after-body-mask.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-after-body-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-after-full-mask.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-after-full-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-before-after-mask.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-before-after-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-before-body-mask.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-before-body-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-before-full-mask.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-chat-before-full-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-inlineCodeBox-0-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-inlineCodeBox-1-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-inlineCodeBox-2-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-quick-seven-mask.png](../docs/audit/body-6277a2e490/a863e46134-dark-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-quick-seven-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-taskCheckbox-0-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-dark-taskCheckbox-1-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-dark-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-after-body-mask.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-after-body-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-after-full-mask.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-after-full-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-before-after-mask.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-before-after-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-before-body-mask.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-before-body-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-before-full-mask.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-chat-before-full-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-inlineCodeBox-0-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-inlineCodeBox-1-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-inlineCodeBox-2-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-quick-seven-mask.png](../docs/audit/body-6277a2e490/a863e46134-light-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-quick-seven-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-taskCheckbox-0-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/a863e46134-light-taskCheckbox-1-shape-pair.png](../docs/audit/body-6277a2e490/a863e46134-light-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/app.css](../docs/audit/body-6277a2e490/app.css) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/body-six-blocks-9a496c8131.json](../docs/audit/body-6277a2e490/body-six-blocks-9a496c8131.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/body-six-blocks-a863e46134.json](../docs/audit/body-6277a2e490/body-six-blocks-a863e46134.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/box-tests.log](../docs/audit/body-6277a2e490/box-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/capture-verification.json](../docs/audit/body-6277a2e490/capture-verification.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/cell-padding.json](../docs/audit/body-6277a2e490/cell-padding.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/checkbox-paint.log](../docs/audit/body-6277a2e490/checkbox-paint.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/checkbox-phase-control.json](../docs/audit/body-6277a2e490/checkbox-phase-control.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/checkbox-shift-0.5.png](../docs/audit/body-6277a2e490/checkbox-shift-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/checkbox-shift-0.png](../docs/audit/body-6277a2e490/checkbox-shift-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/checkbox-shift-1.png](../docs/audit/body-6277a2e490/checkbox-shift-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/chunk-fix-experiment.log](../docs/audit/body-6277a2e490/chunk-fix-experiment.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/chunk-fixed-tests.log](../docs/audit/body-6277a2e490/chunk-fixed-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/chunk-tests.log](../docs/audit/body-6277a2e490/chunk-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/cleanup.json](../docs/audit/body-6277a2e490/cleanup.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-259c0562bd-dark-before-after.png](../docs/audit/body-6277a2e490/commit-259c0562bd-dark-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-259c0562bd-light-before-after.png](../docs/audit/body-6277a2e490/commit-259c0562bd-light-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-38bbc27604-dark-before-after.png](../docs/audit/body-6277a2e490/commit-38bbc27604-dark-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-38bbc27604-light-before-after.png](../docs/audit/body-6277a2e490/commit-38bbc27604-light-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-9a496c8131-dark-before-after.png](../docs/audit/body-6277a2e490/commit-9a496c8131-dark-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-9a496c8131-light-before-after.png](../docs/audit/body-6277a2e490/commit-9a496c8131-light-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-a863e46134-dark-before-after.png](../docs/audit/body-6277a2e490/commit-a863e46134-dark-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-a863e46134-light-before-after.png](../docs/audit/body-6277a2e490/commit-a863e46134-light-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commit-screenshot-pairs.json](../docs/audit/body-6277a2e490/commit-screenshot-pairs.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/commits.json](../docs/audit/body-6277a2e490/commits.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.json](../docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.png](../docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-dark-quick-seven.json](../docs/audit/body-6277a2e490/deva-63e5e18eee-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-dark-quick-seven.png](../docs/audit/body-6277a2e490/deva-63e5e18eee-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.json](../docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.png](../docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-light-quick-seven.json](../docs/audit/body-6277a2e490/deva-63e5e18eee-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-63e5e18eee-light-quick-seven.png](../docs/audit/body-6277a2e490/deva-63e5e18eee-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-dark-body-blocks.json](../docs/audit/body-6277a2e490/deva-dark-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-dark-code-crop.png](../docs/audit/body-6277a2e490/deva-dark-code-crop.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-dark-quick-seven.json](../docs/audit/body-6277a2e490/deva-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-dark-task-crop.png](../docs/audit/body-6277a2e490/deva-dark-task-crop.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-light-body-blocks.json](../docs/audit/body-6277a2e490/deva-light-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-light-code-crop.png](../docs/audit/body-6277a2e490/deva-light-code-crop.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-light-quick-seven.json](../docs/audit/body-6277a2e490/deva-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-light-task-crop.png](../docs/audit/body-6277a2e490/deva-light-task-crop.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/deva-manifest.json](../docs/audit/body-6277a2e490/deva-manifest.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/diagnostic-pytest-full.log](../docs/audit/body-6277a2e490/diagnostic-pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/diagnostic-pytest-result.json](../docs/audit/body-6277a2e490/diagnostic-pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/diagnostic-pytest.xml](../docs/audit/body-6277a2e490/diagnostic-pytest.xml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/diagnostic-test-command.json](../docs/audit/body-6277a2e490/diagnostic-test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/electron-chat-final.log](../docs/audit/body-6277a2e490/electron-chat-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/electron-checkbox-phase-control.png](../docs/audit/body-6277a2e490/electron-checkbox-phase-control.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/electron-quick-final.log](../docs/audit/body-6277a2e490/electron-quick-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/electron-quick.log](../docs/audit/body-6277a2e490/electron-quick.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/electron-version.json](../docs/audit/body-6277a2e490/electron-version.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/electron.log](../docs/audit/body-6277a2e490/electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/electron.py.log](../docs/audit/body-6277a2e490/electron.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture-manifest.json](../docs/audit/body-6277a2e490/fixture-manifest.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/data/chats/_index.json](../docs/audit/body-6277a2e490/fixture/data/chats/_index.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/data/chats/parity-000.json](../docs/audit/body-6277a2e490/fixture/data/chats/parity-000.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/data/chats/parity-001.json](../docs/audit/body-6277a2e490/fixture/data/chats/parity-001.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/data/chats/parity-002.json](../docs/audit/body-6277a2e490/fixture/data/chats/parity-002.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/personas/analyst.md](../docs/audit/body-6277a2e490/fixture/personas/analyst.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/personas/designer.md](../docs/audit/body-6277a2e490/fixture/personas/designer.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/personas/general.md](../docs/audit/body-6277a2e490/fixture/personas/general.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/personas/reviewer.md](../docs/audit/body-6277a2e490/fixture/personas/reviewer.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/personas/tester.md](../docs/audit/body-6277a2e490/fixture/personas/tester.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/personas/writer.md](../docs/audit/body-6277a2e490/fixture/personas/writer.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fixture/personas/xiaomajiang.md](../docs/audit/body-6277a2e490/fixture/personas/xiaomajiang.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/font-boxes.json](../docs/audit/body-6277a2e490/font-boxes.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/fractional-font-experiment.log](../docs/audit/body-6277a2e490/fractional-font-experiment.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/full.py.final-launch.log](../docs/audit/body-6277a2e490/full.py.final-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/full.py.launch.log](../docs/audit/body-6277a2e490/full.py.launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/geometry-before-tests.log](../docs/audit/body-6277a2e490/geometry-before-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/geometry-box-tests.log](../docs/audit/body-6277a2e490/geometry-box-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/geometry-final-tests.log](../docs/audit/body-6277a2e490/geometry-final-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/geometry-probe.json](../docs/audit/body-6277a2e490/geometry-probe.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/geometry-tests.log](../docs/audit/body-6277a2e490/geometry-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/header-boxes.json](../docs/audit/body-6277a2e490/header-boxes.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/inline-candidate-crop.png](../docs/audit/body-6277a2e490/inline-candidate-crop.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/inline-final-tests.log](../docs/audit/body-6277a2e490/inline-final-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/inline-geometry-9a496c8131.json](../docs/audit/body-6277a2e490/inline-geometry-9a496c8131.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/inline-geometry-a863e46134.json](../docs/audit/body-6277a2e490/inline-geometry-a863e46134.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/inline-tests-initial-environment-error.log](../docs/audit/body-6277a2e490/inline-tests-initial-environment-error.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/inline-tests.log](../docs/audit/body-6277a2e490/inline-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/measure-9a496c8131.log](../docs/audit/body-6277a2e490/measure-9a496c8131.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/measure-a863e46134.log](../docs/audit/body-6277a2e490/measure-a863e46134.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/original-inline-font.json](../docs/audit/body-6277a2e490/original-inline-font.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/outer-border-experiment.json](../docs/audit/body-6277a2e490/outer-border-experiment.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/page-metrics-9a496c8131.json](../docs/audit/body-6277a2e490/page-metrics-9a496c8131.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/page-metrics-a863e46134.json](../docs/audit/body-6277a2e490/page-metrics-a863e46134.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/path-deviation.json](../docs/audit/body-6277a2e490/path-deviation.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/processes.json](../docs/audit/body-6277a2e490/processes.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/pytest-full.log](../docs/audit/body-6277a2e490/pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/pytest-result.json](../docs/audit/body-6277a2e490/pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/pytest.xml](../docs/audit/body-6277a2e490/pytest.xml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.log](../docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png](../docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.log](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.log](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png.html](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png.json](../docs/audit/body-6277a2e490/qml-259c0562bd-inline-candidate-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.log](../docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png](../docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png.html](../docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png.json](../docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.log](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.log](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png.blocks.json](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png.html](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png.json](../docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.log](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.log](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png.html](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png.json](../docs/audit/body-6277a2e490/qml-38bbc27604-inline-candidate-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.log](../docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png](../docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png.html](../docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png.json](../docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.log](../docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png](../docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png.blocks.json](../docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png.html](../docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png.json](../docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.log](../docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png](../docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.log](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.log](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png.html](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png.json](../docs/audit/body-6277a2e490/qml-6277a2e490-geometry-candidate-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.log](../docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png](../docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png.html](../docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png.json](../docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.log](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.log](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png.blocks.json](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png.html](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png.json](../docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.log](../docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png](../docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png.html](../docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png.json](../docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.log](../docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png](../docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png.blocks.json](../docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png.html](../docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png.json](../docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.log](../docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png](../docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png.html](../docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png.json](../docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.log](../docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png](../docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png.blocks.json](../docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png.html](../docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png.json](../docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-chat.log](../docs/audit/body-6277a2e490/qml-a863e46134-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png](../docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png.blocks.json](../docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png.html](../docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png.json](../docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.log](../docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png](../docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png.blocks.json](../docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png.html](../docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png.json](../docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-checkbox-phase-control.png](../docs/audit/body-6277a2e490/qt-checkbox-phase-control.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-False-False-0.5.png](../docs/audit/body-6277a2e490/qt-task-control-False-False-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-False-False-0.png](../docs/audit/body-6277a2e490/qt-task-control-False-False-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-False-False-1.png](../docs/audit/body-6277a2e490/qt-task-control-False-False-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-False-True-0.5.png](../docs/audit/body-6277a2e490/qt-task-control-False-True-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-False-True-0.png](../docs/audit/body-6277a2e490/qt-task-control-False-True-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-False-True-1.png](../docs/audit/body-6277a2e490/qt-task-control-False-True-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-True-False-0.5.png](../docs/audit/body-6277a2e490/qt-task-control-True-False-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-True-False-0.png](../docs/audit/body-6277a2e490/qt-task-control-True-False-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-True-False-1.png](../docs/audit/body-6277a2e490/qt-task-control-True-False-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-True-True-0.5.png](../docs/audit/body-6277a2e490/qt-task-control-True-True-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-True-True-0.png](../docs/audit/body-6277a2e490/qt-task-control-True-True-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/qt-task-control-True-True-1.png](../docs/audit/body-6277a2e490/qt-task-control-True-True-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/quick-seven-geometry-9a496c8131.json](../docs/audit/body-6277a2e490/quick-seven-geometry-9a496c8131.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/quick-seven-geometry-a863e46134.json](../docs/audit/body-6277a2e490/quick-seven-geometry-a863e46134.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/quick-seven.md](../docs/audit/body-6277a2e490/quick-seven.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/quick-shots.log](../docs/audit/body-6277a2e490/quick-shots.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/quick-shots.py.final-launch.log](../docs/audit/body-6277a2e490/quick-shots.py.final-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/quick-shots.py.launch.log](../docs/audit/body-6277a2e490/quick-shots.py.launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/redesign.css](../docs/audit/body-6277a2e490/redesign.css) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reference-inline-shape.json](../docs/audit/body-6277a2e490/reference-inline-shape.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/repository-integrity.json](../docs/audit/body-6277a2e490/repository-integrity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/README.md](../docs/audit/body-6277a2e490/reproduce/README.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/before-document.py](../docs/audit/body-6277a2e490/reproduce/before-document.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/cell-padding.py](../docs/audit/body-6277a2e490/reproduce/cell-padding.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/checkbox-paint.py](../docs/audit/body-6277a2e490/reproduce/checkbox-paint.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/checkbox-shift.mjs](../docs/audit/body-6277a2e490/reproduce/checkbox-shift.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/electron.py](../docs/audit/body-6277a2e490/reproduce/electron.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/font-boxes.mjs](../docs/audit/body-6277a2e490/reproduce/font-boxes.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/font.mjs](../docs/audit/body-6277a2e490/reproduce/font.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/full.py](../docs/audit/body-6277a2e490/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/geometry-probe.py](../docs/audit/body-6277a2e490/reproduce/geometry-probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/geometry-shots.py](../docs/audit/body-6277a2e490/reproduce/geometry-shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/header.mjs](../docs/audit/body-6277a2e490/reproduce/header.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/inline-document-working.py](../docs/audit/body-6277a2e490/reproduce/inline-document-working.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/inline-reference.mjs](../docs/audit/body-6277a2e490/reproduce/inline-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/inline-shots.py](../docs/audit/body-6277a2e490/reproduce/inline-shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/inspect-main.py](../docs/audit/body-6277a2e490/reproduce/inspect-main.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/inspect-quick.py](../docs/audit/body-6277a2e490/reproduce/inspect-quick.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/measure.py](../docs/audit/body-6277a2e490/reproduce/measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/outer-border-experiment.py](../docs/audit/body-6277a2e490/reproduce/outer-border-experiment.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/quick-reference.mjs](../docs/audit/body-6277a2e490/reproduce/quick-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/quick-shots.py](../docs/audit/body-6277a2e490/reproduce/quick-shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/reference.mjs](../docs/audit/body-6277a2e490/reproduce/reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/report.py](../docs/audit/body-6277a2e490/reproduce/report.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/reproduce-geometry.py](../docs/audit/body-6277a2e490/reproduce/reproduce-geometry.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/row-experiment.py](../docs/audit/body-6277a2e490/reproduce/row-experiment.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/shots.py](../docs/audit/body-6277a2e490/reproduce/shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/table-box-experiment.py](../docs/audit/body-6277a2e490/reproduce/table-box-experiment.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/reproduce/verify-chunk-fix.py](../docs/audit/body-6277a2e490/reproduce/verify-chunk-fix.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/row-experiment-final.json](../docs/audit/body-6277a2e490/row-experiment-final.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/row-experiment.json](../docs/audit/body-6277a2e490/row-experiment.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/runtime-versions.log](../docs/audit/body-6277a2e490/runtime-versions.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/shots.py.final-launch.log](../docs/audit/body-6277a2e490/shots.py.final-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/shots.py.launch.log](../docs/audit/body-6277a2e490/shots.py.launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/shots.py.log](../docs/audit/body-6277a2e490/shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/skip-reasons.json](../docs/audit/body-6277a2e490/skip-reasons.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/start.log](../docs/audit/body-6277a2e490/start.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/table-box-experiment.json](../docs/audit/body-6277a2e490/table-box-experiment.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/task-shape-metrics.json](../docs/audit/body-6277a2e490/task-shape-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/test-command.json](../docs/audit/body-6277a2e490/test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/test-counts.json](../docs/audit/body-6277a2e490/test-counts.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/verified-qml-capture.json](../docs/audit/body-6277a2e490/verified-qml-capture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-6277a2e490/xvfb.log](../docs/audit/body-6277a2e490/xvfb.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-a863e46134/REPORT.md](../docs/audit/body-a863e46134/REPORT.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-a863e46134/delivery-validation.json](../docs/audit/body-a863e46134/delivery-validation.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-a863e46134/open-findings.md](../docs/audit/body-a863e46134/open-findings.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/body-a863e46134/pre-evidence-commit-status.log](../docs/audit/body-a863e46134/pre-evidence-commit-status.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/finish-a4a5b3c/grid-open.md](../docs/audit/finish-a4a5b3c/grid-open.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/finish-a4a5b3c/reproduce/alpha2_candidate.py](../docs/audit/finish-a4a5b3c/reproduce/alpha2_candidate.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/finish-a4a5b3c/reproduce/alpha2_shots.py](../docs/audit/finish-a4a5b3c/reproduce/alpha2_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/finish-a4a5b3c/reproduce/alpha_candidate.py](../docs/audit/finish-a4a5b3c/reproduce/alpha_candidate.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/finish-a4a5b3c/reproduce/alpha_shots.py](../docs/audit/finish-a4a5b3c/reproduce/alpha_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/finish-a4a5b3c/reproduce/grid_probe.py](../docs/audit/finish-a4a5b3c/reproduce/grid_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/REPORT.md](../docs/audit/four-49051cf/REPORT.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/artifact-sha256.json](../docs/audit/four-49051cf/artifact-sha256.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-dark-chat-fixed.json](../docs/audit/four-49051cf/deva-49051cf2e4-dark-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-dark-chat-fixed.png](../docs/audit/four-49051cf/deva-49051cf2e4-dark-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.25.json](../docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.25.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.25.png](../docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.25.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.5.json](../docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.5.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.5.png](../docs/audit/four-49051cf/deva-49051cf2e4-dark-dpi1.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-light-chat-fixed.json](../docs/audit/four-49051cf/deva-49051cf2e4-light-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-light-chat-fixed.png](../docs/audit/four-49051cf/deva-49051cf2e4-light-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.25.json](../docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.25.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.25.png](../docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.25.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.5.json](../docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.5.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.5.png](../docs/audit/four-49051cf/deva-49051cf2e4-light-dpi1.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-dark-body-blocks.json](../docs/audit/four-49051cf/deva-dark-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-dpi1.25-dark-body-blocks.json](../docs/audit/four-49051cf/deva-dpi1.25-dark-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-dpi1.25-light-body-blocks.json](../docs/audit/four-49051cf/deva-dpi1.25-light-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-dpi1.5-dark-body-blocks.json](../docs/audit/four-49051cf/deva-dpi1.5-dark-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-dpi1.5-light-body-blocks.json](../docs/audit/four-49051cf/deva-dpi1.5-light-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-light-body-blocks.json](../docs/audit/four-49051cf/deva-light-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/deva-readonly-check.json](../docs/audit/four-49051cf/deva-readonly-check.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/dpi-measure.log](../docs/audit/four-49051cf/dpi-measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/dpi-metrics.json](../docs/audit/four-49051cf/dpi-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/electron-capture.log](../docs/audit/four-49051cf/electron-capture.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/font-paths.json](../docs/audit/four-49051cf/font-paths.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/font-paths.log](../docs/audit/four-49051cf/font-paths.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/font-probe.json](../docs/audit/four-49051cf/font-probe.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/font-units.json](../docs/audit/four-49051cf/font-units.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/layout-paths.json](../docs/audit/four-49051cf/layout-paths.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/layout-paths.log](../docs/audit/four-49051cf/layout-paths.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/measure.log](../docs/audit/four-49051cf/measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-false-1-0.5.png](../docs/audit/four-49051cf/native-false-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-false-1-0.png](../docs/audit/four-49051cf/native-false-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-false-1-1.png](../docs/audit/four-49051cf/native-false-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-false-2-0.5.png](../docs/audit/four-49051cf/native-false-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-false-2-0.png](../docs/audit/four-49051cf/native-false-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-false-2-1.png](../docs/audit/four-49051cf/native-false-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-true-1-0.5.png](../docs/audit/four-49051cf/native-false-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-true-1-0.png](../docs/audit/four-49051cf/native-false-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-true-1-1.png](../docs/audit/four-49051cf/native-false-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-true-2-0.5.png](../docs/audit/four-49051cf/native-false-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-true-2-0.png](../docs/audit/four-49051cf/native-false-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-false-true-2-1.png](../docs/audit/four-49051cf/native-false-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-measure.log](../docs/audit/four-49051cf/native-measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-metrics.json](../docs/audit/four-49051cf/native-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-false-1-0.5.png](../docs/audit/four-49051cf/native-true-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-false-1-0.png](../docs/audit/four-49051cf/native-true-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-false-1-1.png](../docs/audit/four-49051cf/native-true-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-false-2-0.5.png](../docs/audit/four-49051cf/native-true-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-false-2-0.png](../docs/audit/four-49051cf/native-true-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-false-2-1.png](../docs/audit/four-49051cf/native-true-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-true-1-0.5.png](../docs/audit/four-49051cf/native-true-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-true-1-0.png](../docs/audit/four-49051cf/native-true-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-true-1-1.png](../docs/audit/four-49051cf/native-true-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-true-2-0.5.png](../docs/audit/four-49051cf/native-true-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-true-2-0.png](../docs/audit/four-49051cf/native-true-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/native-true-true-2-1.png](../docs/audit/four-49051cf/native-true-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/open-findings.md](../docs/audit/four-49051cf/open-findings.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/page-metrics.json](../docs/audit/four-49051cf/page-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pair-49051cf2e4-dark.png](../docs/audit/four-49051cf/pair-49051cf2e4-dark.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pair-49051cf2e4-dpi1.25-dark.png](../docs/audit/four-49051cf/pair-49051cf2e4-dpi1.25-dark.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pair-49051cf2e4-dpi1.25-light.png](../docs/audit/four-49051cf/pair-49051cf2e4-dpi1.25-light.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pair-49051cf2e4-dpi1.5-dark.png](../docs/audit/four-49051cf/pair-49051cf2e4-dpi1.5-dark.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pair-49051cf2e4-dpi1.5-light.png](../docs/audit/four-49051cf/pair-49051cf2e4-dpi1.5-light.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pair-49051cf2e4-light.png](../docs/audit/four-49051cf/pair-49051cf2e4-light.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pytest-full.log](../docs/audit/four-49051cf/pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pytest-result.json](../docs/audit/four-49051cf/pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/pytest.xml](../docs/audit/four-49051cf/pytest.xml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.log](../docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png](../docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png.blocks.json](../docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png.html](../docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png.json](../docs/audit/four-49051cf/qml-49051cf2e4-before-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.log](../docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png](../docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png.blocks.json](../docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png.html](../docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png.json](../docs/audit/four-49051cf/qml-49051cf2e4-before-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.log](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png.blocks.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png.html](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.log](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png.blocks.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png.html](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.25-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.log](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png.blocks.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png.html](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.log](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png.blocks.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png.html](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png.json](../docs/audit/four-49051cf/qml-49051cf2e4-dpi1.5-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-false-1-0.5.png](../docs/audit/four-49051cf/qt-native-false-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-false-1-0.png](../docs/audit/four-49051cf/qt-native-false-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-false-1-1.png](../docs/audit/four-49051cf/qt-native-false-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-false-2-0.5.png](../docs/audit/four-49051cf/qt-native-false-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-false-2-0.png](../docs/audit/four-49051cf/qt-native-false-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-false-2-1.png](../docs/audit/four-49051cf/qt-native-false-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-true-1-0.5.png](../docs/audit/four-49051cf/qt-native-false-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-true-1-0.png](../docs/audit/four-49051cf/qt-native-false-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-true-1-1.png](../docs/audit/four-49051cf/qt-native-false-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-true-2-0.5.png](../docs/audit/four-49051cf/qt-native-false-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-true-2-0.png](../docs/audit/four-49051cf/qt-native-false-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-false-true-2-1.png](../docs/audit/four-49051cf/qt-native-false-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-false-1-0.5.png](../docs/audit/four-49051cf/qt-native-true-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-false-1-0.png](../docs/audit/four-49051cf/qt-native-true-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-false-1-1.png](../docs/audit/four-49051cf/qt-native-true-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-false-2-0.5.png](../docs/audit/four-49051cf/qt-native-true-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-false-2-0.png](../docs/audit/four-49051cf/qt-native-true-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-false-2-1.png](../docs/audit/four-49051cf/qt-native-true-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-true-1-0.5.png](../docs/audit/four-49051cf/qt-native-true-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-true-1-0.png](../docs/audit/four-49051cf/qt-native-true-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-true-1-1.png](../docs/audit/four-49051cf/qt-native-true-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-true-2-0.5.png](../docs/audit/four-49051cf/qt-native-true-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-true-2-0.png](../docs/audit/four-49051cf/qt-native-true-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/qt-native-true-true-2-1.png](../docs/audit/four-49051cf/qt-native-true-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reference-sha256.json](../docs/audit/four-49051cf/reference-sha256.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/dpi.mjs](../docs/audit/four-49051cf/reproduce/dpi.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/dpi_measure.py](../docs/audit/four-49051cf/reproduce/dpi_measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/dpi_reference.py](../docs/audit/four-49051cf/reproduce/dpi_reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/font_paths.py](../docs/audit/four-49051cf/reproduce/font_paths.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/font_probe.py](../docs/audit/four-49051cf/reproduce/font_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/font_units.py](../docs/audit/four-49051cf/reproduce/font_units.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/fonts.conf](../docs/audit/four-49051cf/reproduce/fonts.conf) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/full.py](../docs/audit/four-49051cf/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/layout_paths.py](../docs/audit/four-49051cf/reproduce/layout_paths.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/measure.py](../docs/audit/four-49051cf/reproduce/measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/native.mjs](../docs/audit/four-49051cf/reproduce/native.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/native_measure.py](../docs/audit/four-49051cf/reproduce/native_measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/native_qt.py](../docs/audit/four-49051cf/reproduce/native_qt.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/native_reference.py](../docs/audit/four-49051cf/reproduce/native_reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/reference.mjs](../docs/audit/four-49051cf/reproduce/reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/reference.py](../docs/audit/four-49051cf/reproduce/reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/report.py](../docs/audit/four-49051cf/reproduce/report.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/shadow.mjs](../docs/audit/four-49051cf/reproduce/shadow.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/shadow.py](../docs/audit/four-49051cf/reproduce/shadow.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/shadow_candidates.py](../docs/audit/four-49051cf/reproduce/shadow_candidates.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/shadow_reference.py](../docs/audit/four-49051cf/reproduce/shadow_reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/reproduce/shots.py](../docs/audit/four-49051cf/reproduce/shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-browser-false-0.5.png](../docs/audit/four-49051cf/shadow-browser-false-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-browser-false-0.png](../docs/audit/four-49051cf/shadow-browser-false-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-browser-false-1.png](../docs/audit/four-49051cf/shadow-browser-false-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-browser-true-0.5.png](../docs/audit/four-49051cf/shadow-browser-true-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-browser-true-0.png](../docs/audit/four-49051cf/shadow-browser-true-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-browser-true-1.png](../docs/audit/four-49051cf/shadow-browser-true-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-alpha8-False.png](../docs/audit/four-49051cf/shadow-candidate-alpha8-False.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-alpha8-True.png](../docs/audit/four-49051cf/shadow-candidate-alpha8-True.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-blur-1-False.png](../docs/audit/four-49051cf/shadow-candidate-blur-1-False.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-blur-1-True.png](../docs/audit/four-49051cf/shadow-candidate-blur-1-True.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-blur-2-False.png](../docs/audit/four-49051cf/shadow-candidate-blur-2-False.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-blur-2-True.png](../docs/audit/four-49051cf/shadow-candidate-blur-2-True.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-metrics.json](../docs/audit/four-49051cf/shadow-candidate-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-pad53-False.png](../docs/audit/four-49051cf/shadow-candidate-pad53-False.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidate-pad53-True.png](../docs/audit/four-49051cf/shadow-candidate-pad53-True.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-candidates.json](../docs/audit/four-49051cf/shadow-candidates.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-capture.log](../docs/audit/four-49051cf/shadow-capture.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-metrics.json](../docs/audit/four-49051cf/shadow-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-pair-False-0.5.png](../docs/audit/four-49051cf/shadow-pair-False-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-pair-False-0.png](../docs/audit/four-49051cf/shadow-pair-False-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-pair-False-1.png](../docs/audit/four-49051cf/shadow-pair-False-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-pair-True-0.5.png](../docs/audit/four-49051cf/shadow-pair-True-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-pair-True-0.png](../docs/audit/four-49051cf/shadow-pair-True-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-pair-True-1.png](../docs/audit/four-49051cf/shadow-pair-True-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-qt-False-0.5.png](../docs/audit/four-49051cf/shadow-qt-False-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-qt-False-0.png](../docs/audit/four-49051cf/shadow-qt-False-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-qt-False-1.png](../docs/audit/four-49051cf/shadow-qt-False-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-qt-True-0.5.png](../docs/audit/four-49051cf/shadow-qt-True-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-qt-True-0.png](../docs/audit/four-49051cf/shadow-qt-True-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-qt-True-1.png](../docs/audit/four-49051cf/shadow-qt-True-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/shadow-qt.json](../docs/audit/four-49051cf/shadow-qt.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/table-metrics.json](../docs/audit/four-49051cf/table-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/targeted.log](../docs/audit/four-49051cf/targeted.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/test-command.json](../docs/audit/four-49051cf/test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/time-dark.json](../docs/audit/four-49051cf/time-dark.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/time-light.json](../docs/audit/four-49051cf/time-light.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/two-electron.log](../docs/audit/four-49051cf/two-electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/four-49051cf/verified-qml-capture.json](../docs/audit/four-49051cf/verified-qml-capture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/grid-coverage-phase-matrix.json](../docs/audit/grid-fc669d8/grid-coverage-phase-matrix.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/grid-layer-matrix.json](../docs/audit/grid-fc669d8/grid-layer-matrix.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/grid-open.md](../docs/audit/grid-fc669d8/grid-open.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/grid-phase-matrix.json](../docs/audit/grid-fc669d8/grid-phase-matrix.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/grid-reference-coverage.json](../docs/audit/grid-fc669d8/grid-reference-coverage.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/reproduce/borderless.mjs](../docs/audit/grid-fc669d8/reproduce/borderless.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/reproduce/candidate.py](../docs/audit/grid-fc669d8/reproduce/candidate.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/reproduce/coverage_scan.py](../docs/audit/grid-fc669d8/reproduce/coverage_scan.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/reproduce/layer-matrix.mjs](../docs/audit/grid-fc669d8/reproduce/layer-matrix.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/reproduce/phase_scan.py](../docs/audit/grid-fc669d8/reproduce/phase_scan.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/reproduce/stroke_candidate.py](../docs/audit/grid-fc669d8/reproduce/stroke_candidate.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/grid-fc669d8/reproduce/viewport_candidate.py](../docs/audit/grid-fc669d8/reproduce/viewport_candidate.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/conclusion.md](../docs/audit/gridchain-d24843a/conclusion.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/borderless.mjs](../docs/audit/gridchain-d24843a/reproduce/borderless.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/borderless.py](../docs/audit/gridchain-d24843a/reproduce/borderless.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/full.py](../docs/audit/gridchain-d24843a/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/grid_probe.py](../docs/audit/gridchain-d24843a/reproduce/grid_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/layers.mjs](../docs/audit/gridchain-d24843a/reproduce/layers.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/layers.py](../docs/audit/gridchain-d24843a/reproduce/layers.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/stage_probe.py](../docs/audit/gridchain-d24843a/reproduce/stage_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/gridchain-d24843a/reproduce/stage_shots.py](../docs/audit/gridchain-d24843a/reproduce/stage_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/REPORT.md](../docs/audit/last-20561b77b3/REPORT.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/integrity.json](../docs/audit/last-20561b77b3/integrity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/link-check.json](../docs/audit/last-20561b77b3/link-check.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/manifest.json](../docs/audit/last-20561b77b3/manifest.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/open-findings.md](../docs/audit/last-20561b77b3/open-findings.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/requirements.md](../docs/audit/last-20561b77b3/requirements.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/skip-reasons.json](../docs/audit/last-20561b77b3/skip-reasons.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-20561b77b3/test-counts.json](../docs/audit/last-20561b77b3/test-counts.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/1e4902a272-dark-after-pair.png](../docs/audit/last-70ab144/1e4902a272-dark-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/1e4902a272-dark-before-pair.png](../docs/audit/last-70ab144/1e4902a272-dark-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/1e4902a272-light-after-pair.png](../docs/audit/last-70ab144/1e4902a272-light-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/1e4902a272-light-before-pair.png](../docs/audit/last-70ab144/1e4902a272-light-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-body-dark-after-pair.png](../docs/audit/last-70ab144/20561b77b3-body-dark-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-body-dark-before-after.png](../docs/audit/last-70ab144/20561b77b3-body-dark-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-body-dark-before-pair.png](../docs/audit/last-70ab144/20561b77b3-body-dark-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-body-light-after-pair.png](../docs/audit/last-70ab144/20561b77b3-body-light-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-body-light-before-after.png](../docs/audit/last-70ab144/20561b77b3-body-light-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-body-light-before-pair.png](../docs/audit/last-70ab144/20561b77b3-body-light-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-dark-after-pair.png](../docs/audit/last-70ab144/20561b77b3-dark-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-dark-before-pair.png](../docs/audit/last-70ab144/20561b77b3-dark-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-light-after-pair.png](../docs/audit/last-70ab144/20561b77b3-light-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-light-before-pair.png](../docs/audit/last-70ab144/20561b77b3-light-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-dark-after-0.png](../docs/audit/last-70ab144/20561b77b3-task-dark-after-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-dark-after-1.png](../docs/audit/last-70ab144/20561b77b3-task-dark-after-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-dark-before-0.png](../docs/audit/last-70ab144/20561b77b3-task-dark-before-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-dark-before-1.png](../docs/audit/last-70ab144/20561b77b3-task-dark-before-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-light-after-0.png](../docs/audit/last-70ab144/20561b77b3-task-light-after-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-light-after-1.png](../docs/audit/last-70ab144/20561b77b3-task-light-after-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-light-before-0.png](../docs/audit/last-70ab144/20561b77b3-task-light-before-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/20561b77b3-task-light-before-1.png](../docs/audit/last-70ab144/20561b77b3-task-light-before-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-body-dark-after-pair.png](../docs/audit/last-70ab144/9d7b101368-body-dark-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-body-dark-before-after.png](../docs/audit/last-70ab144/9d7b101368-body-dark-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-body-dark-before-pair.png](../docs/audit/last-70ab144/9d7b101368-body-dark-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-body-light-after-pair.png](../docs/audit/last-70ab144/9d7b101368-body-light-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-body-light-before-after.png](../docs/audit/last-70ab144/9d7b101368-body-light-before-after.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-body-light-before-pair.png](../docs/audit/last-70ab144/9d7b101368-body-light-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-dark-after-pair.png](../docs/audit/last-70ab144/9d7b101368-dark-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-dark-before-pair.png](../docs/audit/last-70ab144/9d7b101368-dark-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-light-before-pair.png](../docs/audit/last-70ab144/9d7b101368-light-before-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-dark-after-0.png](../docs/audit/last-70ab144/9d7b101368-task-dark-after-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-dark-after-1.png](../docs/audit/last-70ab144/9d7b101368-task-dark-after-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-dark-before-0.png](../docs/audit/last-70ab144/9d7b101368-task-dark-before-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-dark-before-1.png](../docs/audit/last-70ab144/9d7b101368-task-dark-before-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-light-after-0.png](../docs/audit/last-70ab144/9d7b101368-task-light-after-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-light-after-1.png](../docs/audit/last-70ab144/9d7b101368-task-light-after-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-light-before-0.png](../docs/audit/last-70ab144/9d7b101368-task-light-before-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/9d7b101368-task-light-before-1.png](../docs/audit/last-70ab144/9d7b101368-task-light-before-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/Rail.tsx](../docs/audit/last-70ab144/Rail.tsx) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/after-working.log](../docs/audit/last-70ab144/after-working.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/after.log](../docs/audit/last-70ab144/after.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/baseline-commit-status.log](../docs/audit/last-70ab144/baseline-commit-status.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/baseline-reference.log](../docs/audit/last-70ab144/baseline-reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/before-recapture.log](../docs/audit/last-70ab144/before-recapture.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/before.log](../docs/audit/last-70ab144/before.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/body-page-metrics.json](../docs/audit/last-70ab144/body-page-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/body-reference-launch.log](../docs/audit/last-70ab144/body-reference-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/body-reference.log](../docs/audit/last-70ab144/body-reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/body-working.log](../docs/audit/last-70ab144/body-working.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/browser-font-identity.json](../docs/audit/last-70ab144/browser-font-identity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/cards.json](../docs/audit/last-70ab144/cards.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/checkbox-baseline.json](../docs/audit/last-70ab144/checkbox-baseline.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/commit-status.log](../docs/audit/last-70ab144/commit-status.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-font-1-0.5.png](../docs/audit/last-70ab144/complex-browser-font-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-font-1-0.png](../docs/audit/last-70ab144/complex-browser-font-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-font-1-1.png](../docs/audit/last-70ab144/complex-browser-font-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-font-2-0.5.png](../docs/audit/last-70ab144/complex-browser-font-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-font-2-0.png](../docs/audit/last-70ab144/complex-browser-font-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-font-2-1.png](../docs/audit/last-70ab144/complex-browser-font-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-svg-1-0.5.png](../docs/audit/last-70ab144/complex-browser-svg-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-svg-1-0.png](../docs/audit/last-70ab144/complex-browser-svg-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-svg-1-1.png](../docs/audit/last-70ab144/complex-browser-svg-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-svg-2-0.5.png](../docs/audit/last-70ab144/complex-browser-svg-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-svg-2-0.png](../docs/audit/last-70ab144/complex-browser-svg-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-browser-svg-2-1.png](../docs/audit/last-70ab144/complex-browser-svg-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-font-1-0.5.png](../docs/audit/last-70ab144/complex-font-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-font-1-0.png](../docs/audit/last-70ab144/complex-font-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-font-1-1.png](../docs/audit/last-70ab144/complex-font-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-font-2-0.5.png](../docs/audit/last-70ab144/complex-font-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-font-2-0.png](../docs/audit/last-70ab144/complex-font-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-font-2-1.png](../docs/audit/last-70ab144/complex-font-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-metrics.json](../docs/audit/last-70ab144/complex-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-font-font-1-0.5.png](../docs/audit/last-70ab144/complex-pair-browser-font-font-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-font-font-1-0.png](../docs/audit/last-70ab144/complex-pair-browser-font-font-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-font-font-1-1.png](../docs/audit/last-70ab144/complex-pair-browser-font-font-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-font-font-2-0.5.png](../docs/audit/last-70ab144/complex-pair-browser-font-font-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-font-font-2-0.png](../docs/audit/last-70ab144/complex-pair-browser-font-font-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-font-font-2-1.png](../docs/audit/last-70ab144/complex-pair-browser-font-font-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-0.5.png](../docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-0.png](../docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-1.png](../docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-0.5.png](../docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-0.png](../docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-1.png](../docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-font-raw-1-0.5.png](../docs/audit/last-70ab144/complex-pair-font-raw-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-font-raw-1-0.png](../docs/audit/last-70ab144/complex-pair-font-raw-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-font-raw-1-1.png](../docs/audit/last-70ab144/complex-pair-font-raw-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-font-raw-2-0.5.png](../docs/audit/last-70ab144/complex-pair-font-raw-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-font-raw-2-0.png](../docs/audit/last-70ab144/complex-pair-font-raw-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-pair-font-raw-2-1.png](../docs/audit/last-70ab144/complex-pair-font-raw-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-qt.log](../docs/audit/last-70ab144/complex-qt.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-raw-1-0.5.png](../docs/audit/last-70ab144/complex-raw-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-raw-1-0.png](../docs/audit/last-70ab144/complex-raw-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-raw-1-1.png](../docs/audit/last-70ab144/complex-raw-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-raw-2-0.5.png](../docs/audit/last-70ab144/complex-raw-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-raw-2-0.png](../docs/audit/last-70ab144/complex-raw-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-raw-2-1.png](../docs/audit/last-70ab144/complex-raw-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-reference.log](../docs/audit/last-70ab144/complex-reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-svg-1-0.5.png](../docs/audit/last-70ab144/complex-svg-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-svg-1-0.png](../docs/audit/last-70ab144/complex-svg-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-svg-1-1.png](../docs/audit/last-70ab144/complex-svg-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-svg-2-0.5.png](../docs/audit/last-70ab144/complex-svg-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-svg-2-0.png](../docs/audit/last-70ab144/complex-svg-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/complex-svg-2-1.png](../docs/audit/last-70ab144/complex-svg-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-font-1-0.5.png](../docs/audit/last-70ab144/control-browser-font-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-font-1-0.png](../docs/audit/last-70ab144/control-browser-font-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-font-1-1.png](../docs/audit/last-70ab144/control-browser-font-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-font-2-0.5.png](../docs/audit/last-70ab144/control-browser-font-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-font-2-0.png](../docs/audit/last-70ab144/control-browser-font-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-font-2-1.png](../docs/audit/last-70ab144/control-browser-font-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-svg-1-0.5.png](../docs/audit/last-70ab144/control-browser-svg-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-svg-1-0.png](../docs/audit/last-70ab144/control-browser-svg-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-svg-1-1.png](../docs/audit/last-70ab144/control-browser-svg-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-svg-2-0.5.png](../docs/audit/last-70ab144/control-browser-svg-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-svg-2-0.png](../docs/audit/last-70ab144/control-browser-svg-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-browser-svg-2-1.png](../docs/audit/last-70ab144/control-browser-svg-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-font-1-0.5.png](../docs/audit/last-70ab144/control-font-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-font-1-0.png](../docs/audit/last-70ab144/control-font-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-font-1-1.png](../docs/audit/last-70ab144/control-font-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-font-2-0.5.png](../docs/audit/last-70ab144/control-font-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-font-2-0.png](../docs/audit/last-70ab144/control-font-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-font-2-1.png](../docs/audit/last-70ab144/control-font-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-font-font-1-0.5.png](../docs/audit/last-70ab144/control-pair-browser-font-font-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-font-font-1-0.png](../docs/audit/last-70ab144/control-pair-browser-font-font-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-font-font-1-1.png](../docs/audit/last-70ab144/control-pair-browser-font-font-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-font-font-2-0.5.png](../docs/audit/last-70ab144/control-pair-browser-font-font-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-font-font-2-0.png](../docs/audit/last-70ab144/control-pair-browser-font-font-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-font-font-2-1.png](../docs/audit/last-70ab144/control-pair-browser-font-font-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-svg-path-1-0.5.png](../docs/audit/last-70ab144/control-pair-browser-svg-path-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-svg-path-1-0.png](../docs/audit/last-70ab144/control-pair-browser-svg-path-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-svg-path-1-1.png](../docs/audit/last-70ab144/control-pair-browser-svg-path-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-svg-path-2-0.5.png](../docs/audit/last-70ab144/control-pair-browser-svg-path-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-svg-path-2-0.png](../docs/audit/last-70ab144/control-pair-browser-svg-path-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-browser-svg-path-2-1.png](../docs/audit/last-70ab144/control-pair-browser-svg-path-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-font-raw-1-0.5.png](../docs/audit/last-70ab144/control-pair-font-raw-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-font-raw-1-0.png](../docs/audit/last-70ab144/control-pair-font-raw-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-font-raw-1-1.png](../docs/audit/last-70ab144/control-pair-font-raw-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-font-raw-2-0.5.png](../docs/audit/last-70ab144/control-pair-font-raw-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-font-raw-2-0.png](../docs/audit/last-70ab144/control-pair-font-raw-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-font-raw-2-1.png](../docs/audit/last-70ab144/control-pair-font-raw-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-svg-path-1-0.5.png](../docs/audit/last-70ab144/control-pair-svg-path-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-svg-path-1-0.png](../docs/audit/last-70ab144/control-pair-svg-path-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-svg-path-1-1.png](../docs/audit/last-70ab144/control-pair-svg-path-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-svg-path-2-0.5.png](../docs/audit/last-70ab144/control-pair-svg-path-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-svg-path-2-0.png](../docs/audit/last-70ab144/control-pair-svg-path-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-pair-svg-path-2-1.png](../docs/audit/last-70ab144/control-pair-svg-path-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-path-1-0.5.png](../docs/audit/last-70ab144/control-path-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-path-1-0.png](../docs/audit/last-70ab144/control-path-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-path-1-1.png](../docs/audit/last-70ab144/control-path-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-path-2-0.5.png](../docs/audit/last-70ab144/control-path-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-path-2-0.png](../docs/audit/last-70ab144/control-path-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-path-2-1.png](../docs/audit/last-70ab144/control-path-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-raw-1-0.5.png](../docs/audit/last-70ab144/control-raw-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-raw-1-0.png](../docs/audit/last-70ab144/control-raw-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-raw-1-1.png](../docs/audit/last-70ab144/control-raw-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-raw-2-0.5.png](../docs/audit/last-70ab144/control-raw-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-raw-2-0.png](../docs/audit/last-70ab144/control-raw-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-raw-2-1.png](../docs/audit/last-70ab144/control-raw-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-svg-1-0.5.png](../docs/audit/last-70ab144/control-svg-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-svg-1-0.png](../docs/audit/last-70ab144/control-svg-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-svg-1-1.png](../docs/audit/last-70ab144/control-svg-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-svg-2-0.5.png](../docs/audit/last-70ab144/control-svg-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-svg-2-0.png](../docs/audit/last-70ab144/control-svg-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/control-svg-2-1.png](../docs/audit/last-70ab144/control-svg-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/controls.json](../docs/audit/last-70ab144/controls.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/crop-qt.png](../docs/audit/last-70ab144/crop-qt.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/crop-ref.png](../docs/audit/last-70ab144/crop-ref.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/delivery-body-shots.py.log](../docs/audit/last-70ab144/delivery-body-shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/delivery-full.py.log](../docs/audit/last-70ab144/delivery-full.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/delivery-shots.py.log](../docs/audit/last-70ab144/delivery-shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-dark-body-blocks.json](../docs/audit/last-70ab144/deva-dark-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-dark-quick-seven.json](../docs/audit/last-70ab144/deva-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-head.log](../docs/audit/last-70ab144/deva-head.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-light-body-blocks.json](../docs/audit/last-70ab144/deva-light-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-light-quick-seven.json](../docs/audit/last-70ab144/deva-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-dark-chat-fixed.json](../docs/audit/last-70ab144/deva-reference-a2d6365-dark-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-dark-chat-fixed.png](../docs/audit/last-70ab144/deva-reference-a2d6365-dark-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-dark-quick-seven.json](../docs/audit/last-70ab144/deva-reference-a2d6365-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-dark-quick-seven.png](../docs/audit/last-70ab144/deva-reference-a2d6365-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-light-chat-fixed.json](../docs/audit/last-70ab144/deva-reference-a2d6365-light-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-light-chat-fixed.png](../docs/audit/last-70ab144/deva-reference-a2d6365-light-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-light-quick-seven.json](../docs/audit/last-70ab144/deva-reference-a2d6365-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/deva-reference-a2d6365-light-quick-seven.png](../docs/audit/last-70ab144/deva-reference-a2d6365-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/final-body-shots.py.log](../docs/audit/last-70ab144/final-body-shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/final-full-launch.log](../docs/audit/last-70ab144/final-full-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/final-shots.py.log](../docs/audit/last-70ab144/final-shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/finish.log](../docs/audit/last-70ab144/finish.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/full-launch.log](../docs/audit/last-70ab144/full-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/identity-reference.log](../docs/audit/last-70ab144/identity-reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/interrupted-pytest-full.log](../docs/audit/last-70ab144/interrupted-pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/interrupted-pytest-result.json](../docs/audit/last-70ab144/interrupted-pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/interrupted-test-command.json](../docs/audit/last-70ab144/interrupted-test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/linebox-control.json](../docs/audit/last-70ab144/linebox-control.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/linebox-reference.log](../docs/audit/last-70ab144/linebox-reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/measure-delivery.log](../docs/audit/last-70ab144/measure-delivery.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/measure-final.log](../docs/audit/last-70ab144/measure-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/measure.log](../docs/audit/last-70ab144/measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-controls-final.log](../docs/audit/last-70ab144/native-controls-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-controls.log](../docs/audit/last-70ab144/native-controls.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-false-1-0.5.png](../docs/audit/last-70ab144/native-false-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-false-1-0.png](../docs/audit/last-70ab144/native-false-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-false-1-1.png](../docs/audit/last-70ab144/native-false-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-false-2-0.5.png](../docs/audit/last-70ab144/native-false-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-false-2-0.png](../docs/audit/last-70ab144/native-false-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-false-2-1.png](../docs/audit/last-70ab144/native-false-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-true-1-0.5.png](../docs/audit/last-70ab144/native-false-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-true-1-0.png](../docs/audit/last-70ab144/native-false-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-true-1-1.png](../docs/audit/last-70ab144/native-false-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-true-2-0.5.png](../docs/audit/last-70ab144/native-false-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-true-2-0.png](../docs/audit/last-70ab144/native-false-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-false-true-2-1.png](../docs/audit/last-70ab144/native-false-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-metrics.json](../docs/audit/last-70ab144/native-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-false-1-0.5.png](../docs/audit/last-70ab144/native-pair-false-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-false-1-0.png](../docs/audit/last-70ab144/native-pair-false-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-false-1-1.png](../docs/audit/last-70ab144/native-pair-false-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-false-2-0.5.png](../docs/audit/last-70ab144/native-pair-false-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-false-2-0.png](../docs/audit/last-70ab144/native-pair-false-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-false-2-1.png](../docs/audit/last-70ab144/native-pair-false-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-true-1-0.5.png](../docs/audit/last-70ab144/native-pair-false-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-true-1-0.png](../docs/audit/last-70ab144/native-pair-false-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-true-1-1.png](../docs/audit/last-70ab144/native-pair-false-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-true-2-0.5.png](../docs/audit/last-70ab144/native-pair-false-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-true-2-0.png](../docs/audit/last-70ab144/native-pair-false-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-false-true-2-1.png](../docs/audit/last-70ab144/native-pair-false-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-false-1-0.5.png](../docs/audit/last-70ab144/native-pair-true-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-false-1-0.png](../docs/audit/last-70ab144/native-pair-true-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-false-1-1.png](../docs/audit/last-70ab144/native-pair-true-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-false-2-0.5.png](../docs/audit/last-70ab144/native-pair-true-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-false-2-0.png](../docs/audit/last-70ab144/native-pair-true-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-false-2-1.png](../docs/audit/last-70ab144/native-pair-true-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-true-1-0.5.png](../docs/audit/last-70ab144/native-pair-true-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-true-1-0.png](../docs/audit/last-70ab144/native-pair-true-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-true-1-1.png](../docs/audit/last-70ab144/native-pair-true-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-true-2-0.5.png](../docs/audit/last-70ab144/native-pair-true-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-true-2-0.png](../docs/audit/last-70ab144/native-pair-true-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-pair-true-true-2-1.png](../docs/audit/last-70ab144/native-pair-true-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-source-fetch.json](../docs/audit/last-70ab144/native-source-fetch.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-false-1-0.5.png](../docs/audit/last-70ab144/native-true-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-false-1-0.png](../docs/audit/last-70ab144/native-true-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-false-1-1.png](../docs/audit/last-70ab144/native-true-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-false-2-0.5.png](../docs/audit/last-70ab144/native-true-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-false-2-0.png](../docs/audit/last-70ab144/native-true-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-false-2-1.png](../docs/audit/last-70ab144/native-true-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-true-1-0.5.png](../docs/audit/last-70ab144/native-true-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-true-1-0.png](../docs/audit/last-70ab144/native-true-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-true-1-1.png](../docs/audit/last-70ab144/native-true-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-true-2-0.5.png](../docs/audit/last-70ab144/native-true-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-true-2-0.png](../docs/audit/last-70ab144/native-true-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/native-true-true-2-1.png](../docs/audit/last-70ab144/native-true-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/pages.json](../docs/audit/last-70ab144/pages.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/personas.ts](../docs/audit/last-70ab144/personas.ts) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/pre-baseline-pytest-full.log](../docs/audit/last-70ab144/pre-baseline-pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/pre-baseline-pytest-result.json](../docs/audit/last-70ab144/pre-baseline-pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/pre-baseline-test-command.json](../docs/audit/last-70ab144/pre-baseline-test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/pytest-full.log](../docs/audit/last-70ab144/pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/pytest-result.json](../docs/audit/last-70ab144/pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/pytest.xml](../docs/audit/last-70ab144/pytest.xml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-chat.log](../docs/audit/last-70ab144/qml-1e4902a272-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png](../docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png.blocks.json](../docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png.html](../docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png.json](../docs/audit/last-70ab144/qml-1e4902a272-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.log](../docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png](../docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png.html](../docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png.json](../docs/audit/last-70ab144/qml-1e4902a272-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-chat.log](../docs/audit/last-70ab144/qml-1e4902a272-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-chat.png](../docs/audit/last-70ab144/qml-1e4902a272-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-chat.png.blocks.json](../docs/audit/last-70ab144/qml-1e4902a272-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-chat.png.html](../docs/audit/last-70ab144/qml-1e4902a272-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-chat.png.json](../docs/audit/last-70ab144/qml-1e4902a272-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.log](../docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png](../docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png.html](../docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png.json](../docs/audit/last-70ab144/qml-1e4902a272-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-chat.log](../docs/audit/last-70ab144/qml-20561b77b3-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png](../docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png.blocks.json](../docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png.html](../docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png.json](../docs/audit/last-70ab144/qml-20561b77b3-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.log](../docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png](../docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png.html](../docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png.json](../docs/audit/last-70ab144/qml-20561b77b3-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-chat.log](../docs/audit/last-70ab144/qml-20561b77b3-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-chat.png](../docs/audit/last-70ab144/qml-20561b77b3-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-chat.png.blocks.json](../docs/audit/last-70ab144/qml-20561b77b3-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-chat.png.html](../docs/audit/last-70ab144/qml-20561b77b3-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-chat.png.json](../docs/audit/last-70ab144/qml-20561b77b3-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.log](../docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png](../docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png.html](../docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png.json](../docs/audit/last-70ab144/qml-20561b77b3-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.log](../docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png](../docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png.html](../docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png.json](../docs/audit/last-70ab144/qml-70ab14488b-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.log](../docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png](../docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png.html](../docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png.json](../docs/audit/last-70ab144/qml-70ab14488b-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-chat.log](../docs/audit/last-70ab144/qml-9d7b101368-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png](../docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png.blocks.json](../docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png.html](../docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png.json](../docs/audit/last-70ab144/qml-9d7b101368-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.log](../docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png](../docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png.html](../docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png.json](../docs/audit/last-70ab144/qml-9d7b101368-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-chat.log](../docs/audit/last-70ab144/qml-9d7b101368-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-chat.png](../docs/audit/last-70ab144/qml-9d7b101368-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-chat.png.blocks.json](../docs/audit/last-70ab144/qml-9d7b101368-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-chat.png.html](../docs/audit/last-70ab144/qml-9d7b101368-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-chat.png.json](../docs/audit/last-70ab144/qml-9d7b101368-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.log](../docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png](../docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png.html](../docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png.json](../docs/audit/last-70ab144/qml-9d7b101368-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-dark-chat.log](../docs/audit/last-70ab144/qml-task-working-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-dark-chat.png](../docs/audit/last-70ab144/qml-task-working-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-dark-chat.png.blocks.json](../docs/audit/last-70ab144/qml-task-working-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-dark-chat.png.html](../docs/audit/last-70ab144/qml-task-working-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-dark-chat.png.json](../docs/audit/last-70ab144/qml-task-working-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-light-chat.log](../docs/audit/last-70ab144/qml-task-working-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-light-chat.png](../docs/audit/last-70ab144/qml-task-working-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-light-chat.png.blocks.json](../docs/audit/last-70ab144/qml-task-working-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-light-chat.png.html](../docs/audit/last-70ab144/qml-task-working-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-task-working-light-chat.png.json](../docs/audit/last-70ab144/qml-task-working-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-dark-quick-seven.log](../docs/audit/last-70ab144/qml-working-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-dark-quick-seven.png](../docs/audit/last-70ab144/qml-working-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-dark-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-working-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-dark-quick-seven.png.html](../docs/audit/last-70ab144/qml-working-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-dark-quick-seven.png.json](../docs/audit/last-70ab144/qml-working-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-light-quick-seven.log](../docs/audit/last-70ab144/qml-working-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-light-quick-seven.png](../docs/audit/last-70ab144/qml-working-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-light-quick-seven.png.blocks.json](../docs/audit/last-70ab144/qml-working-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-light-quick-seven.png.html](../docs/audit/last-70ab144/qml-working-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qml-working-light-quick-seven.png.json](../docs/audit/last-70ab144/qml-working-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-font-identity.json](../docs/audit/last-70ab144/qt-font-identity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-false-1-0.5.png](../docs/audit/last-70ab144/qt-native-false-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-false-1-0.png](../docs/audit/last-70ab144/qt-native-false-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-false-1-1.png](../docs/audit/last-70ab144/qt-native-false-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-false-2-0.5.png](../docs/audit/last-70ab144/qt-native-false-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-false-2-0.png](../docs/audit/last-70ab144/qt-native-false-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-false-2-1.png](../docs/audit/last-70ab144/qt-native-false-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-true-1-0.5.png](../docs/audit/last-70ab144/qt-native-false-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-true-1-0.png](../docs/audit/last-70ab144/qt-native-false-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-true-1-1.png](../docs/audit/last-70ab144/qt-native-false-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-true-2-0.5.png](../docs/audit/last-70ab144/qt-native-false-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-true-2-0.png](../docs/audit/last-70ab144/qt-native-false-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-false-true-2-1.png](../docs/audit/last-70ab144/qt-native-false-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-false-1-0.5.png](../docs/audit/last-70ab144/qt-native-true-false-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-false-1-0.png](../docs/audit/last-70ab144/qt-native-true-false-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-false-1-1.png](../docs/audit/last-70ab144/qt-native-true-false-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-false-2-0.5.png](../docs/audit/last-70ab144/qt-native-true-false-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-false-2-0.png](../docs/audit/last-70ab144/qt-native-true-false-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-false-2-1.png](../docs/audit/last-70ab144/qt-native-true-false-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-true-1-0.5.png](../docs/audit/last-70ab144/qt-native-true-true-1-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-true-1-0.png](../docs/audit/last-70ab144/qt-native-true-true-1-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-true-1-1.png](../docs/audit/last-70ab144/qt-native-true-true-1-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-true-2-0.5.png](../docs/audit/last-70ab144/qt-native-true-true-2-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-true-2-0.png](../docs/audit/last-70ab144/qt-native-true-true-2-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/qt-native-true-true-2-1.png](../docs/audit/last-70ab144/qt-native-true-true-2-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/raster-data.json](../docs/audit/last-70ab144/raster-data.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/raster.log](../docs/audit/last-70ab144/raster.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/redesign.css](../docs/audit/last-70ab144/redesign.css) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reference-controls.log](../docs/audit/last-70ab144/reference-controls.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reference.log](../docs/audit/last-70ab144/reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/before.py](../docs/audit/last-70ab144/reproduce/before.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/body-quick-reference.mjs](../docs/audit/last-70ab144/reproduce/body-quick-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/body-reference.mjs](../docs/audit/last-70ab144/reproduce/body-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/body-reference.py](../docs/audit/last-70ab144/reproduce/body-reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/body-shots.py](../docs/audit/last-70ab144/reproduce/body-shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/complex-qt.py](../docs/audit/last-70ab144/reproduce/complex-qt.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/complex-reference.mjs](../docs/audit/last-70ab144/reproduce/complex-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/complex-reference.py](../docs/audit/last-70ab144/reproduce/complex-reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/finish.py](../docs/audit/last-70ab144/reproduce/finish.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/font-identity.py](../docs/audit/last-70ab144/reproduce/font-identity.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/fonts.conf](../docs/audit/last-70ab144/reproduce/fonts.conf) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/full.py](../docs/audit/last-70ab144/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/identity-reference.mjs](../docs/audit/last-70ab144/reproduce/identity-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/identity-reference.py](../docs/audit/last-70ab144/reproduce/identity-reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/measure.py](../docs/audit/last-70ab144/reproduce/measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/native-qt.py](../docs/audit/last-70ab144/reproduce/native-qt.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/native_theme_base.cc](../docs/audit/last-70ab144/reproduce/native_theme_base.cc) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/raster.py](../docs/audit/last-70ab144/reproduce/raster.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/reference.py](../docs/audit/last-70ab144/reproduce/reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/report.py](../docs/audit/last-70ab144/reproduce/report.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/shots.py](../docs/audit/last-70ab144/reproduce/shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/task-before.py](../docs/audit/last-70ab144/reproduce/task-before.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/task-metrics.py](../docs/audit/last-70ab144/reproduce/task-metrics.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/reproduce/two-reference.mjs](../docs/audit/last-70ab144/reproduce/two-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/seven-final.log](../docs/audit/last-70ab144/seven-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/start.log](../docs/audit/last-70ab144/start.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/target-fixed.log](../docs/audit/last-70ab144/target-fixed.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/target.log](../docs/audit/last-70ab144/target.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-baseline-tests.log](../docs/audit/last-70ab144/task-baseline-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-baseline-tests2.log](../docs/audit/last-70ab144/task-baseline-tests2.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-before-test.log](../docs/audit/last-70ab144/task-before-test.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-before.log](../docs/audit/last-70ab144/task-before.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-commit-status.log](../docs/audit/last-70ab144/task-commit-status.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-metrics-delivery.log](../docs/audit/last-70ab144/task-metrics-delivery.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-metrics-final.log](../docs/audit/last-70ab144/task-metrics-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-metrics.json](../docs/audit/last-70ab144/task-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-metrics.log](../docs/audit/last-70ab144/task-metrics.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/task-target.log](../docs/audit/last-70ab144/task-target.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/test-command.json](../docs/audit/last-70ab144/test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/time-dark.json](../docs/audit/last-70ab144/time-dark.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/time-light.json](../docs/audit/last-70ab144/time-light.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/two-electron.log](../docs/audit/last-70ab144/two-electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/verified-qml-capture.json](../docs/audit/last-70ab144/verified-qml-capture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/last-70ab144/verified-quick-capture.json](../docs/audit/last-70ab144/verified-quick-capture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/layers-68263ab/README.md](../docs/audit/layers-68263ab/README.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/layers-68263ab/failed-local-policy.patch](../docs/audit/layers-68263ab/failed-local-policy.patch) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/layers-68263ab/reproduce/borderless.mjs](../docs/audit/layers-68263ab/reproduce/borderless.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/layers-68263ab/reproduce/borderless.py](../docs/audit/layers-68263ab/reproduce/borderless.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/layers-68263ab/reproduce/full.py](../docs/audit/layers-68263ab/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/layers-68263ab/reproduce/grid_probe.py](../docs/audit/layers-68263ab/reproduce/grid_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/layers-68263ab/reproduce/grid_shots.py](../docs/audit/layers-68263ab/reproduce/grid_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/grid-candidates.json](../docs/audit/narrow-f447284/grid-candidates.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/grid-open.md](../docs/audit/narrow-f447284/grid-open.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/grid-phase-matrix.json](../docs/audit/narrow-f447284/grid-phase-matrix.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/borderless.mjs](../docs/audit/narrow-f447284/reproduce/borderless.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/borderless.py](../docs/audit/narrow-f447284/reproduce/borderless.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/coverage_scan.py](../docs/audit/narrow-f447284/reproduce/coverage_scan.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/coverage_shots.py](../docs/audit/narrow-f447284/reproduce/coverage_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/full.py](../docs/audit/narrow-f447284/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/grid_probe.py](../docs/audit/narrow-f447284/reproduce/grid_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/grid_report.py](../docs/audit/narrow-f447284/reproduce/grid_report.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/grid_shots.py](../docs/audit/narrow-f447284/reproduce/grid_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/layer-matrix.mjs](../docs/audit/narrow-f447284/reproduce/layer-matrix.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/layer-matrix.py](../docs/audit/narrow-f447284/reproduce/layer-matrix.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/layers.mjs](../docs/audit/narrow-f447284/reproduce/layers.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/layers.py](../docs/audit/narrow-f447284/reproduce/layers.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/measure_tables.py](../docs/audit/narrow-f447284/reproduce/measure_tables.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/table_before_replay.py](../docs/audit/narrow-f447284/reproduce/table_before_replay.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/table_pages.py](../docs/audit/narrow-f447284/reproduce/table_pages.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/table_reference.mjs](../docs/audit/narrow-f447284/reproduce/table_reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/narrow-f447284/reproduce/table_reference.py](../docs/audit/narrow-f447284/reproduce/table_reference.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/chromium-lcd-policy.json](../docs/audit/physical-2c3eb4b/chromium-lcd-policy.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/conclusion.md](../docs/audit/physical-2c3eb4b/conclusion.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/lcd-policy-findings.md](../docs/audit/physical-2c3eb4b/lcd-policy-findings.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/lcd-results.json](../docs/audit/physical-2c3eb4b/lcd-results.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/borderless.mjs](../docs/audit/physical-2c3eb4b/reproduce/borderless.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/borderless.py](../docs/audit/physical-2c3eb4b/reproduce/borderless.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/full.py](../docs/audit/physical-2c3eb4b/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/grid_probe.py](../docs/audit/physical-2c3eb4b/reproduce/grid_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/grid_shots.py](../docs/audit/physical-2c3eb4b/reproduce/grid_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/lcd-all.py](../docs/audit/physical-2c3eb4b/reproduce/lcd-all.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/lcd.mjs](../docs/audit/physical-2c3eb4b/reproduce/lcd.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/lcd.py](../docs/audit/physical-2c3eb4b/reproduce/lcd.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/physical_backend.py](../docs/audit/physical-2c3eb4b/reproduce/physical_backend.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/physical_probe.py](../docs/audit/physical-2c3eb4b/reproduce/physical_probe.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/physical-2c3eb4b/reproduce/physical_shots.py](../docs/audit/physical-2c3eb4b/reproduce/physical_shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/REPORT.md](../docs/audit/recheck-262c35fde1/REPORT.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/artifact-manifest.json](../docs/audit/recheck-262c35fde1/artifact-manifest.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/commits.log](../docs/audit/recheck-262c35fde1/commits.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/failures.json](../docs/audit/recheck-262c35fde1/failures.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/integrity.json](../docs/audit/recheck-262c35fde1/integrity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/link-validation.json](../docs/audit/recheck-262c35fde1/link-validation.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/open-findings.md](../docs/audit/recheck-262c35fde1/open-findings.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/pre-evidence-git.log](../docs/audit/recheck-262c35fde1/pre-evidence-git.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/pytest-full.log](../docs/audit/recheck-262c35fde1/pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/pytest-result.json](../docs/audit/recheck-262c35fde1/pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/pytest.xml](../docs/audit/recheck-262c35fde1/pytest.xml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/requirements.md](../docs/audit/recheck-262c35fde1/requirements.md) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/screenshot-validation.json](../docs/audit/recheck-262c35fde1/screenshot-validation.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/skip-reasons.json](../docs/audit/recheck-262c35fde1/skip-reasons.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/source-verification.json](../docs/audit/recheck-262c35fde1/source-verification.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/test-command.json](../docs/audit/recheck-262c35fde1/test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/test-counts.json](../docs/audit/recheck-262c35fde1/test-counts.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/unchanged-components.json](../docs/audit/recheck-262c35fde1/unchanged-components.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/unchanged-page-check.json](../docs/audit/recheck-262c35fde1/unchanged-page-check.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-262c35fde1/verification-results.json](../docs/audit/recheck-262c35fde1/verification-results.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-about-before-after-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-about-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-body-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-body-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-full-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-full-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-after-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-after-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-body-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-body-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-full-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-full-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-empty-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-empty-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-empty-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-empty-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-inlineCodeBox-0-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-inlineCodeBox-1-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-inlineCodeBox-2-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-quick-seven-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-quick-seven-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-roles-popup-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-roles-popup-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-roles-popup-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-roles-popup-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-secret-saved-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-secret-saved-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-secret-saved-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-secret-saved-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-about-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-about-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-about-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-about-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-extensions-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-extensions-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-extensions-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-extensions-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-general-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-general-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-general-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-general-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-models-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-models-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-settings-models-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-settings-models-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-skill-detail-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-skill-detail-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-skill-detail-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-skill-detail-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-taskCheckbox-0-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-dark-taskCheckbox-1-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-dark-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-about-before-after-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-about-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-body-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-body-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-full-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-full-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-after-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-after-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-body-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-body-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-full-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-full-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-empty-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-empty-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-empty-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-empty-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-inlineCodeBox-0-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-inlineCodeBox-1-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-inlineCodeBox-2-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-quick-seven-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-quick-seven-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-roles-popup-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-roles-popup-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-roles-popup-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-roles-popup-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-secret-saved-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-secret-saved-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-secret-saved-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-secret-saved-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-about-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-about-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-about-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-about-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-extensions-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-extensions-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-extensions-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-extensions-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-general-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-general-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-general-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-general-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-models-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-models-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-settings-models-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-settings-models-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-skill-detail-mask.png](../docs/audit/recheck-a2d6365/262c35fde1-light-skill-detail-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-skill-detail-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-skill-detail-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-taskCheckbox-0-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/262c35fde1-light-taskCheckbox-1-shape-pair.png](../docs/audit/recheck-a2d6365/262c35fde1-light-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-body-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-body-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-full-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-full-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-after-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-after-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-body-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-body-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-full-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-full-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-empty-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-empty-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-empty-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-empty-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-inlineCodeBox-0-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-inlineCodeBox-1-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-inlineCodeBox-2-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-quick-seven-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-quick-seven-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-roles-popup-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-roles-popup-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-roles-popup-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-roles-popup-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-secret-saved-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-secret-saved-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-secret-saved-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-secret-saved-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-about-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-about-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-about-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-about-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-extensions-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-extensions-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-extensions-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-extensions-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-general-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-general-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-general-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-general-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-models-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-models-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-models-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-settings-models-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-skill-detail-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-skill-detail-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-skill-detail-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-skill-detail-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-taskCheckbox-0-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-dark-taskCheckbox-1-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-dark-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-body-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-body-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-full-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-full-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-after-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-after-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-after-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-after-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-after-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-body-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-body-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-body-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-body-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-full-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-full-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-full-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-chat-before-full-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-empty-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-empty-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-empty-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-empty-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-inlineCodeBox-0-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-inlineCodeBox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-inlineCodeBox-1-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-inlineCodeBox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-inlineCodeBox-2-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-inlineCodeBox-2-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-quick-seven-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-quick-seven-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-quick-seven-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-quick-seven-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-roles-popup-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-roles-popup-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-roles-popup-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-roles-popup-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-secret-saved-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-secret-saved-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-secret-saved-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-secret-saved-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-about-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-about-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-about-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-about-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-extensions-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-extensions-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-extensions-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-extensions-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-general-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-general-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-general-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-general-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-models-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-models-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-settings-models-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-settings-models-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-skill-detail-mask.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-skill-detail-mask.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-skill-detail-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-skill-detail-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-taskCheckbox-0-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-taskCheckbox-0-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/a2d6365a04-light-taskCheckbox-1-shape-pair.png](../docs/audit/recheck-a2d6365/a2d6365a04-light-taskCheckbox-1-shape-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/about-after-tests.log](../docs/audit/recheck-a2d6365/about-after-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/about-before-tests.log](../docs/audit/recheck-a2d6365/about-before-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/about-fix-metrics.json](../docs/audit/recheck-a2d6365/about-fix-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/about-live-color.json](../docs/audit/recheck-a2d6365/about-live-color.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/about-live-dark.json](../docs/audit/recheck-a2d6365/about-live-dark.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/about-live-light.json](../docs/audit/recheck-a2d6365/about-live-light.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/about-live.log](../docs/audit/recheck-a2d6365/about-live.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/body-reference.log](../docs/audit/recheck-a2d6365/body-reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/body-six-blocks-262c35fde1.json](../docs/audit/recheck-a2d6365/body-six-blocks-262c35fde1.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/body-six-blocks-a2d6365a04.json](../docs/audit/recheck-a2d6365/body-six-blocks-a2d6365a04.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/buttons-live.json](../docs/audit/recheck-a2d6365/buttons-live.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/cleanup.json](../docs/audit/recheck-a2d6365/cleanup.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-262c35fde1-dark-secret-saved.png](../docs/audit/recheck-a2d6365/deva-262c35fde1-dark-secret-saved.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-262c35fde1-light-secret-saved.png](../docs/audit/recheck-a2d6365/deva-262c35fde1-light-secret-saved.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-dark-body-blocks.json](../docs/audit/recheck-a2d6365/deva-dark-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-dark-quick-seven.json](../docs/audit/recheck-a2d6365/deva-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-dark-quick-two.json](../docs/audit/recheck-a2d6365/deva-dark-quick-two.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-light-body-blocks.json](../docs/audit/recheck-a2d6365/deva-light-body-blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-light-quick-seven.json](../docs/audit/recheck-a2d6365/deva-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-light-quick-two.json](../docs/audit/recheck-a2d6365/deva-light-quick-two.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-manifest.json](../docs/audit/recheck-a2d6365/deva-manifest.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-empty.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-empty.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-empty.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-seven.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-seven.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-two.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-two.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-two.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-quick-two.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-roles-popup.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-roles-popup.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-roles-popup.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-about.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-about.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-about.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-extensions.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-extensions.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-extensions.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-general.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-general.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-general.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-models.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-models.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-models.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-skill-detail.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-skill-detail.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-skill-detail.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-dark-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-chat-fixed.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-empty.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-empty.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-empty.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-seven.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-seven.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-seven.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-two.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-two.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-two.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-quick-two.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-roles-popup.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-roles-popup.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-roles-popup.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-about.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-about.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-about.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-extensions.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-extensions.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-extensions.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-general.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-general.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-general.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-models.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-models.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-models.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-skill-detail.json](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-skill-detail.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-skill-detail.png](../docs/audit/recheck-a2d6365/deva-reference-a2d6365-light-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/electron-native-screen-a2d6365.png](../docs/audit/recheck-a2d6365/electron-native-screen-a2d6365.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/electron-restart-body.log](../docs/audit/recheck-a2d6365/electron-restart-body.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/electron.log](../docs/audit/recheck-a2d6365/electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/electron.py.log](../docs/audit/recheck-a2d6365/electron.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/empty-two-fixed.log](../docs/audit/recheck-a2d6365/empty-two-fixed.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/empty-two-live.json](../docs/audit/recheck-a2d6365/empty-two-live.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/empty-two.log](../docs/audit/recheck-a2d6365/empty-two.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/experiment-commands.json](../docs/audit/recheck-a2d6365/experiment-commands.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/experiments.log](../docs/audit/recheck-a2d6365/experiments.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/final-final-run.py.log](../docs/audit/recheck-a2d6365/final-final-run.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/final-processes.json](../docs/audit/recheck-a2d6365/final-processes.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/final-quick-shots.py.log](../docs/audit/recheck-a2d6365/final-quick-shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/final-shots.py.log](../docs/audit/recheck-a2d6365/final-shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/finalize-tests.log](../docs/audit/recheck-a2d6365/finalize-tests.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/font-boxes.json](../docs/audit/recheck-a2d6365/font-boxes.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/fractional-font-experiment.log](../docs/audit/recheck-a2d6365/fractional-font-experiment.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/full.py.log](../docs/audit/recheck-a2d6365/full.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/inline-geometry-262c35fde1.json](../docs/audit/recheck-a2d6365/inline-geometry-262c35fde1.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/inline-geometry-a2d6365a04.json](../docs/audit/recheck-a2d6365/inline-geometry-a2d6365a04.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/live-extra.log](../docs/audit/recheck-a2d6365/live-extra.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/measure-final.log](../docs/audit/recheck-a2d6365/measure-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/measure-venv-error.log](../docs/audit/recheck-a2d6365/measure-venv-error.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/measure.log](../docs/audit/recheck-a2d6365/measure.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-five-role-stack-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-five-role-stack-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-five-role-stack.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-five-role-stack.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-fixture.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-fixture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-end-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-end-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-end.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-end.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-home-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-home-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-home.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-home.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-selected-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-selected-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-selected.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-keyboard-selected.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-list-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-list-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-list.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-list.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-bottom-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-bottom-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-bottom.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-bottom.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-detail-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-detail-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-detail.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-mcp-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-menu-initial-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-menu-initial-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-menu-initial.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-menu-initial.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-skill-detail-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-skill-detail-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-skill-detail.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-state-check-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-state-check-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark-state-check.png](../docs/audit/recheck-a2d6365/menu-a2d6365/dark-state-check.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/dark.log](../docs/audit/recheck-a2d6365/menu-a2d6365/dark.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-five-role-stack-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-five-role-stack-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-five-role-stack.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-five-role-stack.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-fixture.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-fixture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-end-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-end-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-end.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-end.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-home-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-home-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-home.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-home.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-selected-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-selected-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-selected.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-keyboard-selected.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-list-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-list-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-list.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-list.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-bottom-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-bottom-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-bottom.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-bottom.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-detail-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-detail-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-detail.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-mcp-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-menu-initial-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-menu-initial-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-menu-initial.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-menu-initial.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-skill-detail-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-skill-detail-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-skill-detail.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-state-check-geometry.json](../docs/audit/recheck-a2d6365/menu-a2d6365/light-state-check-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light-state-check.png](../docs/audit/recheck-a2d6365/menu-a2d6365/light-state-check.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu-a2d6365/light.log](../docs/audit/recheck-a2d6365/menu-a2d6365/light.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/menu.log](../docs/audit/recheck-a2d6365/menu.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/native-controls-262c35fde1-pair.png](../docs/audit/recheck-a2d6365/native-controls-262c35fde1-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/native-controls-metrics.json](../docs/audit/recheck-a2d6365/native-controls-metrics.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/native.log](../docs/audit/recheck-a2d6365/native.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/original-inline-font.json](../docs/audit/recheck-a2d6365/original-inline-font.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os-launch-final-wrong-python.log](../docs/audit/recheck-a2d6365/os-launch-final-wrong-python.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os-launch-final.log](../docs/audit/recheck-a2d6365/os-launch-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os-launch.log](../docs/audit/recheck-a2d6365/os-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-fixture.json](../docs/audit/recheck-a2d6365/os/dark-fixture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-list-geometry.json](../docs/audit/recheck-a2d6365/os/dark-list-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-list.png](../docs/audit/recheck-a2d6365/os/dark-list.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-secret-real-os-configured-geometry.json](../docs/audit/recheck-a2d6365/os/dark-secret-real-os-configured-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-secret-real-os-configured.png](../docs/audit/recheck-a2d6365/os/dark-secret-real-os-configured.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-secret-real-os-saved-geometry.json](../docs/audit/recheck-a2d6365/os/dark-secret-real-os-saved-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-secret-real-os-saved.png](../docs/audit/recheck-a2d6365/os/dark-secret-real-os-saved.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-state-check-geometry.json](../docs/audit/recheck-a2d6365/os/dark-state-check-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/dark-state-check.png](../docs/audit/recheck-a2d6365/os/dark-state-check.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/deva-fields-dark.json](../docs/audit/recheck-a2d6365/os/deva-fields-dark.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/deva-fields-light.json](../docs/audit/recheck-a2d6365/os/deva-fields-light.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/deva-os.png](../docs/audit/recheck-a2d6365/os/deva-os.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/deva-saved-dark.png](../docs/audit/recheck-a2d6365/os/deva-saved-dark.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/deva-saved-light.png](../docs/audit/recheck-a2d6365/os/deva-saved-light.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/electron-safe-storage.json](../docs/audit/recheck-a2d6365/os/electron-safe-storage.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/electron.log](../docs/audit/recheck-a2d6365/os/electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/identical-fixture.json](../docs/audit/recheck-a2d6365/os/identical-fixture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-fixture.json](../docs/audit/recheck-a2d6365/os/light-fixture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-list-geometry.json](../docs/audit/recheck-a2d6365/os/light-list-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-list.png](../docs/audit/recheck-a2d6365/os/light-list.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-secret-real-os-configured-geometry.json](../docs/audit/recheck-a2d6365/os/light-secret-real-os-configured-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-secret-real-os-configured.png](../docs/audit/recheck-a2d6365/os/light-secret-real-os-configured.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-secret-real-os-saved-geometry.json](../docs/audit/recheck-a2d6365/os/light-secret-real-os-saved-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-secret-real-os-saved.png](../docs/audit/recheck-a2d6365/os/light-secret-real-os-saved.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-state-check-geometry.json](../docs/audit/recheck-a2d6365/os/light-state-check-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/os/light-state-check.png](../docs/audit/recheck-a2d6365/os/light-state-check.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/outer-border-experiment.json](../docs/audit/recheck-a2d6365/outer-border-experiment.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/outer-border-experiment.stderr](../docs/audit/recheck-a2d6365/outer-border-experiment.stderr) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/page-metrics-262c35fde1.json](../docs/audit/recheck-a2d6365/page-metrics-262c35fde1.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/page-metrics-a2d6365a04.json](../docs/audit/recheck-a2d6365/page-metrics-a2d6365a04.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/processes.json](../docs/audit/recheck-a2d6365/processes.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/pytest-full.log](../docs/audit/recheck-a2d6365/pytest-full.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/pytest-result.json](../docs/audit/recheck-a2d6365/pytest-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/pytest.xml](../docs/audit/recheck-a2d6365/pytest.xml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-empty.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-roles-popup.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-secret-saved.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-secret-saved.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-about.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-extensions.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-general.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-settings-models.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-dark-skill-detail.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-empty.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-roles-popup.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-secret-saved.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-secret-saved.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-about.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-extensions.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-general.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-settings-models.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.log](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png.blocks.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png.html](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png.json](../docs/audit/recheck-a2d6365/qml-262c35fde1-light-skill-detail.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-before-dark-settings-about.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-before-dark-settings-about.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-before-dark-settings-about.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-before-dark-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-before-dark-settings-about.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-before-dark-settings-about.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-before-light-settings-about.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-before-light-settings-about.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-before-light-settings-about.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-before-light-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-before-light-settings-about.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-before-light-settings-about.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-empty.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-roles-popup.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-about.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-extensions.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-general.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-settings-models.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-dark-skill-detail.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-chat.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-empty.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-quick-seven.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-roles-popup.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-about.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-extensions.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-general.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-settings-models.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.log](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png.blocks.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png.blocks.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png.html](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png.html) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png.json](../docs/audit/recheck-a2d6365/qml-a2d6365a04-light-skill-detail.png.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/quick-reference.log](../docs/audit/recheck-a2d6365/quick-reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/quick-seven-geometry-262c35fde1.json](../docs/audit/recheck-a2d6365/quick-seven-geometry-262c35fde1.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/quick-seven-geometry-a2d6365a04.json](../docs/audit/recheck-a2d6365/quick-seven-geometry-a2d6365a04.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/quick-shots.log](../docs/audit/recheck-a2d6365/quick-shots.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reference-run.log](../docs/audit/recheck-a2d6365/reference-run.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reference.log](../docs/audit/recheck-a2d6365/reference.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-empty.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-empty.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-empty.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-roles-popup.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-roles-popup.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-roles-popup.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-about.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-about.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-about.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-extensions.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-extensions.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-extensions.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-general.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-general.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-general.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-models.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-models.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-models.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-skill-detail.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-skill-detail.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-skill-detail.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-dark-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-empty.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-empty.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-empty.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-empty.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-roles-popup.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-roles-popup.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-roles-popup.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-roles-popup.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-about.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-about.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-about.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-about.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-extensions.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-extensions.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-extensions.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-extensions.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-general.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-general.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-general.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-general.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-models.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-models.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-models.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-settings-models.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-skill-detail.json](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-skill-detail.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-skill-detail.png](../docs/audit/recheck-a2d6365/rejected-empty-personas/deva-reference-a2d6365-light-skill-detail.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/about-color.mjs](../docs/audit/recheck-a2d6365/reproduce/about-color.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/about-live.mjs](../docs/audit/recheck-a2d6365/reproduce/about-live.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/avatar-shot.py](../docs/audit/recheck-a2d6365/reproduce/avatar-shot.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/body-inspect-quick.py](../docs/audit/recheck-a2d6365/reproduce/body-inspect-quick.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/body-measure.py](../docs/audit/recheck-a2d6365/reproduce/body-measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/body-outer-border-experiment.py](../docs/audit/recheck-a2d6365/reproduce/body-outer-border-experiment.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/body-quick-reference.mjs](../docs/audit/recheck-a2d6365/reproduce/body-quick-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/body-reference.mjs](../docs/audit/recheck-a2d6365/reproduce/body-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/body-row-experiment.py](../docs/audit/recheck-a2d6365/reproduce/body-row-experiment.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/body-table-box-experiment.py](../docs/audit/recheck-a2d6365/reproduce/body-table-box-experiment.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/buttons.mjs](../docs/audit/recheck-a2d6365/reproduce/buttons.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/electron.py](../docs/audit/recheck-a2d6365/reproduce/electron.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/empty-two.mjs](../docs/audit/recheck-a2d6365/reproduce/empty-two.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/experiments.py](../docs/audit/recheck-a2d6365/reproduce/experiments.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/extra-metrics.py](../docs/audit/recheck-a2d6365/reproduce/extra-metrics.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/final-full.py](../docs/audit/recheck-a2d6365/reproduce/final-full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/final-run.py](../docs/audit/recheck-a2d6365/reproduce/final-run.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/finalize-tests.py](../docs/audit/recheck-a2d6365/reproduce/finalize-tests.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/font-boxes.mjs](../docs/audit/recheck-a2d6365/reproduce/font-boxes.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/font.mjs](../docs/audit/recheck-a2d6365/reproduce/font.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/fonts.conf](../docs/audit/recheck-a2d6365/reproduce/fonts.conf) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/fractional-font.py](../docs/audit/recheck-a2d6365/reproduce/fractional-font.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/full.py](../docs/audit/recheck-a2d6365/reproduce/full.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/inspect-main.py](../docs/audit/recheck-a2d6365/reproduce/inspect-main.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/live-extra.mjs](../docs/audit/recheck-a2d6365/reproduce/live-extra.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/measure.py](../docs/audit/recheck-a2d6365/reproduce/measure.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/menu.py](../docs/audit/recheck-a2d6365/reproduce/menu.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/native.py](../docs/audit/recheck-a2d6365/reproduce/native.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/os-cdp.mjs](../docs/audit/recheck-a2d6365/reproduce/os-cdp.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/os-launch.py](../docs/audit/recheck-a2d6365/reproduce/os-launch.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/qml-detail-retry.py](../docs/audit/recheck-a2d6365/reproduce/qml-detail-retry.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/qt_os.py](../docs/audit/recheck-a2d6365/reproduce/qt_os.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/quick-shots.py](../docs/audit/recheck-a2d6365/reproduce/quick-shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/reference-run.py](../docs/audit/recheck-a2d6365/reproduce/reference-run.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/reference.mjs](../docs/audit/recheck-a2d6365/reproduce/reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/report.py](../docs/audit/recheck-a2d6365/reproduce/report.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/restart-body.py](../docs/audit/recheck-a2d6365/reproduce/restart-body.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/saved_ui.mjs](../docs/audit/recheck-a2d6365/reproduce/saved_ui.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/server.py](../docs/audit/recheck-a2d6365/reproduce/server.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/shadow.mjs](../docs/audit/recheck-a2d6365/reproduce/shadow.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/shadow.py](../docs/audit/recheck-a2d6365/reproduce/shadow.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/shadow.qml](../docs/audit/recheck-a2d6365/reproduce/shadow.qml) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/shots.py](../docs/audit/recheck-a2d6365/reproduce/shots.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/two-final.py](../docs/audit/recheck-a2d6365/reproduce/two-final.py) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/reproduce/two-reference.mjs](../docs/audit/recheck-a2d6365/reproduce/two-reference.mjs) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/restart-body.log](../docs/audit/recheck-a2d6365/restart-body.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/roles-corners-262c35fde1.json](../docs/audit/recheck-a2d6365/roles-corners-262c35fde1.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/roles-live-geometry.json](../docs/audit/recheck-a2d6365/roles-live-geometry.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/row-experiment.json](../docs/audit/recheck-a2d6365/row-experiment.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/row-experiment.stderr](../docs/audit/recheck-a2d6365/row-experiment.stderr) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/seven-fixture-integrity.json](../docs/audit/recheck-a2d6365/seven-fixture-integrity.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-a2d6365-phase-0-pair.png](../docs/audit/recheck-a2d6365/shadow-a2d6365-phase-0-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-a2d6365-phase-0.5-pair.png](../docs/audit/recheck-a2d6365/shadow-a2d6365-phase-0.5-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-a2d6365-phase-1-pair.png](../docs/audit/recheck-a2d6365/shadow-a2d6365-phase-1-pair.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-electron-0.5.png](../docs/audit/recheck-a2d6365/shadow-electron-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-electron-0.png](../docs/audit/recheck-a2d6365/shadow-electron-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-electron-1.png](../docs/audit/recheck-a2d6365/shadow-electron-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-electron.log](../docs/audit/recheck-a2d6365/shadow-electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-qml-0.5.png](../docs/audit/recheck-a2d6365/shadow-qml-0.5.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-qml-0.png](../docs/audit/recheck-a2d6365/shadow-qml-0.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-qml-1.png](../docs/audit/recheck-a2d6365/shadow-qml-1.png) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-qml.json](../docs/audit/recheck-a2d6365/shadow-qml.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-qml.log](../docs/audit/recheck-a2d6365/shadow-qml.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shadow-results.json](../docs/audit/recheck-a2d6365/shadow-results.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/shots.py.log](../docs/audit/recheck-a2d6365/shots.py.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/start.log](../docs/audit/recheck-a2d6365/start.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/status-after-262c35f.log](../docs/audit/recheck-a2d6365/status-after-262c35f.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/table-box-experiment.json](../docs/audit/recheck-a2d6365/table-box-experiment.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/table-box-experiment.stderr](../docs/audit/recheck-a2d6365/table-box-experiment.stderr) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/targeted-result.json](../docs/audit/recheck-a2d6365/targeted-result.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/task-shape-current.json](../docs/audit/recheck-a2d6365/task-shape-current.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/test-command.json](../docs/audit/recheck-a2d6365/test-command.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/time-dark.json](../docs/audit/recheck-a2d6365/time-dark.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/time-light.json](../docs/audit/recheck-a2d6365/time-light.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/two-electron.log](../docs/audit/recheck-a2d6365/two-electron.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/two-final-launch.log](../docs/audit/recheck-a2d6365/two-final-launch.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/two-final.log](../docs/audit/recheck-a2d6365/two-final.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/verified-qml-capture.json](../docs/audit/recheck-a2d6365/verified-qml-capture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/verified-quick-capture.json](../docs/audit/recheck-a2d6365/verified-quick-capture.json) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [docs/audit/recheck-a2d6365/xvfb.log](../docs/audit/recheck-a2d6365/xvfb.log) | 历史审计证据；随该目录报告核对，不作为本轮验证结论 | 随对应职责变更维护 |
+| [tests/app/fixtures/body_geometry_messages.json](../tests/app/fixtures/body_geometry_messages.json) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/fixtures/shadow_tail_electron.json](../tests/app/fixtures/shadow_tail_electron.json) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_avatar_render.py](../tests/app/test_avatar_render.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_grid_layer_raster.py](../tests/app/test_grid_layer_raster.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_markdown_geometry_parity.py](../tests/app/test_markdown_geometry_parity.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_avatar_stack_order.py](../tests/app/test_qml_avatar_stack_order.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_body_geometry.py](../tests/app/test_qml_body_geometry.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_code_font_units.py](../tests/app/test_qml_code_font_units.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_entry_alignment.py](../tests/app/test_qml_entry_alignment.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_general_segment_color.py](../tests/app/test_qml_general_segment_color.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_inline_boxes.py](../tests/app/test_qml_inline_boxes.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_quick_start_wrap.py](../tests/app/test_qml_quick_start_wrap.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_roles_stationary_pointer.py](../tests/app/test_qml_roles_stationary_pointer.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_settings_corners.py](../tests/app/test_qml_settings_corners.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_shadow_dpi.py](../tests/app/test_qml_shadow_dpi.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_shadow_extent.py](../tests/app/test_qml_shadow_extent.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_skill_preview_height.py](../tests/app/test_qml_skill_preview_height.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_table_cell_alignment.py](../tests/app/test_qml_table_cell_alignment.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_table_ink.py](../tests/app/test_qml_table_ink.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_table_links.py](../tests/app/test_qml_table_links.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_table_selection.py](../tests/app/test_qml_table_selection.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_qml_task_raster_phase.py](../tests/app/test_qml_task_raster_phase.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_table_cff_width.py](../tests/app/test_table_cff_width.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_table_min_content.py](../tests/app/test_table_min_content.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_task_checkbox_dpi.py](../tests/app/test_task_checkbox_dpi.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_task_checkbox_native_path.py](../tests/app/test_task_checkbox_native_path.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
+| [tests/app/test_transcript_geometry.py](../tests/app/test_transcript_geometry.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |

@@ -1,61 +1,134 @@
 # 中文维护说明：验证 develop 的宿主兼容与原生目标；headless 检查不代替签名公证和真实桌面验收。
-name: appbuild validation
+# 版本门禁纳入官方可安装预发布；失败不得转为允许失败。
+# Qt6 GUI依赖由PyPI解析，版本与平台边界由上游元数据决定。
+name: builder validation
 
-# Only develop runs the matrix. Development happens on feature_* / fix_*
-# branches cut from develop and merged back after self-testing, so their
-# intermediate commits are not deliverable; what needs the fifteen jobs is the
-# code that lands in develop and the review requests aimed at it. Branch
-# filters are the whole policy -- a push anywhere else costs nothing.
+# 所有push/PR均执行完整产物链，不设置分支、tag和路径过滤。
+# 触发契约由 test_ci_triggers_are_unfiltered 精确验证。
 on:
   push:
-    branches: [develop]
   pull_request:
-    branches: [develop]
-  # Manual re-runs from the CLI (gh workflow run validate.yml --ref develop)
-  # and from the Actions page, so a failing job can be reproduced without
-  # pushing an empty commit.
   workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
 
-# 同一分支/PR 只保留最新提交的验证，避免过时矩阵占用 runner。
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+# 不设置项目并发group；使用平台账户并发额度，不串行替换旧运行。
+# 验证只需读取源码；不向仓库、发布页或 PR 写入。
+permissions:
+  contents: read
 
 jobs:
+  scope:
+    name: CI / scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+      versions: ${{ steps.scope.outputs.versions }}
+      host: ${{ steps.scope.outputs.host }}
+      runtime: ${{ steps.scope.outputs.runtime }}
+    steps:
+      - uses: actions/checkout@main
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: scope
+        shell: python
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          import json
+          import os
+          import re
+          import urllib.request
+          from pip._vendor.packaging.version import Version
+          from pip._vendor.packaging.specifiers import SpecifierSet
+
+          with urllib.request.urlopen('https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json') as response:
+              manifest = json.load(response)
+          available = {}
+          for item in manifest:
+              version = Version(item['version'])
+              if any(f['platform'] == 'linux' and f['arch'] == 'x64' and f.get('platform_version') == '22.04' for f in item['files']):
+                  minor = version.release[:2]
+                  if minor not in available or version > Version(available[minor]):
+                      available[minor] = item['version']
+          versions = [available[k] for k in sorted(available)]
+          assert versions, 'official runner installation manifest is empty'
+          with urllib.request.urlopen('https://pypi.org/pypi/PySide6/json') as response:
+              qt = json.load(response)
+          compatible = SpecifierSet(qt['info']['requires_python'])
+          runtime = next(v for v in reversed(versions) if compatible.contains(Version(v), prereleases=True))
+          values = dict(full='true', versions=json.dumps(versions), host=versions[-1], runtime=runtime)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              for key, value in values.items():
+                  output.write(key + '=' + value + '\n')
+          print(json.dumps(dict(values, qt=qt['info']['version'], requires_python=str(compatible)), indent=2))
+
   build-tool-compat:
+    needs: scope
+    timeout-minutes: 360
     name: Build Tool Python ${{ matrix.python-version }}
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13']
+        python-version: ${{ fromJSON(needs.scope.outputs.versions) }}
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@main
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@main
         with:
           python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
       # app/pyproject.toml is the Git-ignored working copy; the repository ships
       # app/pyproject.toml.example.
       - name: Create the local configuration from the template
         run: python -c "import shutil; shutil.copyfile('app/pyproject.toml.example', 'app/pyproject.toml')"
       - name: Check maintenance documentation
-        if: matrix.python-version == '3.13'
         run: python tools/check_comments.py
       - name: Verify Build Tool imports
+        shell: bash
         run: |
-          python -m compileall -q tools/appbuild
-          python -c "import sys; sys.path.insert(0, 'tools'); import appbuild.config; import appbuild.compat; print(sys.version)"
-      - name: Run compatibility tests
+          python -m compileall -q tools/builder 2>&1 | tee imports.log
+          python -c "import sys; sys.path.insert(0, 'tools'); import builder.config; import builder.compat; print(sys.version)" 2>&1 | tee -a imports.log
+      - name: Run full Python version tests
+        shell: bash
         run: |
+          # 每个版本跑完整测试树，旧版导入链/标准库差异不能只靠配置 smoke 覆盖。
           # setuptools is a real build dependency here: the Windows target
           # extensions are compiled by the setuptools driver the build writes,
           # and test_build_tool_compat exercises that driver directly. CPython
           # >= 3.12 no longer ships setuptools with the interpreter, so it has
           # to be installed explicitly.
-          python -m pip install -U 'pip<25.1' 'setuptools' 'pytest<8'
-          python -m pytest app/tests/test_build_tool_compat.py app/tests/test_config.py -q
+          python -m pip install -U pip setuptools pytest wheel Cython PyYAML importlib-metadata
+          # 完整产品测试树直接导入 QML/服务模块；必须安装声明的产品运行依赖。
+          python -m pip install -r app/requirements.txt
+          python -m pip list --format=json > resolved-dependencies.json
+          python -m pytest -q -rs --junitxml=python-results.xml | tee python-tests.log
+      - name: Test copied app for this Python version
+        shell: bash
+        run: python tools/check_app_tests.py | tee app-tests.log
+      - name: Upload Python test evidence
+        if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: python-tests-${{ matrix.python-version }}
+          path: |
+            resolved-dependencies.json
+            imports.log
+            python-results.xml
+            python-tests.log
+            app-tests.log
+          if-no-files-found: error
+          retention-days: 90
 
   native-integration:
+    needs: scope
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
@@ -72,21 +145,21 @@ jobs:
             # PySide6 publishes no 32-bit Windows wheel, so this job proves the
             # 32-bit toolchain, launcher and packaging path with the one
             # application dependency that does resolve for win32.
-            dependencies: '["pyserial==3.5"]'
+            dependencies: '["pyserial"]'
           - os: windows-2025
             target: windows-x86_64
             run: true
           # Python 3.8-3.12 embeddable runtimes ship _msi.pyd, which imports
           # msi.dll and Cabinet.dll from System32; Python 3.13 does not. Build
-          # the oldest supported Windows runtime so the packaging path that
+          # the historical Windows runtime so the packaging path that
           # exposed the native-closure regression stays covered in CI.
           - os: windows-2025
             target: windows-x86_64
             runtime-python: '3.8.10'
             run: true
-            # PySide6 6.11 has no cp38 wheel, and this job needs a real GUI
+            # PySide6 6.12 has no cp38 wheel, and this job needs a real GUI
             # payload; PySide2 still publishes a cp38 win_amd64 wheel.
-            dependencies: '["PySide2==5.15.2.1"]'
+            dependencies: '["PySide2"]'
             # Keep this compatibility build out of the seven-target release
             # manifest: it duplicates windows-x86_64 and is not a release artifact.
             artifact: py38-compat-windows-x86_64
@@ -101,11 +174,30 @@ jobs:
             run: true
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@main
         with:
-          python-version: '3.13'
+          persist-credentials: false
+          fetch-depth: 0
+
+      # Cython的目标C ABI能力由其Requires-Python决定；旧目标翻译器单独安装，宿主仍用最新版本。
+      - uses: actions/setup-python@main
+        if: matrix.runtime-python
+        id: cython-python
+        with:
+          python-version: ${{ matrix.runtime-python }}
+      - name: Install target-compatible Cython translator
+        if: matrix.runtime-python
+        shell: python
+        run: |
+          import json, subprocess, sys
+          subprocess.run([sys.executable, '-m', 'pip', 'install', '--upgrade', 'Cython'], check=True)
+          from importlib.metadata import metadata, version
+          from pathlib import Path
+          Path('translator.json').write_text(json.dumps(dict(python=sys.version, cython=version('Cython'), requires_python=metadata('Cython')['Requires-Python'])), encoding='utf-8')
+      - uses: actions/setup-python@main
+        with:
+          python-version: ${{ needs.scope.outputs.host }}
+          allow-prereleases: true
 
       # app/pyproject.toml is the Git-ignored working copy; the repository ships
       # app/pyproject.toml.example, which pins no dependencies on purpose so a
@@ -121,10 +213,10 @@ jobs:
         env:
           # The application's own dependency set, unless the matrix entry
           # overrides it because no wheel of it exists for that target.
-          APPBUILD_CI_DEPENDENCIES: ${{ matrix.dependencies || '["PySide6==6.11.0", "pyserial==3.5", "bleak==3.0.2", "qasync==0.28.0"]' }}
-          # The template pins the newest supported runtime. The Windows 3.8
+          BUILDER_CI_DEPENDENCIES: ${{ matrix.dependencies || '["PySide6", "pyserial", "bleak", "qasync"]' }}
+          # The default target follows the latest Qt-compatible interpreter. Windows 3.8
           # compatibility entry overrides it to exercise the older runtime line.
-          APPBUILD_CI_RUNTIME_PYTHON: ${{ matrix.runtime-python || '3.13.5' }}
+          BUILDER_CI_RUNTIME_PYTHON: ${{ matrix.runtime-python || needs.scope.outputs.runtime }}
         run: |
           python - <<'PY'
           import os
@@ -132,13 +224,13 @@ jobs:
           from pathlib import Path
 
           import json
-          dependencies = json.loads(os.environ['APPBUILD_CI_DEPENDENCIES'])
+          dependencies = json.loads(os.environ['BUILDER_CI_DEPENDENCIES'])
           product = [line for line in Path('app/requirements.txt').read_text(encoding='utf-8').splitlines()
                      if line.strip() and not line.startswith('#')]
-          if "PySide2==5.15.2.1" not in dependencies and dependencies != ["pyserial==3.5"]:
-              dependencies = [d for d in dependencies if not d.startswith('PySide6==')] + product
+          if not any(d.startswith("PySide2") for d in dependencies) and not all(d.startswith("pyserial") for d in dependencies):
+              dependencies = [d for d in dependencies if not d.startswith('PySide6')] + product
           dependencies = json.dumps(dependencies)
-          runtime_python = os.environ['APPBUILD_CI_RUNTIME_PYTHON']
+          runtime_python = os.environ['BUILDER_CI_RUNTIME_PYTHON']
           text = Path('app/pyproject.toml.example').read_text(encoding='utf-8')
           text, runtime_replaced = re.subn(
               r'^python = "[^"]+"$',
@@ -159,8 +251,8 @@ jobs:
           Path('app/pyproject.toml').write_text(text, encoding='utf-8')
           PY
 
-      - name: Cache appbuild build inputs
-        uses: actions/cache@v4
+      - name: Cache builder build inputs
+        uses: actions/cache@main
         with:
           path: |
             .cache/pbs
@@ -170,7 +262,7 @@ jobs:
           key: ai-upper-v0.17.9-${{ runner.os }}-${{ runner.arch }}-${{ matrix.target }}-${{ hashFiles('app/pyproject.toml', 'app/pyproject.toml.example') }}
 
       - name: Install Python build tools
-        run: python -m pip install -U pip setuptools wheel 'Cython>=3.1,<3.3' pytest
+        run: python -m pip install -U pip setuptools wheel Cython pytest PyYAML
 
       - name: Install Linux build tools
         if: runner.os == 'Linux'
@@ -181,7 +273,7 @@ jobs:
           # The bundled Qt GUI libraries link libEGL.so.1, which the runner
           # image does not carry (libGL.so.1 and libxkbcommon.so.0 it does).
           # Both the Qt pruning probe and the packaged smoke run load it.
-          sudo apt-get install -y cmake ninja-build gcc g++ binutils patchelf libegl1
+          sudo apt-get install -y cmake ninja-build gcc g++ binutils patchelf libegl1 dpkg-dev file libxcb-cursor0 libxcb-shape0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libsm6 libice6 libxkbcommon-x11-0
 
       - name: Install macOS build tools
         if: runner.os == 'macOS'
@@ -193,6 +285,7 @@ jobs:
       - name: Install product test dependencies
         run: python -m pip install -r app/requirements.txt
 
+      # 每个平台与目标配置都执行完整测试；专项继续保留。
       - name: Unit tests
         env:
           AI_UPPER_HOME: ${{ runner.temp }}/ai-upper-unit
@@ -200,7 +293,15 @@ jobs:
           QML_DISABLE_DISK_CACHE: '1'
           QT_QPA_PLATFORM: offscreen
           QT_QUICK_BACKEND: software
-        run: python -m pytest app/tests -q --junitxml=unit-results.xml
+        run: python -m pytest -q --junitxml=unit-results.xml
+
+      - name: Test copied app without the base
+        shell: bash
+        run: python tools/check_app_tests.py | tee app-tests.log
+
+      - name: Test Windows target configuration differences
+        if: matrix.os == 'windows-2025' && (matrix.target == 'windows-x86' || matrix.runtime-python)
+        run: python -m pytest tests/tools/test_config.py tests/tools/test_native_deployment.py tests/tools/test_qt_prune.py -q --junitxml=target-results.xml
 
       - name: Report failing tests
         if: failure()
@@ -208,6 +309,8 @@ jobs:
         run: |
           from pathlib import Path
           import xml.etree.ElementTree as ET
+          import sys
+          sys.stdout.reconfigure(encoding="utf-8")
           report = Path("unit-results.xml")
           if report.exists():
               for case in ET.parse(report).iter("testcase"):
@@ -220,26 +323,29 @@ jobs:
 
       - name: Local end-to-end build with third-party wheel
         env:
-          APPBUILD_E2E: '1'
-        run: python -m pytest app/tests/test_e2e_local.py -q
+          BUILDER_E2E: '1'
+        run: python -m pytest tests/tools/test_e2e_local.py -q --junitxml=e2e-results.xml
 
       - name: Doctor
         run: python tools/build.py --doctor --target ${{ matrix.target }}
 
       - name: Full integration build and optional GUI run
+        # ARM64 的 release 在同一调用内完成普通构建、验证与冒烟，再打安装包。
+        if: matrix.target != 'linux-arm64'
         # Git Bash prepends its GNU tar to PATH on Windows. That tar treats
         # drive letters in native CPython's archive arguments as remote hosts.
         shell: python
         env:
-          APPBUILD_CI_TARGET: ${{ matrix.target }}
-          APPBUILD_CI_APP_RUN: ${{ matrix.run }}
-          APPBUILD_HEADLESS: '1'
+          BUILDER_CYTHON_PYTHON: ${{ steps.cython-python.outputs.python-path }}
+          BUILDER_CI_TARGET: ${{ matrix.target }}
+          BUILDER_CI_APP_RUN: ${{ matrix.run }}
+          BUILDER_HEADLESS: '1'
           AI_UPPER_HOME: ${{ runner.temp }}/ai-upper-package
           XDG_CACHE_HOME: ${{ runner.temp }}/ai-upper-package-cache
           QML_DISABLE_DISK_CACHE: '1'
           # A failed launcher must exit non-zero, never block the job on a
           # native error dialog that nobody can dismiss.
-          APPBUILD_NO_DIALOG: '1'
+          BUILDER_NO_DIALOG: '1'
         run: |
           import os
           from pathlib import Path
@@ -250,9 +356,9 @@ jobs:
           import tomllib
           config = Path("app/pyproject.toml")
           declared = tomllib.loads(config.read_text(encoding="utf-8"))["project"]["dependencies"]
-          sample = declared in (["PySide2==5.15.2.1"], ["pyserial==3.5"])
-          run_gui = os.environ["APPBUILD_CI_APP_RUN"] == "true"
-          command = [sys.executable, "tools/build.py", "--target", os.environ["APPBUILD_CI_TARGET"]]
+          sample = len(declared) == 1 and declared[0].split("==")[0] in ("PySide2", "pyserial")
+          run_gui = os.environ["BUILDER_CI_APP_RUN"] == "true"
+          command = [sys.executable, "tools/build.py", "--target", os.environ["BUILDER_CI_TARGET"]]
           if sample:
               # Qt5 / win32 是模板的构建器兼容样例；不能替换 QML 产品入口。
               fixture = Path(".tmp/template-compat-app")
@@ -292,23 +398,106 @@ jobs:
           if run_gui and not any(line.startswith(readiness) for line in output.splitlines()):
               raise SystemExit("Packaged GUI did not report readiness")
 
+      - name: Build real Linux TGZ and DEB releases
+        if: matrix.target == 'linux-arm64'
+        env:
+          BUILDER_HEADLESS: '1'
+          BUILDER_NO_DIALOG: '1'
+          QT_QPA_PLATFORM: offscreen
+        shell: python
+        run: |
+          import subprocess
+          import sys
+          command = [sys.executable, "tools/build.py", "--release", "--target", "${{ matrix.target }}", "--linux-format", "TGZ", "--linux-format", "DEB"]
+          result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+          print(result.stdout)
+          if result.returncode:
+              lines = result.stdout.splitlines()
+              for index, line in enumerate(lines):
+                  if any(word in line.lower() for word in ("error", "cannot find", "no dependency", "not found")):
+                      message = "\n".join(lines[index:index + 5])
+                      message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                      print("::error title=release-build::" + message)
+          raise SystemExit(result.returncode)
+
+      - name: Verify release hashes and extracted launchers
+        if: matrix.target == 'linux-arm64'
+        id: release-evidence
+        env:
+          BUILDER_HEADLESS: '1'
+          BUILDER_NO_DIALOG: '1'
+          QT_QPA_PLATFORM: offscreen
+        run: python tools/ci_release.py ${{ matrix.target }}
+
+      - name: Upload TGZ release
+        if: matrix.target == 'linux-arm64'
+        uses: actions/upload-artifact@main
+        with:
+          # 发行包已压缩，外层 artifact 无需再次压缩。
+          compression-level: 0
+          name: release-tgz-${{ matrix.target }}
+          path: ${{ steps.release-evidence.outputs.tgz }}
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload DEB release
+        if: matrix.target == 'linux-arm64'
+        uses: actions/upload-artifact@main
+        with:
+          # 发行包已压缩，外层 artifact 无需再次压缩。
+          compression-level: 0
+          name: release-deb-${{ matrix.target }}
+          path: ${{ steps.release-evidence.outputs.deb }}
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Upload packaged artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@main
         with:
           name: ${{ matrix.artifact || format('ai-upper-{0}', matrix.target) }}
-          path: dist/
+          # 保留发行摘要，安装包单独上传；汇总下载后还原相同相对路径。
+          path: |
+            dist/
+            !dist/releases/**/*.tar.gz
+            !dist/releases/**/*.deb
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
+
+      # Qt升级验证必须先完成目标构建与原生闭包；未知DLL仍由门禁拒绝。
+      - name: Verify resolved Qt and async dependency compatibility
+        if: matrix.target != 'windows-x86' && !matrix.runtime-python
+        run: python tools/ci_gui_dependencies.py ${{ matrix.target }}
+
+      - name: Upload native test evidence
+        if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: native-tests-${{ matrix.artifact || matrix.target }}
+          path: |
+            translator.json
+            unit-results.xml
+            target-results.xml
+            e2e-results.xml
+            app-tests.log
+            run.log
+            gui-dependencies.log
+          if-no-files-found: error
+          retention-days: 90
 
   aggregate-artifacts:
-    needs: native-integration
+    timeout-minutes: 360
+    needs: [scope, native-integration]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@main
         with:
-          python-version: '3.13'
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-python@main
+        with:
+          python-version: ${{ needs.scope.outputs.host }}
+          allow-prereleases: true
 
       # app/pyproject.toml is the Git-ignored working copy; the repository ships
       # app/pyproject.toml.example.
@@ -316,11 +505,23 @@ jobs:
         run: python -c "import shutil; shutil.copyfile('app/pyproject.toml.example', 'app/pyproject.toml')"
 
       - name: Download all native artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@main
         with:
           pattern: ai-upper-*
           path: collected
           merge-multiple: false
+
+      - name: Download Linux ARM64 TGZ release
+        uses: actions/download-artifact@main
+        with:
+          name: release-tgz-linux-arm64
+          path: collected/ai-upper-linux-arm64/releases/linux-arm64
+
+      - name: Download Linux ARM64 DEB release
+        uses: actions/download-artifact@main
+        with:
+          name: release-deb-linux-arm64
+          path: collected/ai-upper-linux-arm64/releases/linux-arm64
 
       - name: Build aggregate release manifest
         run: |
@@ -328,13 +529,27 @@ jobs:
           import hashlib
           import json
           from pathlib import Path
-          import tomllib
+          import sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from builder.compat import tomllib
 
           root = Path('collected')
           project = tomllib.loads(Path('app/pyproject.toml').read_text(encoding='utf-8'))['project']
+          # 两种安装包必须真实存在，并与随 native 包传来的发行摘要一致。
+          release = root / 'ai-upper-linux-arm64' / 'releases' / 'linux-arm64'
+          assert len(list(release.glob('*.tar.gz'))) == 1, 'missing TGZ release'
+          assert len(list(release.glob('*.deb'))) == 1, 'missing DEB release'
+          release_manifest = json.loads((release / 'release-manifest.json').read_text(encoding='utf-8'))
+          actual_names = {p.name for p in release.glob('*.tar.gz')} | {p.name for p in release.glob('*.deb')}
+          assert {item['path'] for item in release_manifest['files']} == actual_names
+          assert len(release_manifest['files']) == 2
+          for item in release_manifest['files']:
+              payload = release / item['path']
+              assert payload.stat().st_size == item['size'], f'release size mismatch: {payload}'
+              assert hashlib.sha256(payload.read_bytes()).hexdigest() == item['sha256'], f'release hash mismatch: {payload}'
           entries = []
           for artifact in sorted(p for p in root.iterdir() if p.is_dir()):
-              target = artifact.name.removeprefix('ai-upper-')
+              target = artifact.name[len('ai-upper-'):] if artifact.name.startswith('ai-upper-') else artifact.name
               dist = artifact / 'dist'
               if not dist.exists():
                   dist = artifact
@@ -349,7 +564,7 @@ jobs:
 
           data = {
               'format': 1,
-              'project': 'appbuild',
+              'project': 'builder',
               'version': str(project['version']),
               'targets': entries,
           }
@@ -361,9 +576,30 @@ jobs:
           PY
 
       - name: Upload aggregate validation artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@main
         with:
           name: ai-upper-release-manifest
           path: collected/release-manifest.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
+
+  required:
+    name: CI / required
+    if: always()
+    needs: [scope, build-tool-compat, native-integration, aggregate-artifacts]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Enforce selected validation contract
+        shell: python
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          import json
+          import os
+          results = json.loads(os.environ['RESULTS'])
+          for job in ('scope', 'build-tool-compat'):
+              assert results[job]['result'] == 'success', (job, results[job]['result'])
+          assert results['scope']['outputs']['full'] == 'true', 'partial validation is not allowed'
+          for job in ('native-integration', 'aggregate-artifacts'):
+              assert results[job]['result'] == 'success', (job, results[job]['result'])

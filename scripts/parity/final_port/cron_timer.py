@@ -3,7 +3,7 @@
 import json,os,sys,uuid,time
 from pathlib import Path
 from datetime import datetime,timezone
-sys.path[:0]=['app/src','app/tests','scripts/parity']
+sys.path[:0]=['app/src','tests/app','scripts/parity']
 from feature_parity_evidence import build
 from test_qml_shell import text_stream
 from qml_shell import _pump

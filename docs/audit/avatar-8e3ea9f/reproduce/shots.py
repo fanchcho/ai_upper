@@ -1,3 +1,4 @@
+# 中文维护说明：实现 shots 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import subprocess,os,json,shutil
 R=Path.cwd();O=R/'docs/audit/avatar-8e3ea9f';T=Path('/tmp/ai-upper-close-b2b1844e6d/.tmp');head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();P=R/'.venv/bin/python'

@@ -362,13 +362,13 @@ xterm.js 的产物，用 Qt 控件重画不可能逐像素一致，正是用户�
 
 | 页面 | 原版截图（绝对路径） | 移植版截图（绝对路径） | raw | fuzz3 | maxd | 判定 |
 |---|---|---|---|---|---|---|
-| 01 首启页（未配置提供方） | `/home/agent/shared_workspace/py_upper/out/parity/deva/01-first-run.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/01-first-run.png` | 409 | 1 | 9 | 已一致 |
-| 02 设置 › 通用 | `/home/agent/shared_workspace/py_upper/out/parity/deva/02-settings-general.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/02-settings-general.png` | 241599 | 1 | 9 | 已一致 |
-| 03 设置 › 模型 | `/home/agent/shared_workspace/py_upper/out/parity/deva/03-settings-models.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/03-settings-models.png` | 241446 | 1 | 9 | 已一致 |
-| 04 设置 › 扩展 | `/home/agent/shared_workspace/py_upper/out/parity/deva/04-settings-extensions.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/04-settings-extensions.png` | 241527 | 1 | 9 | 已一致 |
-| 05 设置 › 关于 | `/home/agent/shared_workspace/py_upper/out/parity/deva/05-settings-about.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/05-settings-about.png` | 241398 | 1 | 9 | 已一致 |
-| 06 关闭设置后的主界面 | `/home/agent/shared_workspace/py_upper/out/parity/deva/06-after-settings.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/06-after-settings.png` | 409 | 1 | 9 | 已一致 |
-| 07 对话页（带 fixture） | `/home/agent/shared_workspace/py_upper/out/parity/deva/07-chat.png` | `/home/agent/shared_workspace/py_upper/out/parity/py/07-chat.png` | 14033 | 1 | 9 | 已一致 |
+| 01 首启页（未配置提供方） | `/home/agent/shared_workspace/ai_upper/out/parity/deva/01-first-run.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/01-first-run.png` | 409 | 1 | 9 | 已一致 |
+| 02 设置 › 通用 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/02-settings-general.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/02-settings-general.png` | 241599 | 1 | 9 | 已一致 |
+| 03 设置 › 模型 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/03-settings-models.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/03-settings-models.png` | 241446 | 1 | 9 | 已一致 |
+| 04 设置 › 扩展 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/04-settings-extensions.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/04-settings-extensions.png` | 241527 | 1 | 9 | 已一致 |
+| 05 设置 › 关于 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/05-settings-about.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/05-settings-about.png` | 241398 | 1 | 9 | 已一致 |
+| 06 关闭设置后的主界面 | `/home/agent/shared_workspace/ai_upper/out/parity/deva/06-after-settings.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/06-after-settings.png` | 409 | 1 | 9 | 已一致 |
+| 07 对话页（带 fixture） | `/home/agent/shared_workspace/ai_upper/out/parity/deva/07-chat.png` | `/home/agent/shared_workspace/ai_upper/out/parity/py/07-chat.png` | 14033 | 1 | 9 | 已一致 |
 
 判定脚本真实输出：
 
@@ -467,7 +467,7 @@ PAGE                       total    ✕块      正文    正文=1   正文>=2  
 
 ```bash
 # 1) 原版启动 + 截图（空库：首启页与设置页）
-cd /home/agent/shared_workspace/py_upper
+cd /home/agent/shared_workspace/ai_upper
 bash scripts/parity/deva_original_shots.sh /tmp/deva-shots /tmp/deva-home
 
 # 2) 原版启动 + 截图（带 fixture：对话页）
@@ -690,7 +690,7 @@ pytest：要的是**真实环境下的原始输出**（真代理、真模型吐�
 **运行方式（四个场景共用一份 `DEVA_HOME`，顺序不能换：`reload` 要读前三项落盘的会话）**
 
 ```text
-$ cd /home/agent/shared_workspace/py_upper
+$ cd /home/agent/shared_workspace/ai_upper
 $ for s in model tools abort reload; do
 >   timeout 400 xvfb-run -a -s "-screen 0 1400x900x24" \
 >     .venv/bin/python scripts/parity/live_scenarios.py \
@@ -747,7 +747,7 @@ chip）；② 输入框打字 + 点发送按钮（`ui-send.clicked: true`）后�
 
 截图（绝对路径）：切换前 `…/out/e2e-live/01-model-before.png`，
 切换后 `…/out/e2e-live/02-model-after.png`，真按钮发送后 `…/out/e2e-live/02c-ui-send.png`
-（前缀均为 `/home/agent/shared_workspace/py_upper`）。
+（前缀均为 `/home/agent/shared_workspace/ai_upper`）。
 
 #### 1.13.2 工具调用与审批：工作区内放行、工作区外由执行期守卫拒绝
 
@@ -865,8 +865,8 @@ Windows / macOS 目标本轮**未构建**（见 §2）。
 #### 1.14.2 构建命令与结果（原始）
 
 ```text
-$ cd /home/agent/shared_workspace/py_upper && PATH=/tmp/ninja-bin:/tmp/buildtools/patchelf/bin:$PATH \
-    AI_UPPER_PYTHON=/home/agent/shared_workspace/py_upper/.venv/bin/python-real \
+$ cd /home/agent/shared_workspace/ai_upper && PATH=/tmp/ninja-bin:/tmp/buildtools/patchelf/bin:$PATH \
+    AI_UPPER_PYTHON=/home/agent/shared_workspace/ai_upper/.venv/bin/python-real \
     .venv/bin/python tools/build.py build --target linux-arm64
 [1/6] Runtime + SDK
 [2/6] Third-party dependencies
@@ -877,14 +877,14 @@ Third-party optimization: removed 559 files and 36 directories
 SMOKE PASS 5 modules (launcher registers merged bundles)
 [6/6] Target runtime smoke
 SMOKE PASS launcher
-READY: /home/agent/shared_workspace/py_upper/dist/ai_upper
+READY: /home/agent/shared_workspace/ai_upper/dist/ai_upper
 EXIT=0
 ```
 
 完整日志：`out/packaging/build8.log`。构建机需要 `cmake`、`ninja`、`patchelf`；
 本机 `patchelf` 不在 `/usr/bin`，装在 `/tmp/buildtools/patchelf/bin` 后经 `PATH` 传入。
 
-产物绝对路径：**`/home/agent/shared_workspace/py_upper/dist/ai_upper`**（499 MB）。
+产物绝对路径：**`/home/agent/shared_workspace/ai_upper/dist/ai_upper`**（499 MB）。
 
 #### 1.14.3 产物内容核对（原始命令与输出）
 
@@ -919,7 +919,7 @@ $ strings dist/ai_upper/ai_upper | grep -c "from deva_web import main"
 $ rm -rf /tmp/pack-smoke && mkdir -p /tmp/pack-smoke
 $ DEVA_HOME=/tmp/pack-smoke DEVA_APP_HEADLESS=1 QT_QPA_PLATFORM=offscreen timeout 180 ./dist/ai_upper/ai_upper
 …
-DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/py_upper/dist/ai_upper/assets/renderer/index.html bridge=True
+DEVA WEB OK platform=offscreen title='Deva' url=/home/agent/shared_workspace/ai_upper/dist/ai_upper/assets/renderer/index.html bridge=True
 EXIT=0
 ```
 
@@ -1034,7 +1034,7 @@ $ grep -rn -e 'deva_web' -e 'DevaWebWindow' app/src app/tests tools .github docs
 
 ```text
 $ PYTHONPATH=tools .venv/bin/python -c "from ai_upper import config; print(config.entry_path()); print(config.entry_module()); print(config.entry_source())"
-/home/agent/shared_workspace/py_upper/app/src/main.py
+/home/agent/shared_workspace/ai_upper/app/src/main.py
 main
 from main import main
 

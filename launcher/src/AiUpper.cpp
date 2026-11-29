@@ -15,6 +15,10 @@
 // platforms pyconfig.h does not read this macro at all.
 #define Py_NO_ENABLE_SHARED 1
 #include <Python.h>
+// CPython旧Windows头文件重命名snprintf；现代C++标准库不提供std::_snprintf。
+#ifdef snprintf
+#undef snprintf
+#endif
 #include <algorithm>
 #include <chrono>
 #include <codecvt>
@@ -45,13 +49,13 @@
 
 namespace fs = std::filesystem;
 
-#ifdef APPBUILD_HAS_EMBEDDED_SOURCE
-// The entry programs, written by tools/appbuild at packaging time; see
+#ifdef BUILDER_HAS_EMBEDDED_SOURCE
+// The entry programs, written by tools/builder at packaging time; see
 // write_embedded_source(). Declared here, at file scope, because that is where
 // the generated translation unit defines them: a declaration inside the
 // anonymous namespace below would name a different, internal symbol and the
 // link would fail with "has internal linkage but is not defined".
-namespace appbuild_embedded {
+namespace builder_embedded {
 extern const char* const kEntry;
 extern const char* const kSmoke;
 extern const char* const kEggLoader;
@@ -59,7 +63,7 @@ extern const unsigned char kEggKeyMasked[];
 extern const unsigned char kEggKeyMask[];
 extern const unsigned int kEggKeyLength;
 extern const char* const kEggBackend;
-}  // namespace appbuild_embedded
+}  // namespace builder_embedded
 #endif
 
 namespace {
@@ -67,6 +71,7 @@ namespace {
 // CPython is never linked into the launcher: every entry point is resolved from
 // the bundled libpython at runtime, so one launcher binary works with any
 // target runtime ABI the build tool ships next to it.
+#if PY_VERSION_HEX >= 0x03080000
 using PreConfigInit = void (*)(PyPreConfig*);
 using PreInitialize = PyStatus (*)(const PyPreConfig*);
 using ConfigInit = void (*)(PyConfig*);
@@ -74,6 +79,7 @@ using ConfigSetString = PyStatus (*)(PyConfig*, wchar_t**, const wchar_t*);
 using WideAppend = PyStatus (*)(PyWideStringList*, const wchar_t*);
 using InitializeFromConfig = PyStatus (*)(const PyConfig*);
 using ConfigClear = void (*)(PyConfig*);
+#endif
 using FinalizeEx = int (*)();
 using IsInitialized = int (*)();
 using RunSimpleString = int (*)(const char*);
@@ -87,19 +93,19 @@ constexpr const char* kRuntimeEntrySymbol = "PyConfig_InitIsolatedConfig";
 // Entry file that does not depend on the executable name, so a launcher built
 // without an embedded entry still finds its application after being renamed
 // (PyStand's _pystand_static.int).
-constexpr const char* kStaticEntry = "_appbuild_static.int";
+constexpr const char* kStaticEntry = "_builder_static.int";
 
 // The encrypted application archive. It lives in its own directory so the
 // bundle root stays readable, and one name keeps the build and the loader in
 // sync without another setting.
 constexpr const char* kEggDir = "bundle";
-constexpr const char* kEggFile = "appbuild.dat";
+constexpr const char* kEggFile = "builder.dat";
 
 // Merged application extensions. They are loaded and registered with CPython's
 // inittab before Py_Initialize, because PyImport_ExtendInittab only accepts
 // built-in modules while the interpreter is still unborn.
-constexpr const char* kBundlesDir = "appbuild_bundles";
-constexpr const char* kBundlesPrefix = "appbuild_bundles/";
+constexpr const char* kBundlesDir = "builder_bundles";
+constexpr const char* kBundlesPrefix = "builder_bundles/";
 // Keep the existing 16-byte tag prefix for native cache directories.
 constexpr std::size_t kBundleCacheKeyLength = 32;
 
@@ -107,7 +113,7 @@ constexpr std::size_t kBundleCacheKeyLength = 32;
 // binary and a macOS bundle started from Finder has no terminal, so a broken
 // package would otherwise look like nothing happened at all. Non-interactive
 // runs (smoke tests, CI) opt out instead of blocking on a dialog.
-constexpr const char* kNoDialogEnv = "APPBUILD_NO_DIALOG";
+constexpr const char* kNoDialogEnv = "BUILDER_NO_DIALOG";
 constexpr unsigned kDialogTimeoutSeconds = 120;
 constexpr std::size_t kMaxDialogChars = 4000;
 
@@ -275,10 +281,10 @@ std::string clip_for_dialog(const std::string& text) {
 
 /** @brief 同时输出错误日志与必要的图形提示。 */
 void report_fatal(const std::string& message) {
-    std::cerr << "appbuild: " << message << "\n";
+    std::cerr << "builder: " << message << "\n";
     if (std::getenv(kNoDialogEnv)) return;
     if (visible_stream()) return;
-    show_error("appbuild", clip_for_dialog(message));
+    show_error("builder", clip_for_dialog(message));
 }
 
 /** @brief 从操作系统读取实际加载镜像路径，不信任 argv[0]。 */
@@ -322,12 +328,12 @@ std::vector<fs::path> entry_candidates(const fs::path& dir, const std::string& s
 }
 
 // The programs the launcher runs. A packaged launcher carries both compiled in
-// (tools/appbuild generates them); a launcher built by hand has neither and
+// (tools/builder generates them); a launcher built by hand has neither and
 // resolves its entry from a file next to the executable instead.
 /** @brief 返回编译进 launcher 的入口文本借用指针；无嵌入内容返回空。 */
 const char* embedded_entry() {
-#ifdef APPBUILD_HAS_EMBEDDED_SOURCE
-    return appbuild_embedded::kEntry;
+#ifdef BUILDER_HAS_EMBEDDED_SOURCE
+    return builder_embedded::kEntry;
 #else
     return nullptr;
 #endif
@@ -335,8 +341,8 @@ const char* embedded_entry() {
 
 /** @brief 返回嵌入冒烟文本借用指针；无嵌入内容返回空。 */
 const char* embedded_smoke() {
-#ifdef APPBUILD_HAS_EMBEDDED_SOURCE
-    return appbuild_embedded::kSmoke;
+#ifdef BUILDER_HAS_EMBEDDED_SOURCE
+    return builder_embedded::kSmoke;
 #else
     return nullptr;
 #endif
@@ -346,8 +352,8 @@ const char* embedded_smoke() {
 // without an egg, which makes the bootstrap skip installation entirely.
 /** @brief 返回内嵌 loader 借用指针；未启用 egg 时为空。 */
 const char* embedded_egg_loader() {
-#ifdef APPBUILD_HAS_EMBEDDED_SOURCE
-    return appbuild_embedded::kEggLoader;
+#ifdef BUILDER_HAS_EMBEDDED_SOURCE
+    return builder_embedded::kEggLoader;
 #else
     return nullptr;
 #endif
@@ -366,14 +372,14 @@ const char* embedded_egg_loader() {
 // static read, not to defeat a debugger.
 /** @brief 组合掩码数组得到调用者持有的十六进制密钥；客户端密钥不具备保密保证。 */
 std::string embedded_egg_key() {
-#ifdef APPBUILD_HAS_EMBEDDED_SOURCE
-    const unsigned int length = appbuild_embedded::kEggKeyLength;
+#ifdef BUILDER_HAS_EMBEDDED_SOURCE
+    const unsigned int length = builder_embedded::kEggKeyLength;
     if (length == 0) return std::string();
     std::string key(length * 2, '\0');
     static const char* digits = "0123456789abcdef";
     for (unsigned int i = 0; i < length; ++i) {
         const unsigned char byte = static_cast<unsigned char>(
-            appbuild_embedded::kEggKeyMasked[i] ^ appbuild_embedded::kEggKeyMask[i]);
+            builder_embedded::kEggKeyMasked[i] ^ builder_embedded::kEggKeyMask[i]);
         key[i * 2] = digits[byte >> 4];
         key[i * 2 + 1] = digits[byte & 0x0f];
     }
@@ -385,8 +391,8 @@ std::string embedded_egg_key() {
 
 /** @brief 返回内嵌加载后端；未提供嵌入源时采用 auto。 */
 const char* embedded_egg_backend() {
-#ifdef APPBUILD_HAS_EMBEDDED_SOURCE
-    return appbuild_embedded::kEggBackend;
+#ifdef BUILDER_HAS_EMBEDDED_SOURCE
+    return builder_embedded::kEggBackend;
 #else
     return "auto";
 #endif
@@ -405,7 +411,7 @@ fs::path crash_report_path() {
     const char* tmp = std::getenv("TMPDIR");
     fs::path directory = (tmp && *tmp) ? fs::path(tmp) : fs::path("/tmp");
 #endif
-    return directory / ("appbuild-" + std::to_string(process_id()) + ".log");
+    return directory / ("builder-" + std::to_string(process_id()) + ".log");
 }
 
 /** @brief 读取文件全部字节为文本；打开失败返回空字符串。 */
@@ -450,7 +456,7 @@ import os
 import sys
 
 
-def _appbuild_streams():
+def _builder_streams():
     if sys.stdout is not None and sys.stderr is not None:
         return
     stream = None
@@ -473,7 +479,7 @@ def _appbuild_streams():
         sys.stderr = stream
 
 
-def _appbuild_report():
+def _builder_report():
     import traceback
     if ENTRY_SOURCE is not None:
         import linecache
@@ -486,7 +492,7 @@ def _appbuild_report():
         pass
 
 
-def _appbuild_run():
+def _builder_run():
     if ENTRY_SOURCE is not None:
         # The entry rides in the launcher, so there is no file to read. The
         # namespace is the one runpy gives a script, and __file__ is a path that
@@ -504,27 +510,27 @@ def _appbuild_run():
         runpy.run_path(ENTRY_SCRIPT, run_name="__main__")
 
 
-def _appbuild_install_egg():
+def _builder_install_egg():
     if EGG_LOADER_SOURCE is None:
         return
-    namespace = {"__name__": "appbuild_eggloader", "__file__": EGG_PATH}
-    exec(compile(EGG_LOADER_SOURCE, "<appbuild_eggloader>", "exec"), namespace)
+    namespace = {"__name__": "builder_eggloader", "__file__": EGG_PATH}
+    exec(compile(EGG_LOADER_SOURCE, "<builder_eggloader>", "exec"), namespace)
     namespace["install_from_launcher"](
-        EGG_PATH, globals().pop("_appbuild_opened_egg"), EGG_CACHE_KEY, EGG_BACKEND)
+        EGG_PATH, globals().pop("_builder_opened_egg"), EGG_CACHE_KEY, EGG_BACKEND)
 
 
-_appbuild_streams()
+_builder_streams()
 # The launcher exports the bundle paths through SetEnvironmentVariableW on
 # Windows. Python's os.environ is a snapshot of the CRT environment, which that
 # API does not refresh, so publish the same values inside the interpreter too.
 os.environ.update(LAUNCHER_ENV)
 try:
-    _appbuild_install_egg()
-    _appbuild_run()
+    _builder_install_egg()
+    _builder_run()
 except SystemExit:
     raise
 except BaseException:
-    _appbuild_report()
+    _builder_report()
     raise
 )PYUPPER";
 
@@ -553,7 +559,7 @@ std::string bootstrap(const fs::path& script, const fs::path& entry_file, const 
     if (source != nullptr) {
         // The generator refuses a payload that carries a triple double quote,
         // which is what keeps this raw literal from ending early
-        // (see write_embedded_source in tools/appbuild/package.py).
+        // (see write_embedded_source in tools/builder/package.py).
         text += std::string("ENTRY_SOURCE = r\"\"\"") + source + "\"\"\"\n";
     } else {
         text += "ENTRY_SCRIPT = " + py_quote(path_to_utf8(script)) + "\n";
@@ -562,6 +568,7 @@ std::string bootstrap(const fs::path& script, const fs::path& entry_file, const 
 }
 
 /** @brief 检查 CPython 状态并打印错误；非成功状态返回真。 */
+#if PY_VERSION_HEX >= 0x03080000
 bool failed(PyStatus s) {
     if (s._type != 0) {
         if (s.err_msg) std::cerr << "CPython: " << s.err_msg << "\n";
@@ -569,6 +576,8 @@ bool failed(PyStatus s) {
     }
     return false;
 }
+
+#endif
 
 struct RuntimeLoad {
     void* handle{};
@@ -600,34 +609,34 @@ struct RuntimeGuard {
 // fresh directory and a warm start reuses the old one without rewriting it.
 /** @brief 选择用户缓存或显式缓存目录；尚未叠加应用标识。 */
 fs::path unscoped_bundle_cache_root() {
-    const fs::path override = environment_path("APPBUILD_EGG_CACHE");
+    const fs::path override = environment_path("BUILDER_EGG_CACHE");
     if (!override.empty()) return override;
 #ifdef _WIN32
     const fs::path local = environment_path("LOCALAPPDATA");
-    if (!local.empty()) return local / "appbuild" / "cache" / "eggs";
+    if (!local.empty()) return local / "builder" / "cache" / "eggs";
     const fs::path profile = environment_path("USERPROFILE");
     if (!profile.empty()) {
-        return profile / "AppData" / "Local" / "appbuild" / "cache" / "eggs";
+        return profile / "AppData" / "Local" / "builder" / "cache" / "eggs";
     }
 #elif defined(__APPLE__)
     const fs::path home = environment_path("HOME");
-    if (!home.empty()) return home / "Library" / "Caches" / "appbuild" / "eggs";
+    if (!home.empty()) return home / "Library" / "Caches" / "builder" / "eggs";
 #else
     const fs::path xdg = environment_path("XDG_CACHE_HOME");
-    if (!xdg.empty()) return xdg / "appbuild" / "eggs";
+    if (!xdg.empty()) return xdg / "builder" / "eggs";
     const fs::path home = environment_path("HOME");
-    if (!home.empty()) return home / ".cache" / "appbuild" / "eggs";
+    if (!home.empty()) return home / ".cache" / "builder" / "eggs";
 #endif
     std::error_code ec;
     fs::path fallback = fs::temp_directory_path(ec);
     if (ec) fallback = fs::path(".");
-    return fallback / "appbuild" / "eggs";
+    return fallback / "builder" / "eggs";
 }
 
 /** @brief 在缓存根追加编译时应用命名空间，避免不同应用互相淘汰。 */
 fs::path bundle_cache_root() {
-#ifdef APPBUILD_CACHE_NAMESPACE
-    return unscoped_bundle_cache_root() / APPBUILD_CACHE_NAMESPACE;
+#ifdef BUILDER_CACHE_NAMESPACE
+    return unscoped_bundle_cache_root() / BUILDER_CACHE_NAMESPACE;
 #else
     return unscoped_bundle_cache_root();
 #endif
@@ -704,7 +713,7 @@ fs::path usable_cache_root() {
     std::error_code ec;
     fs::path temp = fs::temp_directory_path(ec);
     if (ec) temp = fs::path(".");
-    const fs::path fallback = temp / ("appbuild-" + std::to_string(process_id()));
+    const fs::path fallback = temp / ("builder-" + std::to_string(process_id()));
     if (cache_root_usable(fallback)) return fallback;
     return preferred;
 }
@@ -718,7 +727,8 @@ fs::path usable_cache_root() {
 // a leftover directory only costs disk space.
 // 除当前版本外保留最近版本；遇到活跃租约时允许暂时超过容量，优先保护运行实例。
 /** @brief 保留当前与最近版本；只有取得独占租约才能删除旧缓存。 */
-void prune_bundle_cache(const fs::path& base, const std::string& keep) {
+void prune_bundle_cache(const fs::path& base, const std::string& keep, std::size_t limit = 0) {
+    if (limit == 0) return;  // 默认不设置缓存数量限制。
     std::error_code ec;
     std::vector<std::pair<fs::file_time_type, fs::path>> entries;
     for (const auto& entry : fs::directory_iterator(base, ec)) {
@@ -731,7 +741,7 @@ void prune_bundle_cache(const fs::path& base, const std::string& keep) {
     }
     // Keep the newest entry besides the one just published, so rolling back to
     // the previous build still starts warm.
-    constexpr std::size_t kKeep = 1;
+    const std::size_t kKeep = limit - 1;
     if (entries.size() <= kKeep) return;
     std::sort(entries.begin(), entries.end(),
               [](const auto& left, const auto& right) { return left.first > right.first; });
@@ -880,9 +890,9 @@ std::string load_module_bundles(const fs::path& site, const aiupper::EggContents
         }
 #endif
         guard.bundles.push_back(handle);
-        auto register_modules = (RegisterModules)symbol(handle, "appbuild_register_modules");
+        auto register_modules = (RegisterModules)symbol(handle, "builder_register_modules");
         if (!register_modules) {
-            return "Module bundle " + path_to_utf8(path) + " does not export appbuild_register_modules";
+            return "Module bundle " + path_to_utf8(path) + " does not export builder_register_modules";
         }
         if (register_modules() != 0) {
             return "Registering modules from " + path_to_utf8(path) + " failed";
@@ -908,7 +918,7 @@ bool publish_egg_payload(void* handle, std::vector<std::uint8_t> payload) {
     PyObject* data = make_bytes(reinterpret_cast<const char*>(payload.data()),
                                 static_cast<Py_ssize_t>(payload.size()));
     if (!data) return false;
-    const int result = set_attr(main, "_appbuild_opened_egg", data);
+    const int result = set_attr(main, "_builder_opened_egg", data);
     decref(data);
     return result == 0;
 }
@@ -1014,11 +1024,16 @@ RuntimeLoad load_python(const fs::path& home) {
 // 初始化顺序约束：解包并注册内建模块必须先于 CPython 初始化，不能挪入 Python 入口。
 /** @brief 初始化隔离的内嵌 Python、安装归档并执行应用；返回应用或启动失败码，退出时释放库。 */
 int AiUpper::run(const std::vector<std::string>& argv) {
+#if PY_VERSION_HEX < 0x03080000
+    // PEP587未在旧SDK提供：工具宿主可以更旧，但目标初始化不能伪造隔离语义。
+    report_fatal("Target SDK lacks PEP 587 isolated initialization APIs");
+    return 5;
+#else
     auto previous_phase = std::chrono::steady_clock::now();
-    const bool timing = std::getenv("APPBUILD_STARTUP_TIMING") != nullptr;
+    const bool timing = std::getenv("BUILDER_STARTUP_TIMING") != nullptr;
     auto phase = [&](const char* name) {
         const auto now = std::chrono::steady_clock::now();
-        if (timing) std::cerr << "APPBUILD_TIMING " << name << " "
+        if (timing) std::cerr << "BUILDER_TIMING " << name << " "
             << std::chrono::duration<double, std::milli>(now - previous_phase).count() << " ms\n";
         previous_phase = now;
     };
@@ -1057,7 +1072,7 @@ int AiUpper::run(const std::vector<std::string>& argv) {
         const fs::path egg = entry_dir / kEggDir / kEggFile;
         const char* egg_loader = embedded_egg_loader();
 
-        const char* smoke = std::getenv("APPBUILD_SMOKE");
+        const char* smoke = std::getenv("BUILDER_SMOKE");
         const bool smoke_mode = smoke && std::string(smoke) == "1";
 
         // The program compiled into the launcher wins over a file next to it: a
@@ -1091,27 +1106,27 @@ int AiUpper::run(const std::vector<std::string>& argv) {
 
         // The bundle layout is exported so the application never has to guess its
         // own location by counting parent directories (PyStand exports
-        // APPBUILD_HOME for the same reason).
+        // BUILDER_HOME for the same reason).
         std::vector<std::pair<std::string, std::string>> exported_env;
         auto export_env = [&](const std::string& name, const std::string& value) {
             set_env(name, value);
             exported_env.emplace_back(name, value);
         };
-        export_env("APPBUILD_HOME", path_to_utf8(entry_dir));
-        export_env("APPBUILD_RUNTIME", path_to_utf8(home));
-        export_env("APPBUILD_SITE_PACKAGES", path_to_utf8(site));
+        export_env("BUILDER_HOME", path_to_utf8(entry_dir));
+        export_env("BUILDER_RUNTIME", path_to_utf8(home));
+        export_env("BUILDER_SITE_PACKAGES", path_to_utf8(site));
         // Exported only when the entry really is a file. A packaged launcher
         // carries its entry, and naming a path that does not exist would be
         // worse than saying nothing.
-        if (!script.empty()) export_env("APPBUILD_SCRIPT", path_to_utf8(script));
-        if (egg_loader) export_env("APPBUILD_EGG", path_to_utf8(egg));
-        export_env("APPBUILD_EXECUTABLE", exe);
-#ifdef APPBUILD_APP_NAME
-        export_env("APPBUILD_APP_NAME", APPBUILD_APP_NAME);
+        if (!script.empty()) export_env("BUILDER_SCRIPT", path_to_utf8(script));
+        if (egg_loader) export_env("BUILDER_EGG", path_to_utf8(egg));
+        export_env("BUILDER_EXECUTABLE", exe);
+#ifdef BUILDER_APP_NAME
+        export_env("BUILDER_APP_NAME", BUILDER_APP_NAME);
 #else
         // A launcher built by hand has no compiled-in name; the executable stem
         // is the best answer available.
-        export_env("APPBUILD_APP_NAME", stem);
+        export_env("BUILDER_APP_NAME", stem);
 #endif
         std::string launcher_env = "LAUNCHER_ENV = {\n";
         for (const auto& entry : exported_env) {
@@ -1119,8 +1134,8 @@ int AiUpper::run(const std::vector<std::string>& argv) {
         }
         launcher_env += "}\n";
 
-#ifdef APPBUILD_CACHE_NAMESPACE
-        launcher_env += "__import__('os').environ['APPBUILD_CACHE_NAMESPACE'] = '" APPBUILD_CACHE_NAMESPACE "'\n";
+#ifdef BUILDER_CACHE_NAMESPACE
+        launcher_env += "__import__('os').environ['BUILDER_CACHE_NAMESPACE'] = '" BUILDER_CACHE_NAMESPACE "'\n";
 #endif
         RuntimeLoad loaded = load_python(home);
         runtime.handle = loaded.handle;
@@ -1269,4 +1284,5 @@ int AiUpper::run(const std::vector<std::string>& argv) {
         report_fatal(std::string("Launcher error: ") + e.what());
         return 9;
     }
+#endif
 }

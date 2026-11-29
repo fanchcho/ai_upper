@@ -1,7 +1,7 @@
 """本工程的唯一入口：装配 QML 三栏壳（`qml/Main.qml`）并启动。
 
 启动逻辑（环境准备、`QApplication`、窗口装配、headless 探针、退出码语义）只存在
-于本模块一处；`tools/appbuild/config.py` 生成的启动器就是
+于本模块一处；`tools/builder/config.py` 生成的启动器就是
 `from main import main`，因此打包产物与源码树走的是同一条路径。
 
 界面只有一条原生路线：**QML 壳 + `QTextDocument` 正文**。仓库里不再有第二套界面
@@ -38,7 +38,7 @@ def _env_flag(name: str) -> bool:
 
 
 def _headless_requested() -> bool:
-    return _env_flag("APPBUILD_HEADLESS") or _env_flag(HEADLESS_ENV) or _env_flag(LEGACY_HEADLESS_ENV)
+    return _env_flag("BUILDER_HEADLESS") or _env_flag(HEADLESS_ENV) or _env_flag(LEGACY_HEADLESS_ENV)
 
 
 def _prepare_environment(headless: bool) -> None:

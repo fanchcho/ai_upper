@@ -1,7 +1,7 @@
 # 中文维护说明：模块职责 — wheel, shot, visual
 import os,sys,json,time
 from pathlib import Path
-sys.path[:0]=['app/src','app/tests']
+sys.path[:0]=['app/src','tests/app']
 from PySide6.QtGui import QGuiApplication,QWheelEvent
 from PySide6.QtCore import QPoint,QPointF,QObject,Qt,QFile,QCollator,QLocale
 from PySide6.QtTest import QTest

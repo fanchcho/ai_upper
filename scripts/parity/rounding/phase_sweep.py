@@ -5,7 +5,7 @@
 """
 import os, sys, json
 from pathlib import Path
-sys.path[:0] = ['app/src', 'app/tests']
+sys.path[:0] = ['app/src', 'tests/app']
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 os.environ.setdefault('QT_QUICK_BACKEND', 'software')
 from PySide6.QtGui import QGuiApplication

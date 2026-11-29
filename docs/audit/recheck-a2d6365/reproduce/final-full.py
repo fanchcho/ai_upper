@@ -1,3 +1,4 @@
+# 中文维护说明：实现 final-full 对应的产品渲染或验证职责；边界见下方模块说明。
 import time,subprocess,pathlib,os,json
 R=pathlib.Path.cwd();O=R/'docs/audit/recheck-262c35fde1'
 e=os.environ.copy();e.update(AI_UPPER_HOME='/tmp/ai-upper-recheck/.tmp/final-home',TMPDIR=str(R/'.tmp/recheck-a2d6365'),LD_LIBRARY_PATH=str(R/'.tmp/wm/usr/lib/aarch64-linux-gnu'),QT_QPA_PLATFORM='offscreen',PATH=str(R/'.venv/bin')+':'+e['PATH'])

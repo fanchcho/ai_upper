@@ -1,3 +1,4 @@
+# 中文维护说明：实现 native_measure 对应的产品渲染或验证职责；边界见下方模块说明。
 exec(open('.tmp/four-49051cf/measure.py').read().split('for theme in')[0])
 rows=[]
 for dark in ['true','false']:

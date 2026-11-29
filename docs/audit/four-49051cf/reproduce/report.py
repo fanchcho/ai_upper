@@ -1,3 +1,4 @@
+# 中文维护说明：实现 report 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 import json,hashlib,shutil,subprocess
 R=Path.cwd();O=R/'docs/audit/four-49051cf'

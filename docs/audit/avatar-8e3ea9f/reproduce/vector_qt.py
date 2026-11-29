@@ -1,3 +1,4 @@
+# 中文维护说明：实现 vector_qt 对应的产品渲染或验证职责；边界见下方模块说明。
 import sys,json,hashlib,xml.etree.ElementTree as ET
 from pathlib import Path
 ET.register_namespace('', 'http://www.w3.org/2000/svg')

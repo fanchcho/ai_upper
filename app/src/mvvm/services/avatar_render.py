@@ -1,3 +1,4 @@
+# 中文维护说明：实现 avatar_render 对应的产品渲染或验证职责；边界见下方模块说明。
 """Rasterize Humation layers with their SVG clips and visible overflow.
 
 QtSvg ignores clipPath. Apply the same SVG shapes as alpha masks instead;

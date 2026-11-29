@@ -1,3 +1,4 @@
+# 中文维护说明：实现 measure 对应的产品渲染或验证职责；边界见下方模块说明。
 from pathlib import Path
 s=Path('.tmp/body-6277a2e490/measure.py').read_text().replace("O=R/'docs/audit/body-6277a2e490'","O=R/'docs/audit/recheck-a2d6365'").replace('deva-63e5e18eee','deva-reference-a2d6365').replace("before=O/f'qml-6277a2e490-{theme}-chat.png'","before=R/f'docs/audit/body-6277a2e490/qml-6277a2e490-{theme}-chat.png'")
 exec(compile(s,'current-body-measure','exec'))

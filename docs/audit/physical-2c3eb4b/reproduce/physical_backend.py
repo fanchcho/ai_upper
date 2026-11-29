@@ -1,3 +1,4 @@
+# 中文维护说明：实现 physical_backend 对应的产品渲染或验证职责；边界见下方模块说明。
 """Experimental window-origin grid: one physical QImage, no thin-line rasterizer."""
 import math
 from utils.qt_compat import QtCore,QtGui,QtQuick
