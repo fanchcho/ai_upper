@@ -1314,7 +1314,9 @@ ApplicationWindow {
                 objectName: "bodyView"
                 clip: true
                 // 消息头（头像列 32 + gap 12）之外是 696 的正文块；列宽 780 在正文栏内居中。
-                x: (bodyScroll.width - Theme.mainWidth) / 2 + 56
+                // .cf-msgs reserves an 8px gutter; its 780px inner border box
+                // has 20px padding, then a 32px avatar and a 12px grid gap.
+                x: (bodyScroll.width - 8 - Theme.mainWidth) / 2 + 20 + 32 + 12
                 y: 20
                 width: 696
                 readOnly: true
@@ -1346,7 +1348,7 @@ ApplicationWindow {
             Column {
                 id: cardsCol
                 objectName: "cardsCol"
-                x: (bodyScroll.width - Theme.mainWidth) / 2 + 56
+                x: bodyView.x
                 y: bodyView.y + bodyView.implicitHeight + 16
                 width: 696
                 spacing: 12

@@ -626,7 +626,28 @@ class _Renderer:
         self._has_content = True
 
     def _rule(self, cursor: Any) -> None:
+        if not self._has_content and self._pending_top:
+            # A quote leaves a table tail block. Its margins do not participate
+            # in insertFrame() layout, and inserting another paragraph after
+            # the frame adds the tail's font height. Materialise the collapsed
+            # CSS margins as line boxes in those two existing tail blocks.
+            gap = max(16.0 * self.style.scale, self._pending_top)
+            self._spacing_block(cursor, gap)
+            self._hairline(cursor)
+            self._spacing_block(cursor, 16.0 * self.style.scale)
+            self._pending_top = 0.0
+            return
         self._hairline(cursor, gap_before=16.0, gap_after=16.0)
+
+    def _spacing_block(self, cursor: Any, height: float) -> None:
+        fmt = QTextBlockFormat()
+        fmt.setLineHeight(height, QTextBlockFormat.LineHeightTypes.FixedHeight.value)
+        cursor.setBlockFormat(fmt)
+        spacer = QTextCharFormat()
+        spacer.setFont(self.font(1.0))
+        spacer.setForeground(QColor(0, 0, 0, 0))
+        cursor.insertText(ZERO_WIDTH, spacer)
+        self._has_content = True
 
     # ── 段落 ──────────────────────────────────────────────────────────────
     def _paragraph(self, cursor: Any, block: dict, indent: float) -> None:
@@ -784,7 +805,11 @@ class _Renderer:
         # CSS table 段后距设在表格自身；Qt 自动创建尾块，后继段落
         # 复用该块，避免再插一个空行或让块 top margin 被表格吞掉。
         table_fmt.setMargin(0.0)
-        table_fmt.setTopMargin(0.0)
+        # insertTable ignores the preceding paragraph's bottom margin.
+        # Transfer its CSS collapsed margin to the table, as for blockquotes.
+        previous_margin = cursor.blockFormat().bottomMargin() if self._has_content else 0.0
+        table_fmt.setTopMargin(max(self._pending_top, previous_margin))
+        self._pending_top = 0.0
         table_fmt.setBottomMargin(12.0 * self.style.scale)
         table_fmt.setLeftMargin(0.0)
         table_fmt.setRightMargin(0.0)
