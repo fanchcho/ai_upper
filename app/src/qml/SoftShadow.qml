@@ -25,11 +25,14 @@ Item {
     // plus the offset on either side; a fixed 38px canvas cuts dark tails.
     property real pad: Math.ceil(1.5 * blur + Math.abs(offsetY))
 
-    x: target ? Math.round(target.x) - pad : 0
-    y: target ? Math.round(target.y) - pad : 0
-    width: target ? target.width + 2 * pad : 0
-    height: target ? target.height + 2 * pad : 0
+    x: target ? Math.floor((target.x - pad) * deviceScale) / deviceScale : 0
+    y: target ? Math.floor((target.y - pad) * deviceScale) / deviceScale : 0
+    width: target ? Math.ceil((target.width + 2 * pad) * deviceScale) / deviceScale : 0
+    height: target ? Math.ceil((target.height + 2 * pad) * deviceScale) / deviceScale : 0
 
+    onXChanged: canvas.requestPaint()
+    onYChanged: canvas.requestPaint()
+    onDeviceScaleChanged: canvas.requestPaint()
     onWidthChanged: canvas.requestPaint()
     onHeightChanged: canvas.requestPaint()
     onRadiusChanged: canvas.requestPaint()
@@ -41,14 +44,24 @@ Item {
         function onDarkChanged() { canvas.requestPaint() }
     }
 
+    // A fractional device-pixel texture extent resamples the entire mask.
+    // Keep the backing extent integral and filter in physical pixels.
+    readonly property real deviceScale: Screen.devicePixelRatio
+
     Canvas {
         id: canvas
         anchors.fill: parent
         onPaint: {
             var ctx = getContext("2d")
             ctx.reset()
-            var pad = root.pad
-            var box = { x: pad, y: pad, w: width - 2 * pad, h: height - 2 * pad, r: root.radius }
+            ctx.scale(1 / root.deviceScale, 1 / root.deviceScale)
+            var scale = root.deviceScale
+            var width = Math.ceil(canvas.width * scale), height = Math.ceil(canvas.height * scale)
+            var pad = root.pad * scale
+            var box = { x: Math.round(Math.round(root.target.x) * scale) - root.x * scale,
+                        y: Math.round(Math.round(root.target.y) * scale) - root.y * scale,
+                        w: Math.round((Math.round(root.target.x) + root.target.width) * scale) - Math.round(Math.round(root.target.x) * scale),
+                        h: Math.round((Math.round(root.target.y) + root.target.height) * scale) - Math.round(Math.round(root.target.y) * scale), r: root.radius * scale }
             function ringPath(c) {
                 // 圆角矩形（arcTo 顺序：右上 → 右下 → 左下 → 左上）
                 c.moveTo(box.x + box.r, box.y)
@@ -62,12 +75,12 @@ Item {
             // coverage and shadow colour separate avoids Canvas shadowBlur's
             // exponential filter and its early 8-bit colour quantization.
             var actualWidth = Math.ceil(width), actualHeight = Math.ceil(height)
-            var window = Math.max(1, Math.floor(root.blur / 2 * 3 * Math.sqrt(2 * Math.PI) / 4 + 0.5))
+            var window = Math.max(1, Math.floor(root.blur * scale / 2 * 3 * Math.sqrt(2 * Math.PI) / 4 + 0.5))
             var sizes = [window, window, window % 2 ? window : window + 1]
             var support = (sizes[0] + sizes[1] + sizes[2] - 3) / 2
             // Beyond the finite filter support, straight edges repeat exactly.
             // Compute one centre pixel and stretch only that constant region.
-            var minimum = 2 * Math.ceil(pad + box.r + support + Math.abs(root.offsetY) + 2) + 1
+            var minimum = 2 * Math.ceil(pad + box.r + support + Math.abs(root.offsetY * scale) + 2) + 1
             var w = Math.min(actualWidth, minimum), h = Math.min(actualHeight, minimum)
             var stretchX = actualWidth - w, stretchY = actualHeight - h
             var centreX = Math.floor(w / 2), centreY = Math.floor(h / 2)
@@ -75,7 +88,7 @@ Item {
             var values = new Float64Array(w * h)
             for (var yy = 0; yy < h; ++yy) {
                 for (var xx = 0; xx < w; ++xx) {
-                    var x = xx + .5 - box.x, y = yy + .5 - box.y - root.offsetY
+                    var x = xx + .5 - box.x, y = yy + .5 - box.y - root.offsetY * scale
                     if (x >= 0 && x < maskWidth && y >= 0 && y < maskHeight) {
                         var dx = Math.max(box.r - x, x - (maskWidth - box.r), 0)
                         var dy = Math.max(box.r - y, y - (maskHeight - box.r), 0)
