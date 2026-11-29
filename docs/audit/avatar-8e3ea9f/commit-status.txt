@@ -1,0 +1,15 @@
+commit deb9cd11236196aac63428e769118cdf7f47000f
+Author:     樊春春 <fanchcho@gmail.com>
+AuthorDate: Sun Nov 29 12:00:08 2026 +0800
+Commit:     樊春春 <fanchcho@gmail.com>
+CommitDate: Sun Nov 29 12:00:08 2026 +0800
+
+    对齐原版：按 SVG 蒙版裁剪角色头像并保留头部探出
+
+?? docs/audit/avatar-8e3ea9f/
+?? docs/audit/close-45f073ad59/
+?? docs/audit/close-b2b1844e6d/
+?? docs/audit/close-b2e253aafc/
+?? docs/audit/entries-6277a2e490/
+?? docs/audit/entries-b2e253a/
+?? docs/audit/post-template-58010845c3/

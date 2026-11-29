@@ -1,0 +1,128 @@
+[
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "analyst",
+    "theme": "dark"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "designer",
+    "theme": "dark"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "general",
+    "theme": "dark"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "reviewer",
+    "theme": "dark"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "tester",
+    "theme": "dark"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "writer",
+    "theme": "dark"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "xiaomajiang",
+    "theme": "dark"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "analyst",
+    "theme": "light"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "designer",
+    "theme": "light"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "general",
+    "theme": "light"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "reviewer",
+    "theme": "light"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "tester",
+    "theme": "light"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "writer",
+    "theme": "light"
+  },
+  {
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "id": "xiaomajiang",
+    "theme": "light"
+  }
+]

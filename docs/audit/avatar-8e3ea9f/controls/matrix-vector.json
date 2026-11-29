@@ -1,0 +1,1514 @@
+[
+  {
+    "name": "vector-dark-analyst-1-0",
+    "id": "analyst",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-0.svg",
+    "sha256": "b13ad3a1dc4394ce4e5f48632966fdda94dd8ed24aec747783dd1bdf31e05ac3",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-0.png"
+  },
+  {
+    "name": "vector-dark-analyst-1-0.5",
+    "id": "analyst",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-0.5.svg",
+    "sha256": "b10919290b6fbaf69c502d5dd8969525728496978204e975b00063ee232dfe91",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-0.5.png"
+  },
+  {
+    "name": "vector-dark-analyst-1-1",
+    "id": "analyst",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-1-1.svg",
+    "sha256": "b99eca4bfac9fb5e350b87c93fbf47905ba23990a19f37a0ee344f0bf256b862",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-1-1.png"
+  },
+  {
+    "name": "vector-dark-analyst-2-0",
+    "id": "analyst",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-0.svg",
+    "sha256": "b13ad3a1dc4394ce4e5f48632966fdda94dd8ed24aec747783dd1bdf31e05ac3",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-0.png"
+  },
+  {
+    "name": "vector-dark-analyst-2-0.5",
+    "id": "analyst",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-0.5.svg",
+    "sha256": "b10919290b6fbaf69c502d5dd8969525728496978204e975b00063ee232dfe91",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-0.5.png"
+  },
+  {
+    "name": "vector-dark-analyst-2-1",
+    "id": "analyst",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-analyst-2-1.svg",
+    "sha256": "b99eca4bfac9fb5e350b87c93fbf47905ba23990a19f37a0ee344f0bf256b862",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-analyst-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-analyst-2-1.png"
+  },
+  {
+    "name": "vector-dark-designer-1-0",
+    "id": "designer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-0.svg",
+    "sha256": "41d5ec43cb277224955efb4385e9cd1c6501d18560f602e917b1c359eac14c6f",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-0.png"
+  },
+  {
+    "name": "vector-dark-designer-1-0.5",
+    "id": "designer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-0.5.svg",
+    "sha256": "c80821e4f75bbd0386668deecdd01c3df5c5387cba7c29818b39be7928d392dc",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-0.5.png"
+  },
+  {
+    "name": "vector-dark-designer-1-1",
+    "id": "designer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-1-1.svg",
+    "sha256": "da1cc7693456162863082254cffdecefa05057913a423c53dca3fc7ba57b690d",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-1-1.png"
+  },
+  {
+    "name": "vector-dark-designer-2-0",
+    "id": "designer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-0.svg",
+    "sha256": "41d5ec43cb277224955efb4385e9cd1c6501d18560f602e917b1c359eac14c6f",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-0.png"
+  },
+  {
+    "name": "vector-dark-designer-2-0.5",
+    "id": "designer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-0.5.svg",
+    "sha256": "c80821e4f75bbd0386668deecdd01c3df5c5387cba7c29818b39be7928d392dc",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-0.5.png"
+  },
+  {
+    "name": "vector-dark-designer-2-1",
+    "id": "designer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-designer-2-1.svg",
+    "sha256": "da1cc7693456162863082254cffdecefa05057913a423c53dca3fc7ba57b690d",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-designer-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-designer-2-1.png"
+  },
+  {
+    "name": "vector-dark-general-1-0",
+    "id": "general",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-0.svg",
+    "sha256": "710cb1f629599037b79b466e98122b14e6ce3bd9e12490b0e9cb848cae55a7a9",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-0.png"
+  },
+  {
+    "name": "vector-dark-general-1-0.5",
+    "id": "general",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-0.5.svg",
+    "sha256": "b5abcd400eb8f833e6bea12373f2aed4d7e2d55b48abc40af664ee2fa57eca02",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-0.5.png"
+  },
+  {
+    "name": "vector-dark-general-1-1",
+    "id": "general",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-general-1-1.svg",
+    "sha256": "609adcdb3147413b5ada635e44723d1bf7935bcb750cb08fc6971755d2b4d462",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-1-1.png"
+  },
+  {
+    "name": "vector-dark-general-2-0",
+    "id": "general",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-0.svg",
+    "sha256": "710cb1f629599037b79b466e98122b14e6ce3bd9e12490b0e9cb848cae55a7a9",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-0.png"
+  },
+  {
+    "name": "vector-dark-general-2-0.5",
+    "id": "general",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-0.5.svg",
+    "sha256": "b5abcd400eb8f833e6bea12373f2aed4d7e2d55b48abc40af664ee2fa57eca02",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-0.5.png"
+  },
+  {
+    "name": "vector-dark-general-2-1",
+    "id": "general",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-general-2-1.svg",
+    "sha256": "609adcdb3147413b5ada635e44723d1bf7935bcb750cb08fc6971755d2b4d462",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-general-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-general-2-1.png"
+  },
+  {
+    "name": "vector-dark-reviewer-1-0",
+    "id": "reviewer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-0.svg",
+    "sha256": "3691cbe4a21ce0a0c670a33a85ec36e75cd2a5b3a0042ad833f522852bc0cf61",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-0.png"
+  },
+  {
+    "name": "vector-dark-reviewer-1-0.5",
+    "id": "reviewer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-0.5.svg",
+    "sha256": "108a71491f0acfb0f7eb5f0f763827ac89272de5494c66224723a3d983549ee2",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-0.5.png"
+  },
+  {
+    "name": "vector-dark-reviewer-1-1",
+    "id": "reviewer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-1-1.svg",
+    "sha256": "2b8020617f185c0cb273984ec23a6028dfb74d0a127efe28ef17ab12c8986a0e",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-1-1.png"
+  },
+  {
+    "name": "vector-dark-reviewer-2-0",
+    "id": "reviewer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-0.svg",
+    "sha256": "3691cbe4a21ce0a0c670a33a85ec36e75cd2a5b3a0042ad833f522852bc0cf61",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-0.png"
+  },
+  {
+    "name": "vector-dark-reviewer-2-0.5",
+    "id": "reviewer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-0.5.svg",
+    "sha256": "108a71491f0acfb0f7eb5f0f763827ac89272de5494c66224723a3d983549ee2",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-0.5.png"
+  },
+  {
+    "name": "vector-dark-reviewer-2-1",
+    "id": "reviewer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-reviewer-2-1.svg",
+    "sha256": "2b8020617f185c0cb273984ec23a6028dfb74d0a127efe28ef17ab12c8986a0e",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-reviewer-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-reviewer-2-1.png"
+  },
+  {
+    "name": "vector-dark-tester-1-0",
+    "id": "tester",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-0.svg",
+    "sha256": "2371597ec995f806a55546d41907d5dbb8792c11624bf3b56034dd58ebd62df6",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-0.png"
+  },
+  {
+    "name": "vector-dark-tester-1-0.5",
+    "id": "tester",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-0.5.svg",
+    "sha256": "9101bcb039420e6d339e8ea568e4fe3ee0de34e21ce5c4c3e68fe709a8366bef",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-0.5.png"
+  },
+  {
+    "name": "vector-dark-tester-1-1",
+    "id": "tester",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-1-1.svg",
+    "sha256": "66246868710dfd0fe4d8c337b60b3d5a4401c613d24ef85dce82137203080e37",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-1-1.png"
+  },
+  {
+    "name": "vector-dark-tester-2-0",
+    "id": "tester",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-0.svg",
+    "sha256": "2371597ec995f806a55546d41907d5dbb8792c11624bf3b56034dd58ebd62df6",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-0.png"
+  },
+  {
+    "name": "vector-dark-tester-2-0.5",
+    "id": "tester",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-0.5.svg",
+    "sha256": "9101bcb039420e6d339e8ea568e4fe3ee0de34e21ce5c4c3e68fe709a8366bef",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-0.5.png"
+  },
+  {
+    "name": "vector-dark-tester-2-1",
+    "id": "tester",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-tester-2-1.svg",
+    "sha256": "66246868710dfd0fe4d8c337b60b3d5a4401c613d24ef85dce82137203080e37",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-tester-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-tester-2-1.png"
+  },
+  {
+    "name": "vector-dark-writer-1-0",
+    "id": "writer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-0.svg",
+    "sha256": "d6e2c7749a6f2017ce86f5a1c9a60150c19be16803415eb53b62405642f39c7e",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-0.png"
+  },
+  {
+    "name": "vector-dark-writer-1-0.5",
+    "id": "writer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-0.5.svg",
+    "sha256": "82f1d6dcacee69ebaaf4ed53a98983e5ec049e368577d4127e52d327e44faf5e",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-0.5.png"
+  },
+  {
+    "name": "vector-dark-writer-1-1",
+    "id": "writer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-1-1.svg",
+    "sha256": "7b44dbcbc1418fbde6eeeb1e32bed7bdf949dad127a6c61b9acb74a9766a4108",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-1-1.png"
+  },
+  {
+    "name": "vector-dark-writer-2-0",
+    "id": "writer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-0.svg",
+    "sha256": "d6e2c7749a6f2017ce86f5a1c9a60150c19be16803415eb53b62405642f39c7e",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-0.png"
+  },
+  {
+    "name": "vector-dark-writer-2-0.5",
+    "id": "writer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-0.5.svg",
+    "sha256": "82f1d6dcacee69ebaaf4ed53a98983e5ec049e368577d4127e52d327e44faf5e",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-0.5.png"
+  },
+  {
+    "name": "vector-dark-writer-2-1",
+    "id": "writer",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-writer-2-1.svg",
+    "sha256": "7b44dbcbc1418fbde6eeeb1e32bed7bdf949dad127a6c61b9acb74a9766a4108",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-writer-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-writer-2-1.png"
+  },
+  {
+    "name": "vector-dark-xiaomajiang-1-0",
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-0.svg",
+    "sha256": "cfca345b33a4fdb8c361b0ea9e45a041b5abc0081a1bd156a4a0665d5bd6294d",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-0.png"
+  },
+  {
+    "name": "vector-dark-xiaomajiang-1-0.5",
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-0.5.svg",
+    "sha256": "f2d7087d0c171ed0328752f580e59cfe29b0df8509bbf296b3c2aa1e7885241a",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-0.5.png"
+  },
+  {
+    "name": "vector-dark-xiaomajiang-1-1",
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-1-1.svg",
+    "sha256": "170c2c7e4d595f241d15d16a85730da9c2d46faf3b40763021fcdccb082b7ad7",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-1-1.png"
+  },
+  {
+    "name": "vector-dark-xiaomajiang-2-0",
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-0.svg",
+    "sha256": "cfca345b33a4fdb8c361b0ea9e45a041b5abc0081a1bd156a4a0665d5bd6294d",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-0.png"
+  },
+  {
+    "name": "vector-dark-xiaomajiang-2-0.5",
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-0.5.svg",
+    "sha256": "f2d7087d0c171ed0328752f580e59cfe29b0df8509bbf296b3c2aa1e7885241a",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-0.5.png"
+  },
+  {
+    "name": "vector-dark-xiaomajiang-2-1",
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-dark-xiaomajiang-2-1.svg",
+    "sha256": "170c2c7e4d595f241d15d16a85730da9c2d46faf3b40763021fcdccb082b7ad7",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-dark-xiaomajiang-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-dark-xiaomajiang-2-1.png"
+  },
+  {
+    "name": "vector-light-analyst-1-0",
+    "id": "analyst",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-0.svg",
+    "sha256": "b13ad3a1dc4394ce4e5f48632966fdda94dd8ed24aec747783dd1bdf31e05ac3",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-0.png"
+  },
+  {
+    "name": "vector-light-analyst-1-0.5",
+    "id": "analyst",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-0.5.svg",
+    "sha256": "b10919290b6fbaf69c502d5dd8969525728496978204e975b00063ee232dfe91",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-0.5.png"
+  },
+  {
+    "name": "vector-light-analyst-1-1",
+    "id": "analyst",
+    "theme": "light",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-1-1.svg",
+    "sha256": "b99eca4bfac9fb5e350b87c93fbf47905ba23990a19f37a0ee344f0bf256b862",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-1-1.png"
+  },
+  {
+    "name": "vector-light-analyst-2-0",
+    "id": "analyst",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-0.svg",
+    "sha256": "b13ad3a1dc4394ce4e5f48632966fdda94dd8ed24aec747783dd1bdf31e05ac3",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-0.png"
+  },
+  {
+    "name": "vector-light-analyst-2-0.5",
+    "id": "analyst",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-0.5.svg",
+    "sha256": "b10919290b6fbaf69c502d5dd8969525728496978204e975b00063ee232dfe91",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-0.5.png"
+  },
+  {
+    "name": "vector-light-analyst-2-1",
+    "id": "analyst",
+    "theme": "light",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-analyst-2-1.svg",
+    "sha256": "b99eca4bfac9fb5e350b87c93fbf47905ba23990a19f37a0ee344f0bf256b862",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-analyst-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-analyst-2-1.png"
+  },
+  {
+    "name": "vector-light-designer-1-0",
+    "id": "designer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-0.svg",
+    "sha256": "41d5ec43cb277224955efb4385e9cd1c6501d18560f602e917b1c359eac14c6f",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-0.png"
+  },
+  {
+    "name": "vector-light-designer-1-0.5",
+    "id": "designer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-0.5.svg",
+    "sha256": "c80821e4f75bbd0386668deecdd01c3df5c5387cba7c29818b39be7928d392dc",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-0.5.png"
+  },
+  {
+    "name": "vector-light-designer-1-1",
+    "id": "designer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-designer-1-1.svg",
+    "sha256": "da1cc7693456162863082254cffdecefa05057913a423c53dca3fc7ba57b690d",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-1-1.png"
+  },
+  {
+    "name": "vector-light-designer-2-0",
+    "id": "designer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-0.svg",
+    "sha256": "41d5ec43cb277224955efb4385e9cd1c6501d18560f602e917b1c359eac14c6f",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-0.png"
+  },
+  {
+    "name": "vector-light-designer-2-0.5",
+    "id": "designer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-0.5.svg",
+    "sha256": "c80821e4f75bbd0386668deecdd01c3df5c5387cba7c29818b39be7928d392dc",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-0.5.png"
+  },
+  {
+    "name": "vector-light-designer-2-1",
+    "id": "designer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-designer-2-1.svg",
+    "sha256": "da1cc7693456162863082254cffdecefa05057913a423c53dca3fc7ba57b690d",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-designer-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-designer-2-1.png"
+  },
+  {
+    "name": "vector-light-general-1-0",
+    "id": "general",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-0.svg",
+    "sha256": "710cb1f629599037b79b466e98122b14e6ce3bd9e12490b0e9cb848cae55a7a9",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-0.png"
+  },
+  {
+    "name": "vector-light-general-1-0.5",
+    "id": "general",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-0.5.svg",
+    "sha256": "b5abcd400eb8f833e6bea12373f2aed4d7e2d55b48abc40af664ee2fa57eca02",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-0.5.png"
+  },
+  {
+    "name": "vector-light-general-1-1",
+    "id": "general",
+    "theme": "light",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-general-1-1.svg",
+    "sha256": "609adcdb3147413b5ada635e44723d1bf7935bcb750cb08fc6971755d2b4d462",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-1-1.png"
+  },
+  {
+    "name": "vector-light-general-2-0",
+    "id": "general",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-0.svg",
+    "sha256": "710cb1f629599037b79b466e98122b14e6ce3bd9e12490b0e9cb848cae55a7a9",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-0.png"
+  },
+  {
+    "name": "vector-light-general-2-0.5",
+    "id": "general",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-0.5.svg",
+    "sha256": "b5abcd400eb8f833e6bea12373f2aed4d7e2d55b48abc40af664ee2fa57eca02",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-0.5.png"
+  },
+  {
+    "name": "vector-light-general-2-1",
+    "id": "general",
+    "theme": "light",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-general-2-1.svg",
+    "sha256": "609adcdb3147413b5ada635e44723d1bf7935bcb750cb08fc6971755d2b4d462",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-general-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-general-2-1.png"
+  },
+  {
+    "name": "vector-light-reviewer-1-0",
+    "id": "reviewer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-0.svg",
+    "sha256": "3691cbe4a21ce0a0c670a33a85ec36e75cd2a5b3a0042ad833f522852bc0cf61",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-0.png"
+  },
+  {
+    "name": "vector-light-reviewer-1-0.5",
+    "id": "reviewer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-0.5.svg",
+    "sha256": "108a71491f0acfb0f7eb5f0f763827ac89272de5494c66224723a3d983549ee2",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-0.5.png"
+  },
+  {
+    "name": "vector-light-reviewer-1-1",
+    "id": "reviewer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-1-1.svg",
+    "sha256": "2b8020617f185c0cb273984ec23a6028dfb74d0a127efe28ef17ab12c8986a0e",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-1-1.png"
+  },
+  {
+    "name": "vector-light-reviewer-2-0",
+    "id": "reviewer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-0.svg",
+    "sha256": "3691cbe4a21ce0a0c670a33a85ec36e75cd2a5b3a0042ad833f522852bc0cf61",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-0.png"
+  },
+  {
+    "name": "vector-light-reviewer-2-0.5",
+    "id": "reviewer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-0.5.svg",
+    "sha256": "108a71491f0acfb0f7eb5f0f763827ac89272de5494c66224723a3d983549ee2",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-0.5.png"
+  },
+  {
+    "name": "vector-light-reviewer-2-1",
+    "id": "reviewer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-reviewer-2-1.svg",
+    "sha256": "2b8020617f185c0cb273984ec23a6028dfb74d0a127efe28ef17ab12c8986a0e",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-reviewer-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-reviewer-2-1.png"
+  },
+  {
+    "name": "vector-light-tester-1-0",
+    "id": "tester",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-0.svg",
+    "sha256": "2371597ec995f806a55546d41907d5dbb8792c11624bf3b56034dd58ebd62df6",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-0.png"
+  },
+  {
+    "name": "vector-light-tester-1-0.5",
+    "id": "tester",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-0.5.svg",
+    "sha256": "9101bcb039420e6d339e8ea568e4fe3ee0de34e21ce5c4c3e68fe709a8366bef",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-0.5.png"
+  },
+  {
+    "name": "vector-light-tester-1-1",
+    "id": "tester",
+    "theme": "light",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-tester-1-1.svg",
+    "sha256": "66246868710dfd0fe4d8c337b60b3d5a4401c613d24ef85dce82137203080e37",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-1-1.png"
+  },
+  {
+    "name": "vector-light-tester-2-0",
+    "id": "tester",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-0.svg",
+    "sha256": "2371597ec995f806a55546d41907d5dbb8792c11624bf3b56034dd58ebd62df6",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-0.png"
+  },
+  {
+    "name": "vector-light-tester-2-0.5",
+    "id": "tester",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-0.5.svg",
+    "sha256": "9101bcb039420e6d339e8ea568e4fe3ee0de34e21ce5c4c3e68fe709a8366bef",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-0.5.png"
+  },
+  {
+    "name": "vector-light-tester-2-1",
+    "id": "tester",
+    "theme": "light",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-tester-2-1.svg",
+    "sha256": "66246868710dfd0fe4d8c337b60b3d5a4401c613d24ef85dce82137203080e37",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-tester-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-tester-2-1.png"
+  },
+  {
+    "name": "vector-light-writer-1-0",
+    "id": "writer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-0.svg",
+    "sha256": "d6e2c7749a6f2017ce86f5a1c9a60150c19be16803415eb53b62405642f39c7e",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-0.png"
+  },
+  {
+    "name": "vector-light-writer-1-0.5",
+    "id": "writer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-0.5.svg",
+    "sha256": "82f1d6dcacee69ebaaf4ed53a98983e5ec049e368577d4127e52d327e44faf5e",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-0.5.png"
+  },
+  {
+    "name": "vector-light-writer-1-1",
+    "id": "writer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-writer-1-1.svg",
+    "sha256": "7b44dbcbc1418fbde6eeeb1e32bed7bdf949dad127a6c61b9acb74a9766a4108",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-1-1.png"
+  },
+  {
+    "name": "vector-light-writer-2-0",
+    "id": "writer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-0.svg",
+    "sha256": "d6e2c7749a6f2017ce86f5a1c9a60150c19be16803415eb53b62405642f39c7e",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-0.png"
+  },
+  {
+    "name": "vector-light-writer-2-0.5",
+    "id": "writer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-0.5.svg",
+    "sha256": "82f1d6dcacee69ebaaf4ed53a98983e5ec049e368577d4127e52d327e44faf5e",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-0.5.png"
+  },
+  {
+    "name": "vector-light-writer-2-1",
+    "id": "writer",
+    "theme": "light",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-writer-2-1.svg",
+    "sha256": "7b44dbcbc1418fbde6eeeb1e32bed7bdf949dad127a6c61b9acb74a9766a4108",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-writer-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-writer-2-1.png"
+  },
+  {
+    "name": "vector-light-xiaomajiang-1-0",
+    "id": "xiaomajiang",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-0.svg",
+    "sha256": "cfca345b33a4fdb8c361b0ea9e45a041b5abc0081a1bd156a4a0665d5bd6294d",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-0.png"
+  },
+  {
+    "name": "vector-light-xiaomajiang-1-0.5",
+    "id": "xiaomajiang",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-0.5.svg",
+    "sha256": "f2d7087d0c171ed0328752f580e59cfe29b0df8509bbf296b3c2aa1e7885241a",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-0.5.png"
+  },
+  {
+    "name": "vector-light-xiaomajiang-1-1",
+    "id": "xiaomajiang",
+    "theme": "light",
+    "scale": 1,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-1-1.svg",
+    "sha256": "170c2c7e4d595f241d15d16a85730da9c2d46faf3b40763021fcdccb082b7ad7",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-1-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-1-1.png"
+  },
+  {
+    "name": "vector-light-xiaomajiang-2-0",
+    "id": "xiaomajiang",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-0.svg",
+    "sha256": "cfca345b33a4fdb8c361b0ea9e45a041b5abc0081a1bd156a4a0665d5bd6294d",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-0.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-0.png"
+  },
+  {
+    "name": "vector-light-xiaomajiang-2-0.5",
+    "id": "xiaomajiang",
+    "theme": "light",
+    "scale": 2,
+    "phase": 0.5,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-0.5.svg",
+    "sha256": "f2d7087d0c171ed0328752f580e59cfe29b0df8509bbf296b3c2aa1e7885241a",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-0.5.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-0.5.png"
+  },
+  {
+    "name": "vector-light-xiaomajiang-2-1",
+    "id": "xiaomajiang",
+    "theme": "light",
+    "scale": 2,
+    "phase": 1,
+    "offset": 0,
+    "avatarSize": 80,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/vector-light-xiaomajiang-2-1.svg",
+    "sha256": "170c2c7e4d595f241d15d16a85730da9c2d46faf3b40763021fcdccb082b7ad7",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-vector-light-xiaomajiang-2-1.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-vector-light-xiaomajiang-2-1.png"
+  }
+]

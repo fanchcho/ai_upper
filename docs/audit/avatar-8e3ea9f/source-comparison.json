@@ -1,0 +1,1864 @@
+[
+  {
+    "id": "analyst",
+    "theme": "dark",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 33,
+    "paths_qml": 32,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(37, 37, 40)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          502.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_75",
+        "bbox": [
+          502.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          474.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          461.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "designer",
+    "theme": "dark",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 35,
+    "paths_qml": 34,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(37, 37, 40)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          648.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_75",
+        "bbox": [
+          648.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          620.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          607.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "general",
+    "theme": "dark",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 65,
+    "paths_qml": 64,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(37, 37, 40)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          794.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_75",
+        "bbox": [
+          794.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          766.0,
+          330.75,
+          104.0,
+          112.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          753.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "reviewer",
+    "theme": "dark",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 46,
+    "paths_qml": 45,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(37, 37, 40)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          940.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_75",
+        "bbox": [
+          940.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          912.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          899.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "tester",
+    "theme": "dark",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 68,
+    "paths_qml": 67,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(37, 37, 40)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          1086.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_75",
+        "bbox": [
+          1086.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          1058.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          1045.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "writer",
+    "theme": "dark",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 50,
+    "paths_qml": 49,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(37, 37, 40)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          721.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_75",
+        "bbox": [
+          721.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          693.0,
+          492.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          680.0,
+          475.75,
+          130.0,
+          150.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 50,
+    "paths_qml": 49,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(37, 37, 40)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          867.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_75",
+        "bbox": [
+          867.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          839.0,
+          492.75,
+          104.0,
+          116.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          826.0,
+          475.75,
+          130.0,
+          150.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "analyst",
+    "theme": "light",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 33,
+    "paths_qml": 32,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(247, 247, 248)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          502.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_111",
+        "bbox": [
+          502.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          474.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          461.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "designer",
+    "theme": "light",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 35,
+    "paths_qml": 34,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(247, 247, 248)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          648.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_111",
+        "bbox": [
+          648.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          620.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          607.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "general",
+    "theme": "light",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 65,
+    "paths_qml": 64,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(247, 247, 248)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          794.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_111",
+        "bbox": [
+          794.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          766.0,
+          330.75,
+          104.0,
+          112.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          753.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "reviewer",
+    "theme": "light",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 46,
+    "paths_qml": 45,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(247, 247, 248)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          940.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_111",
+        "bbox": [
+          940.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          912.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          899.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "tester",
+    "theme": "light",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 68,
+    "paths_qml": 67,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(247, 247, 248)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          1086.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_111",
+        "bbox": [
+          1086.0,
+          330.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          1058.0,
+          330.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          1045.0,
+          313.75,
+          130.0,
+          146.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "writer",
+    "theme": "light",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 50,
+    "paths_qml": 49,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(247, 247, 248)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          721.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_111",
+        "bbox": [
+          721.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          693.0,
+          492.75,
+          104.0,
+          71.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          680.0,
+          475.75,
+          130.0,
+          150.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  },
+  {
+    "id": "xiaomajiang",
+    "theme": "light",
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paths_deva": 50,
+    "paths_qml": 49,
+    "unmatched_deva": [],
+    "unmatched_qml": [
+      "M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z"
+    ],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "card_bg": "rgb(247, 247, 248)",
+    "ancestors_qml": [
+      {
+        "type": "QQuickImage",
+        "bbox": [
+          867.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "Avatar_QMLTYPE_111",
+        "bbox": [
+          867.0,
+          492.75,
+          48.0,
+          48.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          839.0,
+          492.75,
+          104.0,
+          116.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRectangle_QML_262",
+        "bbox": [
+          826.0,
+          475.75,
+          130.0,
+          150.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem_QML_261",
+        "bbox": [
+          448.0,
+          289.75,
+          740.0,
+          336.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickColumn",
+        "bbox": [
+          448.0,
+          234.25,
+          740.0,
+          391.5
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          40.0,
+          924.0,
+          780.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickItem",
+        "bbox": [
+          356.0,
+          0.0,
+          924.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickContentItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickControl",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      },
+      {
+        "type": "QQuickRootItem",
+        "bbox": [
+          0.0,
+          0.0,
+          1280.0,
+          820.0
+        ],
+        "clip": false
+      }
+    ]
+  }
+]

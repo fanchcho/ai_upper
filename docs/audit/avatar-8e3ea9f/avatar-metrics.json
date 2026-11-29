@@ -1,0 +1,1822 @@
+[
+  {
+    "max_channel": 218,
+    "ge2_pixels": 641,
+    "total_pixels": 4160,
+    "ge2_percent": 15.408653846153847,
+    "bbox": [
+      8,
+      8,
+      56,
+      61
+    ],
+    "id": "analyst",
+    "theme": "dark",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      502,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      502.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      494,
+      318,
+      558,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-analyst.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 218,
+    "ge2_pixels": 758,
+    "total_pixels": 4160,
+    "ge2_percent": 18.221153846153847,
+    "bbox": [
+      8,
+      12,
+      56,
+      61
+    ],
+    "id": "designer",
+    "theme": "dark",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      648,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      648.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      640,
+      318,
+      704,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-designer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 218,
+    "ge2_pixels": 696,
+    "total_pixels": 4160,
+    "ge2_percent": 16.73076923076923,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "general",
+    "theme": "dark",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      794,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      794.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      786,
+      318,
+      850,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-general.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 218,
+    "ge2_pixels": 698,
+    "total_pixels": 4160,
+    "ge2_percent": 16.778846153846153,
+    "bbox": [
+      8,
+      5,
+      56,
+      61
+    ],
+    "id": "reviewer",
+    "theme": "dark",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      940,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      940.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      932,
+      318,
+      996,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-reviewer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 218,
+    "ge2_pixels": 728,
+    "total_pixels": 4160,
+    "ge2_percent": 17.5,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "tester",
+    "theme": "dark",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      1086,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      1086.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      1078,
+      318,
+      1142,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-tester.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 205,
+    "ge2_pixels": 689,
+    "total_pixels": 4160,
+    "ge2_percent": 16.5625,
+    "bbox": [
+      8,
+      10,
+      56,
+      61
+    ],
+    "id": "writer",
+    "theme": "dark",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      721,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      721.0,
+      492.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      713,
+      480,
+      777,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-writer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 205,
+    "ge2_pixels": 677,
+    "total_pixels": 4160,
+    "ge2_percent": 16.274038461538463,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      867,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      867.0,
+      492.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      859,
+      480,
+      923,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-dark-xiaomajiang.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 55,
+    "ge2_pixels": 611,
+    "total_pixels": 4160,
+    "ge2_percent": 14.6875,
+    "bbox": [
+      8,
+      8,
+      56,
+      61
+    ],
+    "id": "analyst",
+    "theme": "dark",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      502,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      501.0,
+      325.75,
+      50.0,
+      53.0
+    ],
+    "roi": [
+      494,
+      318,
+      558,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-analyst.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 64,
+    "ge2_pixels": 720,
+    "total_pixels": 4160,
+    "ge2_percent": 17.307692307692307,
+    "bbox": [
+      8,
+      12,
+      56,
+      61
+    ],
+    "id": "designer",
+    "theme": "dark",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      648,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      647.0,
+      329.75,
+      50.0,
+      49.0
+    ],
+    "roi": [
+      640,
+      318,
+      704,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-designer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 56,
+    "ge2_pixels": 647,
+    "total_pixels": 4160,
+    "ge2_percent": 15.552884615384615,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "general",
+    "theme": "dark",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      794,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      793.0,
+      326.75,
+      50.0,
+      52.0
+    ],
+    "roi": [
+      786,
+      318,
+      850,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-general.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 73,
+    "ge2_pixels": 654,
+    "total_pixels": 4160,
+    "ge2_percent": 15.721153846153847,
+    "bbox": [
+      8,
+      5,
+      56,
+      61
+    ],
+    "id": "reviewer",
+    "theme": "dark",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      940,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      939.0,
+      322.75,
+      50.0,
+      56.0
+    ],
+    "roi": [
+      932,
+      318,
+      996,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-reviewer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 56,
+    "ge2_pixels": 674,
+    "total_pixels": 4160,
+    "ge2_percent": 16.201923076923077,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "tester",
+    "theme": "dark",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      1086,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      1085.0,
+      326.75,
+      50.0,
+      52.0
+    ],
+    "roi": [
+      1078,
+      318,
+      1142,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-tester.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 44,
+    "ge2_pixels": 645,
+    "total_pixels": 4160,
+    "ge2_percent": 15.504807692307693,
+    "bbox": [
+      8,
+      10,
+      56,
+      61
+    ],
+    "id": "writer",
+    "theme": "dark",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      721,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      720.0,
+      489.75,
+      50.0,
+      51.0
+    ],
+    "roi": [
+      713,
+      480,
+      777,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-writer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 45,
+    "ge2_pixels": 643,
+    "total_pixels": 4160,
+    "ge2_percent": 15.45673076923077,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      867,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      866.0,
+      488.75,
+      50.0,
+      52.0
+    ],
+    "roi": [
+      859,
+      480,
+      923,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-dark-xiaomajiang.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 248,
+    "ge2_pixels": 673,
+    "total_pixels": 4160,
+    "ge2_percent": 16.177884615384617,
+    "bbox": [
+      8,
+      8,
+      56,
+      61
+    ],
+    "id": "analyst",
+    "theme": "light",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      502,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      502.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      494,
+      318,
+      558,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-analyst.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 247,
+    "ge2_pixels": 767,
+    "total_pixels": 4160,
+    "ge2_percent": 18.4375,
+    "bbox": [
+      8,
+      12,
+      56,
+      61
+    ],
+    "id": "designer",
+    "theme": "light",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      648,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      648.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      640,
+      318,
+      704,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-designer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 248,
+    "ge2_pixels": 702,
+    "total_pixels": 4160,
+    "ge2_percent": 16.875,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "general",
+    "theme": "light",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      794,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      794.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      786,
+      318,
+      850,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-general.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 248,
+    "ge2_pixels": 677,
+    "total_pixels": 4160,
+    "ge2_percent": 16.274038461538463,
+    "bbox": [
+      8,
+      5,
+      56,
+      61
+    ],
+    "id": "reviewer",
+    "theme": "light",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      940,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      940.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      932,
+      318,
+      996,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-reviewer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 247,
+    "ge2_pixels": 735,
+    "total_pixels": 4160,
+    "ge2_percent": 17.668269230769234,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "tester",
+    "theme": "light",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      1086,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      1086.0,
+      330.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      1078,
+      318,
+      1142,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-tester.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 248,
+    "ge2_pixels": 701,
+    "total_pixels": 4160,
+    "ge2_percent": 16.85096153846154,
+    "bbox": [
+      8,
+      10,
+      56,
+      61
+    ],
+    "id": "writer",
+    "theme": "light",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      721,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      721.0,
+      492.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      713,
+      480,
+      777,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-writer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 248,
+    "ge2_pixels": 692,
+    "total_pixels": 4160,
+    "ge2_percent": 16.634615384615383,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "xiaomajiang",
+    "theme": "light",
+    "stage": "before",
+    "head": "8e3ea9f20d",
+    "avatar_bbox": [
+      867,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      867.0,
+      492.75,
+      48.0,
+      48.0
+    ],
+    "roi": [
+      859,
+      480,
+      923,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-8e3ea9f20d-light-xiaomajiang.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 70,
+    "ge2_pixels": 653,
+    "total_pixels": 4160,
+    "ge2_percent": 15.697115384615385,
+    "bbox": [
+      8,
+      8,
+      56,
+      61
+    ],
+    "id": "analyst",
+    "theme": "light",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      502,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      501.0,
+      325.75,
+      50.0,
+      53.0
+    ],
+    "roi": [
+      494,
+      318,
+      558,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-analyst.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 78,
+    "ge2_pixels": 733,
+    "total_pixels": 4160,
+    "ge2_percent": 17.62019230769231,
+    "bbox": [
+      8,
+      12,
+      56,
+      61
+    ],
+    "id": "designer",
+    "theme": "light",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      648,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      647.0,
+      329.75,
+      50.0,
+      49.0
+    ],
+    "roi": [
+      640,
+      318,
+      704,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-designer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 59,
+    "ge2_pixels": 666,
+    "total_pixels": 4160,
+    "ge2_percent": 16.009615384615383,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "general",
+    "theme": "light",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      794,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      793.0,
+      326.75,
+      50.0,
+      52.0
+    ],
+    "roi": [
+      786,
+      318,
+      850,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-general.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 73,
+    "ge2_pixels": 641,
+    "total_pixels": 4160,
+    "ge2_percent": 15.408653846153847,
+    "bbox": [
+      8,
+      5,
+      56,
+      61
+    ],
+    "id": "reviewer",
+    "theme": "light",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      940,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      939.0,
+      322.75,
+      50.0,
+      56.0
+    ],
+    "roi": [
+      932,
+      318,
+      996,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-reviewer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 48,
+    "ge2_pixels": 691,
+    "total_pixels": 4160,
+    "ge2_percent": 16.610576923076923,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "tester",
+    "theme": "light",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      1086,
+      330.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      1085.0,
+      326.75,
+      50.0,
+      52.0
+    ],
+    "roi": [
+      1078,
+      318,
+      1142,
+      383
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-tester.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 59,
+    "ge2_pixels": 661,
+    "total_pixels": 4160,
+    "ge2_percent": 15.889423076923077,
+    "bbox": [
+      8,
+      10,
+      56,
+      61
+    ],
+    "id": "writer",
+    "theme": "light",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      721,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      720.0,
+      489.75,
+      50.0,
+      51.0
+    ],
+    "roi": [
+      713,
+      480,
+      777,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-writer.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  },
+  {
+    "max_channel": 94,
+    "ge2_pixels": 657,
+    "total_pixels": 4160,
+    "ge2_percent": 15.79326923076923,
+    "bbox": [
+      8,
+      9,
+      56,
+      61
+    ],
+    "id": "xiaomajiang",
+    "theme": "light",
+    "stage": "after",
+    "head": "deb9cd1123",
+    "avatar_bbox": [
+      867,
+      492.75,
+      48,
+      48
+    ],
+    "bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "card_bbox_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_bbox": [
+      866.0,
+      488.75,
+      50.0,
+      52.0
+    ],
+    "roi": [
+      859,
+      480,
+      923,
+      545
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/pair-deb9cd1123-light-xiaomajiang.png",
+    "clip_qml": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "clip_original": [
+      "visible",
+      "visible",
+      "visible",
+      "visible"
+    ],
+    "container_radius": [
+      "12px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  }
+]

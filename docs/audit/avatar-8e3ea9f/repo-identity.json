@@ -1,0 +1,8 @@
+{
+  "cwd": "/home/agent/shared_workspace/pc/ai_upper",
+  "git_root": "/home/agent/shared_workspace/pc/ai_upper",
+  "branch": "develop",
+  "alias_same_inode": true,
+  "baseline": "8e3ea9f20df423b06519b55b76ea292d090da5f5",
+  "code_head": "deb9cd11236196aac63428e769118cdf7f47000f"
+}

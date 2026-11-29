@@ -1,0 +1,142 @@
+[
+  {
+    "theme": "dark",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/analyst.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-dark/deva/personas/analyst.md",
+    "reference_sha256": "94858766240e42053718cffd73dc71bb861653f9ed31ff50ebe8cc4b2155ec68",
+    "qml_sha256": "94858766240e42053718cffd73dc71bb861653f9ed31ff50ebe8cc4b2155ec68",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/analyst.md",
+    "electron_sha256": "94858766240e42053718cffd73dc71bb861653f9ed31ff50ebe8cc4b2155ec68",
+    "equal": true
+  },
+  {
+    "theme": "dark",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/designer.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-dark/deva/personas/designer.md",
+    "reference_sha256": "2fffc0e983afe0bdb7a1398470f71cf221c4e24793bdf83c90cd57dcc87c90b7",
+    "qml_sha256": "2fffc0e983afe0bdb7a1398470f71cf221c4e24793bdf83c90cd57dcc87c90b7",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/designer.md",
+    "electron_sha256": "2fffc0e983afe0bdb7a1398470f71cf221c4e24793bdf83c90cd57dcc87c90b7",
+    "equal": true
+  },
+  {
+    "theme": "dark",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/general.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-dark/deva/personas/general.md",
+    "reference_sha256": "f74ccb6b825b740160753401ecfd127c6299bd56ffae2b84e20c3c6a7afdefcc",
+    "qml_sha256": "f74ccb6b825b740160753401ecfd127c6299bd56ffae2b84e20c3c6a7afdefcc",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/general.md",
+    "electron_sha256": "f74ccb6b825b740160753401ecfd127c6299bd56ffae2b84e20c3c6a7afdefcc",
+    "equal": true
+  },
+  {
+    "theme": "dark",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/reviewer.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-dark/deva/personas/reviewer.md",
+    "reference_sha256": "d6913f58ced135400c48a59d90b408eb41fa01ba7fda6bef9ccfc4a8f13a5981",
+    "qml_sha256": "d6913f58ced135400c48a59d90b408eb41fa01ba7fda6bef9ccfc4a8f13a5981",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/reviewer.md",
+    "electron_sha256": "d6913f58ced135400c48a59d90b408eb41fa01ba7fda6bef9ccfc4a8f13a5981",
+    "equal": true
+  },
+  {
+    "theme": "dark",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/tester.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-dark/deva/personas/tester.md",
+    "reference_sha256": "e0b01ac55aef9e7ee792a38f12472c59dfb7ac941161469a2dd2472b886aa0d8",
+    "qml_sha256": "e0b01ac55aef9e7ee792a38f12472c59dfb7ac941161469a2dd2472b886aa0d8",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/tester.md",
+    "electron_sha256": "e0b01ac55aef9e7ee792a38f12472c59dfb7ac941161469a2dd2472b886aa0d8",
+    "equal": true
+  },
+  {
+    "theme": "dark",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/writer.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-dark/deva/personas/writer.md",
+    "reference_sha256": "1c587e2c96ebad7992e2ed16374ed800ef671321c5448d4f3300a1ae695bc31a",
+    "qml_sha256": "1c587e2c96ebad7992e2ed16374ed800ef671321c5448d4f3300a1ae695bc31a",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/writer.md",
+    "electron_sha256": "1c587e2c96ebad7992e2ed16374ed800ef671321c5448d4f3300a1ae695bc31a",
+    "equal": true
+  },
+  {
+    "theme": "dark",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/xiaomajiang.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-dark/deva/personas/xiaomajiang.md",
+    "reference_sha256": "351b73c501a80626cc8a88449a05f09fb1cd9b3001f689904e5690469222413d",
+    "qml_sha256": "351b73c501a80626cc8a88449a05f09fb1cd9b3001f689904e5690469222413d",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/xiaomajiang.md",
+    "electron_sha256": "351b73c501a80626cc8a88449a05f09fb1cd9b3001f689904e5690469222413d",
+    "equal": true
+  },
+  {
+    "theme": "light",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/analyst.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-light/deva/personas/analyst.md",
+    "reference_sha256": "94858766240e42053718cffd73dc71bb861653f9ed31ff50ebe8cc4b2155ec68",
+    "qml_sha256": "94858766240e42053718cffd73dc71bb861653f9ed31ff50ebe8cc4b2155ec68",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/analyst.md",
+    "electron_sha256": "94858766240e42053718cffd73dc71bb861653f9ed31ff50ebe8cc4b2155ec68",
+    "equal": true
+  },
+  {
+    "theme": "light",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/designer.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-light/deva/personas/designer.md",
+    "reference_sha256": "2fffc0e983afe0bdb7a1398470f71cf221c4e24793bdf83c90cd57dcc87c90b7",
+    "qml_sha256": "2fffc0e983afe0bdb7a1398470f71cf221c4e24793bdf83c90cd57dcc87c90b7",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/designer.md",
+    "electron_sha256": "2fffc0e983afe0bdb7a1398470f71cf221c4e24793bdf83c90cd57dcc87c90b7",
+    "equal": true
+  },
+  {
+    "theme": "light",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/general.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-light/deva/personas/general.md",
+    "reference_sha256": "f74ccb6b825b740160753401ecfd127c6299bd56ffae2b84e20c3c6a7afdefcc",
+    "qml_sha256": "f74ccb6b825b740160753401ecfd127c6299bd56ffae2b84e20c3c6a7afdefcc",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/general.md",
+    "electron_sha256": "f74ccb6b825b740160753401ecfd127c6299bd56ffae2b84e20c3c6a7afdefcc",
+    "equal": true
+  },
+  {
+    "theme": "light",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/reviewer.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-light/deva/personas/reviewer.md",
+    "reference_sha256": "d6913f58ced135400c48a59d90b408eb41fa01ba7fda6bef9ccfc4a8f13a5981",
+    "qml_sha256": "d6913f58ced135400c48a59d90b408eb41fa01ba7fda6bef9ccfc4a8f13a5981",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/reviewer.md",
+    "electron_sha256": "d6913f58ced135400c48a59d90b408eb41fa01ba7fda6bef9ccfc4a8f13a5981",
+    "equal": true
+  },
+  {
+    "theme": "light",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/tester.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-light/deva/personas/tester.md",
+    "reference_sha256": "e0b01ac55aef9e7ee792a38f12472c59dfb7ac941161469a2dd2472b886aa0d8",
+    "qml_sha256": "e0b01ac55aef9e7ee792a38f12472c59dfb7ac941161469a2dd2472b886aa0d8",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/tester.md",
+    "electron_sha256": "e0b01ac55aef9e7ee792a38f12472c59dfb7ac941161469a2dd2472b886aa0d8",
+    "equal": true
+  },
+  {
+    "theme": "light",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/writer.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-light/deva/personas/writer.md",
+    "reference_sha256": "1c587e2c96ebad7992e2ed16374ed800ef671321c5448d4f3300a1ae695bc31a",
+    "qml_sha256": "1c587e2c96ebad7992e2ed16374ed800ef671321c5448d4f3300a1ae695bc31a",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/writer.md",
+    "electron_sha256": "1c587e2c96ebad7992e2ed16374ed800ef671321c5448d4f3300a1ae695bc31a",
+    "equal": true
+  },
+  {
+    "theme": "light",
+    "reference_seed_file": "/tmp/ai-upper-close-b2b1844e6d/.tmp/seed-dark/personas/xiaomajiang.md",
+    "qml_file": "/tmp/ai-upper-body/.tmp/quick-light/deva/personas/xiaomajiang.md",
+    "reference_sha256": "351b73c501a80626cc8a88449a05f09fb1cd9b3001f689904e5690469222413d",
+    "qml_sha256": "351b73c501a80626cc8a88449a05f09fb1cd9b3001f689904e5690469222413d",
+    "electron_file": "/tmp/ai-upper-recheck/.tmp/avatar-seven/personas/xiaomajiang.md",
+    "electron_sha256": "351b73c501a80626cc8a88449a05f09fb1cd9b3001f689904e5690469222413d",
+    "equal": true
+  }
+]

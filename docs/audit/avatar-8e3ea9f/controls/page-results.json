@@ -1,0 +1,1066 @@
+[
+  {
+    "max_channel": 55,
+    "ge2_pixels": 608,
+    "total_pixels": 6400,
+    "ge2_percent": 9.5,
+    "bbox": [
+      16,
+      12,
+      64,
+      65
+    ],
+    "name": "dark-analyst-1-page",
+    "id": "analyst",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-analyst.svg",
+    "sha256": "640b4794fa7bb9b76a2eee942b2332a34ea607ed69b841e97073a3bb322a39fc",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-dark-analyst-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-dark-analyst-1-page.png",
+    "paintRect": [
+      -1,
+      -5,
+      50,
+      53
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 5,
+      "ge2_pixels": 2,
+      "total_pixels": 4160,
+      "ge2_percent": 0.04807692307692308,
+      "bbox": [
+        37,
+        47,
+        52,
+        51
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 55,
+      "ge2_pixels": 608,
+      "total_pixels": 4160,
+      "ge2_percent": 14.615384615384617,
+      "bbox": [
+        8,
+        8,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 5,
+      "ge2_pixels": 1,
+      "total_pixels": 4160,
+      "ge2_percent": 0.02403846153846154,
+      "bbox": [
+        37,
+        47,
+        38,
+        48
+      ]
+    }
+  },
+  {
+    "max_channel": 64,
+    "ge2_pixels": 720,
+    "total_pixels": 6400,
+    "ge2_percent": 11.25,
+    "bbox": [
+      16,
+      16,
+      64,
+      65
+    ],
+    "name": "dark-designer-1-page",
+    "id": "designer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-designer.svg",
+    "sha256": "08233b1fea803ef79b4daf8048367de27396317e04beac2713cd575463660aeb",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-dark-designer-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-dark-designer-1-page.png",
+    "paintRect": [
+      -1,
+      -1,
+      50,
+      49
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 3,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        19,
+        20,
+        37,
+        55
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 64,
+      "ge2_pixels": 720,
+      "total_pixels": 4160,
+      "ge2_percent": 17.307692307692307,
+      "bbox": [
+        8,
+        12,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 3,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        19,
+        20,
+        37,
+        55
+      ]
+    }
+  },
+  {
+    "max_channel": 56,
+    "ge2_pixels": 646,
+    "total_pixels": 6400,
+    "ge2_percent": 10.09375,
+    "bbox": [
+      16,
+      13,
+      64,
+      65
+    ],
+    "name": "dark-general-1-page",
+    "id": "general",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-general.svg",
+    "sha256": "2c4dc701e7bded1dcc8c62f5cf320b1d2df91f1aa22bd7adde62d4afec47705c",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-dark-general-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-dark-general-1-page.png",
+    "paintRect": [
+      -1,
+      -4,
+      50,
+      52
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 5,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        24,
+        11,
+        46,
+        38
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 56,
+      "ge2_pixels": 646,
+      "total_pixels": 4160,
+      "ge2_percent": 15.528846153846153,
+      "bbox": [
+        8,
+        9,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 5,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        24,
+        11,
+        46,
+        38
+      ]
+    }
+  },
+  {
+    "max_channel": 73,
+    "ge2_pixels": 659,
+    "total_pixels": 6400,
+    "ge2_percent": 10.296875,
+    "bbox": [
+      16,
+      9,
+      64,
+      65
+    ],
+    "name": "dark-reviewer-1-page",
+    "id": "reviewer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-reviewer.svg",
+    "sha256": "0152622947ee90de287b60bccdb835738e2dc0bac97ad82bcbe1318177634808",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-dark-reviewer-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-dark-reviewer-1-page.png",
+    "paintRect": [
+      -1,
+      -8,
+      50,
+      56
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 12,
+      "ge2_pixels": 12,
+      "total_pixels": 4160,
+      "ge2_percent": 0.2884615384615385,
+      "bbox": [
+        26,
+        6,
+        37,
+        13
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 73,
+      "ge2_pixels": 659,
+      "total_pixels": 4160,
+      "ge2_percent": 15.841346153846153,
+      "bbox": [
+        8,
+        5,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 12,
+      "ge2_pixels": 12,
+      "total_pixels": 4160,
+      "ge2_percent": 0.2884615384615385,
+      "bbox": [
+        26,
+        6,
+        37,
+        13
+      ]
+    }
+  },
+  {
+    "max_channel": 56,
+    "ge2_pixels": 674,
+    "total_pixels": 6400,
+    "ge2_percent": 10.53125,
+    "bbox": [
+      16,
+      13,
+      64,
+      65
+    ],
+    "name": "dark-tester-1-page",
+    "id": "tester",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-tester.svg",
+    "sha256": "45c4f8ac59f8c8d61a048fe2d1e2e0bd428d31e6430156d51ca01db8b51631f2",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-dark-tester-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-dark-tester-1-page.png",
+    "paintRect": [
+      -1,
+      -4,
+      50,
+      52
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 6,
+      "ge2_pixels": 3,
+      "total_pixels": 4160,
+      "ge2_percent": 0.07211538461538462,
+      "bbox": [
+        22,
+        31,
+        46,
+        52
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 56,
+      "ge2_pixels": 674,
+      "total_pixels": 4160,
+      "ge2_percent": 16.201923076923077,
+      "bbox": [
+        8,
+        9,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 6,
+      "ge2_pixels": 3,
+      "total_pixels": 4160,
+      "ge2_percent": 0.07211538461538462,
+      "bbox": [
+        22,
+        31,
+        46,
+        52
+      ]
+    }
+  },
+  {
+    "max_channel": 44,
+    "ge2_pixels": 615,
+    "total_pixels": 6400,
+    "ge2_percent": 9.609375,
+    "bbox": [
+      16,
+      14,
+      64,
+      65
+    ],
+    "name": "dark-writer-1-page",
+    "id": "writer",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-writer.svg",
+    "sha256": "a70121a20d2b1c2f20147efde5dc113927f45fbe8988b88d429f6a0ba175e670",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-dark-writer-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-dark-writer-1-page.png",
+    "paintRect": [
+      -1,
+      -3,
+      50,
+      51
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 30,
+      "ge2_pixels": 81,
+      "total_pixels": 4160,
+      "ge2_percent": 1.9471153846153846,
+      "bbox": [
+        8,
+        12,
+        56,
+        54
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 44,
+      "ge2_pixels": 615,
+      "total_pixels": 4160,
+      "ge2_percent": 14.783653846153847,
+      "bbox": [
+        8,
+        10,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 30,
+      "ge2_pixels": 81,
+      "total_pixels": 4160,
+      "ge2_percent": 1.9471153846153846,
+      "bbox": [
+        8,
+        12,
+        56,
+        54
+      ]
+    }
+  },
+  {
+    "max_channel": 45,
+    "ge2_pixels": 640,
+    "total_pixels": 6400,
+    "ge2_percent": 10.0,
+    "bbox": [
+      16,
+      13,
+      64,
+      65
+    ],
+    "name": "dark-xiaomajiang-1-page",
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-dark-quick-seven-xiaomajiang.svg",
+    "sha256": "4e98c68cb64b3411ae3483c14de1f8b1f924f18f4a73dd55c0d5367451dae081",
+    "bg": [
+      37,
+      37,
+      40
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-dark-xiaomajiang-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-dark-xiaomajiang-1-page.png",
+    "paintRect": [
+      -1,
+      -4,
+      50,
+      52
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 16,
+      "ge2_pixels": 94,
+      "total_pixels": 4160,
+      "ge2_percent": 2.2596153846153846,
+      "bbox": [
+        8,
+        17,
+        56,
+        56
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 45,
+      "ge2_pixels": 640,
+      "total_pixels": 4160,
+      "ge2_percent": 15.384615384615385,
+      "bbox": [
+        8,
+        9,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 16,
+      "ge2_pixels": 94,
+      "total_pixels": 4160,
+      "ge2_percent": 2.2596153846153846,
+      "bbox": [
+        8,
+        17,
+        56,
+        56
+      ]
+    }
+  },
+  {
+    "max_channel": 70,
+    "ge2_pixels": 653,
+    "total_pixels": 6400,
+    "ge2_percent": 10.203125,
+    "bbox": [
+      16,
+      12,
+      64,
+      65
+    ],
+    "name": "light-analyst-1-page",
+    "id": "analyst",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-analyst.svg",
+    "sha256": "640b4794fa7bb9b76a2eee942b2332a34ea607ed69b841e97073a3bb322a39fc",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-light-analyst-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-light-analyst-1-page.png",
+    "paintRect": [
+      -1,
+      -5,
+      50,
+      53
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 5,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        37,
+        47,
+        52,
+        54
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 70,
+      "ge2_pixels": 653,
+      "total_pixels": 4160,
+      "ge2_percent": 15.697115384615385,
+      "bbox": [
+        8,
+        8,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 5,
+      "ge2_pixels": 2,
+      "total_pixels": 4160,
+      "ge2_percent": 0.04807692307692308,
+      "bbox": [
+        37,
+        47,
+        50,
+        54
+      ]
+    }
+  },
+  {
+    "max_channel": 78,
+    "ge2_pixels": 733,
+    "total_pixels": 6400,
+    "ge2_percent": 11.453125,
+    "bbox": [
+      16,
+      16,
+      64,
+      65
+    ],
+    "name": "light-designer-1-page",
+    "id": "designer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-designer.svg",
+    "sha256": "08233b1fea803ef79b4daf8048367de27396317e04beac2713cd575463660aeb",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-light-designer-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-light-designer-1-page.png",
+    "paintRect": [
+      -1,
+      -1,
+      50,
+      49
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 3,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        19,
+        20,
+        37,
+        55
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 78,
+      "ge2_pixels": 733,
+      "total_pixels": 4160,
+      "ge2_percent": 17.62019230769231,
+      "bbox": [
+        8,
+        12,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 3,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        19,
+        20,
+        37,
+        55
+      ]
+    }
+  },
+  {
+    "max_channel": 59,
+    "ge2_pixels": 666,
+    "total_pixels": 6400,
+    "ge2_percent": 10.40625,
+    "bbox": [
+      16,
+      13,
+      64,
+      65
+    ],
+    "name": "light-general-1-page",
+    "id": "general",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-general.svg",
+    "sha256": "2c4dc701e7bded1dcc8c62f5cf320b1d2df91f1aa22bd7adde62d4afec47705c",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-light-general-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-light-general-1-page.png",
+    "paintRect": [
+      -1,
+      -4,
+      50,
+      52
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 6,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        24,
+        11,
+        46,
+        38
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 59,
+      "ge2_pixels": 666,
+      "total_pixels": 4160,
+      "ge2_percent": 16.009615384615383,
+      "bbox": [
+        8,
+        9,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 6,
+      "ge2_pixels": 4,
+      "total_pixels": 4160,
+      "ge2_percent": 0.09615384615384616,
+      "bbox": [
+        24,
+        11,
+        46,
+        38
+      ]
+    }
+  },
+  {
+    "max_channel": 73,
+    "ge2_pixels": 642,
+    "total_pixels": 6400,
+    "ge2_percent": 10.03125,
+    "bbox": [
+      16,
+      9,
+      64,
+      65
+    ],
+    "name": "light-reviewer-1-page",
+    "id": "reviewer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-reviewer.svg",
+    "sha256": "0152622947ee90de287b60bccdb835738e2dc0bac97ad82bcbe1318177634808",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-light-reviewer-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-light-reviewer-1-page.png",
+    "paintRect": [
+      -1,
+      -8,
+      50,
+      56
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 27,
+      "ge2_pixels": 14,
+      "total_pixels": 4160,
+      "ge2_percent": 0.33653846153846156,
+      "bbox": [
+        26,
+        6,
+        37,
+        13
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 73,
+      "ge2_pixels": 642,
+      "total_pixels": 4160,
+      "ge2_percent": 15.432692307692308,
+      "bbox": [
+        8,
+        5,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 27,
+      "ge2_pixels": 14,
+      "total_pixels": 4160,
+      "ge2_percent": 0.33653846153846156,
+      "bbox": [
+        26,
+        6,
+        37,
+        13
+      ]
+    }
+  },
+  {
+    "max_channel": 48,
+    "ge2_pixels": 691,
+    "total_pixels": 6400,
+    "ge2_percent": 10.796875,
+    "bbox": [
+      16,
+      13,
+      64,
+      65
+    ],
+    "name": "light-tester-1-page",
+    "id": "tester",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-tester.svg",
+    "sha256": "45c4f8ac59f8c8d61a048fe2d1e2e0bd428d31e6430156d51ca01db8b51631f2",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-light-tester-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-light-tester-1-page.png",
+    "paintRect": [
+      -1,
+      -4,
+      50,
+      52
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 6,
+      "ge2_pixels": 3,
+      "total_pixels": 4160,
+      "ge2_percent": 0.07211538461538462,
+      "bbox": [
+        22,
+        31,
+        46,
+        52
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 48,
+      "ge2_pixels": 691,
+      "total_pixels": 4160,
+      "ge2_percent": 16.610576923076923,
+      "bbox": [
+        8,
+        9,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 6,
+      "ge2_pixels": 3,
+      "total_pixels": 4160,
+      "ge2_percent": 0.07211538461538462,
+      "bbox": [
+        22,
+        31,
+        46,
+        52
+      ]
+    }
+  },
+  {
+    "max_channel": 59,
+    "ge2_pixels": 636,
+    "total_pixels": 6400,
+    "ge2_percent": 9.9375,
+    "bbox": [
+      16,
+      14,
+      64,
+      65
+    ],
+    "name": "light-writer-1-page",
+    "id": "writer",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-writer.svg",
+    "sha256": "a70121a20d2b1c2f20147efde5dc113927f45fbe8988b88d429f6a0ba175e670",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-light-writer-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-light-writer-1-page.png",
+    "paintRect": [
+      -1,
+      -3,
+      50,
+      51
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 36,
+      "ge2_pixels": 86,
+      "total_pixels": 4160,
+      "ge2_percent": 2.067307692307692,
+      "bbox": [
+        8,
+        12,
+        56,
+        54
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 59,
+      "ge2_pixels": 636,
+      "total_pixels": 4160,
+      "ge2_percent": 15.28846153846154,
+      "bbox": [
+        8,
+        10,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 36,
+      "ge2_pixels": 86,
+      "total_pixels": 4160,
+      "ge2_percent": 2.067307692307692,
+      "bbox": [
+        8,
+        12,
+        56,
+        54
+      ]
+    }
+  },
+  {
+    "max_channel": 94,
+    "ge2_pixels": 654,
+    "total_pixels": 6400,
+    "ge2_percent": 10.21875,
+    "bbox": [
+      16,
+      13,
+      64,
+      65
+    ],
+    "name": "light-xiaomajiang-1-page",
+    "id": "xiaomajiang",
+    "theme": "light",
+    "scale": 1,
+    "phase": 0.75,
+    "phase_x": 0,
+    "svg": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-light-quick-seven-xiaomajiang.svg",
+    "sha256": "4e98c68cb64b3411ae3483c14de1f8b1f924f18f4a73dd55c0d5367451dae081",
+    "bg": [
+      247,
+      247,
+      248
+    ],
+    "qt": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/qt-light-xiaomajiang-1-page.png",
+    "browser": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-light-xiaomajiang-1-page.png",
+    "paintRect": [
+      -1,
+      -4,
+      50,
+      52
+    ],
+    "qt_control_vs_page": {
+      "max_channel": 0,
+      "ge2_pixels": 0,
+      "total_pixels": 4160,
+      "ge2_percent": 0.0,
+      "bbox": null
+    },
+    "browser_control_vs_page": {
+      "max_channel": 16,
+      "ge2_pixels": 93,
+      "total_pixels": 4160,
+      "ge2_percent": 2.235576923076923,
+      "bbox": [
+        8,
+        17,
+        56,
+        56
+      ]
+    },
+    "page_phase_control_diff": {
+      "max_channel": 94,
+      "ge2_pixels": 654,
+      "total_pixels": 4160,
+      "ge2_percent": 15.721153846153847,
+      "bbox": [
+        8,
+        9,
+        56,
+        61
+      ]
+    },
+    "original_browser_vs_page": {
+      "max_channel": 16,
+      "ge2_pixels": 93,
+      "total_pixels": 4160,
+      "ge2_percent": 2.235576923076923,
+      "bbox": [
+        8,
+        17,
+        56,
+        56
+      ]
+    }
+  }
+]

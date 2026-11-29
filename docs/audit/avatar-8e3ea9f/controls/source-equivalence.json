@@ -1,0 +1,166 @@
+[
+  {
+    "id": "analyst",
+    "theme": "dark",
+    "max_channel": 2,
+    "ge2_pixels": 2,
+    "total_pixels": 4160,
+    "ge2_percent": 0.04807692307692308,
+    "bbox": [
+      51,
+      50,
+      52,
+      52
+    ],
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-analyst.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-analyst.png"
+  },
+  {
+    "id": "designer",
+    "theme": "dark",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-designer.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-designer.png"
+  },
+  {
+    "id": "general",
+    "theme": "dark",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-general.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-general.png"
+  },
+  {
+    "id": "reviewer",
+    "theme": "dark",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-reviewer.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-reviewer.png"
+  },
+  {
+    "id": "tester",
+    "theme": "dark",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-tester.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-tester.png"
+  },
+  {
+    "id": "writer",
+    "theme": "dark",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-writer.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-writer.png"
+  },
+  {
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-dark-xiaomajiang.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-dark-xiaomajiang.png"
+  },
+  {
+    "id": "analyst",
+    "theme": "light",
+    "max_channel": 5,
+    "ge2_pixels": 2,
+    "total_pixels": 4160,
+    "ge2_percent": 0.04807692307692308,
+    "bbox": [
+      51,
+      50,
+      52,
+      52
+    ],
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-analyst.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-analyst.png"
+  },
+  {
+    "id": "designer",
+    "theme": "light",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-designer.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-designer.png"
+  },
+  {
+    "id": "general",
+    "theme": "light",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-general.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-general.png"
+  },
+  {
+    "id": "reviewer",
+    "theme": "light",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-reviewer.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-reviewer.png"
+  },
+  {
+    "id": "tester",
+    "theme": "light",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-tester.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-tester.png"
+  },
+  {
+    "id": "writer",
+    "theme": "light",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-writer.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-writer.png"
+  },
+  {
+    "id": "xiaomajiang",
+    "theme": "light",
+    "max_channel": 0,
+    "ge2_pixels": 0,
+    "total_pixels": 4160,
+    "ge2_percent": 0.0,
+    "bbox": null,
+    "generated": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-generated-light-xiaomajiang.png",
+    "original": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/controls/browser-absolute-original-light-xiaomajiang.png"
+  }
+]

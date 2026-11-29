@@ -1,0 +1,16 @@
+{
+  "head": "deb9cd11236196aac63428e769118cdf7f47000f",
+  "command": [
+    "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+    "-m",
+    "pytest",
+    "app/tests/test_avatar_render.py",
+    "app/tests/test_humation_runtime.py",
+    "app/tests/test_qml_quick_start_wrap.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 8.204787040012889,
+  "AI_UPPER_HOME": "/tmp/ai-upper-avatar/.tmp/target-home"
+}

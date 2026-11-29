@@ -1,0 +1,42 @@
+[
+  {
+    "test": "app.tests.test_build_tool_compat.test_windows_launcher_does_not_ask_for_the_python_import_library",
+    "message": "the auto-link pragma belongs to the Windows pyconfig.h",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_build_tool_compat.py:1996: the auto-link pragma belongs to the Windows pyconfig.h"
+  },
+  {
+    "test": "app.tests.test_build_tool_compat.test_packaged_launcher_streams_reach_the_caller",
+    "message": "handle inheritance for GUI-subsystem children belongs to Windows",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_build_tool_compat.py:2053: handle inheritance for GUI-subsystem children belongs to Windows"
+  },
+  {
+    "test": "app.tests.test_e2e_local.test_local_build_end_to_end_with_third_party_dependency",
+    "message": "set APPBUILD_E2E=1 to run the full local build E2E",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_e2e_local.py:481: set APPBUILD_E2E=1 to run the full local build E2E"
+  },
+  {
+    "test": "app.tests.test_e2e_local.test_local_build_embeds_application_owned_native_libraries",
+    "message": "set APPBUILD_E2E=1 to run the full local build E2E",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_e2e_local.py:520: set APPBUILD_E2E=1 to run the full local build E2E"
+  },
+  {
+    "test": "app.tests.test_plugin_host_requirements.test_studio_contract_not_available[Studio user/profile: authenticated identity and profile namespace injection into the desktop runtime]",
+    "message": "\u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 Studio user/profile: authenticated identity and profile namespace injection into the desktop runtime",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: \u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 Studio user/profile: authenticated identity and profile namespace injection into the desktop runtime"
+  },
+  {
+    "test": "app.tests.test_plugin_host_requirements.test_studio_contract_not_available[contract1]",
+    "message": "\u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 Studio approval/interaction RPC envelopes and cross-runtime resume callbacks (local QML controller is implemented and tested separately)",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: \u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 Studio approval/interaction RPC envelopes and cross-runtime resume callbacks (local QML controller is implemented and tested separately)"
+  },
+  {
+    "test": "app.tests.test_plugin_host_requirements.test_studio_contract_not_available[Attachments: assetId resolver, authorizedRoots, expiresAt, and delivery acknowledgment API]",
+    "message": "\u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 Attachments: assetId resolver, authorizedRoots, expiresAt, and delivery acknowledgment API",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: \u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 Attachments: assetId resolver, authorizedRoots, expiresAt, and delivery acknowledgment API"
+  },
+  {
+    "test": "app.tests.test_plugin_host_requirements.test_studio_contract_not_available[contract3]",
+    "message": "\u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 SDK/installer: Studio plugin registration, RPC context, plugin lifecycle and signed release distribution",
+    "detail": "/home/agent/shared_workspace/pc/ai_upper/app/tests/test_plugin_host_requirements.py:12: \u65e0\u5e94\u7528\u5185\u5bbf\u4e3b\u63a5\u53e3\uff0c\u9700\u8981 SDK/installer: Studio plugin registration, RPC context, plugin lifecycle and signed release distribution"
+  }
+]

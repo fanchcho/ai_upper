@@ -1,0 +1,2 @@
+TRAY UNAVAILABLE platform=offscreen isSystemTrayAvailable=False
+QML OK platform=offscreen title='Deva' sessions=0 active='' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-body/.tmp/quick-light png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/avatar-8e3ea9f/qml-8e3ea9f20d-working-light-quick-seven.png size=1280x820

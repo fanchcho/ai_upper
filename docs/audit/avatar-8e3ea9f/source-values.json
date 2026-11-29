@@ -1,0 +1,380 @@
+[
+  {
+    "id": "analyst",
+    "theme": "dark",
+    "deva_visible_paths": 30,
+    "qml_visible_paths": 30,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr2s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr2h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "designer",
+    "theme": "dark",
+    "deva_visible_paths": 27,
+    "qml_visible_paths": 27,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr3s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr3h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "general",
+    "theme": "dark",
+    "deva_visible_paths": 62,
+    "qml_visible_paths": 62,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr4s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr4h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "reviewer",
+    "theme": "dark",
+    "deva_visible_paths": 43,
+    "qml_visible_paths": 43,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr5s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr5h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "tester",
+    "theme": "dark",
+    "deva_visible_paths": 64,
+    "qml_visible_paths": 64,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr6s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr6h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "writer",
+    "theme": "dark",
+    "deva_visible_paths": 46,
+    "qml_visible_paths": 46,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr7s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr7h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "xiaomajiang",
+    "theme": "dark",
+    "deva_visible_paths": 36,
+    "qml_visible_paths": 36,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr8s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr8h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "analyst",
+    "theme": "light",
+    "deva_visible_paths": 30,
+    "qml_visible_paths": 30,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr2s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr2h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "designer",
+    "theme": "light",
+    "deva_visible_paths": 27,
+    "qml_visible_paths": 27,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr3s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr3h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "general",
+    "theme": "light",
+    "deva_visible_paths": 62,
+    "qml_visible_paths": 62,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr4s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr4h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "reviewer",
+    "theme": "light",
+    "deva_visible_paths": 43,
+    "qml_visible_paths": 43,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr5s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr5h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "tester",
+    "theme": "light",
+    "deva_visible_paths": 64,
+    "qml_visible_paths": 64,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr6s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr6h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "writer",
+    "theme": "light",
+    "deva_visible_paths": 46,
+    "qml_visible_paths": 46,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr7s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr7h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  },
+  {
+    "id": "xiaomajiang",
+    "theme": "light",
+    "deva_visible_paths": 36,
+    "qml_visible_paths": 36,
+    "same_d_fill_transform": true,
+    "mismatch": [],
+    "viewBox": [
+      "4 12 72 72",
+      "4 12 72 72"
+    ],
+    "deva_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr8s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"hmr8h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /><ns0:rect x=\"-56\" y=\"-68\" width=\"192\" height=\"116\" /></ns0:clipPath>"
+    ],
+    "qml_clips": [
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"s\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z\" /></ns0:clipPath>",
+      "<ns0:clipPath xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"h\"><ns0:path d=\"M40 12A36 36 0 1 1 40 84A36 36 0 1 1 40 12Z M-56 -68 H136 V48 H-56 Z\" /></ns0:clipPath>"
+    ],
+    "scale": 0.6666666666666666,
+    "nominal_origin_in_svg": [
+      4,
+      12
+    ],
+    "css_radius": 0,
+    "body_circle_radius_px": 24
+  }
+]
