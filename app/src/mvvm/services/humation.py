@@ -1,8 +1,9 @@
 # 中文维护说明：模块职责 — Bundled original Humation 1.0.3, evaluated by Qt (no Node at runtime).
 """Bundled original Humation 1.0.3, evaluated by Qt (no Node at runtime)."""
+import base64
 import json
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from utils.paths import assets_root
 
 
@@ -17,6 +18,7 @@ class Humation:
         result = self.engine.evaluate('var globalThis = this; Array.prototype.flatMap = function(f) { return [].concat.apply([], this.map(f)); };\n' + source)
         if result.isError(): raise ValueError(result.toString())
         self.cache = {}
+        self.painted_cache = {}
 
     def image(self, seed, spec, pop):
         key = (seed, spec, pop)
@@ -27,3 +29,20 @@ class Humation:
             if result.isError(): raise ValueError(result.toString())
             self.cache[key] = 'data:image/svg+xml,' + quote(result.toString())
         return self.cache[key]
+
+    def painted_image(self, seed, spec, pop, size):
+        from utils.qt_compat import QtCore
+        from mvvm.services.avatar_render import rasterize_avatar
+
+        key = (seed, spec, pop, size)
+        if key not in self.painted_cache:
+            svg = unquote(self.image(seed, spec, pop).split(',', 1)[1])
+            image, x, y = rasterize_avatar(svg, size)
+            buffer = QtCore.QBuffer()
+            buffer.open(QtCore.QIODevice.WriteOnly)
+            image.save(buffer, 'PNG')
+            self.painted_cache[key] = {
+                'source': 'data:image/png;base64,' + base64.b64encode(bytes(buffer.data())).decode('ascii'),
+                'x': x, 'y': y, 'width': image.width(), 'height': image.height(),
+            }
+        return self.painted_cache[key]

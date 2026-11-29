@@ -17,6 +17,19 @@ Item {
     implicitWidth: size
     implicitHeight: size
 
+    readonly property string svgSource: {
+        if (ava.imageSource) return ava.imageSource
+        if (ava.persona === "user") return "avatars/user" + (ava.pop ? "-pop" : "") + ".svg"
+        if (typeof shellBridge !== "undefined" && shellBridge)
+            return shellBridge.personaAvatar(ava.persona, ava.pop)
+        // The context is gone during teardown: never start a disk read.
+        return ""
+    }
+    // The item stays at the CSS avatar size. Only its paint canvas includes overflow.
+    readonly property var painted: pop && !imageSource && persona !== "user"
+        && typeof shellBridge !== "undefined" && shellBridge
+        ? shellBridge.paintedPersonaAvatar(persona, pop, size) : null
+
     Rectangle {
         anchors.fill: parent; radius: width / 2
         visible: avatarImage.status === Image.Error || avatarImage.source.toString().length === 0
@@ -25,16 +38,12 @@ Item {
     }
     Image {
         id: avatarImage
-        anchors.fill: parent
-        source: {
-            if (ava.imageSource) return ava.imageSource
-            if (ava.persona === "user") return "avatars/user" + (ava.pop ? "-pop" : "") + ".svg"
-            if (typeof shellBridge !== "undefined" && shellBridge)
-                return shellBridge.personaAvatar(ava.persona, ava.pop)
-            // The context is gone during teardown: never start a disk read.
-            return ""
-        }
-        sourceSize: Qt.size(ava.size, ava.size)
+        x: ava.painted ? ava.painted.x : 0
+        y: ava.painted ? ava.painted.y : 0
+        width: ava.painted ? ava.painted.width : ava.width
+        height: ava.painted ? ava.painted.height : ava.height
+        source: ava.painted ? ava.painted.source : ava.svgSource
+        sourceSize: Qt.size(width, height)
         fillMode: Image.PreserveAspectFit
         smooth: true
         mipmap: true

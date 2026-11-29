@@ -1309,6 +1309,12 @@ class ShellBridge(QtCore.QObject):
         record = shared_store().get(key) or {}
         return self._humation.image(key, record.get('avatar', ''), pop)
 
+    @QtCore.Slot(str, bool, float, result='QVariantMap')
+    def paintedPersonaAvatar(self, key, pop, size):
+        self.personaAvatar(key, pop)
+        record = shared_store().get(key) or {}
+        return self._humation.painted_image(key, record.get('avatar', ''), pop, size)
+
     @QtCore.Slot(str, result=str)
     def personaVeil(self, key):
         # Use the same generated shape, including non-circular avatar specs.
