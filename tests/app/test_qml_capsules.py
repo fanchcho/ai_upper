@@ -75,5 +75,9 @@ def test_insert_queue_is_visible_and_flushed_after_turn(qapp, tmp_path, monkeypa
     assert bridge.insertMessage("插话") is True
     assert bridge.pendingInserts() == ["插话"]
     gate.set()
-    assert _tick_until(bridge, lambda: len(store.load_session("s-1").messages) >= 4, 10)
+    # 落盘先于 GUI 线程消费 done；必须等插话触发的后续回合也完成。
+    assert _tick_until(bridge, lambda: len(store.load_session("s-1").messages) >= 4
+                       and bridge.turn_finished(), 10)
     assert bridge.pendingInserts() == []
+    assert any(message.role == "user" and message.content == "插话"
+               for message in store.load_session("s-1").messages)
