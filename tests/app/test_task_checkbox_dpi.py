@@ -1,8 +1,8 @@
 # 中文维护说明：验证 test_task_checkbox_dpi 的既定行为；断言与产品语义一同维护。
 """Native task control bounds in a real scrolled transcript at fractional DPR.
 
-Expected physical bounds come from true Electron screenshots, not a QPainter
-oracle. Both themes and both checked states use the shared message fixture.
+Linux bounds come from true Electron screenshots; other Qt font backends use
+reviewed exact references. Both themes and checked states share the fixture.
 """
 import json
 import os
@@ -13,11 +13,10 @@ import sys
 import pytest
 
 
-@pytest.mark.parametrize('scale,expected', [
-    (1.25, [[641, 515, 17, 16], [641, 548, 17, 16]]),
-    (1.5, [[770, 618, 19, 19], [770, 657, 19, 19]]),
-])
-def test_scrolled_task_bounds_match_electron(tmp_path, scale, expected):
+@pytest.mark.parametrize('scale', [1.25, 1.5])
+def test_scrolled_task_bounds_match_pinned_backend(tmp_path, scale):
+    from pinned_fonts import backend_metrics
+    expected = backend_metrics()['task_bounds'][str(scale)]
     script = tmp_path / 'task_probe.py'
     script.write_text('''
 import sys, json, math

@@ -372,7 +372,9 @@ jobs:
               for case in ET.parse(report).iter("testcase"):
                   for kind in ("failure", "error"):
                       for failure in case.findall(kind):
-                          message = case.get("name", "test") + ": " + (failure.text or failure.get("message", ""))
+                          # GitHub truncates annotations; put actual values
+                          # before pytest's repeated source-code traceback.
+                          message = case.get("name", "test") + ": " + failure.get("message", "") + "\n" + (failure.text or "")
                           message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
                           print("::error::" + message)
 
