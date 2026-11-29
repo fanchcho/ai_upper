@@ -240,7 +240,7 @@ class BodyDocument:
             # 表格网格：QQuickTextEdit 只画表格级边框且落在半像素上（1px 被光栅成两行），
             # 单元格边框根本不画。这里把 QML 副本的表格边框清零，用整像素 overlay 重画网格。
             self._grids = attach_table_grids(
-                quick_document, target, QtGui.QColor(self.palette.border))
+                quick_document, target, QtGui.QColor(self.palette.border), 10.0 * self.style.scale)
             self._quote_bars = attach_quote_bars(
                 quick_document, target, QtGui.QColor(self.palette.border_strong))
         return target

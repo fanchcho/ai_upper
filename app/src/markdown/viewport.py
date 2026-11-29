@@ -137,7 +137,7 @@ def _is_code_table(table):
     return block.blockFormat().hasProperty(CODE_LANGUAGE_PROPERTY)
 
 
-def attach_table_grids(quick_document, document, color):
+def attach_table_grids(quick_document, document, color, cell_padding=10.0):
     """Strip the QML copy's table frame border and paint a pixel-exact grid.
 
     Only the *attached* copy is touched: the renderer's own document keeps its
@@ -159,6 +159,37 @@ def attach_table_grids(quick_document, document, color):
         columns = table.columns()
         if rows <= 0 or columns <= 0:
             continue
+        # The renderer's fixed row box already contains the CSS 1px border.
+        # QML paints that border below, so retaining Qt cell borders would
+        # count it again and add a 2.5px outer inset. Remove them BEFORE
+        # measuring, otherwise the overlay keeps obsolete frame geometry.
+        stripped = QtGui.QTextTableFormat(table.format())
+        stripped.setBorder(0.0)
+        table.setFormat(stripped)
+        for row in range(rows):
+            for column in range(columns):
+                cell = table.cellAt(row, column)
+                fmt = cell.format().toTableCellFormat()
+                fmt.setBorder(0.0)
+                for setter in (fmt.setLeftBorder, fmt.setRightBorder,
+                               fmt.setTopBorder, fmt.setBottomBorder):
+                    setter(0.0)
+                cell.setFormat(fmt)
+                # The portable document uses three transparent NBSPs. Their
+                # font-dependent width is not CSS padding: reserve 10px plus
+                # the single painted border, without moving the table/text.
+                cursor = cell.firstCursorPosition()
+                start = cursor.position() + 1  # after the zero-width row strut
+                cursor.setPosition(start + 1)
+                pad = cursor.charFormat()
+                font = pad.font()
+                font.setLetterSpacing(QtGui.QFont.AbsoluteSpacing,
+                                      (cell_padding + 1.0) / 3.0
+                                      - QtGui.QFontMetricsF(font).horizontalAdvance('\u00a0'))
+                pad.setFont(font)
+                cursor.setPosition(start)
+                cursor.setPosition(start + 3, QtGui.QTextCursor.KeepAnchor)
+                cursor.setCharFormat(pad)
         first = layout.blockBoundingRect(table.cellAt(0, 0).firstCursorPosition().block())
         if rows > 1:
             second = layout.blockBoundingRect(table.cellAt(1, 0).firstCursorPosition().block())
@@ -180,10 +211,6 @@ def attach_table_grids(quick_document, document, color):
             right = max(right, block_rect.x() + block_rect.width())
         if right - left <= 1 or bottom - top <= 1:
             continue
-        # Remove the engine-drawn frame only in the QML document copy.
-        stripped = QtGui.QTextTableFormat(table.format())
-        stripped.setBorder(0.0)
-        table.setFormat(stripped)
         row_lines = [top + index * row_height for index in range(rows + 1)]
         col_lines.append(right)
         rect = QtCore.QRectF(left, top, right - left, bottom - top)

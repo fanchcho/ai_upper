@@ -1064,11 +1064,11 @@ ApplicationWindow {
             objectName: "windowDragHeader"
             x: head.visible ? 16 + personaTitle.width + 20 : 0
             width: parent.width - (window.macChrome ? 0 : 96) - x
-            height: head.visible ? 27 : 40
+            height: head.visible ? head.height : 40
             onPressed: window.startSystemMove()
         }
 
-        // 顶部 26px 的会话头：下缘 1px 分隔线横贯 x 356–1183（实测 828px 宽）
+        // .cf-conv__head: 26px member row + 8px top/bottom padding + 1px border.
         Item {
             id: head
             // 原版无任何对话时中列是 `QuickStart`（只有 DragBar，没有会话头），
@@ -1077,7 +1077,7 @@ ApplicationWindow {
             x: 0
             y: 0
             width: parent.width - (window.macChrome ? 0 : 96)
-            height: 27
+            height: 26 + 8 * 2 + 1
             Rectangle {
                 anchors.bottom: parent.bottom
                 width: parent.width
@@ -1287,9 +1287,11 @@ ApplicationWindow {
             objectName: "bodyScroll"
             visible: window.sessions.length > 0
             x: 0
-            y: 27
+            y: head.height
             width: parent.width
-            height: parent.height - 27 - 175
+            // .cf-composer has a 1px transparent top border. The message
+            // viewport reaches it; its 12px fade room belongs to padding.
+            height: composer.y - 1 - y
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             property bool historyArmed: false
@@ -1299,9 +1301,8 @@ ApplicationWindow {
                     window.loadEarlierHistory()
             }
             contentWidth: width
-            contentHeight: bodyView.y + bodyView.implicitHeight + 24
+            contentHeight: bodyView.y + bodyView.implicitHeight + 20 + 12
                             + (cardsCol.visible ? cardsCol.height + 20 : 0)
-            topMargin: 20
 
             // 原版 ::-webkit-scrollbar：8px 宽，thumb 2px 透明内缩后可见 4px，贴正文栏右缘。
             ScrollBar.vertical: DevaScrollBar {
