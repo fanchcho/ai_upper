@@ -124,6 +124,15 @@ def prepare_table_rows(document, scale):
         independent = multiline or sum(widths) >= document.textWidth()
         documents = [[_cell_document(cell[0], width, scale)
                       for cell, width in zip(row, widths)] for row in rows]
+        # Collapsed outer half-borders can leave one pixel between the summed
+        # columns and the viewport. Use actual cell wrapping, not that spare
+        # pixel, to decide whether a tab row can represent the table.
+        for row in documents:
+            for doc in row:
+                block = doc.begin()
+                while block.isValid():
+                    independent = independent or block.layout().lineCount() > 1
+                    block = block.next()
         heights = [max(doc.size().height() for doc in row) + 13*scale
                    for row in documents] if independent else [
                        math.floor((13*1.65+13)*scale*64)/64] * len(rows)

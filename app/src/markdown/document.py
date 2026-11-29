@@ -865,12 +865,14 @@ class _Renderer:
         ``QTextDocument.idealWidth()`` 给出内容宽；列宽再加 CSS 的左右
         ``padding: 10px`` 对应的文本缩进（20px）与 1px 折叠边框。
         相邻单元格共享边框，不能每列重复计入两侧边框。
-        结果封顶到 ``content_width``，超过时按比例压缩，避免表格撑破正文列。
+        压缩时在 min-content 与 max-content 之间分配宽度；CSS
+        overflow-wrap:anywhere 仍不能拆开字素，padding/border 也不能压缩。
         """
         if not header:
             return []
         columns = len(header)
         widths = [0.0] * columns
+        minimum = [0.0] * columns
         for row_index, cells in [(0, header)] + list(enumerate(rows, start=1)):
             char_fmt = QTextCharFormat()
             char_fmt.setFont(self.font(13.0 * self.style.scale,
@@ -880,19 +882,67 @@ class _Renderer:
                 measured = self._measure_cell_width(cells[column], char_fmt)
                 widths[column] = max(widths[column], measured + 20.0 * self.style.scale + 1.0)
         total = sum(widths)
-        if total > self.content_width and total > 0:
-            factor = self.content_width / total
-            widths = [width * factor for width in widths]
+        if total + 1.0 > self.content_width and total > 0:
+            for row_index, cells in [(0, header)] + list(enumerate(rows, start=1)):
+                char_fmt = QTextCharFormat()
+                char_fmt.setFont(self.font(13.0 * self.style.scale, bold=(row_index == 0)))
+                for column in range(min(columns, len(cells))):
+                    minimum[column] = max(minimum[column],
+                        self._measure_cell_min_width(cells[column], char_fmt)
+                        + 20.0 * self.style.scale + 1.0)
+            # Blink stores table widths in 1/64 CSS-pixel LayoutUnits. Distribute
+            # the remaining width cumulatively so rounding cannot lose a unit
+            # or make the last column exceed the available width.
+            minimum_total = sum(minimum)
+            # Column boxes include their shared border. The two outer half
+            # borders additionally occupy one pixel of the scroll viewport.
+            available = max(minimum_total, self.content_width - 1.0)
+            fraction = (available - minimum_total) / (total - minimum_total) if total > minimum_total else 0.0
+            cumulative = 0.0
+            previous = 0.0
+            for column in range(columns):
+                cumulative += minimum[column] + (widths[column] - minimum[column]) * fraction
+                boundary = round(cumulative * 64) / 64
+                widths[column] = boundary - previous
+                previous = boundary
         return widths
 
-    def _measure_cell_width(self, nodes: list, char_fmt: Any) -> float:
+    def _measure_cell_min_width(self, nodes: list, char_fmt: Any) -> float:
+        """Intrinsic width with CSS overflow-wrap:anywhere grapheme breaks."""
+        pieces = []
+        for node in nodes or []:
+            kind = node.get("type")
+            if kind in ("text", "autolink"):
+                text = str(node.get("text") or node.get("href") or "")
+                finder = QtCore.QTextBoundaryFinder(QtCore.QTextBoundaryFinder.Grapheme, text)
+                # Qt boundaries are UTF-16 offsets, not Python code-point offsets.
+                encoded = text.encode("utf-16-le")
+                start = 0
+                while (end := finder.toNextBoundary()) >= 0:
+                    part = encoded[start * 2:end * 2].decode("utf-16-le")
+                    pieces.append(self._measure_cell_width([{"type": "text", "text": part}], char_fmt,
+                                                           enclose_grapheme=True))
+                    start = end
+            elif node.get("children"):
+                fmt = QTextCharFormat(char_fmt)
+                if kind == "strong":
+                    fmt.setFontWeight(QFont.Weight.DemiBold)
+                elif kind == "em":
+                    fmt.setFontItalic(True)
+                pieces.append(self._measure_cell_min_width(node["children"], fmt))
+            elif kind != "br":
+                pieces.append(self._measure_cell_width([node], char_fmt))
+        return max(pieces, default=0.0)
+
+    def _measure_cell_width(self, nodes: list, char_fmt: Any, *, enclose_grapheme: bool = False) -> float:
         """测量一个单元格的 max-content 宽度（含左右块边距）。"""
         # Repeated plain cells (headers, status values) need one Qt measurement
         # per renderer/font. Rich cells still resolve images and formatting.
         key = None
         if all(node.get("type") == "text" for node in nodes or []):
             key = (char_fmt.font().toString(),
-                   "".join(str(node.get("text") or "") for node in nodes or []))
+                   "".join(str(node.get("text") or "") for node in nodes or []),
+                   enclose_grapheme)
             if key in self._plain_cell_widths:
                 return self._plain_cell_widths[key]
         probe = QTextDocument()
@@ -925,7 +975,20 @@ class _Renderer:
             measured_layout.endLayout()
             for run in measured_layout.glyphRuns():
                 raw = run.rawFont()
-                if not bytes(raw.fontTable('CFF ')):
+                is_cff = bool(bytes(raw.fontTable('CFF ')))
+                if not is_cff and not enclose_grapheme:
+                    # Shape TrueType at its design-unit size, retaining GPOS
+                    # kerning and ligatures before CSS's enclosing LayoutUnit.
+                    # idealWidth also includes ink overhang (e.g. final 'r'),
+                    # which is not part of an intrinsic advance width.
+                    design_font = QFont(char_fmt.font())
+                    design_font.setPixelSize(int(raw.unitsPerEm()))
+                    design = QtGui.QTextLayout(key[1], design_font)
+                    design.beginLayout()
+                    line = design.createLine()
+                    design.endLayout()
+                    width = math.ceil(line.horizontalAdvance() * raw.pixelSize()
+                                      / raw.unitsPerEm() * 64) / 64 if line.isValid() else 0.0
                     total = 0.0
                     cff = False
                     break
@@ -936,9 +999,14 @@ class _Renderer:
                 count = struct.unpack_from('>H', hhea, 34)[0]
                 for glyph in run.glyphIndexes():
                     advance = struct.unpack_from('>H', hmtx, min(glyph, count-1)*4)[0]
-                    total += math.floor(advance * scale / 64 + .5) / 65536
+                    total += (math.floor(advance * scale / 64 + .5) / 65536 if is_cff
+                              else advance * raw.pixelSize() / units)
             if cff:
-                width = math.ceil(total * 64) / 64
+                # TrueType min-content shaping rounds a grapheme's design
+                # advance to the nearest LayoutUnit. CFF keeps its enclosing
+                # fixed-point result (including fallback runs).
+                width = (math.floor(total * 64 + .5) if enclose_grapheme and not is_cff
+                         else math.ceil(total * 64)) / 64
         if key is not None:
             self._plain_cell_widths[key] = width
         return width
