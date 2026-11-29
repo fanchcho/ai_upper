@@ -100,16 +100,26 @@ class TaskCheckbox(QtQuick.QQuickPaintedItem):
         if not self.checked:
             fill = '#3b3b3b' if self.dark else '#f8f8f8'
             border = '#626262' if self.dark else '#d0d0d0'
+        # Chromium 130 NativeThemeBase: background inset .2; border inset .5,
+        # both retain radius 2. Checked accent covers the full 13px square.
+        painter.setPen(QtCore.Qt.NoPen)
         painter.setBrush(QtGui.QColor(fill))
-        painter.setPen(QtGui.QPen(QtGui.QColor(border), 1))
-        painter.drawRoundedRect(QtCore.QRectF(.5, .5, 12, 12), 1.5, 1.5)
         if self.checked:
-            pen = QtGui.QPen(QtGui.QColor('#3b3b3b' if self.dark else '#ededed'), 2)
+            painter.drawRoundedRect(QtCore.QRectF(0, 0, 13, 13), 2, 2)
+            pen = QtGui.QPen(QtGui.QColor('#3b3b3b' if self.dark else '#ededed'), 13 * .16)
+            pen.setCapStyle(QtCore.Qt.FlatCap)
             pen.setJoinStyle(QtCore.Qt.MiterJoin)
             painter.setPen(pen)
-            path = QtGui.QPainterPath(QtCore.QPointF(2.5, 6.5))
-            path.lineTo(5.3, 9.1); path.lineTo(10.5, 3.0)
+            path = QtGui.QPainterPath(QtCore.QPointF(13 * .2, 13 * .5))
+            path.lineTo(13 * .4, 13 * .7)
+            path.lineTo(13 * .8, 13 * .2)
             painter.drawPath(path)
+        else:
+            painter.drawRoundedRect(QtCore.QRectF(.2, .2, 12.6, 12.6), 2, 2)
+            painter.setBrush(QtCore.Qt.NoBrush)
+            painter.setPen(QtGui.QPen(QtGui.QColor(border), 1))
+            painter.drawRoundedRect(QtCore.QRectF(.5, .5, 12, 12), 2, 2)
+
 
 
 class TaskBullet(QtQuick.QQuickPaintedItem):
