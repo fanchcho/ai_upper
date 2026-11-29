@@ -811,7 +811,10 @@ class _Renderer:
         table_fmt.setMargin(0.0)
         # insertTable ignores the preceding paragraph's bottom margin.
         # Transfer its CSS collapsed margin to the table, as for blockquotes.
-        previous_margin = cursor.blockFormat().bottomMargin() if self._has_content else 0.0
+        # Chunk scratch documents inherit the preceding block format at
+        # position zero even though this renderer has not emitted content yet.
+        previous_margin = (cursor.blockFormat().bottomMargin()
+                           if self._has_content or cursor.position() == 0 else 0.0)
         table_fmt.setTopMargin(max(self._pending_top, previous_margin))
         self._pending_top = 0.0
         table_fmt.setBottomMargin(12.0 * self.style.scale)
