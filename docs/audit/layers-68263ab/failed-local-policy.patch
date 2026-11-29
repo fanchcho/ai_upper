@@ -1,0 +1,14 @@
+diff --git a/app/src/markdown/viewport.py b/app/src/markdown/viewport.py
+index d55660e..23ffea9 100644
+--- a/app/src/markdown/viewport.py
++++ b/app/src/markdown/viewport.py
+@@ -138,7 +138,8 @@ class TableGridOverlay(QtQuick.QQuickItem):
+         ancestor = self.parentItem()
+         while ancestor is not None:
+             if ancestor.inherits('QQuickFlickable'):
+-                point = ancestor.mapToScene(QtCore.QPointF())
++                point = (ancestor.mapToScene(QtCore.QPointF())
++                         if scale >= 1.5 else QtCore.QPointF())
+                 painter.translate(math.floor(point.x()*scale)/scale-point.x(),
+                                   math.floor(point.y()*scale)/scale-point.y())
+                 break
