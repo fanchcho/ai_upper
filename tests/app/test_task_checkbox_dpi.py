@@ -41,13 +41,15 @@ for theme in ['dark', 'light']:
         bridge._apply_theme()
         view = _find_item(window.contentItem(), 'bodyView')
         bridge._body.set_markdown(transcript_markdown(messages, lang='en'))
-        bridge._body.attach(view.property('textDocument'))
+        doc = bridge._body.attach(view.property('textDocument'))
         bridge.scrollBottom(); _pump(app, .5)
         image = window.grabWindow(); dpr = window.devicePixelRatio()
         bounds = []
+        positions = []
         for item in bridge._body._inline_boxes:
             if item.objectName() != 'taskCheckbox': continue
             p = item.mapToScene(QPointF())
+            positions.append([p.x(),p.y()])
             left, top = math.floor((p.x()-3)*dpr), math.floor((p.y()-3)*dpr)
             right, bottom = math.ceil((p.x()+16)*dpr), math.ceil((p.y()+16)*dpr)
             bg = image.pixelColor(left, top)
@@ -56,6 +58,18 @@ for theme in ['dark', 'light']:
             xs, ys = zip(*pixels)
             bounds.append([min(xs),min(ys),max(xs)-min(xs)+1,max(ys)-min(ys)+1])
         result.append(bounds)
+        from markdown.inline import browser_font_metrics
+        from markdown.document import TASK_CHECKED_PROPERTY
+        from PySide6.QtGui import QRawFont
+        metrics = []
+        block = doc.begin()
+        while block.isValid():
+            if block.blockFormat().hasProperty(TASK_CHECKED_PROPERTY):
+                font = block.charFormat().font()
+                raw = QRawFont.fromFont(font)
+                metrics.append([raw.familyName(),raw.pixelSize(),browser_font_metrics(font,dpr)])
+            block = block.next()
+        print('TASK_DPI '+json.dumps({'theme':theme,'dpr':dpr,'positions':positions,'bounds':bounds,'metrics':metrics}))
     finally:
         ticker.stop(); window.close(); engine.deleteLater()
         QCoreApplication.sendPostedEvents(None,QEvent.DeferredDelete); patch.undo()
@@ -66,4 +80,4 @@ print(json.dumps(result))
     run = subprocess.run([sys.executable, str(script), str(tmp_path)], env=env,
                          text=True, capture_output=True, timeout=60)
     assert run.returncode == 0, run.stdout + run.stderr
-    assert json.loads(run.stdout.splitlines()[-1]) == [expected, expected]
+    assert json.loads(run.stdout.splitlines()[-1]) == [expected, expected], run.stdout
