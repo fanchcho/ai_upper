@@ -58,7 +58,7 @@ for delta in [0, 0.25, 0.33, 0.5, 0.66, 0.75, 1.0]:
     runs = ink_runs(w.grabWindow())
     rows.append({'delta': delta, 'scene_y': round(scene.y(), 3), 'ink_starts': [r[0] for r in runs[:6]]})
 textitem.setY(base)
-(result := {'theme': 'light', 'base_y': base, 'rows': rows}).__class__
+result = {'theme': 'light', 'base_y': base, 'rows': rows}
 out = Path('out/extensions-rounding'); out.mkdir(parents=True, exist_ok=True)
 (out / 'phase-sweep.json').write_text(json.dumps(result, indent=1))
 print(json.dumps(result, indent=1))

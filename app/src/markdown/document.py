@@ -918,11 +918,13 @@ class _Renderer:
                 # Qt boundaries are UTF-16 offsets, not Python code-point offsets.
                 encoded = text.encode("utf-16-le")
                 start = 0
-                while (end := finder.toNextBoundary()) >= 0:
+                end = finder.toNextBoundary()
+                while end >= 0:
                     part = encoded[start * 2:end * 2].decode("utf-16-le")
                     pieces.append(self._measure_cell_width([{"type": "text", "text": part}], char_fmt,
                                                            enclose_grapheme=True))
                     start = end
+                    end = finder.toNextBoundary()
             elif node.get("children"):
                 fmt = QTextCharFormat(char_fmt)
                 if kind == "strong":

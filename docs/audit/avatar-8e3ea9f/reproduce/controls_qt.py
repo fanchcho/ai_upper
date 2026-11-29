@@ -29,7 +29,8 @@ for theme in ['dark','light']:
    pixels,x,y=rasterize_avatar(svg,48*scale);imagefile=C/f'paint-{theme}-{key}-{scale}.png';pixels.save(str(imagefile))
    for phase in ([0.75] if '--page' in sys.argv else [0,0.5,1,0.75]):
     px = 0 if '--page' in sys.argv else phase
-    name=f'{theme}-{key}-{scale}-{"page" if '--page' in sys.argv else phase}';w.setWidth(80*scale);w.setHeight(80*scale);w.setColor(QColor(*rgb));w.setProperty('sx',(16+px)*scale+x);w.setProperty('sy',(16+phase)*scale+y);w.setProperty('sw',pixels.width());w.setProperty('sh',pixels.height());w.setProperty('src',QUrl.fromLocalFile(str(imagefile)))
+    suffix = "page" if "--page" in sys.argv else phase
+    name=f'{theme}-{key}-{scale}-{suffix}';w.setWidth(80*scale);w.setHeight(80*scale);w.setColor(QColor(*rgb));w.setProperty('sx',(16+px)*scale+x);w.setProperty('sy',(16+phase)*scale+y);w.setProperty('sw',pixels.width());w.setProperty('sh',pixels.height());w.setProperty('src',QUrl.fromLocalFile(str(imagefile)))
     for _ in range(6):app.processEvents();time.sleep(.012)
     out=C/f'qt-{name}.png';w.grabWindow().save(str(out))
     rows.append({'name':name,'id':key,'theme':theme,'scale':scale,'phase':phase,'phase_x':px,'svg':str(svgfile),'sha256':sha,'bg':rgb,'qt':str(out),'browser':str(C/f'browser-{name}.png'),'paintRect':[x,y,pixels.width(),pixels.height()]})

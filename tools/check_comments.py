@@ -26,7 +26,7 @@ def main():
         if path.suffix == '.py':
             # 仅检查注释和模块说明，避免把运行时中文字符串误算为注释。
             import ast
-            doc = ast.get_docstring(ast.parse(text)) or ''
+            doc = ast.get_docstring(ast.parse(text, filename=name)) or ''
             comments = '\n'.join(t.string for t in tokenize.generate_tokens(io.StringIO(text).readline)
                                  if t.type == tokenize.COMMENT)
             if not re.search(r'[\u4e00-\u9fff]', doc + comments):

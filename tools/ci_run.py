@@ -17,10 +17,10 @@ def main():
     output = result.stdout.decode('utf-8', errors='replace')
     print(output, flush=True)
     if result.returncode:
-        # 发布最后 30 行，分条防止 GitHub 截断前面的真实报错。
-        for line in output.splitlines()[-30:]:
-            value = line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-            print('::error title=' + args.log + '::' + value[:3500], flush=True)
+        # 单条注解保留末尾错误；多条输出会触发平台每步骤注解数量限制。
+        tail = '\n'.join(output.splitlines()[-50:])[-3000:]
+        value = tail.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+        print('::error title=' + args.log + '::' + value, flush=True)
     return result.returncode
 
 
