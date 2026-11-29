@@ -163,6 +163,15 @@ Item {
                             rolesScroll.contentY = bottom - rolesScroll.height
                     })
                     property int activeRow: 0
+                    property point pointerScene: Qt.point(-1, -1)
+                    function hoverRow(index, area, mouse) {
+                        // Scrolling a row beneath a stationary pointer also emits positionChanged.
+                        // Only physical pointer movement may replace keyboard selection.
+                        var point = area.mapToItem(null, mouse.x, mouse.y)
+                        if (Math.abs(point.x - pointerScene.x) > 0.5 || Math.abs(point.y - pointerScene.y) > 0.5)
+                            activeRow = index
+                        pointerScene = point
+                    }
                     property string typedText: ""
                     property double typedAt: 0
                     function typeAhead(text) {
@@ -217,7 +226,7 @@ Item {
                             }
                             Text { x: 44; y: 6; text: I18n.t("extensions.rolesGeneral"); color: Theme.fg; font.pixelSize: 13 }
                             Text { x: 44; y: 25.5; text: I18n.t("extensions.rolesGeneralHint"); color: Theme.fgSubtle; font.pointSize: 8.625 }
-                            MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: rolesPopup.activeRow = 0; onClicked: { root.save("roles", null); rolesPopup.close() } }
+                            MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: function(mouse) { rolesPopup.hoverRow(0, this, mouse) }; onClicked: { root.save("roles", null); rolesPopup.close() } }
                         }
                         Item { width: parent.width; height: 13
                             Rectangle { x: 4; y: 6; width: parent.width - 8; height: 1; color: Theme.border }
@@ -235,7 +244,7 @@ Item {
                                 Text { x: 44; y: modelData.desc ? 6 : 9.25; text: modelData.name; color: Theme.fg; font.pixelSize: 13 }
                                 Text { x: 44; y: 25.5; width: parent.width - 70; text: modelData.desc || ""; elide: Text.ElideRight; color: Theme.fgSubtle; font.pointSize: 8.625 }
                                 Icon { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter; size: 15; name: "M20 6 9 17l-5-5"; visible: (root.item.roles || []).indexOf(modelData.id) >= 0; color: Theme.accent }
-                                MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: rolesPopup.activeRow = index + 1; onClicked: {
+                                MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: function(mouse) { rolesPopup.hoverRow(index + 1, this, mouse) }; onClicked: {
                                     var roles = (root.item.roles || []).slice(); var i = roles.indexOf(modelData.id)
                                     if (i >= 0) roles.splice(i,1); else roles.push(modelData.id)
                                     root.save("roles", roles.length ? roles : null)
