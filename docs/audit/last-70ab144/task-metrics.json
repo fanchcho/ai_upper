@@ -1,0 +1,130 @@
+[
+  {
+    "theme": "dark",
+    "phase": "before",
+    "index": 0,
+    "dy": 0.3781249999999545,
+    "max": 41,
+    "ge2": 48,
+    "ratio": 0.28402366863905326,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-dark-before-0.png"
+  },
+  {
+    "theme": "dark",
+    "phase": "before",
+    "index": 1,
+    "dy": 0.3781249999999545,
+    "max": 10,
+    "ge2": 20,
+    "ratio": 0.11834319526627218,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-dark-before-1.png"
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "index": 0,
+    "dy": -0.171875,
+    "max": 6,
+    "ge2": 22,
+    "ratio": 0.1301775147928994,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-dark-after-0.png"
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "index": 1,
+    "dy": -0.171875,
+    "max": 8,
+    "ge2": 12,
+    "ratio": 0.07100591715976332,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-dark-after-1.png"
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "index": 0,
+    "dy": 0.3781249999999545,
+    "max": 20,
+    "ge2": 30,
+    "ratio": 0.17751479289940827,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-light-before-0.png"
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "index": 1,
+    "dy": 0.3781249999999545,
+    "max": 10,
+    "ge2": 20,
+    "ratio": 0.11834319526627218,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-light-before-1.png"
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "index": 0,
+    "dy": -0.171875,
+    "max": 3,
+    "ge2": 16,
+    "ratio": 0.09467455621301775,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-light-after-0.png"
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "index": 1,
+    "dy": -0.171875,
+    "max": 9,
+    "ge2": 16,
+    "ratio": 0.09467455621301775,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-task-light-after-1.png"
+  }
+]

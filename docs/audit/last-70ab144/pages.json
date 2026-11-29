@@ -1,0 +1,58 @@
+[
+  {
+    "theme": "dark",
+    "phase": "before",
+    "max": 255,
+    "ge2": 90008,
+    "ratio": 0.08575457317073171,
+    "bbox": [
+      0,
+      12,
+      1269,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-dark-before-pair.png"
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "max": 230,
+    "ge2": 17539,
+    "ratio": 0.016710175304878047,
+    "bbox": [
+      0,
+      12,
+      1269,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-dark-after-pair.png"
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "max": 255,
+    "ge2": 89264,
+    "ratio": 0.08504573170731708,
+    "bbox": [
+      0,
+      12,
+      1269,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-light-before-pair.png"
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "max": 248,
+    "ge2": 16816,
+    "ratio": 0.016021341463414634,
+    "bbox": [
+      0,
+      12,
+      1269,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-light-after-pair.png"
+  }
+]

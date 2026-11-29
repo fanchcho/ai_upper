@@ -1,0 +1,386 @@
+[
+  {
+    "dark": "true",
+    "checked": "true",
+    "scale": 1,
+    "phase": "0",
+    "max": 6,
+    "ge2": 22,
+    "ratio": 0.009166666666666667,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-true-1-0.png"
+  },
+  {
+    "dark": "true",
+    "checked": "true",
+    "scale": 1,
+    "phase": "0.5",
+    "max": 60,
+    "ge2": 95,
+    "ratio": 0.03958333333333333,
+    "bbox": [
+      0,
+      0,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-true-1-0.5.png"
+  },
+  {
+    "dark": "true",
+    "checked": "true",
+    "scale": 1,
+    "phase": "1",
+    "max": 6,
+    "ge2": 22,
+    "ratio": 0.009166666666666667,
+    "bbox": [
+      1,
+      1,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-true-1-1.png"
+  },
+  {
+    "dark": "true",
+    "checked": "true",
+    "scale": 2,
+    "phase": "0",
+    "max": 18,
+    "ge2": 53,
+    "ratio": 0.005520833333333333,
+    "bbox": [
+      0,
+      0,
+      26,
+      26
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-true-2-0.png"
+  },
+  {
+    "dark": "true",
+    "checked": "true",
+    "scale": 2,
+    "phase": "0.5",
+    "max": 87,
+    "ge2": 226,
+    "ratio": 0.023541666666666666,
+    "bbox": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-true-2-0.5.png"
+  },
+  {
+    "dark": "true",
+    "checked": "true",
+    "scale": 2,
+    "phase": "1",
+    "max": 18,
+    "ge2": 53,
+    "ratio": 0.005520833333333333,
+    "bbox": [
+      2,
+      2,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-true-2-1.png"
+  },
+  {
+    "dark": "true",
+    "checked": "false",
+    "scale": 1,
+    "phase": "0",
+    "max": 8,
+    "ge2": 12,
+    "ratio": 0.005,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-false-1-0.png"
+  },
+  {
+    "dark": "true",
+    "checked": "false",
+    "scale": 1,
+    "phase": "0.5",
+    "max": 51,
+    "ge2": 87,
+    "ratio": 0.03625,
+    "bbox": [
+      0,
+      0,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-false-1-0.5.png"
+  },
+  {
+    "dark": "true",
+    "checked": "false",
+    "scale": 1,
+    "phase": "1",
+    "max": 8,
+    "ge2": 12,
+    "ratio": 0.005,
+    "bbox": [
+      1,
+      1,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-false-1-1.png"
+  },
+  {
+    "dark": "true",
+    "checked": "false",
+    "scale": 2,
+    "phase": "0",
+    "max": 10,
+    "ge2": 26,
+    "ratio": 0.0027083333333333334,
+    "bbox": [
+      0,
+      0,
+      26,
+      26
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-false-2-0.png"
+  },
+  {
+    "dark": "true",
+    "checked": "false",
+    "scale": 2,
+    "phase": "0.5",
+    "max": 68,
+    "ge2": 218,
+    "ratio": 0.022708333333333334,
+    "bbox": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-false-2-0.5.png"
+  },
+  {
+    "dark": "true",
+    "checked": "false",
+    "scale": 2,
+    "phase": "1",
+    "max": 10,
+    "ge2": 27,
+    "ratio": 0.0028125,
+    "bbox": [
+      2,
+      2,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-true-false-2-1.png"
+  },
+  {
+    "dark": "false",
+    "checked": "true",
+    "scale": 1,
+    "phase": "0",
+    "max": 3,
+    "ge2": 16,
+    "ratio": 0.006666666666666667,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-true-1-0.png"
+  },
+  {
+    "dark": "false",
+    "checked": "true",
+    "scale": 1,
+    "phase": "0.5",
+    "max": 31,
+    "ge2": 89,
+    "ratio": 0.037083333333333336,
+    "bbox": [
+      0,
+      0,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-true-1-0.5.png"
+  },
+  {
+    "dark": "false",
+    "checked": "true",
+    "scale": 1,
+    "phase": "1",
+    "max": 3,
+    "ge2": 16,
+    "ratio": 0.006666666666666667,
+    "bbox": [
+      1,
+      1,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-true-1-1.png"
+  },
+  {
+    "dark": "false",
+    "checked": "true",
+    "scale": 2,
+    "phase": "0",
+    "max": 8,
+    "ge2": 49,
+    "ratio": 0.005104166666666667,
+    "bbox": [
+      0,
+      0,
+      26,
+      26
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-true-2-0.png"
+  },
+  {
+    "dark": "false",
+    "checked": "true",
+    "scale": 2,
+    "phase": "0.5",
+    "max": 46,
+    "ge2": 220,
+    "ratio": 0.022916666666666665,
+    "bbox": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-true-2-0.5.png"
+  },
+  {
+    "dark": "false",
+    "checked": "true",
+    "scale": 2,
+    "phase": "1",
+    "max": 8,
+    "ge2": 49,
+    "ratio": 0.005104166666666667,
+    "bbox": [
+      2,
+      2,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-true-2-1.png"
+  },
+  {
+    "dark": "false",
+    "checked": "false",
+    "scale": 1,
+    "phase": "0",
+    "max": 9,
+    "ge2": 16,
+    "ratio": 0.006666666666666667,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-false-1-0.png"
+  },
+  {
+    "dark": "false",
+    "checked": "false",
+    "scale": 1,
+    "phase": "0.5",
+    "max": 33,
+    "ge2": 90,
+    "ratio": 0.0375,
+    "bbox": [
+      0,
+      0,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-false-1-0.5.png"
+  },
+  {
+    "dark": "false",
+    "checked": "false",
+    "scale": 1,
+    "phase": "1",
+    "max": 9,
+    "ge2": 16,
+    "ratio": 0.006666666666666667,
+    "bbox": [
+      1,
+      1,
+      14,
+      14
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-false-1-1.png"
+  },
+  {
+    "dark": "false",
+    "checked": "false",
+    "scale": 2,
+    "phase": "0",
+    "max": 6,
+    "ge2": 72,
+    "ratio": 0.0075,
+    "bbox": [
+      0,
+      0,
+      26,
+      26
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-false-2-0.png"
+  },
+  {
+    "dark": "false",
+    "checked": "false",
+    "scale": 2,
+    "phase": "0.5",
+    "max": 47,
+    "ge2": 232,
+    "ratio": 0.024166666666666666,
+    "bbox": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-false-2-0.5.png"
+  },
+  {
+    "dark": "false",
+    "checked": "false",
+    "scale": 2,
+    "phase": "1",
+    "max": 6,
+    "ge2": 74,
+    "ratio": 0.0077083333333333335,
+    "bbox": [
+      2,
+      2,
+      28,
+      28
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/native-pair-false-false-2-1.png"
+  }
+]

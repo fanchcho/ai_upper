@@ -1,0 +1,334 @@
+E....................EEEEE.........EEEEEEEEEEEEEEEE                      [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_seven_cards_center_each_line_and_stretch_only_that_line _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_____ ERROR at setup of test_session_row_uses_meta_title_preview_and_time ______
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_ ERROR at setup of test_session_row_falls_back_to_preview_when_title_is_blank _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_ ERROR at setup of test_session_row_untitled_and_empty_session_is_placeholder _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_ ERROR at setup of test_session_rows_follow_store_order_and_read_saved_messages _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_ ERROR at setup of test_shot_path_survives_the_builtin_file_a_merged_bundle_reports _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+____ ERROR at setup of test_shell_send_streams_into_transcript_and_persists ____
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_____ ERROR at setup of test_shell_send_without_active_session_creates_one _____
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+___________ ERROR at setup of test_shell_send_rejects_blank_and_busy ___________
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+____ ERROR at setup of test_open_session_renders_once_and_replaces_the_body ____
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_ ERROR at setup of test_open_session_carries_highlight_formats_into_the_qml_document _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_ ERROR at setup of test_extension_rows_project_builtin_skills_with_badge_and_note _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+__ ERROR at setup of test_extension_rows_honor_disk_skill_and_config_enabled ___
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+____ ERROR at setup of test_quick_start_personas_project_the_persona_store _____
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_ ERROR at setup of test_start_quick_start_creates_a_session_bound_to_that_persona _
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_____ ERROR at setup of test_quick_start_labels_follow_the_shell_language ______
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+____ ERROR at setup of test_set_skill_enabled_leaves_builtin_rows_untouched ____
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_____ ERROR at setup of test_skill_toggle_survives_a_later_settings_write ______
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_________ ERROR at setup of test_qml_scrollbars_match_deva_and_scroll __________
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_____ ERROR at setup of test_qml_sidebar_rows_match_deva_bounds_and_states _____
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+__ ERROR at setup of test_delete_current_session_removes_file_and_falls_back ___
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+_____ ERROR at setup of test_pending_switch_cannot_overwrite_newer_session _____
+
+self = PosixPath('/tmp/ai-upper-last/.tmp/target'), mode = 448, parents = False
+exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-last/.tmp/target'
+
+/usr/lib/python3.13/pathlib/_local.py:724: FileNotFoundError
+=========================== short test summary info ============================
+ERROR app/tests/test_qml_quick_start_wrap.py::test_seven_cards_center_each_line_and_stretch_only_that_line
+ERROR app/tests/test_qml_shell.py::test_session_row_uses_meta_title_preview_and_time
+ERROR app/tests/test_qml_shell.py::test_session_row_falls_back_to_preview_when_title_is_blank
+ERROR app/tests/test_qml_shell.py::test_session_row_untitled_and_empty_session_is_placeholder
+ERROR app/tests/test_qml_shell.py::test_session_rows_follow_store_order_and_read_saved_messages
+ERROR app/tests/test_qml_shell.py::test_shot_path_survives_the_builtin_file_a_merged_bundle_reports
+ERROR app/tests/test_qml_shell.py::test_shell_send_streams_into_transcript_and_persists
+ERROR app/tests/test_qml_shell.py::test_shell_send_without_active_session_creates_one
+ERROR app/tests/test_qml_shell.py::test_shell_send_rejects_blank_and_busy - F...
+ERROR app/tests/test_qml_shell.py::test_open_session_renders_once_and_replaces_the_body
+ERROR app/tests/test_qml_shell.py::test_open_session_carries_highlight_formats_into_the_qml_document
+ERROR app/tests/test_qml_shell.py::test_extension_rows_project_builtin_skills_with_badge_and_note
+ERROR app/tests/test_qml_shell.py::test_extension_rows_honor_disk_skill_and_config_enabled
+ERROR app/tests/test_qml_shell.py::test_quick_start_personas_project_the_persona_store
+ERROR app/tests/test_qml_shell.py::test_start_quick_start_creates_a_session_bound_to_that_persona
+ERROR app/tests/test_qml_shell.py::test_quick_start_labels_follow_the_shell_language
+ERROR app/tests/test_qml_shell.py::test_set_skill_enabled_leaves_builtin_rows_untouched
+ERROR app/tests/test_qml_shell.py::test_skill_toggle_survives_a_later_settings_write
+ERROR app/tests/test_qml_shell.py::test_qml_scrollbars_match_deva_and_scroll
+ERROR app/tests/test_qml_shell.py::test_qml_sidebar_rows_match_deva_bounds_and_states
+ERROR app/tests/test_qml_shell.py::test_delete_current_session_removes_file_and_falls_back
+ERROR app/tests/test_qml_shell.py::test_pending_switch_cannot_overwrite_newer_session
+29 passed, 22 errors in 0.95s

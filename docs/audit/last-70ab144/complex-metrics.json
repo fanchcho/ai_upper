@@ -1,0 +1,260 @@
+[
+  {
+    "scale": 1,
+    "phase": "0",
+    "a": "font",
+    "b": "raw",
+    "max": 0,
+    "ge2": 0,
+    "ratio": 0.0,
+    "bbox": null,
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-font-raw-1-0.png"
+  },
+  {
+    "scale": 1,
+    "phase": "0",
+    "a": "browser-font",
+    "b": "font",
+    "max": 220,
+    "ge2": 204,
+    "ratio": 0.0159375,
+    "bbox": [
+      23,
+      17,
+      50,
+      32
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-font-font-1-0.png"
+  },
+  {
+    "scale": 1,
+    "phase": "0",
+    "a": "browser-svg",
+    "b": "svg",
+    "max": 46,
+    "ge2": 214,
+    "ratio": 0.01671875,
+    "bbox": [
+      0,
+      0,
+      56,
+      56
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-0.png"
+  },
+  {
+    "scale": 1,
+    "phase": "0.5",
+    "a": "font",
+    "b": "raw",
+    "max": 0,
+    "ge2": 0,
+    "ratio": 0.0,
+    "bbox": null,
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-font-raw-1-0.5.png"
+  },
+  {
+    "scale": 1,
+    "phase": "0.5",
+    "a": "browser-font",
+    "b": "font",
+    "max": 221,
+    "ge2": 198,
+    "ratio": 0.01546875,
+    "bbox": [
+      23,
+      18,
+      51,
+      33
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-font-font-1-0.5.png"
+  },
+  {
+    "scale": 1,
+    "phase": "0.5",
+    "a": "browser-svg",
+    "b": "svg",
+    "max": 156,
+    "ge2": 488,
+    "ratio": 0.038125,
+    "bbox": [
+      0,
+      0,
+      57,
+      57
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-0.5.png"
+  },
+  {
+    "scale": 1,
+    "phase": "1",
+    "a": "font",
+    "b": "raw",
+    "max": 0,
+    "ge2": 0,
+    "ratio": 0.0,
+    "bbox": null,
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-font-raw-1-1.png"
+  },
+  {
+    "scale": 1,
+    "phase": "1",
+    "a": "browser-font",
+    "b": "font",
+    "max": 220,
+    "ge2": 204,
+    "ratio": 0.0159375,
+    "bbox": [
+      24,
+      18,
+      51,
+      33
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-font-font-1-1.png"
+  },
+  {
+    "scale": 1,
+    "phase": "1",
+    "a": "browser-svg",
+    "b": "svg",
+    "max": 47,
+    "ge2": 213,
+    "ratio": 0.016640625,
+    "bbox": [
+      1,
+      1,
+      57,
+      57
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-svg-svg-1-1.png"
+  },
+  {
+    "scale": 2,
+    "phase": "0",
+    "a": "font",
+    "b": "raw",
+    "max": 0,
+    "ge2": 0,
+    "ratio": 0.0,
+    "bbox": null,
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-font-raw-2-0.png"
+  },
+  {
+    "scale": 2,
+    "phase": "0",
+    "a": "browser-font",
+    "b": "font",
+    "max": 153,
+    "ge2": 573,
+    "ratio": 0.01119140625,
+    "bbox": [
+      8,
+      35,
+      101,
+      66
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-font-font-2-0.png"
+  },
+  {
+    "scale": 2,
+    "phase": "0",
+    "a": "browser-svg",
+    "b": "svg",
+    "max": 41,
+    "ge2": 409,
+    "ratio": 0.00798828125,
+    "bbox": [
+      0,
+      0,
+      112,
+      112
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-0.png"
+  },
+  {
+    "scale": 2,
+    "phase": "0.5",
+    "a": "font",
+    "b": "raw",
+    "max": 0,
+    "ge2": 0,
+    "ratio": 0.0,
+    "bbox": null,
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-font-raw-2-0.5.png"
+  },
+  {
+    "scale": 2,
+    "phase": "0.5",
+    "a": "browser-font",
+    "b": "font",
+    "max": 153,
+    "ge2": 573,
+    "ratio": 0.01119140625,
+    "bbox": [
+      9,
+      36,
+      102,
+      67
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-font-font-2-0.5.png"
+  },
+  {
+    "scale": 2,
+    "phase": "0.5",
+    "a": "browser-svg",
+    "b": "svg",
+    "max": 41,
+    "ge2": 408,
+    "ratio": 0.00796875,
+    "bbox": [
+      1,
+      1,
+      113,
+      113
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-0.5.png"
+  },
+  {
+    "scale": 2,
+    "phase": "1",
+    "a": "font",
+    "b": "raw",
+    "max": 0,
+    "ge2": 0,
+    "ratio": 0.0,
+    "bbox": null,
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-font-raw-2-1.png"
+  },
+  {
+    "scale": 2,
+    "phase": "1",
+    "a": "browser-font",
+    "b": "font",
+    "max": 153,
+    "ge2": 573,
+    "ratio": 0.01119140625,
+    "bbox": [
+      10,
+      37,
+      103,
+      68
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-font-font-2-1.png"
+  },
+  {
+    "scale": 2,
+    "phase": "1",
+    "a": "browser-svg",
+    "b": "svg",
+    "max": 41,
+    "ge2": 407,
+    "ratio": 0.00794921875,
+    "bbox": [
+      2,
+      2,
+      114,
+      114
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/complex-pair-browser-svg-svg-2-1.png"
+  }
+]

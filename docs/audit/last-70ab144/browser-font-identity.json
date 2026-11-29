@@ -1,0 +1,30 @@
+[
+  {
+    "selector": "#latin",
+    "id": 18,
+    "result": {
+      "fonts": [
+        {
+          "familyName": "DejaVu Sans",
+          "postScriptName": "DejaVuSans",
+          "isCustomFont": false,
+          "glyphCount": 2
+        }
+      ]
+    }
+  },
+  {
+    "selector": "#cjk",
+    "id": 20,
+    "result": {
+      "fonts": [
+        {
+          "familyName": "Noto Sans CJK SC",
+          "postScriptName": "NotoSansCJKsc-Regular",
+          "isCustomFont": false,
+          "glyphCount": 2
+        }
+      ]
+    }
+  }
+]

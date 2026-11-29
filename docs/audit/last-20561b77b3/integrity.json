@@ -1,0 +1,71 @@
+{
+  "deva_head": "63e5e18eee900f4b78dc91329dc78689376e3af8",
+  "runtime": [
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/main/index.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/preload/index.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/index.html",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/BotsPane-CRHOfjx-.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/index-Dwx-VNbW.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/lock-GmmaMy8n.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/browser-cKYL56II.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/text-AWOHt_Jw.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/SettingsPane-t8QhLamM.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/TasksPane-BJVzUhrQ.js",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/browser-C_iNvXeT.css",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/BotsPane-CeJrcu3x.css",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/text-Dc4KZwzJ.css",
+      "unchanged": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/index-cefUGVMR.css",
+      "unchanged": true
+    }
+  ],
+  "changed_files": [
+    "app/src/markdown/inline.py",
+    "app/src/qml/Main.qml",
+    "app/src/qml_shell.py",
+    "app/tests/test_qml_inline_boxes.py",
+    "app/tests/test_qml_quick_start_wrap.py",
+    "app/tests/test_task_checkbox_native_path.py"
+  ],
+  "current_source": "20561b77b38d161ec3ffc1845ebc320a8d6179db",
+  "tracked_status": ""
+}

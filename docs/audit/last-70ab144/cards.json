@@ -1,0 +1,646 @@
+[
+  {
+    "theme": "dark",
+    "phase": "before",
+    "name": "analyst",
+    "reference_bbox": [
+      461,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      607.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      146.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "before",
+    "name": "designer",
+    "reference_bbox": [
+      607,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      753.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      146.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "before",
+    "name": "Deva",
+    "reference_bbox": [
+      753,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      461.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      -292.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "before",
+    "name": "reviewer",
+    "reference_bbox": [
+      899,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      899.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "before",
+    "name": "tester",
+    "reference_bbox": [
+      1045,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      1045.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "before",
+    "name": "writer",
+    "reference_bbox": [
+      680,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      461.0,
+      477.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      -219.0,
+      1.75,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "before",
+    "name": "小码酱",
+    "reference_bbox": [
+      826,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      607.0,
+      477.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      -219.0,
+      1.75,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "name": "analyst",
+    "reference_bbox": [
+      461,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      461.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "name": "designer",
+    "reference_bbox": [
+      607,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      607.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "name": "Deva",
+    "reference_bbox": [
+      753,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      753.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "name": "reviewer",
+    "reference_bbox": [
+      899,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      899.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "name": "tester",
+    "reference_bbox": [
+      1045,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      1045.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "name": "writer",
+    "reference_bbox": [
+      680,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      680.0,
+      475.75,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "dark",
+    "phase": "after",
+    "name": "小码酱",
+    "reference_bbox": [
+      826,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      826.0,
+      475.75,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "name": "analyst",
+    "reference_bbox": [
+      461,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      607.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      146.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "name": "designer",
+    "reference_bbox": [
+      607,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      753.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      146.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "name": "Deva",
+    "reference_bbox": [
+      753,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      461.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      -292.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "name": "reviewer",
+    "reference_bbox": [
+      899,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      899.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "name": "tester",
+    "reference_bbox": [
+      1045,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      1045.0,
+      311.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      -2.25,
+      0.0,
+      4.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "name": "writer",
+    "reference_bbox": [
+      680,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      461.0,
+      477.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      -219.0,
+      1.75,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "before",
+    "name": "小码酱",
+    "reference_bbox": [
+      826,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      607.0,
+      477.5,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      -219.0,
+      1.75,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "name": "analyst",
+    "reference_bbox": [
+      461,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      461.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "name": "designer",
+    "reference_bbox": [
+      607,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      607.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "name": "Deva",
+    "reference_bbox": [
+      753,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      753.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "name": "reviewer",
+    "reference_bbox": [
+      899,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      899.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "name": "tester",
+    "reference_bbox": [
+      1045,
+      313.75,
+      130,
+      146
+    ],
+    "qml_bbox": [
+      1045.0,
+      313.75,
+      130.0,
+      146.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "name": "writer",
+    "reference_bbox": [
+      680,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      680.0,
+      475.75,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "theme": "light",
+    "phase": "after",
+    "name": "小码酱",
+    "reference_bbox": [
+      826,
+      475.75,
+      130,
+      150
+    ],
+    "qml_bbox": [
+      826.0,
+      475.75,
+      130.0,
+      150.0
+    ],
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+]

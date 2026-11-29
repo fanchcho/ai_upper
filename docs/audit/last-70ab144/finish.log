@@ -1,0 +1,1 @@
+1610 passed, 8 skipped in 686.67s (0:11:26) {'head': '20561b77b38d161ec3ffc1845ebc320a8d6179db', 'exit_code': 0, 'wall_seconds': 687.6348464000039} {'total': 1618, 'passed': 1610, 'skipped': 8, 'failed': 0}

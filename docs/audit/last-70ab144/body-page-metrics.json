@@ -1,0 +1,62 @@
+[
+  {
+    "page": "正文任务框",
+    "theme": "dark",
+    "phase": "before",
+    "max": 230,
+    "ge2": 42922,
+    "ratio": 0.040893673780487805,
+    "bbox": [
+      0,
+      12,
+      1280,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-body-dark-before-pair.png"
+  },
+  {
+    "page": "正文任务框",
+    "theme": "dark",
+    "phase": "after",
+    "max": 230,
+    "ge2": 42803,
+    "ratio": 0.04078029725609756,
+    "bbox": [
+      0,
+      12,
+      1280,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-body-dark-after-pair.png"
+  },
+  {
+    "page": "正文任务框",
+    "theme": "light",
+    "phase": "before",
+    "max": 248,
+    "ge2": 41962,
+    "ratio": 0.03997903963414634,
+    "bbox": [
+      0,
+      12,
+      1280,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-body-light-before-pair.png"
+  },
+  {
+    "page": "正文任务框",
+    "theme": "light",
+    "phase": "after",
+    "max": 248,
+    "ge2": 41845,
+    "ratio": 0.03986756859756098,
+    "bbox": [
+      0,
+      12,
+      1280,
+      810
+    ],
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/last-70ab144/20561b77b3-body-light-after-pair.png"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "scale": 1,
+    "phase": 0,
+    "font": "DejaVu Sans",
+    "glyph_ids": [
+      43,
+      74
+    ],
+    "advances": [
+      [
+        9.765625,
+        0.0
+      ],
+      [
+        8.25,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scale": 1,
+    "phase": 0.5,
+    "font": "DejaVu Sans",
+    "glyph_ids": [
+      43,
+      74
+    ],
+    "advances": [
+      [
+        9.765625,
+        0.0
+      ],
+      [
+        8.25,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scale": 1,
+    "phase": 1,
+    "font": "DejaVu Sans",
+    "glyph_ids": [
+      43,
+      74
+    ],
+    "advances": [
+      [
+        9.765625,
+        0.0
+      ],
+      [
+        8.25,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scale": 2,
+    "phase": 0,
+    "font": "DejaVu Sans",
+    "glyph_ids": [
+      43,
+      74
+    ],
+    "advances": [
+      [
+        9.765625,
+        0.0
+      ],
+      [
+        8.25,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scale": 2,
+    "phase": 0.5,
+    "font": "DejaVu Sans",
+    "glyph_ids": [
+      43,
+      74
+    ],
+    "advances": [
+      [
+        9.765625,
+        0.0
+      ],
+      [
+        8.25,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scale": 2,
+    "phase": 1,
+    "font": "DejaVu Sans",
+    "glyph_ids": [
+      43,
+      74
+    ],
+    "advances": [
+      [
+        9.765625,
+        0.0
+      ],
+      [
+        8.25,
+        0.0
+      ]
+    ]
+  }
+]

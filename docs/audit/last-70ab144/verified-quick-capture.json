@@ -1,0 +1,22 @@
+[
+  {
+    "name": "qml-20561b77b3-dark-quick-seven",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/body-6277a2e490/inspect-quick.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-body/.tmp/quick-dark",
+    "head": "20561b77b38d161ec3ffc1845ebc320a8d6179db",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-20561b77b3-light-quick-seven",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/body-6277a2e490/inspect-quick.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-body/.tmp/quick-light",
+    "head": "20561b77b38d161ec3ffc1845ebc320a8d6179db",
+    "exit_code": 0
+  }
+]
