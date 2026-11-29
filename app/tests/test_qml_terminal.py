@@ -22,8 +22,7 @@ def test_terminal_real_command(qapp, tmp_path):
     from PySide6.QtTest import QTest
 
     w, b, s, t, e, h = build(tmp_path, "dark", text_stream("x"))
-    button = find_item(w.contentItem(), "terminalOpen"); assert button
-    QTest.mouseClick(w, Qt.LeftButton, Qt.NoModifier, button.mapToScene(QPointF(button.width()/2, button.height()/2)).toPoint())
+    assert find_item(w.contentItem(), "terminalOpen") is None
     assert b.startTerminal() is True
     chunks = []
     b.terminalOutput.connect(chunks.append)
