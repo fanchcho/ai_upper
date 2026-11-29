@@ -21,6 +21,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from native_i18n import translate
+from markdown.transcript import message as _message_markdown, join as _join_transcript
 
 from mvvm.services.attachments import (
     ATTACH_FOLDER_PREFIX,
@@ -174,6 +175,7 @@ def session_rows(
         session_row(meta, session, now, lang)
         for meta, session in zip(metas, sessions)
     ]
+
 
 
 def _role_heading(role: str, lang: str = "zh") -> str:
@@ -372,13 +374,13 @@ def transcript_markdown(
             pieces.append(text.strip())
         if not text.strip() and not pieces:
             continue
-        blocks.append("%s\n\n%s" % (_role_heading(str(getattr(message, "role", "")), lang), "\n\n".join(pieces)))
+        blocks.append(_message_markdown(str(getattr(message, "role", "")), _role_heading(str(getattr(message, "role", "")), lang), "\n\n".join(pieces)))
     if pending_user and pending_user.strip():
-        blocks.append("%s\n\n%s" % (_role_heading("user", lang), pending_user.strip()))
+        blocks.append(_message_markdown("user", _role_heading("user", lang), pending_user.strip()))
     if streaming is not None:
         # 空增量也起标题：界面上先出现「助手」，随后正文一段段长出来。
-        blocks.append(("%s\n\n%s" % (_role_heading("assistant", lang), (streaming or "").strip())).rstrip())
-    return "\n\n".join(blocks)
+        blocks.append(_message_markdown("assistant", _role_heading("assistant", lang), (streaming or "").strip()))
+    return _join_transcript(blocks)
 
 
 def delivery_tool_use_ids(messages: List[Any]) -> List[str]:
@@ -522,10 +524,10 @@ class TurnState:
             pieces = [self.base] if self.base.strip() else []
             if tail.strip():
                 pieces.append(tail)
-            return "\n\n".join(pieces)
+            return _join_transcript(pieces)
         pieces = [self.base] if self.base.strip() else []
         if self.pending_user and self.pending_user.strip():
-            pieces.append("%s\n\n%s" % (_role_heading("user", lang), self.pending_user.strip()))
+            pieces.append(_message_markdown("user", _role_heading("user", lang), self.pending_user.strip()))
         body = []
         for item in self.activities:
             kind = item["kind"]
@@ -552,8 +554,8 @@ class TurnState:
                     translate(_locale(lang), "chat.tool.result"), str(payload.get("name") or ""), state,
                     _clip_activity(payload.get("summary") or "")))
         if body:
-            pieces.append("%s\n\n%s" % (_role_heading("assistant", lang), "\n\n".join(body)))
-        return "\n\n".join(pieces)
+            pieces.append(_message_markdown("assistant", _role_heading("assistant", lang), "\n\n".join(body)))
+        return _join_transcript(pieces)
 
 
 __all__ = [

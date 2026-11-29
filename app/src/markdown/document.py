@@ -344,7 +344,17 @@ def render_markdown(
     body = style or BodyStyle()
     document.clear()
     document.setDocumentMargin(0)
-    blocks = parse_markdown(markdown_text)
+    if hasattr(markdown_text, 'sections'):
+        blocks = []
+        for role, label, source in markdown_text.sections:
+            children = parse_markdown(source)
+            if role is None:
+                blocks.extend(children)
+            else:
+                blocks.append(dict(type='message', role=role, label=label,
+                                   children=children, source=source))
+    else:
+        blocks = parse_markdown(markdown_text)
     group = _chunk_plan(blocks)
     if group <= 0:
         renderer = _Renderer(document, body, content_width, image_resolver)
@@ -564,7 +574,10 @@ class _Renderer:
     def render_blocks(self, blocks: list, cursor: Any, indent: float = 0.0) -> None:
         for block in blocks:
             kind = block.get("type")
-            if kind == "heading":
+            if kind == "message":
+                from .transcript_layout import message
+                message(self, cursor, block)
+            elif kind == "heading":
                 self._heading(cursor, block)
             elif kind == "paragraph":
                 self._paragraph(cursor, block, indent)
@@ -670,6 +683,9 @@ class _Renderer:
         设成 100% 宽度后，嵌套时逐层收 15px（3px 竖线 + 12px 内边距），
         对应原版 blockquote 的 border-left / padding-left。
         """
+        if getattr(self, '_transcript', False):
+            from .transcript_layout import quote
+            return quote(self, cursor, block)
         table_fmt = QTextTableFormat()
         table_fmt.setProperty(QUOTE_TABLE_PROPERTY, True)
         table_fmt.setBorder(0.0)
@@ -1023,6 +1039,10 @@ class _Renderer:
 
         语言标签同时写进代码行的块属性（``CODE_LANGUAGE_PROPERTY``），高亮器逐块读。
         """
+        if getattr(self, '_transcript', False):
+            from .transcript_layout import code
+            if code(self, cursor, block):
+                return
         text = str(block.get("text") or "")
         language = str(block.get("language") or "").strip().lower()
         code_px = 12.5 * self.style.scale

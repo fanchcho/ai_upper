@@ -1296,8 +1296,10 @@ ApplicationWindow {
                     window.loadEarlierHistory()
             }
             contentWidth: width
-            contentHeight: bodyView.y + bodyView.implicitHeight + 20 + 12
-                            + (cardsCol.visible ? cardsCol.height + 20 : 0)
+            // CSS scrollHeight is an integer; keep the same scroll extent
+            // while the text document itself retains fractional line boxes.
+            contentHeight: Math.round(bodyView.y + bodyView.implicitHeight + 20 + 12
+                            + (cardsCol.visible ? cardsCol.height + 20 : 0))
 
             // 原版 ::-webkit-scrollbar：8px 宽，thumb 2px 透明内缩后可见 4px，贴正文栏右缘。
             ScrollBar.vertical: DevaScrollBar {

@@ -255,6 +255,10 @@ class BodyDocument:
             self._grids.extend(attach_row_grids(quick_document, target, QtGui.QColor(self.palette.border)))
             self._quote_bars = attach_quote_bars(
                 quick_document, target, QtGui.QColor(self.palette.border_strong))
+            from .viewport import attach_transcript_frames
+            codes, quotes = attach_transcript_frames(quick_document, target, self.palette)
+            self._viewports.extend(codes)
+            self._quote_bars.extend(quotes)
             self._inline_boxes = attach_inline_boxes(quick_document, target, self.style)
         return target
 

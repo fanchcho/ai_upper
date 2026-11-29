@@ -1,0 +1,15 @@
+[
+  {
+    "role": "user",
+    "content": "帮我看看这个目录里有什么，并说明 README 的用途。"
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "我先看一下目录，然后把结果整理成表格。\n\n```python\ndef list_dir(path):\n    return sorted(os.listdir(path))\n```\nconst value = [\"item-00\", \"item-01\", \"item-02\", \"item-03\", \"item-04\", \"item-05\", \"item-06\", \"item-07\", \"item-08\", \"item-09\", \"item-10\", \"item-11\", \"item-12\", \"item-13\", \"item-14\", \"item-15\", \"item-16\", \"item-17\", \"item-18\", \"item-19\", \"item-20\", \"item-21\", \"item-22\", \"item-23\"];\n\n| 文件 | 类型 | 说明 |\n| --- | --- | --- |\n| `README.md` | 文档 | 项目用途与运行方式 |\n| `src/` | 目录 | 源代码 |\n| `package.json` | 配置 | 依赖清单 |\n\n要点：\n\n1. 先读 README\n2. 再看依赖\n3. 最后跑测试\n\n- 无序项一\n- 无序项二\n\n- [x] 已完成\n- [ ] 未完成\n\n> 引用第一层\n>\n> > 嵌套引用第二层\n\n---\n\n参见[项目说明](https://example.com/docs)。\n\n![示意图](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)\n"
+      }
+    ]
+  }
+]

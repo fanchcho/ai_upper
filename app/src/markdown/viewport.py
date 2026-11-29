@@ -1,5 +1,6 @@
 # 中文维护说明：模块职责 — Local viewports for overflowing code in the shared QML text document.
 """Local viewports for overflowing code in the shared QML text document."""
+import math
 from utils.qt_compat import QtCore, QtGui, QtQuick
 from .document import CODE_LANGUAGE_PROPERTY, QUOTE_TABLE_PROPERTY
 
@@ -99,9 +100,9 @@ class TableGridOverlay(QtQuick.QQuickPaintedItem):
         # Integer origin: the table frame itself lands on x.5; drawing from a
         # rounded origin keeps every line on whole pixels.
         self.setX(round(rect.x()))
-        self.setY(round(rect.y()))
+        self.setY(math.floor(rect.y()))
         self.setWidth(max(1, round(rect.width())))
-        self.setHeight(max(1, round(rect.height())))
+        self.setHeight(max(1, math.floor(row_lines[-1]) - math.floor(row_lines[0]) + 1))
         self.setZ(0.5)
         self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
 
@@ -114,7 +115,10 @@ class TableGridOverlay(QtQuick.QQuickPaintedItem):
         width = self.width()
         height = self.height()
         for y in self._row_lines:
-            local = min(max(round(y) - oy, 0), height - 1)
+            # Collapsed CSS borders are centred on the row boundary; their
+            # painted leading edge is boundary - borderWidth/2. Rounding that
+            # edge is floor(boundary), not round(boundary).
+            local = min(max(math.floor(y) - oy, 0), height - 1)
             painter.fillRect(QtCore.QRectF(0, local, width, 1), self._color)
         for x in self._col_lines:
             local = min(round(x) - ox, width - 1)
@@ -315,3 +319,56 @@ def attach_quote_bars(quick_document, document, color):
     return [QuoteBarOverlay(parent, bounds(table), color)
             for table in _iter_tables(document.rootFrame())
             if table.format().boolProperty(QUOTE_TABLE_PROPERTY)]
+
+
+class CodeFrameOverlay(QtQuick.QQuickPaintedItem):
+    """Background and border for fractional transcript code frames."""
+    def __init__(self, parent, rect, header_height, palette):
+        super().__init__(parent)
+        self.setObjectName('codeFrame')
+        self.setX(rect.x()); self.setY(rect.y())
+        self.setWidth(rect.width()); self.setHeight(rect.height())
+        self.setZ(-1)
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+        self.header_height = header_height
+        self.palette = palette
+
+    def paint(self, painter):
+        from .document import css_color
+        painter.setRenderHint(QtGui.QPainter.Antialiasing)
+        path = QtGui.QPainterPath()
+        path.addRoundedRect(self.boundingRect().adjusted(.5,.5,-.5,-.5),7.5,7.5)
+        painter.setClipPath(path)
+        painter.fillRect(self.boundingRect(),css_color(self.palette.code_bg))
+        if self.header_height:
+            painter.fillRect(QtCore.QRectF(0,0,self.width(),self.header_height+1),
+                             css_color(self.palette.code_head_bg))
+            painter.fillRect(QtCore.QRectF(0,self.header_height,self.width(),1),
+                             css_color(self.palette.code_border))
+        painter.setClipping(False)
+        painter.setBrush(QtCore.Qt.NoBrush)
+        painter.setPen(QtGui.QPen(css_color(self.palette.code_border),1))
+        painter.drawPath(path)
+
+
+def attach_transcript_frames(quick_document, document, palette):
+    from .transcript_layout import CODE_FRAME_PROPERTY
+    parent = quick_document.parent()
+    layout = document.documentLayout()
+    codes, quotes = [], []
+    def visit(frame):
+        for child in frame.childFrames():
+            fmt = child.frameFormat()
+            rect = layout.frameBoundingRect(child)
+            if not isinstance(child,QtGui.QTextTable) and fmt.boolProperty(QUOTE_TABLE_PROPERTY):
+                rect.setTop(rect.top()+fmt.topMargin()-2)
+                rect.setWidth(3)
+                quotes.append(QuoteBarOverlay(parent,rect,QtGui.QColor(palette.border_strong)))
+            if fmt.hasProperty(CODE_FRAME_PROPERTY):
+                rect.setTop(rect.top()+fmt.topMargin()-1)
+                rect.setBottom(rect.bottom()-fmt.bottomMargin()+13)
+                header = child.firstCursorPosition().block().blockFormat().lineHeight() if fmt.boolProperty(CODE_FRAME_PROPERTY) else 0
+                codes.append(CodeFrameOverlay(parent,rect,header,palette))
+            visit(child)
+    visit(document.rootFrame())
+    return codes, quotes
