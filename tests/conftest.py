@@ -85,5 +85,14 @@ def _pinned_reference_fonts(request):
     """仅真实 QML 用例固定测试字体；无 Qt 的构建器测试不导入 GUI。"""
     if "qapp" in request.fixturenames:
         request.getfixturevalue("qapp")
+        from markdown import document
         from pinned_fonts import install
-        install()
+        previous = (document.SANS_STACK, document.MONO_STACK, document.BodyStyle.__init__.__defaults__)
+        # 字体栈语义测试必须验证产品默认值；几何测试才注入参考栈。
+        if request.node.fspath.basename != "test_markdown_document.py":
+            install()
+        yield
+        document.SANS_STACK, document.MONO_STACK, document.BodyStyle.__init__.__defaults__ = previous
+        document._invalidate_font_caches()
+    else:
+        yield
