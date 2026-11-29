@@ -310,9 +310,9 @@
 | [tests/app/scripted_transport.py](../tests/app/scripted_transport.py) | 离线假传输：把适配器要吃的 SSE 字节精确喂进去，不需要真起 TLS 服务。 | 随对应职责变更维护 |
 | [tests/app/test_agent_task_cards.py](../tests/app/test_agent_task_cards.py) | F81：propose_agent/create_task 名片决定、角色与任务真实落盘。 | 随对应职责变更维护 |
 | [tests/app/test_anthropic_provider.py](../tests/app/test_anthropic_provider.py) | Anthropic 适配器的离线测试：SSE 解析、工具调用拼接、错误归一、取消、用量统计。 | 随对应职责变更维护 |
-| [tests/tools/test_app_home.py](../tests/tools/test_app_home.py) | 数据根目录与旧名兼容：改名不能丢用户配置，也不能让旧配置静默失效。 | 随对应职责变更维护 |
+| [tests/integration/test_app_home.py](../tests/integration/test_app_home.py) | 数据根目录与旧名兼容：改名不能丢用户配置，也不能让旧配置静默失效。 | 随对应职责变更维护 |
 | [tests/app/test_background_tasks.py](../tests/app/test_background_tasks.py) | F41：成员/后台任务列表、打开、取消的真实状态。 | 随对应职责变更维护 |
-| [tests/tools/test_boot_i18n.py](../tests/tools/test_boot_i18n.py) | Bootstrap remains usable before the app and its catalogue can be imported. | 随对应职责变更维护 |
+| [tests/integration/test_boot_i18n.py](../tests/integration/test_boot_i18n.py) | Bootstrap remains usable before the app and its catalogue can be imported. | 随对应职责变更维护 |
 | [tests/app/test_bot_roundtrip.py](../tests/app/test_bot_roundtrip.py) | F63：本地 Telegram API 完整入站→主会话→出站往返（非公网）。 | 随对应职责变更维护 |
 | [tests/app/test_cache_pin.py](../tests/app/test_cache_pin.py) | F88：pin 会话在缓存淘汰中不被移除。 | 随对应职责变更维护 |
 | [tests/app/test_chat_session_store.py](../tests/app/test_chat_session_store.py) | 会话持久化：Deva 文件格式的读写、索引自愈、重启读回。 | 随对应职责变更维护 |
@@ -333,7 +333,7 @@
 | [tests/app/test_feishu_inbound.py](../tests/app/test_feishu_inbound.py) | 飞书入站：protobuf 帧编解码与缺凭据真实拒绝。 | 随对应职责变更维护 |
 | [tests/app/test_git_full.py](../tests/app/test_git_full.py) | F85：Git 面板完整常用操作的真实临时仓库验证。 | 随对应职责变更维护 |
 | [tests/app/test_git_panel.py](../tests/app/test_git_panel.py) | F85 Git 面板最小子集：真实 git 状态的 stage/commit/branch/log。 | 随对应职责变更维护 |
-| [tests/tools/test_history_pagination.py](../tests/tools/test_history_pagination.py) | F86：最后 10 轮初始、更早 10 轮加载、过期 revision 丢弃。 | 随对应职责变更维护 |
+| [tests/integration/test_history_pagination.py](../tests/integration/test_history_pagination.py) | F86：最后 10 轮初始、更早 10 轮加载、过期 revision 丢弃。 | 随对应职责变更维护 |
 | [tests/app/test_host_write.py](../tests/app/test_host_write.py) | 宿主 `ChatHost` 的写路径：会话生命周期、事件形状、压缩、待办、受信根。 | 随对应职责变更维护 |
 | [tests/app/test_humation_runtime.py](../tests/app/test_humation_runtime.py) | 代码模块 test_humation_runtime | 随对应职责变更维护 |
 | [tests/app/test_legacy_i18n.py](../tests/app/test_legacy_i18n.py) | 代码模块 test_legacy_i18n | 随对应职责变更维护 |
@@ -351,8 +351,8 @@
 | [tests/app/test_phone_sessions.py](../tests/app/test_phone_sessions.py) | Phone authorization must use the same scope as its session list. | 随对应职责变更维护 |
 | [tests/app/test_phone_tasks.py](../tests/app/test_phone_tasks.py) | 代码模块 test_phone_tasks | 随对应职责变更维护 |
 | [tests/app/test_phone_uploads.py](../tests/app/test_phone_uploads.py) | 代码模块 test_phone_uploads | 随对应职责变更维护 |
-| [tests/tools/test_plan_flow.py](../tests/tools/test_plan_flow.py) | F32：exit_plan 工具真实阻塞、卡片点击决定、plans 边车写盘。 | 随对应职责变更维护 |
-| [tests/tools/test_plugin_host_requirements.py](../tests/tools/test_plugin_host_requirements.py) | Explicitly unverified Studio contracts; these skips are not implementation evidence. | 随对应职责变更维护 |
+| [tests/integration/test_plan_flow.py](../tests/integration/test_plan_flow.py) | F32：exit_plan 工具真实阻塞、卡片点击决定、plans 边车写盘。 | 随对应职责变更维护 |
+| [tests/integration/test_plugin_host_requirements.py](../tests/integration/test_plugin_host_requirements.py) | Explicitly unverified Studio contracts; these skips are not implementation evidence. | 随对应职责变更维护 |
 | [tests/app/test_plugin_port.py](../tests/app/test_plugin_port.py) | 代码模块 test_plugin_port | 随对应职责变更维护 |
 | [tests/app/test_plugin_recovery.py](../tests/app/test_plugin_recovery.py) | 代码模块 test_plugin_recovery | 随对应职责变更维护 |
 | [tests/app/test_plugin_runtime.py](../tests/app/test_plugin_runtime.py) | 代码模块 test_plugin_runtime | 随对应职责变更维护 |
@@ -369,24 +369,24 @@
 | [tests/app/test_qml_capsules.py](../tests/app/test_qml_capsules.py) | F38/F40：输入框上方 Todo 胶囊与待插入队列。 | 随对应职责变更维护 |
 | [tests/app/test_qml_chat_files.py](../tests/app/test_qml_chat_files.py) | QML 入口的附件贴片 / 交付卡：数据投影、通道接线、路径白名单。 | 随对应职责变更维护 |
 | [tests/app/test_qml_chat_files_ui.py](../tests/app/test_qml_chat_files_ui.py) | QML 入口的附件贴片 / 交付卡：数据层判据 + 壳槽位的路径安全 + 回形针真实选文件。 | 随对应职责变更维护 |
-| [tests/tools/test_qml_clipboard_files.py](../tests/tools/test_qml_clipboard_files.py) | F47：剪贴板文件 URL 粘贴为附件（真实 QClipboard + QTest Ctrl+V）。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_clipboard_files.py](../tests/integration/test_qml_clipboard_files.py) | F47：剪贴板文件 URL 粘贴为附件（真实 QClipboard + QTest Ctrl+V）。 | 随对应职责变更维护 |
 | [tests/app/test_qml_code_scroll.py](../tests/app/test_qml_code_scroll.py) | Real horizontal/vertical wheel events on independent overflowing code blocks. | 随对应职责变更维护 |
 | [tests/app/test_qml_context_menu.py](../tests/app/test_qml_context_menu.py) | 会话右键菜单与删除确认框：真实 QML 窗口 + ``QTest.mouseClick``。 | 随对应职责变更维护 |
 | [tests/app/test_qml_context_ring.py](../tests/app/test_qml_context_ring.py) | 上下文圆环与容量卡片：真实点击 + QML 属性断言。 | 随对应职责变更维护 |
 | [tests/app/test_qml_edit_menu.py](../tests/app/test_qml_edit_menu.py) | 编辑区右键菜单：deva 主进程 index.ts:183-217 的原生 edit 菜单（剪切/复制/粘贴/全选）。 | 随对应职责变更维护 |
 | [tests/app/test_qml_extension_details.py](../tests/app/test_qml_extension_details.py) | Real mouse drill-down must not leave a modal/window alive after closing. | 随对应职责变更维护 |
 | [tests/app/test_qml_external_settings.py](../tests/app/test_qml_external_settings.py) | A stale QML selection must not overwrite Desktop/Studio config or session state. | 随对应职责变更维护 |
-| [tests/tools/test_qml_git_panel.py](../tests/tools/test_qml_git_panel.py) | F85：Git 面板真实键鼠保存身份、触发 AI 信息（无模型时 unverified）。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_git_panel.py](../tests/integration/test_qml_git_panel.py) | F85：Git 面板真实键鼠保存身份、触发 AI 信息（无模型时 unverified）。 | 随对应职责变更维护 |
 | [tests/app/test_qml_icon_dpi.py](../tests/app/test_qml_icon_dpi.py) | Exercise offscreen rasterization in a fresh Qt process at each screen DPR. | 随对应职责变更维护 |
-| [tests/tools/test_qml_ime_code.py](../tests/tools/test_qml_ime_code.py) | F84 code path: synthetic preedit/commit events on the real QML composer. | 随对应职责变更维护 |
+| [tests/integration/test_qml_ime_code.py](../tests/integration/test_qml_ime_code.py) | F84 code path: synthetic preedit/commit events on the real QML composer. | 随对应职责变更维护 |
 | [tests/app/test_qml_insert.py](../tests/app/test_qml_insert.py) | F38：回合中插话进入模型边界队列，撤回取回原文。 | 随对应职责变更维护 |
 | [tests/app/test_qml_links.py](../tests/app/test_qml_links.py) | 正文链接点击：原版 `<a>` 由 Chromium 打开，QML 侧必须显式接 linkActivated。 | 随对应职责变更维护 |
 | [tests/app/test_qml_model_picker.py](../tests/app/test_qml_model_picker.py) | 输入区两个贴片的下拉：模型列表 / 思考等级（真实 ``QTest.mouseClick``）。 | 随对应职责变更维护 |
 | [tests/tools/test_qml_packaging.py](../tests/tools/test_qml_packaging.py) | QML 必须跟着打包产物走，且不能只留在源码树里。 | 随对应职责变更维护 |
 | [tests/app/test_qml_persona_management.py](../tests/app/test_qml_persona_management.py) | F52-F56：角色花名册资料卡、编辑、删除、头像、排序。 | 随对应职责变更维护 |
 | [tests/app/test_qml_plugin_settings.py](../tests/app/test_qml_plugin_settings.py) | 代码模块 test_qml_plugin_settings | 随对应职责变更维护 |
-| [tests/tools/test_qml_profile.py](../tests/tools/test_qml_profile.py) | F76：本机用户头像真实选择/清除并读写盘。 | 随对应职责变更维护 |
-| [tests/tools/test_qml_quote_delete.py](../tests/tools/test_qml_quote_delete.py) | F34/F35/F36：正文右键引用选中，以及删除最后一轮真实写盘。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_profile.py](../tests/integration/test_qml_profile.py) | F76：本机用户头像真实选择/清除并读写盘。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_quote_delete.py](../tests/integration/test_qml_quote_delete.py) | F34/F35/F36：正文右键引用选中，以及删除最后一轮真实写盘。 | 随对应职责变更维护 |
 | [tests/app/test_qml_scrollbars.py](../tests/app/test_qml_scrollbars.py) | 会话侧栏 / 正文区滚动条：真实 QML ScrollBar 的几何、配色与滚动行为。 | 随对应职责变更维护 |
 | [tests/app/test_qml_session_switch.py](../tests/app/test_qml_session_switch.py) | Ordinary sidebar switching keeps body semantics without replacing unchanged lists. | 随对应职责变更维护 |
 | [tests/app/test_qml_settings_models.py](../tests/app/test_qml_settings_models.py) | 设置 › 模型 / 关于两页的数据投影（`mvvm.services.settings_models`）离线测试。 | 随对应职责变更维护 |
@@ -394,15 +394,15 @@
 | [tests/app/test_qml_settings_provider.py](../tests/app/test_qml_settings_provider.py) | 设置 › Models：服务商详情顶栏「删除」与其确认卡片的交互测试。 | 随对应职责变更维护 |
 | [tests/app/test_qml_settings_theme.py](../tests/app/test_qml_settings_theme.py) | Settings controls must switch on the existing window, including system changes. | 随对应职责变更维护 |
 | [tests/app/test_qml_shell.py](../tests/app/test_qml_shell.py) | QML 壳的数据投影与发送链路。 | 随对应职责变更维护 |
-| [tests/tools/test_qml_side_peek.py](../tests/tools/test_qml_side_peek.py) | F11：Esc 收回收起状态下的会话浮出列表。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_side_peek.py](../tests/integration/test_qml_side_peek.py) | F11：Esc 收回收起状态下的会话浮出列表。 | 随对应职责变更维护 |
 | [tests/app/test_qml_sidebar.py](../tests/app/test_qml_sidebar.py) | 侧栏会话行：按 deva CSS/DOM 取宽高、内边距、圆角与 hover/selected/active 三态底色。 | 随对应职责变更维护 |
 | [tests/app/test_qml_sidebar_collapse.py](../tests/app/test_qml_sidebar_collapse.py) | 会话列表收起：原版 Ctrl/Cmd+B 切换 + 收起后悬停「对话」图标 200ms 浮出（peek）。 | 随对应职责变更维护 |
-| [tests/tools/test_qml_sidebar_resize.py](../tests/tools/test_qml_sidebar_resize.py) | F27：会话侧栏宽度真实拖动并落盘。 | 随对应职责变更维护 |
-| [tests/tools/test_qml_skill_import.py](../tests/tools/test_qml_skill_import.py) | F70：扩展页真实点击导入 .md 技能并刷新列表。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_sidebar_resize.py](../tests/integration/test_qml_sidebar_resize.py) | F27：会话侧栏宽度真实拖动并落盘。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_skill_import.py](../tests/integration/test_qml_skill_import.py) | F70：扩展页真实点击导入 .md 技能并刷新列表。 | 随对应职责变更维护 |
 | [tests/app/test_qml_slash_menu.py](../tests/app/test_qml_slash_menu.py) | 输入框 `/` 指令联想：真实键盘输入 `/` 打开，Enter 执行 compact。 | 随对应职责变更维护 |
 | [tests/app/test_qml_stop_generation.py](../tests/app/test_qml_stop_generation.py) | 停止生成：原版 Composer 的停止键（busy 时同位置切成 Square 中性键）。 | 随对应职责变更维护 |
 | [tests/app/test_qml_table_grid.py](../tests/app/test_qml_table_grid.py) | 表格网格 overlay：QQuickTextEdit 不画单元格边框，且表格级 1px 会落在半像素上。 | 随对应职责变更维护 |
-| [tests/tools/test_qml_terminal.py](../tests/tools/test_qml_terminal.py) | F79：真实 bash QProcess 终端，输入命令并读回 stdout。 | 随对应职责变更维护 |
+| [tests/integration/test_qml_terminal.py](../tests/integration/test_qml_terminal.py) | F79：真实 bash QProcess 终端，输入命令并读回 stdout。 | 随对应职责变更维护 |
 | [tests/app/test_qml_tray.py](../tests/app/test_qml_tray.py) | 托盘/通知：无托盘平台必须打印真实不可用原因，不伪造成功（deva index.ts:235-272）。 | 随对应职责变更维护 |
 | [tests/app/test_qml_unread.py](../tests/app/test_qml_unread.py) | 未读红点：回合在非当前会话结束时标未读，打开该会话即清除。 | 随对应职责变更维护 |
 | [tests/app/test_qml_window_controls.py](../tests/app/test_qml_window_controls.py) | 标题栏窗口控件：真实 QML 窗口 + 像素几何 + ``QTest.mouseClick`` 状态断言。 | 随对应职责变更维护 |
@@ -410,7 +410,7 @@
 | [tests/app/test_remote_bots_local.py](../tests/app/test_remote_bots_local.py) | F62-F63：机器人本地端点协议往返（真实 HTTP 请求/响应）。 | 随对应职责变更维护 |
 | [tests/app/test_responses_provider.py](../tests/app/test_responses_provider.py) | OpenAI Responses API 适配器离线测试。 | 随对应职责变更维护 |
 | [tests/app/test_role_memory.py](../tests/app/test_role_memory.py) | F56：角色记忆 v2 真实写盘/读回。 | 随对应职责变更维护 |
-| [tests/tools/test_save_retry.py](../tests/tools/test_save_retry.py) | F87：真实写失败（路径变目录）后的可见错误与重试落盘。 | 随对应职责变更维护 |
+| [tests/integration/test_save_retry.py](../tests/integration/test_save_retry.py) | F87：真实写失败（路径变目录）后的可见错误与重试落盘。 | 随对应职责变更维护 |
 | [tests/app/test_secrets_vault.py](../tests/app/test_secrets_vault.py) | 密钥存储：文件后端往返、篡改检测、keyring 不可用时的降级、权限与「明文不落盘」。 | 随对应职责变更维护 |
 | [tests/app/test_settings_external_edit.py](../tests/app/test_settings_external_edit.py) | The desktop model mirror must not lose edits made by another process. | 随对应职责变更维护 |
 | [tests/app/test_settings_service.py](../tests/app/test_settings_service.py) | 应用配置 `config.json`：顶层浅合并、None 删除、坏文件回落空、写失败必须抛出。 | 随对应职责变更维护 |
@@ -5022,7 +5022,7 @@
 - [tools/check_app_tests.py](../tools/check_app_tests.py)：CI 复制 app 与 tests/app 的独立运行门禁，拒绝旧布局、基座依赖和缺基座跳过。
 
 - [tests/conftest.py](../tests/conftest.py)：固定共享 ROOT、tools 与 app/src 导入路径，不导入 builder。
-- [tests/tools/test_test_layout.py](../tests/tools/test_test_layout.py)：磁盘测试模块归属、真实收集集合与重复节点门禁。
+- [tests/integration/test_test_layout.py](../tests/integration/test_test_layout.py)：磁盘测试模块归属、真实收集集合与重复节点门禁。
 - [tests/tools/builder/test_launcher_contract.py](../tests/tools/builder/test_launcher_contract.py)：无需编译器的 CMake、编译定义与嵌入入口/smoke 生成契约。
 
 | [tools/ci_gui_dependencies.py](../tools/ci_gui_dependencies.py) | 使用目标解释器验证裁剪后 Qt/qasync 事件循环、pyserial 回环及 BLE 导入；不代替硬件实测。 | 文件内中文说明 |
@@ -7719,3 +7719,6 @@
 | [tests/app/test_transcript_geometry.py](../tests/app/test_transcript_geometry.py) | 对应产品行为或构建契约的回归测试；迁移后保留原断言 | 随对应职责变更维护 |
 
 | [tools/ci_run.py](../tools/ci_run.py) | 保留子命令退出码并发布 CI 失败证据 | 文件内说明 |
+
+| [tools/ci_scope.py](../tools/ci_scope.py) | 分别解析官方构建器版本与固定产品依赖支持的解释器交集。 | 文件内中文说明 |
+| [tests/tools/test_ci_scope.py](../tests/tools/test_ci_scope.py) | 验证宿主覆盖、产品依赖交集和无可用版本时的严格失败。 | 文件内中文说明 |

@@ -229,7 +229,7 @@ def test_repository_keeps_no_stale_old_name(tmp_path):
         "app/src/utils/app_home.py",
         "app/src/utils/paths.py",
         "launcher/src/AiUpper.cpp",
-        "tests/tools/test_app_home.py",
+        "tests/integration/test_app_home.py",
     }
     offenders: list[str] = []
     # Git's index includes newly staged files while excluding historical scratch
