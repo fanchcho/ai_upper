@@ -28,6 +28,9 @@ def test_quote_and_delete_last_turn(qapp, tmp_path, monkeypatch):
                         Message(role="user", content="第二轮问题"), Message(role="assistant", content="第二轮回答")]
     s.save("s-1"); b.openSession("s-1"); b._publish(); qapp.processEvents()
     body = find_item(w.contentItem(), "bodyView"); assert body
+    # openSession prepares the document on a worker; select only its completed result.
+    from qml_shell import _pump
+    assert _pump(qapp, lambda: not b._render_jobs and body.property("length") > 0, 2.0)
     body.selectAll(); qapp.processEvents()
     QTest.mouseClick(w, Qt.RightButton, Qt.NoModifier, body.mapToScene(QPointF(100, 60)).toPoint())
     qapp.processEvents()
