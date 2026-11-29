@@ -369,7 +369,9 @@ Item {
     }
     Rectangle {
         visible: root.item.kind === "skill"
-        x: 20; y: 214; width: parent.width - 40; height: parent.height - y - 18
+        // deva .ext-field--grow .ext-detail__md: content height, minimum 64px, shrink to available space.
+        x: 20; y: 214; width: parent.width - 40
+        height: Math.min(parent.height - y - 18, Math.max(64, instructionsText.height + 26))
         radius: 6; color: Theme.bgElevated; border.color: Theme.border
         Flickable {
             id: instructionsScroll; objectName: "extensionInstructionsScroll"
