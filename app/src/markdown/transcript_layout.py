@@ -40,7 +40,7 @@ def message(renderer, cursor, block):
         if '![' in block['source']:
             renderer.render_blocks(block['children'], cursor)
         else:
-            font = renderer.font(13.5 * renderer.style.scale)
+            font = QtGui.QFont(renderer.font(13.5 * renderer.style.scale))
             font.setPointSizeF(13.5 * renderer.style.scale * 72 / 96)
             char = QtGui.QTextCharFormat()
             char.setFont(font)
@@ -96,7 +96,7 @@ def code(renderer, cursor, block):
     text = str(block.get('text') or '')
     language = str(block.get('language') or '').strip().lower()
     pixels = 12.5 * renderer.style.scale
-    font = renderer.font(pixels, mono=True)
+    font = QtGui.QFont(renderer.font(pixels, mono=True))
     font.setPointSizeF(pixels * 72 / 96)
     lines = text.split('\n')
     if max(QtGui.QFontMetricsF(font).horizontalAdvance(line) for line in lines) + 26 > renderer.content_width:
