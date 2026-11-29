@@ -155,14 +155,16 @@ Item {
                     onAboutToShow: place()
                     padding: 7
                     height: Math.min(320, room, rolesContent.height + 14)
-                    onActiveRowChanged: Qt.callLater(function() {
+                    function ensureActiveVisible() {
+                        if (!opened) return
                         var row = activeRow > 0 ? roleOptions.itemAt(activeRow - 1) : null
                         var top = row ? row.y : 0
                         var bottom = row ? row.y + row.height : 48.75
                         if (top < rolesScroll.contentY) rolesScroll.contentY = top
                         else if (bottom > rolesScroll.contentY + rolesScroll.height)
                             rolesScroll.contentY = bottom - rolesScroll.height
-                    })
+                    }
+                    onActiveRowChanged: Qt.callLater(ensureActiveVisible)
                     property int activeRow: 0
                     property point pointerScene: Qt.point(-1, -1)
                     function hoverRow(index, area, mouse) {
@@ -191,9 +193,11 @@ Item {
                         root.save("roles", roles.length ? roles : null)
                     }
                     onOpened: {
+                        rolesScroll.contentY = 0
                         rolesContent.forceActiveFocus()
                         var picked = root.item.roles || []
                         activeRow = picked.length ? 1 + (root.item.personas || []).findIndex(function(p) { return picked.indexOf(p.id) >= 0 }) : 0
+                        Qt.callLater(ensureActiveVisible)
                     }
                     background: Item {
                         SoftShadow { target: rolesBackground }
@@ -201,6 +205,7 @@ Item {
                     }
                     contentItem: Flickable {
                         id: rolesScroll
+                        onHeightChanged: if (rolesPopup.opened) { contentY = 0; Qt.callLater(rolesPopup.ensureActiveVisible) }
                         clip: true
                         contentHeight: rolesContent.height
                         boundsBehavior: Flickable.StopAtBounds

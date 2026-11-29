@@ -17,6 +17,7 @@ def test_end_survives_scroll_under_stationary_pointer(qapp, tmp_path, monkeypatc
         trigger=w.findChild(QObject,'extensionRolesTrigger')
         _click(w,trigger);_pump(qapp,.3)
         popup=next(o for o in w.findChildren(QObject,'extensionRolesPopup') if o.property('opened'))
+        assert popup.property('contentItem').property('contentY') == 0
         QTest.mouseMove(w,QPoint(600,490));_pump(qapp,.2)
         for key,row in [(Qt.Key_Home,0),(Qt.Key_Down,1),(Qt.Key_Up,0),(Qt.Key_End,7),(Qt.Key_Home,0)]:
             QTest.keyClick(w,key);_pump(qapp,.3)
