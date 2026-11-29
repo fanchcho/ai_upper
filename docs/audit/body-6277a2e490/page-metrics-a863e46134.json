@@ -1,0 +1,212 @@
+[
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "before",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-dark-chat-before-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 230,
+    "pixels_ge2": 57120,
+    "ratio": 0.05442073170731707,
+    "bbox_local": [
+      0,
+      9,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "before",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-dark-chat-before-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 208,
+    "pixels_ge2": 31788,
+    "ratio": 0.0860996749729144,
+    "bbox_local": [
+      4,
+      0,
+      704,
+      511
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-dark-chat-after-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 230,
+    "pixels_ge2": 42943,
+    "ratio": 0.04091368140243903,
+    "bbox_local": [
+      0,
+      12,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "dark",
+    "phase": "after",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-dark-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-dark-chat-after-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 208,
+    "pixels_ge2": 20653,
+    "ratio": 0.055939869989165766,
+    "bbox_local": [
+      8,
+      11,
+      704,
+      513
+    ]
+  },
+  {
+    "page": "首启七角色",
+    "theme": "dark",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-dark-quick-seven.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-dark-quick-seven-pair.png",
+    "crop": null,
+    "max_channel_diff": 255,
+    "pixels_ge2": 90008,
+    "ratio": 0.08575457317073171,
+    "bbox_local": [
+      0,
+      12,
+      1269,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "before",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-light-chat-before-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 248,
+    "pixels_ge2": 56142,
+    "ratio": 0.05348894817073171,
+    "bbox_local": [
+      0,
+      9,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "before",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-light-chat-before-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 224,
+    "pixels_ge2": 31756,
+    "ratio": 0.08601300108342362,
+    "bbox_local": [
+      4,
+      0,
+      704,
+      511
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-light-chat-after-full-pair.png",
+    "crop": null,
+    "max_channel_diff": 248,
+    "pixels_ge2": 41991,
+    "ratio": 0.040006669207317075,
+    "bbox_local": [
+      0,
+      12,
+      1280,
+      810
+    ]
+  },
+  {
+    "page": "正文",
+    "theme": "light",
+    "phase": "after",
+    "scope": "body",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-light-chat-fixed.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-light-chat-after-body-pair.png",
+    "crop": [
+      480,
+      75,
+      1190,
+      595
+    ],
+    "max_channel_diff": 224,
+    "pixels_ge2": 20562,
+    "ratio": 0.055693391115926326,
+    "bbox_local": [
+      8,
+      11,
+      704,
+      513
+    ]
+  },
+  {
+    "page": "首启七角色",
+    "theme": "light",
+    "phase": "after",
+    "scope": "full",
+    "reference": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/deva-63e5e18eee-light-quick-seven.png",
+    "qml": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/a863e46134-light-quick-seven-pair.png",
+    "crop": null,
+    "max_channel_diff": 255,
+    "pixels_ge2": 89264,
+    "ratio": 0.08504573170731708,
+    "bbox_local": [
+      0,
+      12,
+      1269,
+      810
+    ]
+  }
+]

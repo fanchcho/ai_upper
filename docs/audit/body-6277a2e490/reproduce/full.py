@@ -1,0 +1,6 @@
+import time,subprocess,pathlib,os,json
+R=pathlib.Path.cwd();O=R/'docs/audit/body-6277a2e490'
+e=os.environ.copy();e.update(AI_UPPER_HOME='/tmp/ai-upper-body/.tmp/full-home',TMPDIR=str(R/'.tmp/body-6277a2e490'),LD_LIBRARY_PATH=str(R/'.tmp/wm/usr/lib/aarch64-linux-gnu'),QT_QPA_PLATFORM='offscreen',PATH=str(R/'.venv/bin')+':'+e['PATH'])
+cmd=[str(R/'.venv/bin/python'),'-m','pytest','-q','--tb=short','--basetemp=/tmp/ai-upper-body/.tmp/full-pytest','--junitxml='+str(O/'pytest.xml')];head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();(O/'test-command.json').write_text(json.dumps({'head':head,'command':cmd,'environment':{k:e[k] for k in ['AI_UPPER_HOME','TMPDIR','LD_LIBRARY_PATH','QT_QPA_PLATFORM']}},indent=2));start=time.monotonic()
+with (O/'pytest-full.log').open('w') as f:r=subprocess.run(cmd,env=e,stdout=f,stderr=subprocess.STDOUT)
+(O/'pytest-result.json').write_text(json.dumps({'head':head,'exit_code':r.returncode,'wall_seconds':time.monotonic()-start},indent=2))

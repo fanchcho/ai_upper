@@ -1,0 +1,2 @@
+TRAY UNAVAILABLE platform=offscreen isSystemTrayAvailable=False
+QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-a863e46134-dark-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png size=1280x820

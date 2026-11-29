@@ -1,0 +1,23 @@
+[
+  {
+    "id": "parity-000",
+    "title": "对比用会话：一条完整回合",
+    "createdAt": 1795836000000,
+    "updatedAt": 1795836063000,
+    "personaId": "general"
+  },
+  {
+    "id": "parity-001",
+    "title": "会话 001：准备发布说明",
+    "createdAt": 1795836000000,
+    "updatedAt": 1795836062000,
+    "personaId": "general"
+  },
+  {
+    "id": "parity-002",
+    "title": "会话 002：准备发布说明",
+    "createdAt": 1795836000000,
+    "updatedAt": 1795836061000,
+    "personaId": "general"
+  }
+]

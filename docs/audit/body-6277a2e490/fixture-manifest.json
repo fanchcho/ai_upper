@@ -1,0 +1,49 @@
+{
+  "frozen_now_ms": 1795915200000,
+  "files": [
+    {
+      "path": "personas/general.md",
+      "sha256": "f74ccb6b825b740160753401ecfd127c6299bd56ffae2b84e20c3c6a7afdefcc"
+    },
+    {
+      "path": "personas/designer.md",
+      "sha256": "2fffc0e983afe0bdb7a1398470f71cf221c4e24793bdf83c90cd57dcc87c90b7"
+    },
+    {
+      "path": "personas/writer.md",
+      "sha256": "1c587e2c96ebad7992e2ed16374ed800ef671321c5448d4f3300a1ae695bc31a"
+    },
+    {
+      "path": "personas/tester.md",
+      "sha256": "e0b01ac55aef9e7ee792a38f12472c59dfb7ac941161469a2dd2472b886aa0d8"
+    },
+    {
+      "path": "personas/xiaomajiang.md",
+      "sha256": "351b73c501a80626cc8a88449a05f09fb1cd9b3001f689904e5690469222413d"
+    },
+    {
+      "path": "personas/reviewer.md",
+      "sha256": "d6913f58ced135400c48a59d90b408eb41fa01ba7fda6bef9ccfc4a8f13a5981"
+    },
+    {
+      "path": "personas/analyst.md",
+      "sha256": "94858766240e42053718cffd73dc71bb861653f9ed31ff50ebe8cc4b2155ec68"
+    },
+    {
+      "path": "data/chats/parity-001.json",
+      "sha256": "6a89a0374f583453ac6ac0281c27ad64fb7f0d9168f346a7030c68112b3fe47a"
+    },
+    {
+      "path": "data/chats/parity-002.json",
+      "sha256": "2875913a62e04cac15c72a22483f0c6bbb4e6321e32021374283216d421d83e4"
+    },
+    {
+      "path": "data/chats/_index.json",
+      "sha256": "1ca94d90de66c45b18de266e03e242d94d444e5f45ca7452b80990f35066627f"
+    },
+    {
+      "path": "data/chats/parity-000.json",
+      "sha256": "f7feeaa8be2abff88a07e625afa377f7a0b0e64195ccbe7b9a03d72987d0dbff"
+    }
+  ]
+}

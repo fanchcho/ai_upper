@@ -1,0 +1,7 @@
+{
+  "command_log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/geometry-tests.log",
+  "initial_command": "AI_UPPER_HOME=/tmp/ai-upper-body/.tmp/test-home TMPDIR=$PWD/.tmp/body-6277a2e490 QT_QPA_PLATFORM=offscreen LD_LIBRARY_PATH=$PWD/.tmp/wm/usr/lib/aarch64-linux-gnu .venv/bin/python -m pytest -q app/tests/test_markdown_geometry_parity.py app/tests/test_markdown_document.py app/tests/test_qml_table_grid.py --tb=short",
+  "fixture_home_example": "/home/agent/shared_workspace/pc/ai_upper/.tmp/body-6277a2e490/pytest-of-root/pytest-0/test_table_grid_paints_single_0/home",
+  "cause": "pytest tmp_path used TMPDIR because basetemp was omitted; _build_window overrides AI_UPPER_HOME to tmp_path/home",
+  "correction": "all subsequent QML test commands set --basetemp=/tmp/ai-upper-body/.tmp/...; final full command recorded separately"
+}

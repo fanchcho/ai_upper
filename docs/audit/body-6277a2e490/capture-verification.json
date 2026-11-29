@@ -1,0 +1,86 @@
+[
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-259c0562bd-dark-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-259c0562bd-light-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-38bbc27604-dark-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=0 active='' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-body/.tmp/quick-dark png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-dark-quick-seven.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-38bbc27604-light-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=0 active='' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-body/.tmp/quick-light png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-light-quick-seven.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-6277a2e490-dark-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-6277a2e490-light-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-9a496c8131-dark-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=0 active='' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-body/.tmp/quick-dark png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-dark-quick-seven.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=3 active='parity-000' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-close-b2b1844e6d/.tmp/final-9a496c8131-light-chat png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png size=1280x820"
+    ]
+  },
+  {
+    "log": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.log",
+    "ok": true,
+    "record": [
+      "QML OK platform=offscreen title='Deva' sessions=0 active='' plain=False turn_stop='' deltas=0 home=/tmp/ai-upper-body/.tmp/quick-light png=/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-light-quick-seven.png size=1280x820"
+    ]
+  }
+]

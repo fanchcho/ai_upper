@@ -1,0 +1,19 @@
+..............................................................EEE..      [100%]
+==================================== ERRORS ====================================
+________ ERROR at setup of test_table_grid_paints_single_pixel_borders _________
+/usr/lib/python3.13/pathlib/_local.py:724: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-body/.tmp/inline-tests'
+________ ERROR at setup of test_nested_quotes_do_not_receive_table_grid ________
+/usr/lib/python3.13/pathlib/_local.py:724: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-body/.tmp/inline-tests'
+____________ ERROR at setup of test_quote_bars_span_nested_content _____________
+/usr/lib/python3.13/pathlib/_local.py:724: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ai-upper-body/.tmp/inline-tests'
+=========================== short test summary info ============================
+ERROR app/tests/test_qml_table_grid.py::test_table_grid_paints_single_pixel_borders
+ERROR app/tests/test_qml_table_grid.py::test_nested_quotes_do_not_receive_table_grid
+ERROR app/tests/test_qml_table_grid.py::test_quote_bars_span_nested_content
+64 passed, 3 errors in 0.97s

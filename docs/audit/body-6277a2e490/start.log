@@ -1,0 +1,27 @@
+$ pwd -P
+/home/agent/shared_workspace/pc/ai_upper
+
+$ git rev-parse --show-toplevel
+/home/agent/shared_workspace/pc/ai_upper
+
+$ git rev-parse HEAD
+6277a2e4900f2700a97b7df4b6431e3d81a0799d
+
+$ git log --oneline -6
+6277a2e 对齐原版：移除 扩展页 MCP 管理 入口（底层能力保留）
+3686d24 对齐原版：移除 扩展页 Import skill 入口（底层能力保留）
+7391123 对齐原版：移除 Models Custom model network 入口（底层能力保留）
+3cd4ead 对齐原版：收纳机器人入口为手机图标（底层能力保留）
+f839b38 对齐原版：移除 终端左轨 入口（底层能力保留）
+c8c02d0 对齐原版：移除 Personas 首启 入口（底层能力保留）
+
+$ git status --porcelain
+?? docs/audit/close-45f073ad59/
+?? docs/audit/close-b2b1844e6d/
+?? docs/audit/close-b2e253aafc/
+?? docs/audit/entries-6277a2e490/
+?? docs/audit/entries-b2e253a/
+?? docs/audit/post-template-58010845c3/
+
+$ git branch --show-current
+develop

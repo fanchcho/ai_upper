@@ -1,0 +1,56 @@
+FF.F.F..............                                                     [100%]
+=================================== FAILURES ===================================
+_____ test_chunked_render_matches_the_whole_document_block_by_block[5-12] ______
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 5705.75 == 5729.75
+E    +  where 5705.75 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff846a48c0>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff846a48c0> = PySide6.QtCore.QSizeF(696.000000, 5705.750000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 5705.750000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8466f280>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8466f280> = <PySide6.QtGui.QTextDocument(0x37b4cf80) at 0xffff8466f280>.size
+E    +  and   5729.75 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff846a4440>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff846a4440> = PySide6.QtCore.QSizeF(696.000000, 5729.750000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 5729.750000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff857d3b40>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff857d3b40> = <PySide6.QtGui.QTextDocument(0x378c2260) at 0xffff857d3b40>.size
+_____ test_chunked_render_matches_the_whole_document_block_by_block[5-30] ______
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 14276.375 == 14348.375
+E    +  where 14276.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8467d380>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8467d380> = PySide6.QtCore.QSizeF(696.000000, 14276.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14276.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8467d2c0>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8467d2c0> = <PySide6.QtGui.QTextDocument(0x37b898a0) at 0xffff8467d2c0>.size
+E    +  and   14348.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff84718700>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff84718700> = PySide6.QtCore.QSizeF(696.000000, 14348.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14348.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff85803540>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff85803540> = <PySide6.QtGui.QTextDocument(0x378c26c0) at 0xffff85803540>.size
+_____ test_chunked_render_matches_the_whole_document_block_by_block[25-30] _____
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 14336.375 == 14348.375
+E    +  where 14336.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff84739380>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff84739380> = PySide6.QtCore.QSizeF(696.000000, 14336.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14336.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ac1aa00>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ac1aa00> = <PySide6.QtGui.QTextDocument(0x380450b0) at 0xffff8ac1aa00>.size
+E    +  and   14348.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff847397c0>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff847397c0> = PySide6.QtCore.QSizeF(696.000000, 14348.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14348.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff857e8b40>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff857e8b40> = <PySide6.QtGui.QTextDocument(0x37fa8990) at 0xffff857e8b40>.size
+_____ test_chunked_render_matches_the_whole_document_block_by_block[50-30] _____
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 14336.375 == 14348.375
+E    +  where 14336.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff847198c0>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff847198c0> = PySide6.QtCore.QSizeF(696.000000, 14336.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14336.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff857bd000>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff857bd000> = <PySide6.QtGui.QTextDocument(0x382ffa80) at 0xffff857bd000>.size
+E    +  and   14348.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8471bb40>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8471bb40> = PySide6.QtCore.QSizeF(696.000000, 14348.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14348.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8467e000>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8467e000> = <PySide6.QtGui.QTextDocument(0x383ba880) at 0xffff8467e000>.size
+=========================== short test summary info ============================
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[5-12]
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[5-30]
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[25-30]
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[50-30]
+4 failed, 16 passed in 2.89s

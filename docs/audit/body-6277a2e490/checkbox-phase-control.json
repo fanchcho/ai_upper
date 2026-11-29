@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "electron",
+    "shift": 0.5,
+    "max_channel_diff": 87,
+    "pixels_ge2": 90,
+    "bbox": [
+      3,
+      3,
+      17,
+      17
+    ]
+  },
+  {
+    "engine": "electron",
+    "shift": 1,
+    "max_channel_diff": 87,
+    "pixels_ge2": 107,
+    "bbox": [
+      3,
+      3,
+      17,
+      17
+    ]
+  },
+  {
+    "engine": "qt",
+    "shift": 0.5,
+    "max_channel_diff": 72,
+    "pixels_ge2": 101,
+    "bbox": [
+      3,
+      3,
+      17,
+      17
+    ]
+  },
+  {
+    "engine": "qt",
+    "shift": 1,
+    "max_channel_diff": 87,
+    "pixels_ge2": 114,
+    "bbox": [
+      3,
+      3,
+      17,
+      17
+    ]
+  }
+]

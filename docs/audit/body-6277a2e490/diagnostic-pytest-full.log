@@ -1,0 +1,78 @@
+........................................................................ [  4%]
+......................................................................ss [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+...ss................................................................... [ 26%]
+........................................................................ [ 31%]
+..................FF.F.F................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+....ssss................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_____ test_chunked_render_matches_the_whole_document_block_by_block[5-12] ______
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 5705.75 == 5729.75
+E    +  where 5705.75 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ec63dc0>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ec63dc0> = PySide6.QtCore.QSizeF(696.000000, 5705.750000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 5705.750000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8eb674c0>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8eb674c0> = <PySide6.QtGui.QTextDocument(0x39d2ca40) at 0xffff8eb674c0>.size
+E    +  and   5729.75 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ec63740>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ec63740> = PySide6.QtCore.QSizeF(696.000000, 5729.750000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 5729.750000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ec60b00>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ec60b00> = <PySide6.QtGui.QTextDocument(0x3963e840) at 0xffff8ec60b00>.size
+_____ test_chunked_render_matches_the_whole_document_block_by_block[5-30] ______
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 14276.375 == 14348.375
+E    +  where 14276.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8e963680>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8e963680> = PySide6.QtCore.QSizeF(696.000000, 14276.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14276.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ee6fa40>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ee6fa40> = <PySide6.QtGui.QTextDocument(0x38484bb0) at 0xffff8ee6fa40>.size
+E    +  and   14348.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ec7d940>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ec7d940> = PySide6.QtCore.QSizeF(696.000000, 14348.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14348.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffffa1897c80>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffffa1897c80> = <PySide6.QtGui.QTextDocument(0x385947d0) at 0xffffa1897c80>.size
+_____ test_chunked_render_matches_the_whole_document_block_by_block[25-30] _____
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 14336.375 == 14348.375
+E    +  where 14336.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8eea4440>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8eea4440> = PySide6.QtCore.QSizeF(696.000000, 14336.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14336.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8eeba680>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8eeba680> = <PySide6.QtGui.QTextDocument(0x38aec210) at 0xffff8eeba680>.size
+E    +  and   14348.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8eea5940>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8eea5940> = PySide6.QtCore.QSizeF(696.000000, 14348.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14348.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffffa0206340>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffffa0206340> = <PySide6.QtGui.QTextDocument(0x38fdfcd0) at 0xffffa0206340>.size
+_____ test_chunked_render_matches_the_whole_document_block_by_block[50-30] _____
+app/tests/test_markdown_chunked.py:158: in test_chunked_render_matches_the_whole_document_block_by_block
+    assert chunked.size().height() == whole.size().height()
+E   assert 14336.375 == 14348.375
+E    +  where 14336.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8eca6f00>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8eca6f00> = PySide6.QtCore.QSizeF(696.000000, 14336.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14336.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ebbbb00>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffff8ebbbb00> = <PySide6.QtGui.QTextDocument(0x38655b60) at 0xffff8ebbbb00>.size
+E    +  and   14348.375 = <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ede4500>()
+E    +    where <built-in method height of PySide6.QtCore.QSizeF object at 0xffff8ede4500> = PySide6.QtCore.QSizeF(696.000000, 14348.375000).height
+E    +      where PySide6.QtCore.QSizeF(696.000000, 14348.375000) = <built-in method size of PySide6.QtGui.QTextDocument object at 0xffffa80775c0>()
+E    +        where <built-in method size of PySide6.QtGui.QTextDocument object at 0xffffa80775c0> = <PySide6.QtGui.QTextDocument(0x38531380) at 0xffffa80775c0>.size
+=========================== short test summary info ============================
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[5-12]
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[5-30]
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[25-30]
+FAILED app/tests/test_markdown_chunked.py::test_chunked_render_matches_the_whole_document_block_by_block[50-30]
+4 failed, 1601 passed, 8 skipped in 667.80s (0:11:07)

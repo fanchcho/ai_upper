@@ -1,0 +1,292 @@
+[
+  {
+    "theme": "dark",
+    "type": "inlineCodeBox",
+    "index": 0,
+    "text": "README.md",
+    "reference": {
+      "x": 499,
+      "y": 129.921875,
+      "width": 73.984375,
+      "height": 18,
+      "top": 129.921875,
+      "right": 572.984375,
+      "bottom": 147.921875,
+      "left": 499
+    },
+    "qml": {
+      "name": "inlineCodeBox",
+      "text": "",
+      "x": 499.015625,
+      "y": 131.8125,
+      "w": 71.484375,
+      "h": 18.0,
+      "visible": true
+    },
+    "dx": 0.015625,
+    "dy": 1.890625,
+    "dw": -2.5,
+    "dh": 0.0
+  },
+  {
+    "theme": "dark",
+    "type": "inlineCodeBox",
+    "index": 1,
+    "text": "src/",
+    "reference": {
+      "x": 499,
+      "y": 164.359375,
+      "width": 39.546875,
+      "height": 18,
+      "top": 164.359375,
+      "right": 538.546875,
+      "bottom": 182.359375,
+      "left": 499
+    },
+    "qml": {
+      "name": "inlineCodeBox",
+      "text": "",
+      "x": 499.015625,
+      "y": 165.8125,
+      "w": 38.4375,
+      "h": 18.0,
+      "visible": true
+    },
+    "dx": 0.015625,
+    "dy": 1.453125,
+    "dw": -1.109375,
+    "dh": 0.0
+  },
+  {
+    "theme": "dark",
+    "type": "inlineCodeBox",
+    "index": 2,
+    "text": "package.json",
+    "reference": {
+      "x": 499,
+      "y": 198.796875,
+      "width": 94.640625,
+      "height": 18,
+      "top": 198.796875,
+      "right": 593.640625,
+      "bottom": 216.796875,
+      "left": 499
+    },
+    "qml": {
+      "name": "inlineCodeBox",
+      "text": "",
+      "x": 499.015625,
+      "y": 199.8125,
+      "w": 91.3125,
+      "h": 18.0,
+      "visible": true
+    },
+    "dx": 0.015625,
+    "dy": 1.015625,
+    "dw": -3.328125,
+    "dh": 0.0
+  },
+  {
+    "theme": "dark",
+    "type": "taskCheckbox",
+    "index": 0,
+    "text": "",
+    "reference": {
+      "x": 513,
+      "y": 413.296875,
+      "width": 13,
+      "height": 13,
+      "top": 413.296875,
+      "right": 526,
+      "bottom": 426.296875,
+      "left": 513
+    },
+    "qml": {
+      "name": "taskCheckbox",
+      "text": "",
+      "x": 513.0,
+      "y": 413.67499999999995,
+      "w": 13.0,
+      "h": 13.0,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.3781249999999545,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "dark",
+    "type": "taskCheckbox",
+    "index": 1,
+    "text": "",
+    "reference": {
+      "x": 513,
+      "y": 438.390625,
+      "width": 13,
+      "height": 13,
+      "top": 438.390625,
+      "right": 526,
+      "bottom": 451.390625,
+      "left": 513
+    },
+    "qml": {
+      "name": "taskCheckbox",
+      "text": "",
+      "x": 513.0,
+      "y": 438.76874999999995,
+      "w": 13.0,
+      "h": 13.0,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.3781249999999545,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "type": "inlineCodeBox",
+    "index": 0,
+    "text": "README.md",
+    "reference": {
+      "x": 499,
+      "y": 129.921875,
+      "width": 73.984375,
+      "height": 18,
+      "top": 129.921875,
+      "right": 572.984375,
+      "bottom": 147.921875,
+      "left": 499
+    },
+    "qml": {
+      "name": "inlineCodeBox",
+      "text": "",
+      "x": 499.015625,
+      "y": 131.8125,
+      "w": 71.484375,
+      "h": 18.0,
+      "visible": true
+    },
+    "dx": 0.015625,
+    "dy": 1.890625,
+    "dw": -2.5,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "type": "inlineCodeBox",
+    "index": 1,
+    "text": "src/",
+    "reference": {
+      "x": 499,
+      "y": 164.359375,
+      "width": 39.546875,
+      "height": 18,
+      "top": 164.359375,
+      "right": 538.546875,
+      "bottom": 182.359375,
+      "left": 499
+    },
+    "qml": {
+      "name": "inlineCodeBox",
+      "text": "",
+      "x": 499.015625,
+      "y": 165.8125,
+      "w": 38.4375,
+      "h": 18.0,
+      "visible": true
+    },
+    "dx": 0.015625,
+    "dy": 1.453125,
+    "dw": -1.109375,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "type": "inlineCodeBox",
+    "index": 2,
+    "text": "package.json",
+    "reference": {
+      "x": 499,
+      "y": 198.796875,
+      "width": 94.640625,
+      "height": 18,
+      "top": 198.796875,
+      "right": 593.640625,
+      "bottom": 216.796875,
+      "left": 499
+    },
+    "qml": {
+      "name": "inlineCodeBox",
+      "text": "",
+      "x": 499.015625,
+      "y": 199.8125,
+      "w": 91.3125,
+      "h": 18.0,
+      "visible": true
+    },
+    "dx": 0.015625,
+    "dy": 1.015625,
+    "dw": -3.328125,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "type": "taskCheckbox",
+    "index": 0,
+    "text": "",
+    "reference": {
+      "x": 513,
+      "y": 413.296875,
+      "width": 13,
+      "height": 13,
+      "top": 413.296875,
+      "right": 526,
+      "bottom": 426.296875,
+      "left": 513
+    },
+    "qml": {
+      "name": "taskCheckbox",
+      "text": "",
+      "x": 513.0,
+      "y": 413.67499999999995,
+      "w": 13.0,
+      "h": 13.0,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.3781249999999545,
+    "dw": 0.0,
+    "dh": 0.0
+  },
+  {
+    "theme": "light",
+    "type": "taskCheckbox",
+    "index": 1,
+    "text": "",
+    "reference": {
+      "x": 513,
+      "y": 438.390625,
+      "width": 13,
+      "height": 13,
+      "top": 438.390625,
+      "right": 526,
+      "bottom": 451.390625,
+      "left": 513
+    },
+    "qml": {
+      "name": "taskCheckbox",
+      "text": "",
+      "x": 513.0,
+      "y": 438.76874999999995,
+      "w": 13.0,
+      "h": 13.0,
+      "visible": true
+    },
+    "dx": 0.0,
+    "dy": 0.3781249999999545,
+    "dw": 0.0,
+    "dh": 0.0
+  }
+]

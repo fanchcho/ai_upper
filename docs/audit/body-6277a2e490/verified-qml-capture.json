@@ -1,0 +1,22 @@
+[
+  {
+    "name": "qml-a863e46134-dark-chat",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-a863e46134-dark-chat",
+    "head": "a863e46134d4b8c4b849f78019e64387a0d6972b",
+    "exit_code": 0
+  },
+  {
+    "name": "qml-a863e46134-light-chat",
+    "command": [
+      "/home/agent/shared_workspace/pc/ai_upper/.venv/bin/python",
+      ".tmp/close-b2b1844e6d/inspect-main.py"
+    ],
+    "AI_UPPER_HOME": "/tmp/ai-upper-close-b2b1844e6d/.tmp/final-a863e46134-light-chat",
+    "head": "a863e46134d4b8c4b849f78019e64387a0d6972b",
+    "exit_code": 0
+  }
+]

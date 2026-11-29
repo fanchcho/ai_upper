@@ -1,0 +1,39 @@
+[
+  {
+    "hash": "38bbc27604789eae6a6829beab12a6359a67928f",
+    "subject": "修复正文：恢复表格段距与引用后分隔线布局",
+    "files": [
+      "app/src/markdown/document.py",
+      "app/src/qml/Main.qml",
+      "app/tests/test_markdown_geometry_parity.py"
+    ]
+  },
+  {
+    "hash": "259c0562bdf316a2d38980efb52504b2a210625f",
+    "subject": "修复正文几何：按 CSS 盒模型分配视口与单元格边框",
+    "files": [
+      "app/src/markdown/body.py",
+      "app/src/markdown/viewport.py",
+      "app/src/qml/Main.qml",
+      "app/tests/test_qml_body_geometry.py"
+    ]
+  },
+  {
+    "hash": "9a496c813119977efc0324d46a25138e38b544d6",
+    "subject": "对齐正文行内盒子：CSS 圆角边框与禁用任务框",
+    "files": [
+      "app/src/markdown/body.py",
+      "app/src/markdown/document.py",
+      "app/src/markdown/inline.py",
+      "app/src/markdown/viewport.py",
+      "app/tests/test_qml_inline_boxes.py"
+    ]
+  },
+  {
+    "hash": "a863e46134d4b8c4b849f78019e64387a0d6972b",
+    "subject": "修复正文分块：保留首表格继承的段后距",
+    "files": [
+      "app/src/markdown/document.py"
+    ]
+  }
+]

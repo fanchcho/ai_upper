@@ -1,0 +1,75 @@
+{
+  "head": "63e5e18eee900f4b78dc91329dc78689376e3af8",
+  "files": [
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/main/index.js",
+      "sha256": "39c0a3f8dab587e3e58a0f5b096ca6161444097633323a20a027e481565dbc66",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/preload/index.js",
+      "sha256": "b6898975d665e53a352a26d72d36065f4ef1628023d8b8191dab12ac02873e48",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/index.html",
+      "sha256": "c9d8588129391b5778b1801017ba35c03f8c9efa49faad1f32c6035e95d039f6",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/BotsPane-CRHOfjx-.js",
+      "sha256": "d495655fb2f35a751a97a28f934477aa0aa32f692fc2d64d24bbd114fef8d6e8",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/index-Dwx-VNbW.js",
+      "sha256": "92d919020471c930cf8ca66641d57748ac03dade8f1ccd55502aa3691489e1b4",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/lock-GmmaMy8n.js",
+      "sha256": "2aede5d4384b2ebc7ec84a6651b51922bbf9c02440ebda1d21a20d5a6d57047b",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/browser-cKYL56II.js",
+      "sha256": "78363fe39abd06b024a53ff13d8e47378ff285ef4bd04f78cde116fb6c307a1e",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/text-AWOHt_Jw.js",
+      "sha256": "fe56fb89514cf5e41601d962f5c30feecdbf6cc04c945599ad1510985ade89d7",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/SettingsPane-t8QhLamM.js",
+      "sha256": "f4f7ee99f8844df2aa188830a2c28df9d2dadb80fc447c45ab93f395e2961926",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/TasksPane-BJVzUhrQ.js",
+      "sha256": "1454bbd96c6203af92284101d4a48bdfc53a9f4b233ed41e09b92a5dd4a66356",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/browser-C_iNvXeT.css",
+      "sha256": "494e2ed6fa11e3484e7d68d1c06cba90176b8d439a5db0ba3a380b4930c87ae5",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/BotsPane-CeJrcu3x.css",
+      "sha256": "cbaf9a2415c46ef6b049c985ea16d3af398549093d503cd8c08f4fd68ed688c9",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/text-Dc4KZwzJ.css",
+      "sha256": "466bc46db64e260f23d8ea2de6200e3f8842b690843dfcb83013c7bd44a0c602",
+      "matches_previous": true
+    },
+    {
+      "path": "/home/agent/shared_workspace/deva/apps/desktop/out/renderer/assets/index-cefUGVMR.css",
+      "sha256": "6671099c495591922f6f634d3d15281e08480a30a9e3f5a4e9bec9850283e440",
+      "matches_previous": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "item": "段距与引用分隔线",
+    "commit": "38bbc27604",
+    "theme": "dark",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-dark-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-38bbc27604-dark-before-after.png",
+    "identical": false
+  },
+  {
+    "item": "段距与引用分隔线",
+    "commit": "38bbc27604",
+    "theme": "light",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-6277a2e490-light-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-38bbc27604-light-before-after.png",
+    "identical": false
+  },
+  {
+    "item": "视口和重复边框",
+    "commit": "259c0562bd",
+    "theme": "dark",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-dark-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-259c0562bd-dark-before-after.png",
+    "identical": false
+  },
+  {
+    "item": "视口和重复边框",
+    "commit": "259c0562bd",
+    "theme": "light",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-38bbc27604-light-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-259c0562bd-light-before-after.png",
+    "identical": false
+  },
+  {
+    "item": "行内盒子与任务框",
+    "commit": "9a496c8131",
+    "theme": "dark",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-dark-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-9a496c8131-dark-before-after.png",
+    "identical": false
+  },
+  {
+    "item": "行内盒子与任务框",
+    "commit": "9a496c8131",
+    "theme": "light",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-259c0562bd-light-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-9a496c8131-light-before-after.png",
+    "identical": false
+  },
+  {
+    "item": "分块边界回归",
+    "commit": "a863e46134",
+    "theme": "dark",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-dark-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-a863e46134-dark-before-after.png",
+    "identical": true
+  },
+  {
+    "item": "分块边界回归",
+    "commit": "a863e46134",
+    "theme": "light",
+    "before": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-9a496c8131-light-chat.png",
+    "after": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png",
+    "pair": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/commit-a863e46134-light-before-after.png",
+    "identical": true
+  }
+]

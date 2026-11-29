@@ -1,0 +1,36 @@
+{
+  "source_head": "a863e46134d4b8c4b849f78019e64387a0d6972b",
+  "report_links": 56,
+  "missing_report_links": [],
+  "final_screenshots": [
+    {
+      "path": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-dark-chat.png",
+      "sha256": "fdfea5fe2f490344c18a2d63167aba946e9e6020b03a0ca898021f038420b154"
+    },
+    {
+      "path": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-dark-quick-seven.png",
+      "sha256": "6062abbc37ea44048334fc01175c391696b854fceb157be694040f2e4ec30d7c"
+    },
+    {
+      "path": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-light-chat.png",
+      "sha256": "c45627e4ccad300d8cb449db573c8c8531a2bab24dcf84a8aef486cb12b9c7a5"
+    },
+    {
+      "path": "/home/agent/shared_workspace/pc/ai_upper/docs/audit/body-6277a2e490/qml-a863e46134-light-quick-seven.png",
+      "sha256": "ff8c04d6d63d64746071e5986048e5328814e378db3ad5bad90c0cd5f52a3ac4"
+    }
+  ],
+  "reference_runtime_sha256_unchanged": true,
+  "test_counts": {
+    "collected": 1613,
+    "passed": 1605,
+    "skipped": 8,
+    "failed": 0,
+    "errors": 0
+  },
+  "test_result": {
+    "head": "a863e46134d4b8c4b849f78019e64387a0d6972b",
+    "exit_code": 0,
+    "wall_seconds": 673.8978671199875
+  }
+}

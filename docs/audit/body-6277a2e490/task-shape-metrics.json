@@ -1,0 +1,90 @@
+[
+  {
+    "theme": "dark",
+    "index": 0,
+    "box_size": [
+      13,
+      13
+    ],
+    "coordinate_delta": [
+      0.0,
+      0.3781249999999545
+    ],
+    "max_channel_diff": 41,
+    "pixels_ge2": 48,
+    "ratio": 0.28402366863905326,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "method": "tight box crop at rounded document origin, no scaling/no image shift; positional deltas remain separate"
+  },
+  {
+    "theme": "dark",
+    "index": 1,
+    "box_size": [
+      13,
+      13
+    ],
+    "coordinate_delta": [
+      0.0,
+      0.3781249999999545
+    ],
+    "max_channel_diff": 10,
+    "pixels_ge2": 20,
+    "ratio": 0.11834319526627218,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "method": "tight box crop at rounded document origin, no scaling/no image shift; positional deltas remain separate"
+  },
+  {
+    "theme": "light",
+    "index": 0,
+    "box_size": [
+      13,
+      13
+    ],
+    "coordinate_delta": [
+      0.0,
+      0.3781249999999545
+    ],
+    "max_channel_diff": 20,
+    "pixels_ge2": 30,
+    "ratio": 0.17751479289940827,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "method": "tight box crop at rounded document origin, no scaling/no image shift; positional deltas remain separate"
+  },
+  {
+    "theme": "light",
+    "index": 1,
+    "box_size": [
+      13,
+      13
+    ],
+    "coordinate_delta": [
+      0.0,
+      0.3781249999999545
+    ],
+    "max_channel_diff": 10,
+    "pixels_ge2": 20,
+    "ratio": 0.11834319526627218,
+    "bbox": [
+      0,
+      0,
+      13,
+      13
+    ],
+    "method": "tight box crop at rounded document origin, no scaling/no image shift; positional deltas remain separate"
+  }
+]

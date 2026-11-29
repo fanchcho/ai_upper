@@ -1,0 +1,12 @@
+[
+  {
+    "role": "xvfb",
+    "pid": 274793,
+    "signal": "SIGTERM"
+  },
+  {
+    "role": "electron",
+    "pid": 290639,
+    "signal": "SIGTERM"
+  }
+]

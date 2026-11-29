@@ -1,0 +1,22 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_paragraph_margin_survives_table_insertion ________________
+app/tests/test_markdown_geometry_parity.py:28: in test_paragraph_margin_survives_table_insertion
+    assert first_b - first_a == pytest.approx(23.09375 + 12, abs=.02)
+E   assert 23.09375 == 35.09375 ± 0.02
+E     
+E     comparison failed
+E     Obtained: 23.09375
+E     Expected: 35.09375 ± 0.02
+___________________ test_nested_quote_rule_gap_enters_layout ___________________
+app/tests/test_markdown_geometry_parity.py:41: in test_nested_quote_rule_gap_enters_layout
+    assert rule_rect.y() - visual_bottom == pytest.approx(16, abs=.25)
+E   assert -0.1875 == 16 ± 0.25
+E     
+E     comparison failed
+E     Obtained: -0.1875
+E     Expected: 16 ± 0.25
+=========================== short test summary info ============================
+FAILED app/tests/test_markdown_geometry_parity.py::test_paragraph_margin_survives_table_insertion
+FAILED app/tests/test_markdown_geometry_parity.py::test_nested_quote_rule_gap_enters_layout
+2 failed in 0.08s

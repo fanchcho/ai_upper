@@ -1,0 +1,22 @@
+{
+  "id": "parity-002",
+  "title": "会话 002：准备发布说明",
+  "createdAt": 1795836000000,
+  "updatedAt": 1795836061000,
+  "personaId": "general",
+  "messages": [
+    {
+      "role": "user",
+      "content": "帮我看看这个目录里有什么，并说明 README 的用途。"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "这是第 2 条会话的回复正文，用来验证长列表滚动与委托复用。"
+        }
+      ]
+    }
+  ]
+}
