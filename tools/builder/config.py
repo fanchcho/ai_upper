@@ -44,7 +44,29 @@ def _default_app_dir() -> Path:
 
 APP = selected_app_dir(_default_app_dir())
 CACHE = ROOT / ".cache"
-BUILD = ROOT / "build"
+
+
+def build_root() -> Path:
+    """解析唯一构建根；相对覆盖路径以仓库为基准。"""
+    value = os.environ.get("BUILDER_BUILD_ROOT")
+    path = Path(value) if value else Path(os.environ.get("TMPDIR") or "/tmp") / "ai_upper-build"
+    return path if path.is_absolute() else ROOT / path
+
+
+def validate_build_root(path: Path) -> Path:
+    """拒绝系统根、用户目录、仓库祖先和发布树，包含符号链接别名。"""
+    resolved = path.resolve()
+    protected = (ROOT.resolve(), Path.home().resolve(), (ROOT / "dist").resolve())
+    system_roots = {Path(p).resolve() for p in ("/tmp", "/usr", "/etc", "/var", "/opt", "/bin", "/lib")}
+    system_roots.add(Path(os.environ.get("TMPDIR") or "/tmp").resolve())
+    if (resolved == Path(resolved.anchor) or resolved in system_roots or
+            any(resolved == item or resolved in item.parents for item in protected) or
+            protected[2] in resolved.parents):
+        raise RuntimeError(f"Unsafe build root: {path}")
+    return resolved
+
+
+BUILD = build_root()
 DIST = ROOT / "dist"
 RUNTIMES = ROOT / "runtimes"
 LAUNCHER = ROOT / "launcher"
@@ -653,7 +675,7 @@ def require_local_python() -> Path:
     ).stdout.strip().split()
     if len(probe) != 2:
         raise RuntimeError(f"Could not determine development Python version: {path}")
-    major, minor = int(probe[0]), int(probe[1])
+    int(probe[0]), int(probe[1])  # 保留版本字段的整数校验。
     return path
 
 
@@ -708,30 +730,6 @@ def _find_target_include(sdk_root: Path) -> Path:
         return matches[0]
     raise RuntimeError(f"Target Python include directory not found under {sdk_root}")
 
-
-def resolve_target_python(target: Target) -> TargetPython:
-    """准备 SDK 并解析目标编译输入；校验目标版本后生成 ABI 和扩展后缀。"""
-    from .runtime import ensure_sdk, sdk_info
-
-    spec = runtime_spec(target)
-    ensure_sdk(target)
-    info = sdk_info(target)
-    # Both providers name this key the same way, so neither can hand back its
-    # release runtime where the compiler expects the SDK.
-    sdk_root = Path(str(info.get("sdk_root") or spec.sdk_root)).resolve()
-    executable = Path(str(info.get("python_executable") or ""))
-    if not executable.exists():
-        executable = _find_target_executable(spec.root, target)
-    include = Path(str(info.get("include_dir") or ""))
-    if not include.exists():
-        include = _find_target_include(sdk_root)
-    actual = str(info.get("python") or spec.python)
-    if actual != spec.python:
-        raise RuntimeError(f"Target Python {actual} does not match configured runtime Python {spec.python}")
-    major_minor = ".".join(actual.split(".")[:2])
-    abi = f"cp{major_minor.replace('.', '')}"
-    suffix = target_extension_suffix(target, major_minor, abi)
-    return TargetPython(target, sdk_root, executable, include, actual, major_minor, abi, suffix)
 
 
 def build_config() -> dict:

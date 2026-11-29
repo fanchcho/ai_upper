@@ -2,7 +2,6 @@
 import argparse
 from pathlib import Path
 import subprocess
-import sys
 
 
 def main():

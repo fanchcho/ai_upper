@@ -1,7 +1,6 @@
 """F70：技能 .md/.zip 导入，校验目录、启用位与 zip-slip。"""
 from __future__ import annotations
-import io, zipfile
-from pathlib import Path
+import zipfile
 from mvvm.services.skill_store import SkillStore
 
 

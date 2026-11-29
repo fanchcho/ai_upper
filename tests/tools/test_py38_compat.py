@@ -25,7 +25,6 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-import pytest
 
 # 3.8 的 typing 里没有这些名字。typing_extensions 也不能替代其中每一个
 # （例如 TypeGuard 在 3.8 的 typing_extensions 4.13 里有，但本工程不需要），

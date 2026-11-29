@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from locale_runtime import catalogues, selected_locale
+from locale_runtime import selected_locale
 
 
 def loader():

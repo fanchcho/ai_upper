@@ -20,7 +20,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any, AsyncIterator, Literal, Optional, Sequence, TYPE_CHECKING, Union
 
-from mvvm.models.chat_models import ContentPart, Message, StopReason
+from mvvm.models.chat_models import ContentPart, Message
 
 if TYPE_CHECKING:  # 运行时不导入：effort 只提供纯数据类型，避免循环依赖
     from mvvm.services.effort import EffortRequest

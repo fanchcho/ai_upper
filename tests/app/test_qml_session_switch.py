@@ -1,6 +1,6 @@
 # 中文维护说明：回归验证 — Ordinary sidebar switching keeps body semantics without replacing unchanged lists.
 """Ordinary sidebar switching keeps body semantics without replacing unchanged lists."""
-from test_qml_context_menu import qapp, _build_window, _find_item, _click, _pump
+from test_qml_context_menu import qapp as qapp, _build_window, _find_item, _click, _pump
 from mvvm.models.chat_models import Message
 
 

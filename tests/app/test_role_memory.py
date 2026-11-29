@@ -8,7 +8,6 @@ def test_role_memory_roundtrip(tmp_path, monkeypatch):
     from test_qml_shell import _bridge, text_stream
     bridge, _store, _host = _bridge(tmp_path, monkeypatch, text_stream("x"))
     from mvvm.services.plugin_identity import identity_home
-    from pathlib import Path
     home = identity_home()
     result = bridge.roleMemorySave("general", json.dumps({"title": "偏好", "body": "用中文回答", "type": "user"}))
     assert result["ok"] is True

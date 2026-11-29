@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import os
-import sys
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -51,7 +50,7 @@ def test_todo_capsule_reads_real_session_and_opens_list(qapp, tmp_path, monkeypa
         bridge._publish(); _pump(qapp, lambda: False, 0.5)
         capsule = _find(window.contentItem(), "todoCapsule")
         assert capsule is not None and capsule.property("visible") is True
-        text = capsule.findChild(type(capsule.children()[0])) if False else None
+        _text = capsule.findChild(type(capsule.children()[0])) if False else None
         # 通过可见 Text 的文本断言：胶囊本体有 1 个 Text 子项。
         labels = [c.property("text") for c in capsule.childItems() if hasattr(c, "property") and c.property("text") is not None]
         assert any("证据待办" in str(v) for v in labels), labels

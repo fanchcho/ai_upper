@@ -17,7 +17,6 @@ from typing import Any, AsyncIterator, Optional
 from mvvm.models.chat_models import (
     DocumentPart,
     ImagePart,
-    Message,
     TextPart,
     ToolResultPart,
     ToolUsePart,

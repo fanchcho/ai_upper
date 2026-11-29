@@ -18,8 +18,6 @@ def test_import_skill_from_extensions_page(qapp, tmp_path, monkeypatch):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "parity"))
     from feature_parity_evidence import build, find_item
     from test_qml_shell import text_stream
-    from PySide6.QtCore import Qt, QPointF
-    from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QFileDialog
 
     source = tmp_path / "imported.md"

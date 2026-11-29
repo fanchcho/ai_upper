@@ -2,7 +2,7 @@
 """Child pane fills must preserve the settings modal's rounded lower corners."""
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from test_qml_settings_provider import qapp, _build_window, _pump
+from test_qml_settings_provider import qapp as qapp, _build_window, _pump
 
 
 def test_modal_children_preserve_lower_corners(qapp, tmp_path, monkeypatch):

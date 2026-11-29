@@ -1,6 +1,6 @@
 # 中文维护说明：验证 test_table_cff_width 的既定行为；断言与产品语义一同维护。
 """CFF max-content widths keep FreeType precision until CSS layout rounding."""
-from test_qml_context_menu import qapp
+from test_qml_context_menu import qapp as qapp
 from utils.qt_compat import QtGui
 from markdown.document import _Renderer, BodyStyle
 

@@ -1,6 +1,8 @@
 """核验真实 Linux 发行包；摘要和解包启动证据同时输出到 CI 日志与 annotation。"""
 from __future__ import annotations
 
+from builder.diagnostics import redact
+
 import hashlib
 import json
 import os
@@ -10,7 +12,7 @@ import sys
 import tarfile
 import tempfile
 
-from builder.config import app_name
+from builder.config import BUILD, app_name
 
 
 def main():
@@ -18,8 +20,8 @@ def main():
     target = sys.argv[1]
     root = Path(__file__).resolve().parents[1]
     release = root / "dist" / "releases" / target
-    temporary = root / ".tmp"
-    temporary.mkdir(exist_ok=True)
+    temporary = BUILD / "release-smoke"
+    temporary.mkdir(parents=True, exist_ok=True)
     for kind, pattern in (("tgz", "*.tar.gz"), ("deb", "*.deb")):
         files = list(release.glob(pattern))
         assert len(files) == 1, (kind, files)
@@ -37,7 +39,7 @@ def main():
             env.pop("PYTHONPATH", None)
             result = subprocess.run([str(launchers[0])], cwd=destination, env=env,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            print(result.stdout, flush=True)
+            print(redact(result.stdout), flush=True)
             assert result.returncode == 0, result.stdout
             assert "QML OK " in result.stdout, result.stdout
         with artifact.open("rb") as stream:

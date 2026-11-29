@@ -14,7 +14,6 @@ from mvvm.services.provider_gateway import (
     GenerateRequest,
     StreamError,
     TextDelta,
-    ThinkingDelta,
     ToolCall,
     ToolCallTruncated,
     Usage,

@@ -1,6 +1,6 @@
 # 中文维护说明：验证 test_qml_general_segment_color 的既定行为；断言与产品语义一同维护。
 """Selected general-setting segments follow deva redesign.css --bg-elevated."""
-from test_qml_window_controls import qapp, _build_window, _find_item, _pump
+from test_qml_window_controls import qapp as qapp, _build_window, _find_item, _pump
 
 
 def test_general_selected_segment_uses_elevated_surface(qapp, tmp_path, monkeypatch):

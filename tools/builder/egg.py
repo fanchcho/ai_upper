@@ -33,12 +33,15 @@ for size.
 """
 from __future__ import annotations
 
+from .runtime import resolve_target_python
+
+from .diagnostics import redact
+
 from .fs import unlink_missing
 
 import hashlib
 import io
 import json
-import os
 import re
 import shutil
 import zipfile
@@ -46,10 +49,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import (
-    APP, BUILD, BUNDLE_DIR, Target, builder_config, resolve_target_python,
+    APP, BUILD, BUNDLE_DIR, Target, builder_config,
 )
 from .egg_loader import (
-    BACKENDS, MAGIC2, MANIFEST_NAME, SALT_SIZE, TAG_SIZE, egg_tag,
+    BACKENDS, MAGIC2, MANIFEST_NAME, SALT_SIZE, egg_tag,
     keystream_xor,
 )
 
@@ -408,7 +411,7 @@ def egg_loader_source() -> str:
     try:
         text.encode("ascii")
     except UnicodeEncodeError as exc:
-        raise RuntimeError("egg_loader.py must be pure ASCII: " + str(exc))
+        raise RuntimeError(redact("egg_loader.py must be pure ASCII: " + str(exc)))
     if '"""' in text:
         raise RuntimeError('egg_loader.py contains a triple quote and cannot be embedded')
     if ')aiupper"' in text:
@@ -434,7 +437,7 @@ def build_memimporter(target: Target, site: Path) -> Path:
     """
     if target.os != "windows":
         raise RuntimeError("_memimporter is only available for Windows targets")
-    from .application_build import _is_current, _mark_current
+    from .fs import _is_current, _mark_current
     from .fs import sha256
     from .toolchain import resolve_toolchain, windows_import_library
 
@@ -473,7 +476,7 @@ def build_memimporter(target: Target, site: Path) -> Path:
         digest.update(b"\0")
     key = digest.hexdigest()
     if not _is_current(artifact, key):
-        print("+", " ".join(str(token) for token in cmd))
+        print("+", redact(" ".join(str(token) for token in cmd)))
         import subprocess
         subprocess.run(cmd, check=True, env=tc.env)
         if not artifact.is_file():

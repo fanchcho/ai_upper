@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import os
-import sys
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -68,7 +67,6 @@ def test_clipboard_image_becomes_a_png_attachment(qapp, tmp_path, monkeypatch):
 
 
 def test_qml_drop_area_and_paste_key_append_pending_files(qapp, tmp_path, monkeypatch):
-    from PySide6.QtCore import QObject
     from PySide6.QtGui import QColor, QImage
     from PySide6.QtTest import QTest
     from PySide6.QtCore import Qt

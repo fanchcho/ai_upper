@@ -9,7 +9,6 @@
 """
 from __future__ import annotations
 from locale_runtime import tr
-from locale_runtime import tr
 
 from typing import Any, Callable, Optional
 

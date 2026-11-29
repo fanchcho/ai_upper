@@ -19,8 +19,6 @@ def test_plan_request_card_approve(qapp, tmp_path, monkeypatch):
     from feature_parity_evidence import build, find_item
     from test_qml_shell import text_stream
     from mvvm.services.plugin_interactions import Interactions
-    from PySide6.QtCore import Qt, QPointF
-    from PySide6.QtTest import QTest
 
     w, b, s, t, e, h = build(tmp_path, "dark", text_stream("x"))
     b.openSession("s-1")

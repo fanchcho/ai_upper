@@ -1,11 +1,10 @@
 """F67：从服务商拉取模型列表（provider:list-models）。"""
 from __future__ import annotations
 
-import json, os, sys, threading
+import json, os, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-import pytest
 
 
 def test_provider_models_returns_real_server_list(tmp_path, monkeypatch):

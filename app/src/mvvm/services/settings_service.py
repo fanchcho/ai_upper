@@ -17,7 +17,6 @@ from locale_runtime import tr
 
 import copy
 import json
-import os
 from pathlib import Path
 from typing import Any, Optional
 

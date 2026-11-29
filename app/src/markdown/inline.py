@@ -350,7 +350,7 @@ def attach_inline_boxes(quick_document, document, style):
         if block.blockFormat().hasProperty(TASK_CHECKED_PROPERTY) and text_layout.lineCount():
             line = text_layout.lineAt(0)
             font = block.charFormat().font()
-            metrics = QtGui.QFontMetricsF(font)
+            _metrics = QtGui.QFontMetricsF(font)
             line_height = block.blockFormat().lineHeight()
             window = parent.window()
             ascent, descent, xheight = browser_font_metrics(font, window.devicePixelRatio() if window else 1)

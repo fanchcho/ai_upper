@@ -13,7 +13,7 @@ import pytest
 from fake_qt_ui import (  # noqa: F401 - fixture 需要出现在模块命名空间里
     FakeInputDialog,
     FakeMessageBox,
-    fake_qt,
+    fake_qt as fake_qt,
 )
 from mvvm.models.chat_models import Message
 from mvvm.services.chat_session_store import ChatSessionStore

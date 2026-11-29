@@ -6,7 +6,6 @@ redesign/ChatFirstShell.tsx:39-44。移植版用 blockquote 卡承载同一信�
 from __future__ import annotations
 
 import os
-import sys
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -53,8 +52,6 @@ def test_transcript_includes_activity_only_when_requested():
 
 
 def test_qml_body_renders_tool_and_subagent_cards(qapp, tmp_path, monkeypatch):
-    from PySide6.QtTest import QTest
-    from PySide6.QtCore import Qt, QPointF
     from qml_shell import _pump
     from test_qml_sidebar_collapse import _build
 

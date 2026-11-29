@@ -53,7 +53,6 @@ from mvvm.services.effort import (
     supported_effort_levels,
 )
 from mvvm.services.model_resolve import resolve_default_model, resolve_ref
-from mvvm.services.persona_store import PersonaStore
 from mvvm.services.plugin_identity import shared_store
 from mvvm.services.provider_registry import app_version
 from mvvm.services.secrets_vault import SecretsVault

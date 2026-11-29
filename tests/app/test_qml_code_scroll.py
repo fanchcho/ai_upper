@@ -13,7 +13,7 @@ def qapp():
 
 
 def test_code_scroll_is_local_and_vertical_wheel_still_scrolls_body(qapp, tmp_path, monkeypatch):
-    from PySide6 import QtCore as C, QtGui as G
+    from PySide6 import QtCore as C
     from PySide6.QtTest import QTest
     window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
     try:

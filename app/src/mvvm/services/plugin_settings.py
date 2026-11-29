@@ -4,7 +4,6 @@ from locale_runtime import tr
 import hashlib
 import json
 import os
-from pathlib import Path
 from urllib.parse import urlsplit
 
 from mvvm.services.model_resolve import ResolvedModel

@@ -5,7 +5,7 @@
 from __future__ import annotations
 from locale_runtime import tr
 
-from typing import Any, Optional
+from typing import Any
 
 from mvvm.core import BaseViewModel, PropertyChangedEvent, ObservableProperty, RelayCommand
 

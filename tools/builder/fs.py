@@ -9,6 +9,7 @@ import os
 import shutil
 import stat
 import time
+import tempfile
 from pathlib import Path
 
 
@@ -179,9 +180,11 @@ Content hash used by runtime/SDK/wheel/release integrity checks.
 @contextmanager
 def workspace_lock(root: Path):
     """持有工作区独占文件锁直到退出上下文；冲突抛出 RuntimeError，异常退出也释放句柄。"""
-    directory = root / '.tmp'
+    # 锁放在独立临时目录，clean 删除构建根时不能删除仍持有的锁。
+    directory = Path(tempfile.gettempdir()) / 'ai_upper-locks'
     directory.mkdir(parents=True, exist_ok=True)
-    with (directory / 'build.lock').open('a+b') as stream:
+    key = hashlib.sha256(str(root.resolve()).encode()).hexdigest()
+    with (directory / (key + '.lock')).open('a+b') as stream:
         stream.seek(0)
         stream.write(b'0')
         stream.flush()
@@ -211,3 +214,28 @@ def unlink_missing(path: Path) -> None:
         path.unlink()
     except FileNotFoundError:
         pass
+
+
+def _stamp_path(artifact: Path) -> Path:
+    """返回产物旁记录输入摘要的 stamp 文件路径。"""
+    return artifact.with_name(artifact.name + ".stamp")
+
+
+def _is_current(artifact: Path, key: str) -> bool:
+    """仅在产物及 stamp 均存在且输入摘要一致时命中缓存。
+
+    True when ``artifact`` was produced by exactly the inputs in ``key``."""
+    if not artifact.is_file():
+        return False
+    stamp = _stamp_path(artifact)
+    if not stamp.is_file():
+        return False
+    try:
+        return stamp.read_text(encoding="utf-8").strip() == key
+    except OSError:
+        return False
+
+
+def _mark_current(artifact: Path, key: str) -> None:
+    """记录成功产物对应的输入摘要；只能在确认输出存在后调用。"""
+    _stamp_path(artifact).write_text(key + "\n", encoding="utf-8")

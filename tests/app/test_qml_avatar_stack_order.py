@@ -1,9 +1,8 @@
 # 中文维护说明：验证 test_qml_avatar_stack_order 的既定行为；断言与产品语义一同维护。
 """Role summaries use roster order regardless of the order roles were selected."""
-import json
 from PySide6.QtCore import QObject, QPoint, Qt
 from PySide6.QtTest import QTest
-from test_qml_settings_provider import qapp, _build_window, _pump
+from test_qml_settings_provider import qapp as qapp, _build_window, _pump
 
 
 def test_role_stack_and_summary_follow_roster(qapp, tmp_path, monkeypatch):

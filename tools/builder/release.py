@@ -3,6 +3,8 @@
 """发布产物：Linux 安装包生成，以及 Windows/macOS 签名、公证。"""
 from __future__ import annotations
 
+from .diagnostics import redact
+
 import json
 import os
 import re
@@ -10,7 +12,7 @@ from pathlib import Path
 import tempfile
 import shutil
 import subprocess
-from .config import ROOT, BUILD, DIST, app_name, project_version
+from .config import BUILD, DIST, app_name, project_version
 from .native.inspect import inspect
 
 
@@ -59,14 +61,14 @@ def sign_release(target, identity=None, notary_profile=None, *, output=None) -> 
     subprocess.run([codesign, "--force", "--timestamp", "--options", "runtime", "--sign", ident, str(app)], check=True)
     subprocess.run([codesign, "--verify", "--deep", "--strict", "--verbose=2", str(app)], check=True)
     if notary_profile:
-        temporary_root = ROOT / ".tmp"
+        temporary_root = BUILD / "notary"
         temporary_root.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="notary-", dir=str(temporary_root)) as work:
             archive = Path(work) / (app.name + ".zip")
             subprocess.run(["ditto", "-c", "-k", "--keepParent", str(app), str(archive)], check=True)
             result = subprocess.run([xcrun, "notarytool", "submit", str(archive), "--keychain-profile", notary_profile, "--wait", "--output-format", "json"], check=True, capture_output=True, text=True)
             if json.loads(result.stdout).get("status") != "Accepted":
-                raise RuntimeError("Notarization was not accepted: " + result.stdout)
+                raise RuntimeError(redact("Notarization was not accepted: " + result.stdout))
         subprocess.run([xcrun, "stapler", "staple", str(app)], check=True)
         subprocess.run([xcrun, "stapler", "validate", str(app)], check=True)
     return 0

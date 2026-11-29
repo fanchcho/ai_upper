@@ -3,7 +3,7 @@
 from pathlib import Path
 from PySide6.QtCore import QUrl
 from PySide6.QtQml import QQmlEngine, QQmlComponent
-from test_qml_inline_boxes import qapp
+from test_qml_inline_boxes import qapp as qapp
 
 
 def test_shadow_canvas_tracks_kernel_and_offset(qapp):

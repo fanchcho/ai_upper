@@ -30,7 +30,6 @@ from mvvm.models.chat_models import (
 )
 from mvvm.services.attachments import MAX_IMAGE, MAX_PDF, MAX_TEXT, AttachmentService
 from mvvm.services.chat_session_store import ChatSessionStore
-from mvvm.services.deliverables import delivered_paths
 from mvvm.services.secrets_vault import SecretsVault
 from mvvm.services.settings_service import SettingsService
 from mvvm.services.workspace_guard import WorkspaceGuard
@@ -377,7 +376,6 @@ def test_coerce_attachment_paths_accepts_qjsvalue_and_rejects_junk():
 
 
 def test_send_with_attachment_lands_as_an_image_part(qapp, tmp_path, monkeypatch):
-    from datetime import datetime
 
     transport = text_stream("收到")
     session = StoredSession(id="s-1")

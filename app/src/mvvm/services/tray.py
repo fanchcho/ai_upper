@@ -9,9 +9,9 @@ import sys
 import os
 import shutil
 import subprocess
-from typing import Any, Callable, Optional
+from typing import Any, Optional
 
-from utils.qt_compat import QtGui, QtWidgets
+from utils.qt_compat import QtWidgets
 
 
 class TrayController:

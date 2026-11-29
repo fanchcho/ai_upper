@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from test_plugin_port import service
+from test_plugin_port import service as service
 from mvvm.services.mcp_runtime import McpConnection, McpTools
 from mvvm.services.plugin_interactions import Interactions
 from mvvm.services.tool_checkpoint import ToolCheckpoint
@@ -198,7 +198,7 @@ def test_identity_permissions_and_symlink_are_rejected(service, tmp_path):
 
 
 def test_recovery_restores_completed_tool_result_and_delivery_without_side_effect(tmp_path):
-    from mvvm.models.chat_models import Message,ToolUsePart,ToolResultPart,StoredSession
+    from mvvm.models.chat_models import Message,ToolUsePart,StoredSession
     from mvvm.services.checkpoint_recovery import close_pending_tools
     checkpoint=ToolCheckpoint(tmp_path/'journal')
     checkpoint.execute('s','op','write_file',{},lambda:ToolResult('persisted result'))

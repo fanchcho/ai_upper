@@ -6,7 +6,6 @@ from __future__ import annotations
 import sys
 import types
 
-import pytest
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[2] / "app"

@@ -6,7 +6,6 @@ QML 的 TextArea/TextEdit 默认没有右键菜单；本测试真实右键打开
 from __future__ import annotations
 
 import os
-import sys
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 

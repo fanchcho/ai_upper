@@ -2,7 +2,7 @@
 """Settings controls must switch on the existing window, including system changes."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication
-from test_qml_window_controls import qapp, _build_window, _find_item, _pump
+from test_qml_window_controls import qapp as qapp, _build_window, _find_item, _pump
 
 
 def test_settings_live_theme_and_system(qapp, tmp_path, monkeypatch):

@@ -1,7 +1,7 @@
 # 中文维护说明：验证 test_task_checkbox_native_path 的既定行为；断言与产品语义一同维护。
 """Chromium 130 native checkbox path rendered through an independent SVG oracle."""
 import pytest
-from test_qml_settings_overlay import qapp
+from test_qml_settings_overlay import qapp as qapp
 
 
 @pytest.mark.parametrize('dark', [True, False])

@@ -1,6 +1,6 @@
 # 中文维护说明：验证 test_qml_skill_preview_height 的既定行为；断言与产品语义一同维护。
 """Skill previews size to content, bounded by the remaining detail viewport."""
-from test_qml_settings_provider import qapp, _build_window, _pump, _find_item, _click
+from test_qml_settings_provider import qapp as qapp, _build_window, _pump, _find_item, _click
 
 
 def test_skill_preview_short_content_does_not_fill_viewport(qapp, tmp_path, monkeypatch):

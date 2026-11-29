@@ -15,7 +15,6 @@ from __future__ import annotations
 from locale_runtime import tr
 
 import json
-import os
 import re
 from pathlib import Path
 from typing import Any, Optional

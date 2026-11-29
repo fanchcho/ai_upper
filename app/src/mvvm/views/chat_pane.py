@@ -31,7 +31,7 @@ from mvvm.views.base_view import ViewBase
 from mvvm.views.transcript_render import (
     IMAGE_URL_PREFIX,
     decode_images,
-    image_placeholder,
+    image_placeholder as image_placeholder,
     todo_capsule_text,
     todo_item_lines,
     transcript_html,

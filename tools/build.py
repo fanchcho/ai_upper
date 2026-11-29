@@ -2,6 +2,8 @@
 # 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 from __future__ import annotations
 
+from builder.diagnostics import redact
+
 import argparse
 import json
 import time
@@ -28,7 +30,7 @@ from builder.package import _publish, build_launcher, package, write_release_man
 from builder.application_build import build_python_package
 from builder.runtime import ensure_runtime, ensure_sdk
 from builder.release import sign_release
-from builder.fs import retire_tree
+from builder.config import validate_build_root
 from builder.verify import run_launcher_smoke, run_packaged_launcher, run_target_python_smoke
 from builder.toolchain import describe_toolchain
 from builder.wheels import resolve_wheels
@@ -51,13 +53,11 @@ def _run_app(out: Path, target) -> int:
 
 
 def _clean() -> int:
-    # dist/ carries a working interpreter that environment discovery tools
-    # execute, so deleting it in place races with the bytecode they write.
-    """先退役 dist 再删除 build，降低运行中解释器与目录删除的竞争。"""
-    retire_tree(DIST, trash=BUILD / "retired")
-    if BUILD.exists():
-        shutil.rmtree(BUILD)
-    print("Cleaned build/ and dist/")
+    """仅删除解析后的构建根，保留所有 dist 交付物。"""
+    root = validate_build_root(BUILD)
+    if root.exists():
+        shutil.rmtree(root)
+    print("Cleaned build root:", root)
     return 0
 
 
@@ -72,7 +72,7 @@ def _doctor(target) -> int:
     try:
         print("dev-python:", require_local_python())
     except Exception as exc:
-        print("dev-python: UNAVAILABLE:", exc)
+        print("dev-python: UNAVAILABLE:", redact(exc))
     print("SDK:", pbs_sdk_dir(target))
     print("runtime:", target_runtime_dir(target))
     missing = []
@@ -84,7 +84,7 @@ def _doctor(target) -> int:
     try:
         print("toolchain:", describe_toolchain(target))
     except Exception as exc:
-        print("toolchain: UNAVAILABLE:", exc)
+        print("toolchain: UNAVAILABLE:", redact(exc))
         missing.append("toolchain")
     # A build cannot start without these, so the diagnostic exits non-zero and
     # doubles as the toolchain gate in CI instead of a second, hand-rolled probe.
@@ -115,10 +115,11 @@ def main(argv=None) -> int:
         return _main(argv)
     from builder.fs import workspace_lock
     try:
-        with workspace_lock(ROOT):
+        validate_build_root(BUILD)
+        with workspace_lock(ROOT), workspace_lock(BUILD):
             return _main(argv)
     except RuntimeError as exc:
-        print("ERROR:", exc)
+        print("ERROR:", redact(exc))
         return 1
 
 
@@ -270,10 +271,10 @@ def _main(argv=None) -> int:
             print("READY:", out)
         return 0
     except subprocess.CalledProcessError as exc:
-        print(f"ERROR: command failed with exit code {exc.returncode}: {' '.join(map(str, exc.cmd)) if isinstance(exc.cmd, (list, tuple)) else exc.cmd}")
+        print(redact(f"ERROR: command failed with exit code {exc.returncode}: {' '.join(map(str, exc.cmd)) if isinstance(exc.cmd, (list, tuple)) else exc.cmd}"))
         return exc.returncode or 1
     except Exception as exc:
-        print(f"ERROR: {type(exc).__name__}: {exc}")
+        print(redact(f"ERROR: {type(exc).__name__}: {exc}"))
         if os.environ.get("BUILDER_TRACEBACK") == "1":
             raise
         return 1

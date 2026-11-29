@@ -8,10 +8,8 @@ from __future__ import annotations
 import asyncio
 
 from mvvm.models.chat_models import Message, StoredSession
-from mvvm.services import compaction as cp
 from mvvm.services.chat_session_store import ChatSessionStore
 from mvvm.services.compaction import CompactModel
-from mvvm.services.fake_provider import FakeProvider
 from mvvm.services.model_view import COMPACT_MARKER
 from mvvm.services.provider_gateway import Done, GenerateRequest, Provider, TextDelta
 from mvvm.services.tool_runtime import ToolRuntime

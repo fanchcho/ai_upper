@@ -1,6 +1,6 @@
 # 中文维护说明：验证 test_qml_quick_start_wrap 的既定行为；断言与产品语义一同维护。
 """QuickStart follows CSS flex line centring and per-line stretch."""
-from test_qml_settings_overlay import qapp
+from test_qml_settings_overlay import qapp as qapp
 from test_qml_context_menu import _build_window, _find_item, _pump
 
 

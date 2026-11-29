@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any, Optional, Tuple
 
-from markdown.parser import parse_inline, parse_markdown
+from markdown.parser import parse_inline as parse_inline, parse_markdown
 
 NEWLINE = chr(10)
 ZERO_WIDTH = chr(0x200B)
@@ -1027,7 +1027,7 @@ class _Renderer:
         """
         border = self.color(self.palette.border)
         solid = QTextFrameFormat.BorderStyle_Solid
-        line_height = self.line_height(13.0 * self.style.scale, self.style.line_height)
+        _line_height = self.line_height(13.0 * self.style.scale, self.style.line_height)
         cell_key = (header_row, row_index % 2 == 0)
         cell_fmt = self._cell_formats.get(cell_key)
         if cell_fmt is None:

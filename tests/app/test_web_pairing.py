@@ -1,6 +1,6 @@
 """F62-F63：Web 安全配对本地入口（真实 HTTP 页面与一次性票据）。"""
 from __future__ import annotations
-import json, os, urllib.request
+import os, urllib.request
 from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import pytest

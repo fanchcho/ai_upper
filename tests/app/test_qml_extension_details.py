@@ -3,7 +3,7 @@
 import json
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from test_qml_settings_provider import qapp, _build_window, _pump
+from test_qml_settings_provider import qapp as qapp, _build_window, _pump
 
 
 def test_extension_drilldown_toggle_and_close(qapp, tmp_path, monkeypatch):

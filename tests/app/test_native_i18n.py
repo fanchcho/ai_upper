@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 from native_i18n import MESSAGES, SUPPORTED, LANGUAGE_NAMES, translate
-from test_qml_window_controls import qapp, _build_window, _pump, _find_item
+from test_qml_window_controls import qapp as qapp, _build_window, _pump, _find_item
 
 
 def test_catalogue_coverage():

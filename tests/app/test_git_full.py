@@ -1,7 +1,6 @@
 """F85：Git 面板完整常用操作的真实临时仓库验证。"""
 from __future__ import annotations
 import subprocess
-from pathlib import Path
 
 
 def _git(repo, *args):

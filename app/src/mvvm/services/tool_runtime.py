@@ -20,7 +20,6 @@ Deva 的工具闸门是**纯同步策略、零弹框**：所有工具一律放�
 """
 from __future__ import annotations
 
-import base64
 import html as html_module
 import json
 import os
@@ -28,7 +27,7 @@ import random
 import re
 import subprocess
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterator, Optional
 

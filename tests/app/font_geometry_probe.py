@@ -14,7 +14,7 @@ from markdown.table_rows import prepare_table_rows
 
 
 def measure():
-    app = QtGui.QGuiApplication([])
+    _app = QtGui.QGuiApplication([])
     install()
     font = QtGui.QFont('DejaVu Sans')
     font.setPixelSize(14)

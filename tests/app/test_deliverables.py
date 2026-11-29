@@ -483,7 +483,7 @@ def _seed_session(store: ChatSessionStore, workspace, delivered):
 def test_seeded_session_round_trips_through_the_store(tmp_path, workspace):
     """`_seed_session` 的落盘能原样读回：边车与 `present_files` 调用都在。"""
     store = ChatSessionStore(tmp_path / "home")
-    session = _seed_session(store, workspace, {"tu1": [str(workspace / "report.md")]})
+    _session = _seed_session(store, workspace, {"tu1": [str(workspace / "report.md")]})
     reloaded = store.load_session("dl")
     assert reloaded.delivered == {"tu1": [str(workspace / "report.md")]}
     assert delivered_paths(reloaded, "tu1") == [str(workspace / "report.md")]

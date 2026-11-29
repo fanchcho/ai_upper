@@ -4,7 +4,7 @@ import base64
 from PySide6.QtGui import QImage
 from mvvm.services.avatar_render import rasterize_avatar
 from mvvm.services.humation import Humation
-from test_humation_runtime import qapp
+from test_humation_runtime import qapp as qapp
 import pytest
 
 

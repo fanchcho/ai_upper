@@ -16,7 +16,7 @@ import json
 from typing import Any, AsyncIterator, Optional
 from urllib.parse import urlsplit
 
-from mvvm.models.chat_models import DocumentPart, ImagePart, Message, TextPart, ToolResultPart, ToolUsePart
+from mvvm.models.chat_models import DocumentPart, ImagePart, TextPart, ToolResultPart, ToolUsePart
 from mvvm.services.provider_gateway import (
     Done,
     GenerateRequest,

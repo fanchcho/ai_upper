@@ -288,7 +288,7 @@ def test_build_transcript_skips_listing_and_auto_nudge():
 
 
 def test_build_transcript_keeps_insert_as_user():
-    inserted = f"⟦deva:insert⟧（说明行）\n补充要求"
+    inserted = "⟦deva:insert⟧（说明行）\n补充要求"
     text = cp.build_transcript([Message(role="user", content=[TextPart(text=inserted)])], "zh-CN")
     assert "用户: 补充要求" in text
     assert "说明行" not in text
@@ -320,7 +320,7 @@ def test_transcript_budget_scales_with_window():
 # ── 摘要请求 ──────────────────────────────────────────────────────────────────
 def test_summarize_returns_body_on_clean_finish():
     provider = ScriptedProvider(text="摘要正文")
-    factory = factory_for(provider)
+    _factory = factory_for(provider)
     result = asyncio.run(
         cp.summarize(MODEL, "转录", lambda cancel: provider, cancel=CancelToken(), session_id="s1")
     )
@@ -499,7 +499,7 @@ def test_compact_session_shifts_notices_after_insert_point():
         cp.compact_session(session, MODEL, lambda cancel: provider, models_section=MODELS)
     )
     # 找到插入点：摘要消息的下标
-    at = next(i for i, m in enumerate(session.messages) if str(m.content).startswith(COMPACT_MARKER))
+    _at = next(i for i, m in enumerate(session.messages) if str(m.content).startswith(COMPACT_MARKER))
     assert [n.after for n in session.notices] == [0, 10_001]  # 只有 after > at 的后移
 
 

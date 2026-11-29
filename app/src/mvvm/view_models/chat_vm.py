@@ -19,7 +19,6 @@ View 只做绑定：输入、状态、错误、消息列表都是可观察属性
 """
 from __future__ import annotations
 from locale_runtime import tr
-from locale_runtime import tr
 
 import asyncio
 import queue
@@ -43,7 +42,6 @@ from mvvm.services.compaction import (
 )
 from mvvm.services.todos import (
     active_todo_list,
-    fold_todos,
     todo_reminder_text,
     todo_user_cancel_note_text,
 )

@@ -25,7 +25,6 @@ CI 的 `build.py --run` 用的就是它，因此打包产物默认验证的就�
 from __future__ import annotations
 
 import os
-import sys
 from typing import Optional
 
 HEADLESS_ENV = "AI_UPPER_HEADLESS"

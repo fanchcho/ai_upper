@@ -1,6 +1,6 @@
 # 中文维护说明：验证 test_qml_roles_stationary_pointer 的既定行为；断言与产品语义一同维护。
 """Menu scrolling must not turn a stationary pointer into a new hover selection."""
-from test_qml_settings_provider import qapp, _build_window, _pump, _click
+from test_qml_settings_provider import qapp as qapp, _build_window, _pump, _click
 from PySide6.QtCore import QObject, Qt, QPoint
 from PySide6.QtTest import QTest
 

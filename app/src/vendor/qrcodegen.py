@@ -25,7 +25,7 @@
 from __future__ import annotations
 import array, base64, collections, itertools, re, sys
 from collections.abc import Sequence
-from typing import cast, List
+from typing import List
 
 
 # ---- QR Code symbol class ----

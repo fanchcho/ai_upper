@@ -1,7 +1,5 @@
 # 中文维护说明：回归验证 — test_precedence, test_widget_and_machine_contract, test_tool_summary_translates_without_mutating_protocol
 import json
-import subprocess
-import os
 from pathlib import Path
 from locale_runtime import selected_locale, tr, catalogues
 

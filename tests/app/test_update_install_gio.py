@@ -1,6 +1,6 @@
 """F75：无 xdg-open 时用 GIO 默认应用真实打开安装包。"""
 from __future__ import annotations
-import os, stat, time
+import os, time
 from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import pytest

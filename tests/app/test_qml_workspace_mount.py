@@ -1,10 +1,9 @@
 # 中文维护说明：回归验证 — Workspace picker events, persistence, trust boundary and icon clipping regression.
 """Workspace picker events, persistence, trust boundary and icon clipping regression."""
-from pathlib import Path
 import os
 import pytest
 from PySide6.QtCore import QObject, QUrl, QMetaObject
-from test_qml_context_menu import qapp, _build_window, _find_item, _click, _pump
+from test_qml_context_menu import qapp as qapp, _build_window, _find_item, _click, _pump
 from mvvm.services.chat_session_store import ChatSessionStore
 
 

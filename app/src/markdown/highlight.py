@@ -18,7 +18,7 @@ from locale_runtime import tr
 import re
 from typing import Any, Dict, List, Optional, Pattern, Tuple
 
-from markdown.document import BodyStyle, CODE_LANGUAGE_PROPERTY, DARK, LIGHT
+from markdown.document import BodyStyle, CODE_LANGUAGE_PROPERTY, DARK as DARK, LIGHT as LIGHT
 
 try:  # pragma: no cover - 取决于环境有无 Qt
     from utils.qt_compat import QtGui

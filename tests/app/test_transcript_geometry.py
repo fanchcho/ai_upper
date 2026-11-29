@@ -5,7 +5,7 @@ from pathlib import Path
 from utils.qt_compat import QtCore, QtGui
 from mvvm.models.chat_models import Message
 from qml_shell_sessions import transcript_markdown, TurnState
-from test_qml_context_menu import qapp, _build_window, _find_item, _pump
+from test_qml_context_menu import qapp as qapp, _build_window, _find_item, _pump
 
 
 def test_message_metadata_does_not_guess_user_headings():

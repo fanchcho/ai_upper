@@ -1,5 +1,5 @@
 """原版入口集合：额外入口不再创建，底层服务单独保留。"""
-from test_qml_settings_provider import qapp, _build_window, _pump
+from test_qml_settings_provider import qapp as qapp, _build_window, _pump
 from PySide6.QtCore import QObject
 
 

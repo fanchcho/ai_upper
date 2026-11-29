@@ -1,10 +1,9 @@
 # 中文维护说明：模块职责 — Disk-backed extension detail operations; never return secret values to QML.
 """Disk-backed extension detail operations; never return secret values to QML."""
 import json
-from pathlib import Path
 from locale_runtime import tr
 from mvvm.services.chat_session_store import write_file_atomic
-from mvvm.services.persona_store import PersonaStore, is_safe_id
+from mvvm.services.persona_store import is_safe_id
 from mvvm.services.skill_store import SkillStore, RESERVED_IDS
 
 

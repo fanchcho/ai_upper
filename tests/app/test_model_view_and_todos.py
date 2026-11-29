@@ -1,7 +1,7 @@
 """模型视图（model-view.ts）、复读检测（repetition.ts）、待办清单（todos.ts）的离线测试。"""
 from __future__ import annotations
 
-from mvvm.models.chat_models import Message, TextPart, ToolResultPart, ToolUsePart
+from mvvm.models.chat_models import Message, TextPart, ToolResultPart
 from mvvm.services import model_view as mv
 from mvvm.services import repetition as rp
 from mvvm.services import todos as td
