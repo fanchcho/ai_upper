@@ -22,7 +22,7 @@ def test_role_stack_and_summary_follow_roster(qapp, tmp_path, monkeypatch):
         assert row['pickedRoles'] == expected
         w.setProperty('page','settings-extensions');_pump(qapp,.4)
         QTest.mouseClick(w,Qt.LeftButton,Qt.NoModifier,QPoint(580,397));_pump(qapp,.3)
-        detail = next(o for o in w.findChildren(QObject) if o.metaObject().indexOfProperty('pickedRoles')>=0)
+        detail = next(o for o in w.findChildren(QObject) if o.property('pickedRoles') is not None)
         assert detail.property('pickedRoles').toVariant() == expected
         assert detail.rolesSummary() == 'Alpha, Bravo and 3 more'
     finally:
