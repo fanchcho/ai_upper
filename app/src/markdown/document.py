@@ -911,6 +911,35 @@ class _Renderer:
             prepare_inline_boxes(probe)
         width = float(probe.idealWidth())
         if key is not None:
+            # Linux CFF design advances use FreeType's 16.16 size scale before
+            # HarfBuzz's 16.16 advance and Blink's enclosing 1/64 layout unit.
+            # Preserve fallback glyph runs; do not guess a font from Unicode.
+            import math
+            import struct
+            total = 0.0
+            cff = False
+            from utils.qt_compat import QtGui
+            measured_layout = QtGui.QTextLayout(key[1], char_fmt.font())
+            measured_layout.beginLayout()
+            measured_layout.createLine()
+            measured_layout.endLayout()
+            for run in measured_layout.glyphRuns():
+                raw = run.rawFont()
+                if not bytes(raw.fontTable('CFF ')):
+                    total = 0.0
+                    cff = False
+                    break
+                cff = True
+                units = raw.unitsPerEm()
+                scale = math.floor(raw.pixelSize() * 64 * 65536 / units + .5)
+                hhea, hmtx = bytes(raw.fontTable('hhea')), bytes(raw.fontTable('hmtx'))
+                count = struct.unpack_from('>H', hhea, 34)[0]
+                for glyph in run.glyphIndexes():
+                    advance = struct.unpack_from('>H', hmtx, min(glyph, count-1)*4)[0]
+                    total += math.floor(advance * scale / 64 + .5) / 65536
+            if cff:
+                width = math.ceil(total * 64) / 64
+        if key is not None:
             self._plain_cell_widths[key] = width
         return width
 
