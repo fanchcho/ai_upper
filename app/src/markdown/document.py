@@ -33,9 +33,9 @@
    超过 ``_CHUNK_BLOCKS`` 个顶层块时改成分块进 scratch 文档、再 ``insertFragment``
    拼装，输出与整篇渲染逐块一致（见 ``_render_chunked``）。
 
-不支持的部分（显式记录，不用假效果糊过去）：行内代码/图片的圆角（QTextCharFormat
-没有圆角接口）、代码块圆角（QTextFrameFormat 同样没有）、字号 650（Qt 只有
-离散字重，用 DemiBold=600 近似）。
+QML 的行内代码盒子和禁用任务框由 markdown.inline 绘制，原生文本仍可选择。
+普通 QTextDocument 回退保留 EN SPACE/任务符号；图片、代码块圆角及 650 字重
+仍受原生富文本接口限制。
 """
 from __future__ import annotations
 
@@ -53,6 +53,8 @@ LINE_SEPARATOR = chr(0x2028)
 # QTextFormat.UserProperty == 0x100000；自增的块属性用来记代码块语言。
 CODE_LANGUAGE_PROPERTY = 0x100000 + 1
 QUOTE_TABLE_PROPERTY = 0x100000 + 2
+INLINE_CODE_PROPERTY = 0x100000 + 3
+TASK_CHECKED_PROPERTY = 0x100000 + 4
 
 try:  # pragma: no cover - 取决于环境有无 Qt
     # Qt 只能经 utils.qt_compat 进入（app/tests/test_qt_compat.py 锁住这条）。
@@ -80,7 +82,7 @@ except ImportError:  # pragma: no cover
 # ── 设计 token（原版 tokens.css 浅色/深色 + app.css 的 .md 规则）──────────────
 SANS_STACK = (
     "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Microsoft YaHei",
-    "Noto Sans CJK SC", "Roboto", "Helvetica", "Arial", "sans-serif",
+    "Roboto", "Helvetica", "Arial", "sans-serif",
 )
 MONO_STACK = (
     "Cascadia Code", "JetBrains Mono", "DejaVu Sans Mono", "Consolas",
@@ -761,6 +763,8 @@ class _Renderer:
         lead = max(0.0, column - marker_width - 1.0)
 
         fmt = self._block_format(2.0, 2.0)
+        if task is not None:
+            fmt.setProperty(TASK_CHECKED_PROPERTY, bool(task))
         fmt.setLeftMargin(indent + column)
         fmt.setTextIndent(-column)
         fmt.setTabPositions([
@@ -881,6 +885,11 @@ class _Renderer:
         block_fmt.setRightMargin(0.0)
         cursor.setBlockFormat(block_fmt)
         self._inline(cursor, nodes or [], char_fmt)
+        if any(node.get("type") == "code" for node in nodes or []):
+            # The QML inline box reserves CSS padding/border and fractional
+            # font size. Measure that same box for table max-content widths.
+            from .inline import prepare_inline_boxes
+            prepare_inline_boxes(probe)
         width = float(probe.idealWidth())
         if key is not None:
             self._plain_cell_widths[key] = width
@@ -1129,6 +1138,7 @@ class _Renderer:
                 if base_px <= 0:
                     base_px = int(round(self.style.base_px))
                 fmt.setFont(self.font(base_px * 0.88, mono=True))
+                fmt.setProperty(INLINE_CODE_PROPERTY, base_px * 0.88)
                 fmt.setBackground(self.color(self.palette.bg_inset))
                 fmt.setForeground(self.color(self.palette.fg))
                 # Qt 的 QTextCharFormat 没有 CSS 的 padding/border。用两个

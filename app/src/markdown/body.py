@@ -83,6 +83,7 @@ class BodyDocument:
         self._viewports = []
         self._grids = []
         self._quote_bars = []
+        self._inline_boxes = []
         self._source = ""
         self._plain = False
         self._image_resolver: Optional[Callable[[str], Any]] = None
@@ -197,6 +198,10 @@ class BodyDocument:
         ``QTextLayout`` 里的着色不能跨文档搬（会把块高打成 0），只能由目标文档自己的
         高亮器重算，见模块文档。
         """
+        for box in self._inline_boxes:
+            box.setParentItem(None)
+            box.deleteLater()
+        self._inline_boxes = []
         for viewport in self._viewports:
             viewport.setParentItem(None)
             viewport.deleteLater()
@@ -206,6 +211,8 @@ class BodyDocument:
             bar.deleteLater()
         self._quote_bars = []
         for grid in self._grids:
+            for background in grid._backgrounds:
+                background.setParentItem(None)
             grid.setParentItem(None)
             grid.deleteLater()
         self._grids = []
@@ -233,6 +240,8 @@ class BodyDocument:
                 target.addResource(kind, url, image)
         # Test stubs have no QQuickItem owner; actual QML keeps one shared document.
         if isinstance(quick_document, QtCore.QObject):
+            from .inline import prepare_inline_boxes, attach_inline_boxes
+            prepare_inline_boxes(target)
             from .viewport import attach_code_viewports
             self._viewports = attach_code_viewports(
                 quick_document, target, QtGui.QColor(self.palette.code_bg))
@@ -243,6 +252,7 @@ class BodyDocument:
                 quick_document, target, QtGui.QColor(self.palette.border), 10.0 * self.style.scale)
             self._quote_bars = attach_quote_bars(
                 quick_document, target, QtGui.QColor(self.palette.border_strong))
+            self._inline_boxes = attach_inline_boxes(quick_document, target, self.style)
         return target
 
     def _copy_images(self, target: Any) -> None:
@@ -262,6 +272,10 @@ class BodyDocument:
 
     def detach(self) -> None:
         """QML 控件销毁时调用：高亮器回到自有文档，内容重绘一遍。"""
+        for box in self._inline_boxes:
+            box.setParentItem(None)
+            box.deleteLater()
+        self._inline_boxes = []
         for viewport in self._viewports:
             viewport.setParentItem(None)
             viewport.deleteLater()
@@ -271,6 +285,8 @@ class BodyDocument:
             bar.deleteLater()
         self._quote_bars = []
         for grid in self._grids:
+            for background in grid._backgrounds:
+                background.setParentItem(None)
             grid.setParentItem(None)
             grid.deleteLater()
         self._grids = []

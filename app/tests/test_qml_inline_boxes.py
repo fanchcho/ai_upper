@@ -1,0 +1,44 @@
+"""Real QML inline painting, measured boxes and selectable source text."""
+import pytest
+from utils.qt_compat import QtGui, QtCore
+from test_qml_context_menu import _build_window, _find_item, _pump
+
+
+@pytest.fixture(scope='module')
+def qapp():
+    return QtGui.QGuiApplication.instance() or QtGui.QGuiApplication([])
+
+
+@pytest.mark.parametrize('dark', [False, True])
+def test_inline_css_boxes_and_disabled_tasks(qapp, tmp_path, monkeypatch, dark):
+    window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
+    try:
+        view = _find_item(window.contentItem(), 'bodyView')
+        bridge._body.set_theme(dark)
+        bridge._body.set_markdown('Before `code` after\n\n- [x] done\n- [ ] todo')
+        doc = bridge._body.attach(view.property('textDocument'))
+        _pump(qapp, .3)
+        boxes = bridge._body._inline_boxes
+        codes = [x for x in boxes if x.objectName() == 'inlineCodeBox']
+        tasks = [x for x in boxes if x.objectName() == 'taskCheckbox']
+        bullets = [x for x in boxes if x.objectName() == 'taskBullet']
+        assert len(codes) == 1
+        assert len(tasks) == len(bullets) == 2
+        assert [(x.width(), x.height(), x.checked) for x in tasks] == [(13, 13, True), (13, 13, False)]
+        assert tasks[0].x() == 25  # 21px list indent + UA left margin 4
+        assert 'code' in doc.toPlainText() and 'done' in doc.toPlainText()
+        code = codes[0]
+        image = QtGui.QImage(int(code.width()) + 1, int(code.height()) + 1, QtGui.QImage.Format_ARGB32)
+        image.fill(QtCore.Qt.transparent)
+        painter = QtGui.QPainter(image); code.paint(painter); painter.end()
+        assert image.pixelColor(0, 0).alpha() == 0, '4px rounded corner must stay transparent'
+        palette = bridge._body.palette
+        assert image.pixelColor(int(code.width() / 2), 4).name() == palette.bg_inset
+        assert image.pixelColor(8, 0).name() == palette.border
+        # Reattach must dispose the old painted items and regenerate one set.
+        old = list(boxes)
+        bridge._body.attach(view.property('textDocument'))
+        assert all(x.parentItem() is None for x in old)
+        assert len(bridge._body._inline_boxes) == 5
+    finally:
+        ticker.stop(); window.close(); engine.deleteLater()

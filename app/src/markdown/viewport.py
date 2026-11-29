@@ -122,6 +122,22 @@ class TableGridOverlay(QtQuick.QQuickPaintedItem):
                 painter.fillRect(QtCore.QRectF(local, 0, 1, height), self._color)
 
 
+class TableCellBackground(QtQuick.QQuickPaintedItem):
+    """Paint cell backgrounds below inline boxes and native selectable glyphs."""
+
+    def __init__(self, parent, rect, color):
+        super().__init__(parent)
+        self.setObjectName("tableCellBackground")
+        self.setX(rect.x()); self.setY(rect.y())
+        self.setWidth(rect.width()); self.setHeight(rect.height())
+        self.setZ(-1)
+        self.color = color
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+
+    def paint(self, painter):
+        painter.fillRect(self.boundingRect(), self.color)
+
+
 def _iter_tables(frame):
     for child in frame.childFrames():
         if isinstance(child, QtGui.QTextTable):
@@ -183,6 +199,22 @@ def attach_table_grids(quick_document, document, color, cell_padding=10.0):
                 cursor.setPosition(start + 1)
                 pad = cursor.charFormat()
                 font = pad.font()
+                # CSS centres the font box inside line-height, with 6px cell
+                # padding and half the collapsed border on each side. A 23px
+                # transparent strut was previously forcing the baseline down.
+                metrics = QtGui.QFontMetricsF(font)
+                half_leading = (font.pixelSize() * 1.65 - metrics.height()) / 2.0
+                vertical_padding = cell_padding * .6 + .5 + half_leading
+                fmt.setTopPadding(vertical_padding)
+                fmt.setBottomPadding(vertical_padding)
+                cell.setFormat(fmt)
+                block_fmt = cursor.blockFormat()
+                block_fmt.setLineHeight(metrics.height(), QtGui.QTextBlockFormat.FixedHeight.value)
+                cursor.setBlockFormat(block_fmt)
+                strut = QtGui.QTextCharFormat(pad)
+                cursor.setPosition(start - 1)
+                cursor.setPosition(start, QtGui.QTextCursor.KeepAnchor)
+                cursor.setCharFormat(strut)
                 font.setLetterSpacing(QtGui.QFont.AbsoluteSpacing,
                                       (cell_padding + 1.0) / 3.0
                                       - QtGui.QFontMetricsF(font).horizontalAdvance('\u00a0'))
@@ -198,9 +230,8 @@ def attach_table_grids(quick_document, document, color, cell_padding=10.0):
             row_height = first.height()
         if row_height <= 1:
             continue
-        top = first.y()
-        bottom = layout.blockBoundingRect(
-            table.cellAt(rows - 1, 0).firstCursorPosition().block()).y() + row_height
+        top = first.y() - table.cellAt(0, 0).format().toTableCellFormat().topPadding()
+        bottom = top + rows * row_height
         left = first.x()
         col_lines = []
         right = left
@@ -214,7 +245,30 @@ def attach_table_grids(quick_document, document, color, cell_padding=10.0):
         row_lines = [top + index * row_height for index in range(rows + 1)]
         col_lines.append(right)
         rect = QtCore.QRectF(left, top, right - left, bottom - top)
-        overlays.append(TableGridOverlay(parent, rect, row_lines, col_lines, color))
+        grid = TableGridOverlay(parent, rect, row_lines, col_lines, color)
+        # Keep ownership with the grid so the normal detach path also destroys
+        # these items. They are visual siblings to stay below native text.
+        grid._backgrounds = []
+        for row in range(rows):
+            for column in range(columns):
+                cell = table.cellAt(row, column)
+                block = cell.firstCursorPosition().block()
+                fmt = block.blockFormat()
+                background = fmt.background()
+                if background.style() == QtCore.Qt.NoBrush:
+                    continue
+                cell_rect = layout.blockBoundingRect(block)
+                cell_rect.setY(cell_rect.y() - cell.format().toTableCellFormat().topPadding())
+                cell_rect.setHeight(row_height)
+                item = TableCellBackground(parent, cell_rect, background)
+                item.setParent(grid)
+                grid._backgrounds.append(item)
+                fmt.clearBackground()
+                QtGui.QTextCursor(block).setBlockFormat(fmt)
+                cell_fmt = cell.format().toTableCellFormat()
+                cell_fmt.clearBackground()
+                cell.setFormat(cell_fmt)
+        overlays.append(grid)
     return overlays
 
 

@@ -1,0 +1,187 @@
+"""QML decorations for CSS inline boxes, retaining selectable document text.
+
+The document's plain renderer remains a portable rich-text fallback. The QML
+copy uses the original .md-inline box (1px border, 1px/5px padding, 4px radius)
+and the Linux Electron disabled checkbox (13px, 2px radius). No glyph replaces
+an interactive control: Markdown task inputs are disabled in the reference.
+"""
+from utils.qt_compat import QtCore, QtGui, QtQuick
+from .document import INLINE_CODE_PROPERTY, TASK_CHECKED_PROPERTY, css_color
+
+
+def prepare_inline_boxes(document):
+    """Apply CSS inline metrics before the QML copy is laid out."""
+    edits = []
+    block = document.begin()
+    while block.isValid():
+        for run in block.textFormats():
+            if run.format.hasProperty(INLINE_CODE_PROPERTY):
+                edits.append((block.position() + run.start, run.length, QtGui.QTextCharFormat(run.format)))
+        if block.blockFormat().hasProperty(TASK_CHECKED_PROPERTY):
+            # The parser preserves the p wrapper around GFM tasks, so deva's
+            # li:has(> input) rule does not match: retain the bullet and 21px
+            # list indent, then UA left margin 4, box 13, right margin 6, space.
+            cursor = QtGui.QTextCursor(block)
+            fmt = block.blockFormat()
+            font = block.charFormat().font()
+            column = 21.0 + 4.0 + 13.0 + 6.0 + QtGui.QFontMetricsF(font).horizontalAdvance(' ')
+            indent = fmt.leftMargin() + fmt.textIndent()
+            fmt.setLeftMargin(indent + column)
+            fmt.setTextIndent(-column)
+            fmt.setTabPositions([QtGui.QTextOption.Tab(25.0, QtGui.QTextOption.LeftTab),
+                                 QtGui.QTextOption.Tab(column, QtGui.QTextOption.LeftTab)])
+            cursor.setBlockFormat(fmt)
+            cursor.setPosition(block.position())
+            cursor.setPosition(block.position() + 3, QtGui.QTextCursor.KeepAnchor)
+            hidden = QtGui.QTextCharFormat()
+            hidden.setForeground(QtGui.QColor(0, 0, 0, 0))
+            cursor.mergeCharFormat(hidden)
+        block = block.next()
+    cursor = QtGui.QTextCursor(document)
+    cursor.beginEditBlock()
+    for start, length, original in edits:
+        fmt = QtGui.QTextCharFormat(original)
+        font = fmt.font()
+        # CSS font-size is fractional; point size expresses that exact value
+        # at the document's logical DPI instead of rounding to integer pixels.
+        dpi = document.documentLayout().paintDevice()
+        dpi = dpi.logicalDpiY() if dpi else 96.0
+        font.setPointSizeF(float(fmt.property(INLINE_CODE_PROPERTY)) * 72.0 / dpi)
+        fmt.setFont(font)
+        fmt.clearBackground()
+        cursor.setPosition(start)
+        cursor.setPosition(start + length, QtGui.QTextCursor.KeepAnchor)
+        cursor.setCharFormat(fmt)
+        # Keep the existing EN SPACE text/copy semantics, but reserve the
+        # actual CSS 5px padding + 1px border on each side.
+        pad = QtGui.QTextCharFormat(fmt)
+        pad_font = QtGui.QFont(font)
+        pad_font.setLetterSpacing(QtGui.QFont.AbsoluteSpacing,
+                                  6.0 - QtGui.QFontMetricsF(font).horizontalAdvance('\u2002'))
+        pad.setFont(pad_font)
+        for pos in (start, start + length - 1):
+            cursor.setPosition(pos)
+            cursor.setPosition(pos + 1, QtGui.QTextCursor.KeepAnchor)
+            cursor.setCharFormat(pad)
+    cursor.endEditBlock()
+
+
+class InlineCodeBox(QtQuick.QQuickPaintedItem):
+    def __init__(self, parent, rect, palette):
+        super().__init__(parent)
+        self.setObjectName('inlineCodeBox')
+        self.setX(rect.x()); self.setY(rect.y())
+        self.setWidth(rect.width()); self.setHeight(rect.height())
+        self.setZ(-.25)
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+        self._background = css_color(palette.bg_inset)
+        self._border = css_color(palette.border)
+
+    def paint(self, painter):
+        painter.setRenderHint(QtGui.QPainter.Antialiasing)
+        painter.setBrush(self._background)
+        painter.setPen(QtGui.QPen(self._border, 1))
+        painter.drawRoundedRect(self.boundingRect().adjusted(.5, .5, -.5, -.5), 3.5, 3.5)
+
+
+class TaskCheckbox(QtQuick.QQuickPaintedItem):
+    def __init__(self, parent, rect, checked, dark):
+        super().__init__(parent)
+        self.setObjectName('taskCheckbox')
+        self.setX(rect.x()); self.setY(rect.y())
+        self.setWidth(13); self.setHeight(13)
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+        self.checked, self.dark = checked, dark
+
+    def paint(self, painter):
+        painter.setRenderHint(QtGui.QPainter.Antialiasing)
+        fill = '#757575' if self.dark else '#d1d1d1'
+        border = fill
+        if not self.checked:
+            fill = '#3b3b3b' if self.dark else '#f8f8f8'
+            border = '#626262' if self.dark else '#d0d0d0'
+        painter.setBrush(QtGui.QColor(fill))
+        painter.setPen(QtGui.QPen(QtGui.QColor(border), 1))
+        painter.drawRoundedRect(QtCore.QRectF(.5, .5, 12, 12), 1.5, 1.5)
+        if self.checked:
+            pen = QtGui.QPen(QtGui.QColor('#3b3b3b' if self.dark else '#ededed'), 2)
+            pen.setJoinStyle(QtCore.Qt.MiterJoin)
+            painter.setPen(pen)
+            path = QtGui.QPainterPath(QtCore.QPointF(2.5, 6.5))
+            path.lineTo(5.3, 9.1); path.lineTo(10.5, 3.0)
+            painter.drawPath(path)
+
+
+class TaskBullet(QtQuick.QQuickPaintedItem):
+    def __init__(self, parent, rect, color):
+        super().__init__(parent)
+        self.setObjectName('taskBullet')
+        self.setX(rect.x()); self.setY(rect.y())
+        self.setWidth(rect.width()); self.setHeight(rect.height())
+        self.color = css_color(color)
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+
+    def paint(self, painter):
+        painter.setRenderHint(QtGui.QPainter.Antialiasing)
+        painter.setPen(QtCore.Qt.NoPen); painter.setBrush(self.color)
+        painter.drawEllipse(self.boundingRect())
+
+
+def _x(line, position):
+    value = line.cursorToX(position)
+    return value[0] if isinstance(value, tuple) else value
+
+
+def attach_inline_boxes(quick_document, document, style):
+    parent = quick_document.parent()
+    if not isinstance(parent, QtQuick.QQuickItem):
+        return []
+    document.size()
+    layout = document.documentLayout()
+    result = []
+    block = document.begin()
+    while block.isValid():
+        rect = layout.blockBoundingRect(block)
+        text_layout = block.layout()
+        runs = []
+        for run in block.textFormats():
+            if not run.format.hasProperty(INLINE_CODE_PROPERTY):
+                continue
+            if runs and runs[-1][1] == run.start:
+                runs[-1][1] += run.length
+            else:
+                runs.append([run.start, run.start + run.length, run.format.font(),
+                             float(run.format.property(INLINE_CODE_PROPERTY))])
+        for start, end, font, css_px in runs:
+            # Blink's inline border box uses rounded primary-font bounds,
+            # independently of the line's CJK fallback glyph extents.
+            raw = QtGui.QRawFont.fromFont(font)
+            raw.setPixelSize(css_px)
+            ascent, descent = round(raw.ascent()), round(raw.descent())
+            for index in range(text_layout.lineCount()):
+                line = text_layout.lineAt(index)
+                lo, hi = max(start, line.textStart()), min(end, line.textStart() + line.textLength())
+                if hi <= lo:
+                    continue
+                x1, x2 = _x(line, lo), _x(line, hi)
+                baseline = rect.y() + line.y() + line.ascent()
+                box = QtCore.QRectF(rect.x() + x1, baseline - ascent - 2,
+                                   x2 - x1, ascent + descent + 4)
+                result.append(InlineCodeBox(parent, box, style.palette))
+        if block.blockFormat().hasProperty(TASK_CHECKED_PROPERTY) and text_layout.lineCount():
+            line = text_layout.lineAt(0)
+            font = block.charFormat().font()
+            metrics = QtGui.QFontMetricsF(font)
+            line_height = block.blockFormat().lineHeight()
+            ascent, descent = round(metrics.ascent()), round(metrics.descent())
+            baseline = rect.y() + (line_height - ascent - descent) / 2 + ascent
+            # CSS vertical-align:middle aligns the control centre to baseline
+            # minus half the parent's x-height, not the line box's centre.
+            top = baseline - metrics.xHeight() / 2 - 6.5
+            indent = block.blockFormat().leftMargin() + block.blockFormat().textIndent()
+            result.append(TaskCheckbox(parent, QtCore.QRectF(rect.x() + indent + 25, top, 13, 13),
+                                       block.blockFormat().boolProperty(TASK_CHECKED_PROPERTY), style.dark))
+            result.append(TaskBullet(parent, QtCore.QRectF(rect.x() + indent + 7, baseline - 7, 4, 4),
+                                     style.palette.fg_subtle))
+        block = block.next()
+    return result
