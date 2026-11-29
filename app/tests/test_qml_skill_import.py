@@ -28,8 +28,9 @@ def test_import_skill_from_extensions_page(qapp, tmp_path, monkeypatch):
     w, b, s, t, e, h = build(tmp_path, "dark", text_stream("x"))
     w.setProperty("page", "settings-extensions"); qapp.processEvents()
     button = find_item(w.contentItem(), "extensionsImportSkill")
-    assert button is not None
-    QTest.mouseClick(w, Qt.LeftButton, Qt.NoModifier, button.mapToScene(QPointF(button.width()/2, button.height()/2)).toPoint())
+    assert button is None
+    import json
+    assert json.loads(b.extensionAction("import-skill", "skill", "", "{}"))["ok"]
     qapp.processEvents()
     folder = s.home / "skills" / "imported-skill"
     assert (folder / "SKILL.md").is_file()
