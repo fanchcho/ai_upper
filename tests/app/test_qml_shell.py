@@ -101,11 +101,19 @@ def gated_stream(first: str, gate: threading.Event) -> ScriptedTransport:
     ]
 
     class Gated(ScriptedTransport):
+        async def post(self, url, *, headers, body, cancel=None):
+            # 与真实传输一致：等待下一块期间也必须响应取消。
+            self.cancel = cancel
+            return await super().post(url, headers=headers, body=body, cancel=cancel)
+
         async def _body(self):
             for chunk in chunks:
                 yield chunk
             deadline = time.time() + 10.0
             while not gate.is_set() and time.time() < deadline:
+                if self.cancel is not None and self.cancel.cancelled:
+                    from mvvm.services.transport import CancelledError
+                    raise CancelledError("请求已取消")
                 await asyncio.sleep(0.01)
 
     return Gated()
