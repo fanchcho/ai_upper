@@ -7,6 +7,7 @@ an interactive control: Markdown task inputs are disabled in the reference.
 """
 import math
 import struct
+from fractions import Fraction
 from utils.qt_compat import QtCore, QtGui, QtQuick
 from .document import INLINE_CODE_PROPERTY, TASK_CHECKED_PROPERTY, css_color
 
@@ -172,7 +173,15 @@ class _CheckboxPaint(QtQuick.QQuickPaintedItem):
         self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
 
     def paint(self, painter):
-        self.owner.paint(painter)
+        window = self.window()
+        scale = window.devicePixelRatio() if window else 1.0
+        origin = self.owner.mapToScene(QtCore.QPointF())
+        x, y = math.floor(origin.x()+.5), math.floor(origin.y()+.5)
+        width = math.floor((x+13)*scale+.5)-math.floor(x*scale+.5)
+        height = math.floor((y+13)*scale+.5)-math.floor(y*scale+.5)
+        painter.setClipRect(QtCore.QRectF(0,0,width/scale,height/scale))
+        painter.translate(self.owner._viewport_phase)
+        self.owner.paint(painter, snap=False)
 
 
 class TaskCheckbox(QtQuick.QQuickItem):
@@ -183,6 +192,7 @@ class TaskCheckbox(QtQuick.QQuickItem):
         self.setWidth(13); self.setHeight(13)
         self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
         self.checked, self.dark = checked, dark
+        self._viewport_phase = QtCore.QPointF()
         self._painted = _CheckboxPaint(self)
         self.xChanged.connect(self._align_paint)
         self.yChanged.connect(self._align_paint)
@@ -200,10 +210,31 @@ class TaskCheckbox(QtQuick.QQuickItem):
         origin = self.mapToScene(QtCore.QPointF())
         self._painted.setX(math.floor(origin.x() + .5) - origin.x())
         self._painted.setY(math.floor(origin.y() + .5) - origin.y())
+        # A composited scroll viewport rasterizes from its enclosing physical
+        # pixel. Keep that phase in the control's backing image; its own bounds
+        # clip the leading partial pixel, as NativeTheme does in the layer.
+        ancestor = self.parentItem()
+        while ancestor is not None:
+            if ancestor.inherits('QQuickFlickable'):
+                point = ancestor.mapToScene(QtCore.QPointF())
+                window = self.window()
+                scale = window.devicePixelRatio() if window else 1.0
+                self._viewport_phase = QtCore.QPointF(
+                    math.floor(point.x()*scale)/scale-point.x(),
+                    math.floor(point.y()*scale)/scale-point.y())
+                break
+            ancestor = ancestor.parentItem()
+        window = self.window()
+        scale = window.devicePixelRatio() if window else 1.0
+        alignment = Fraction(scale).limit_denominator(64).denominator
+        extent = math.ceil(13 / alignment) * alignment
+        self._painted.setWidth(extent)
+        self._painted.setHeight(extent)
+        self._painted.update()
 
-    def paint(self, painter):
+    def paint(self, painter, snap=True):
         transform = painter.worldTransform()
-        if transform.m11() and transform.m22():
+        if snap and transform.m11() and transform.m22():
             x, y = transform.dx()/transform.m11(), transform.dy()/transform.m22()
             painter.translate(math.floor(x+.5)-x, math.floor(y+.5)-y)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
