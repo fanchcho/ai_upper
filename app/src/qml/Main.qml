@@ -625,7 +625,7 @@ ApplicationWindow {
             x: 8
             y: 724
             spacing: 4
-            RailButton { objectName: "railBots"; iconName: IconData.bot; onClicked: window.page = "bots" }
+            RailButton { objectName: "railBots"; iconName: "M12 18h.01 M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"; onClicked: window.page = "bots" }
             RailButton {
                 iconName: IconData.cog
                 onClicked: window.page = "settings-general"
