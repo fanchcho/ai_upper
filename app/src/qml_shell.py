@@ -1321,6 +1321,21 @@ class ShellBridge(QtCore.QObject):
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + viewbox +
             '"><path d="' + shape + '" fill="black" fill-opacity="0.55"/></svg>')
 
+    @QtCore.Slot(str, str, float, result=str)
+    def personaRing(self, key, color, size):
+        # Original AvatarStack: 4px shape stroke, half exposed outside the avatar.
+        import re
+        from urllib.parse import unquote, quote
+        svg = unquote(self.personaAvatar(key, False).split(',', 1)[1])
+        box = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
+        shape = re.search(r'<clipPath id="c"><path d="([^"]+)"', svg).group(1)
+        pad = box[2] * 2 / size
+        viewbox = ' '.join(str(v) for v in (box[0]-pad, box[1]-pad, box[2]+2*pad, box[3]+2*pad))
+        return 'data:image/svg+xml,' + quote(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + viewbox +
+            '"><path d="' + shape + '" fill="none" stroke="' + color +
+            '" stroke-width="' + str(2*pad) + '"/></svg>')
+
     @QtCore.Slot(str, float, bool, result=str)
     def extensionInstructions(self, source, width, dark):
         # Settings skill preview: app.css:5344-5356, smaller than chat Markdown.
@@ -1465,6 +1480,7 @@ class ShellBridge(QtCore.QObject):
                 })
         personas = {p['id']: p for p in shared_store().list_personas()}
         for row in rows:
+            row['pickedRoles'] = [key for key in personas if key in (row.get('roles') or [])]
             row['roleAvatars'] = {key: personas.get(key, {}).get('avatarImage','') for key in row.get('roles') or []}
         return rows
 

@@ -1491,7 +1491,8 @@ Item {
 
                             AvatarStack {
                                 anchors.right: parent.right; anchors.rightMargin: 86; anchors.verticalCenter: parent.verticalCenter
-                                roles: extRow.modelData.roles || []; images: extRow.modelData.roleAvatars || ({})
+                                ringColor: Theme.bgPanel
+                                roles: extRow.modelData.pickedRoles || []; images: extRow.modelData.roleAvatars || ({})
                             }
                             Icon {
                                 visible: !extRow.modelData.builtin

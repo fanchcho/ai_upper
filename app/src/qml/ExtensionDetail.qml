@@ -37,8 +37,9 @@ Item {
         return result.ok
     }
     function personaRecord(id) { return (root.item.personas || []).find(function(p) { return p.id === id }) || {id:id, name:id, avatarImage:""} }
+    readonly property var pickedRoles: (root.item.personas || []).filter(function(p) { return (root.item.roles || []).indexOf(p.id) >= 0 }).map(function(p) { return p.id })
     function rolesSummary() {
-        var names = (root.item.roles || []).map(function(id) { return root.personaRecord(id).name })
+        var names = root.pickedRoles.map(function(id) { return root.personaRecord(id).name })
         if (!names.length) return I18n.t("extensions.rolesGeneral")
         if (names.length <= 2) return names.join(I18n.locale === "en" ? ", " : "、")
         return I18n.t("extensions.rolesSummary").replace("{names}", names.slice(0,2).join(", ")).replace("{rest}",names.length-2).replace("{n}",names.length)
@@ -116,7 +117,7 @@ Item {
             SettingsButton {
                 y: root.item.kind === "mcp" ? 22.5 : 29.5
                 id: rolesTrigger; objectName: "extensionRolesTrigger"
-                width: parent.width; height: 32; leftPadding: 9
+                width: parent.width; height: 32; leftPadding: 9; topPadding: 6; bottomPadding: 6
                 background: Item {
                     Rectangle { visible: rolesPopup.opened; anchors.fill: parent; anchors.margins: -3; radius: 9; color: Theme.dark ? Qt.rgba(124/255,124/255,240/255,0.16) : Qt.rgba(91/255,91/255,214/255,0.1) }
                     Rectangle { anchors.fill: parent; radius: 6; color: Theme.bgElevated; border.color: rolesPopup.opened ? Theme.accent : Theme.borderStrong }
@@ -127,10 +128,10 @@ Item {
                         width: 20; height: 20; radius: 10; color: Theme.bgSelected
                         Icon { anchors.centerIn: parent; name: IconData.users; size: 12; color: Theme.accent }
                     }
-                    AvatarStack { roles: root.item.roles || []; images: {
+                    AvatarStack { roles: root.pickedRoles; images: {
                         var result = {}; (root.item.personas || []).forEach(function(p) { result[p.id] = p.avatarImage || "" }); return result
                     } }
-                    Text { text: root.rolesSummary(); color: Theme.fg; font.pixelSize: 13 }
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: root.rolesSummary(); color: Theme.fg; font.pixelSize: 13 }
                 }
                 Icon { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter; name: IconData.chevronDown; rotation: rolesPopup.opened ? 180 : 0; size: 15; color: Theme.fgSubtle }
                 onClicked: rolesPopup.open()
