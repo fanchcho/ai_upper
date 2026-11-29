@@ -34,7 +34,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - id: scope
-        run: python tools/ci_scope.py
+        run: |
+          python -m pip install packaging
+          python tools/ci_scope.py
 
   build-tool-compat:
     needs: scope

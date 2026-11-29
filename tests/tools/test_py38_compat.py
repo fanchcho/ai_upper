@@ -307,9 +307,8 @@ def test_chat_models_selects_annotated_by_version_not_by_exception():
             continue
         for comparator in node.test.comparators:
             if isinstance(comparator, ast.Tuple) and len(comparator.elts) == 2:
-                if all(isinstance(e, ast.Constant) for e in comparator.elts):
-                    if tuple(e.value for e in comparator.elts) == (3, 9):
-                        guarded = True
+                if ast.literal_eval(comparator) == (3, 9):
+                    guarded = True
     assert guarded, "chat_models.py must branch on `sys.version_info >= (3, 9)`"
 
     # 3.8 分支里必须真的导入 typing_extensions。

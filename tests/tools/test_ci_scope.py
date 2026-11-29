@@ -1,7 +1,7 @@
 """验证旧版与预发布宿主覆盖不丢失，产品解释器严格遵守固定依赖交集。"""
 import json
 import pytest
-from pip._vendor.packaging.requirements import Requirement
+from packaging.requirements import Requirement
 from ci_scope import select_versions
 
 
