@@ -46,3 +46,17 @@ def test_inline_css_boxes_and_disabled_tasks(qapp, tmp_path, monkeypatch, dark):
         assert len(bridge._body._inline_boxes) == 5
     finally:
         ticker.stop(); window.close(); engine.deleteLater()
+
+
+def test_fractional_code_texture_keeps_glyph_advances(qapp):
+    """A fractional CSS width must not compress an integer backing texture."""
+    from PySide6.QtCore import QRectF
+    from PySide6.QtQuick import QQuickItem
+    from markdown.inline import InlineCodeBox
+    from markdown.document import BodyStyle
+    parent = QQuickItem()
+    item = InlineCodeBox(parent, QRectF(0, 0, 73.984375, 18), BodyStyle().palette)
+    assert item.width() == 73.984375
+    assert item._surface.width() == 74
+    assert item._surface.height() == 18
+    assert item._surface.scale() == 1

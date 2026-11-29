@@ -132,7 +132,17 @@ def prepare_inline_boxes(document):
     cursor.endEditBlock()
 
 
-class InlineCodeBox(QtQuick.QQuickPaintedItem):
+class _InlinePaint(QtQuick.QQuickPaintedItem):
+    def __init__(self, owner):
+        super().__init__(owner)
+        self.owner = owner
+        self.setAcceptedMouseButtons(QtCore.Qt.NoButton)
+
+    def paint(self, painter):
+        self.owner.paint(painter)
+
+
+class InlineCodeBox(QtQuick.QQuickItem):
     def __init__(self, parent, rect, palette, font=None, info=None):
         super().__init__(parent)
         self.setObjectName('inlineCodeBox')
@@ -143,12 +153,20 @@ class InlineCodeBox(QtQuick.QQuickPaintedItem):
         self._background = css_color(palette.bg_inset)
         self._border = css_color(palette.border)
         self._font, self._metrics = font, info
+        # Keep the CSS border box fractional, but give its glyph/background
+        # texture an integral physical extent. Otherwise Qt stretches the
+        # rounded-up backing image to the smaller fractional item width.
+        scale = self.window().devicePixelRatio() if self.window() else 1.0
+        alignment = Fraction(scale).limit_denominator(64).denominator
+        self._surface = _InlinePaint(self)
+        self._surface.setWidth(math.ceil(rect.width()/alignment)*alignment)
+        self._surface.setHeight(math.ceil(rect.height()/alignment)*alignment)
 
     def paint(self, painter):
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         painter.setBrush(self._background)
         painter.setPen(QtGui.QPen(self._border, 1))
-        painter.drawRoundedRect(self.boundingRect().adjusted(.5, .5, -.5, -.5), 3.5, 3.5)
+        painter.drawRoundedRect(QtCore.QRectF(0, 0, self.width(), self.height()).adjusted(.5, .5, -.5, -.5), 3.5, 3.5)
         if self._metrics:
             info = self._metrics
             raw = QtGui.QRawFont.fromFont(self._font)
