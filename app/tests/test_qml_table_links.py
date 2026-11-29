@@ -20,7 +20,15 @@ def test_table_link_click_survives_rectangle_selection(qapp, tmp_path, monkeypat
         bridge._body.set_markdown('| A | B | C |\n| --- | --- | --- |\n| one | [x](https://example.com/table) | three |')
         bridge._body.attach(view.property('textDocument')); _pump(qapp, .2)
         grid = bridge._body._grids[0]
-        point = view.mapToScene(QtCore.QPointF(grid._col_lines[1]+14, grid._row_lines[1]+15)).toPoint()
+        contents = next((x for x in grid._backgrounds if hasattr(x, 'documents')), None)
+        if contents is not None:
+            cell = contents.childItems()[4]  # first body row, second column
+            line = cell.document.begin().layout().lineAt(0)
+            point = cell.mapToScene(line.naturalTextRect().center()).toPoint()
+        else:
+            doc = view.property('textDocument').textDocument()
+            cursor = doc.find('x')
+            point = view.mapToScene(view.positionToRectangle(cursor.selectionStart()).center()).toPoint()
         QTest.mouseClick(window, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier, point)
         _pump(qapp, .1)
         assert opened == ['https://example.com/table']

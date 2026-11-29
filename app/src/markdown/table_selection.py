@@ -79,7 +79,9 @@ class TableSelection(QtQuick.QQuickItem):
             point = self.position() + event.position()
         else:
             doc = self._documents[row][column]
-            point = event.position() - self.cellRect(row, column).topLeft() - QtCore.QPointF(11*self._scale, 6.5*self._scale)
+            rect = self.cellRect(row, column)
+            point = event.position() - rect.topLeft() - QtCore.QPointF(
+                11*self._scale, (rect.height()-doc.size().height())/2)
         self._link = doc.documentLayout().anchorAt(point)
         self.forceActiveFocus()
         self.setKeepMouseGrab(True)

@@ -102,7 +102,10 @@ class _CellContents(QtQuick.QQuickItem):
             x = 0.0
             for doc, width in zip(row, widths):
                 cell = _CellSurface(self, doc, style)
-                cell.setPosition(QtCore.QPointF(x+11*style.scale, y+6.5*style.scale))
+                # UA table-cell vertical-align:middle distributes the free
+                # row space equally, including padding and collapsed borders.
+                cell.setPosition(QtCore.QPointF(x+11*style.scale,
+                                               y+(height-doc.size().height())/2))
                 x += width
             y += height
 
