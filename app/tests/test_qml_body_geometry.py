@@ -68,3 +68,15 @@ def test_four_fractional_rows_keep_text_selection(qapp, tmp_path, monkeypatch):
             block = block.next()
     finally:
         ticker.stop(); window.close(); engine.deleteLater()
+
+
+def test_narrow_table_keeps_independent_cell_wrapping(qapp):
+    from markdown.document import render_markdown
+    from markdown.table_rows import prepare_table_rows
+    doc=QtGui.QTextDocument()
+    render_markdown(doc,'| A | B |\n| --- | --- |\n| long long long long text | another long long long cell |',content_width=90)
+    prepare_table_rows(doc,1)
+    tables=[f for f in doc.rootFrame().childFrames() if isinstance(f,QtGui.QTextTable)]
+    assert len(tables)==1
+    assert tables[0].columns()==2
+    assert 'long long' in tables[0].cellAt(1,0).firstCursorPosition().block().text()
