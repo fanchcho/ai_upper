@@ -445,11 +445,13 @@ jobs:
                   config.read_text(encoding="utf-8").replace('entry = "main.py"', 'entry = "application.py"'),
                   encoding="utf-8")
               files = ["application.py", "utils/__init__.py", "utils/paths.py", "utils/qt_compat.py",
-                       "mvvm/__init__.py", "mvvm/async_lifecycle.py", "mvvm/mvvm_application.py",
-                       "mvvm/mvvm_bootstrap.py", "mvvm/models/__init__.py", "mvvm/models/base_model.py",
-                       "mvvm/models/about_model.py", "mvvm/services/__init__.py", "mvvm/services/greeting.py",
-                       "mvvm/view_models/__init__.py", "mvvm/view_models/main_vm.py",
-                       "mvvm/views/__init__.py", "mvvm/views/base_view.py", "mvvm/views/main_window.py",
+                       "utils/diagnostics.py", "mvvm/__init__.py", "mvvm/async_lifecycle.py",
+                       "mvvm/mvvm_application.py", "mvvm/mvvm_bootstrap.py",
+                       "mvvm/models/__init__.py", "mvvm/models/base_model.py",
+                       "mvvm/models/about_model.py", "mvvm/services/__init__.py",
+                       "mvvm/services/greeting.py", "mvvm/view_models/__init__.py",
+                       "mvvm/view_models/main_vm.py", "mvvm/views/__init__.py",
+                       "mvvm/views/base_view.py", "mvvm/views/main_window.py",
                        "mvvm/views/about_window.py"]
               files += [str(p.relative_to("app/src")).replace("\\", "/") for p in Path("app/src/mvvm/core").glob("*.py")]
               for name in files:

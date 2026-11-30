@@ -315,6 +315,91 @@ def test_ci_builds_the_oldest_supported_windows_runtime():
     assert "artifact: py38-compat-windows-x86_64" in text
 
 
+def _ci_compat_fixture_sources(root: Path) -> set[str]:
+    """解析 CI 模板兼容样例实际复制的源文件清单（含 mvvm/core 通配那一行）。"""
+    import yaml
+
+    data = yaml.safe_load(VALIDATION_WORKFLOW.read_text(encoding="utf-8"))
+    steps = data["jobs"]["native-integration"]["steps"]
+    step = next(item for item in steps if item.get("name") == "Full integration build and optional GUI run")
+    listed: list[str] = []
+    globbed: list[tuple[str, str]] = []
+    # 清单在 ``if sample:`` 分支里赋值，所以要遍历整棵树而不是只看模块体。
+    for node in ast.walk(ast.parse(step["run"])):
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+        elif isinstance(node, ast.AugAssign):
+            targets = [node.target]
+        else:
+            continue
+        if not any(getattr(target, "id", None) == "files" for target in targets):
+            continue
+        if isinstance(node, ast.Assign):
+            listed = [ast.literal_eval(element) for element in node.value.elts]
+            continue
+        for call in ast.walk(node.value):
+            directory = getattr(call.func, "value", None) if isinstance(call, ast.Call) else None
+            if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute)
+                    and call.func.attr == "glob" and len(call.args) == 1):
+                continue
+            if not (isinstance(directory, ast.Call) and getattr(directory.func, "id", None) == "Path"):
+                continue
+            globbed.append((ast.literal_eval(directory.args[0]), ast.literal_eval(call.args[0])))
+    sources = set(listed)
+    for directory, pattern in globbed:
+        sources.update(path.relative_to(root / "app" / "src").as_posix() for path in (root / directory).glob(pattern))
+    return sources
+
+
+def _import_time_modules(path: Path) -> set[str]:
+    """列出模块在导入期引用的绝对模块名：模块体沿 if/with/try 展开，不进函数体。"""
+    found: set[str] = set()
+
+    def walk(statements) -> None:
+        for statement in statements:
+            if isinstance(statement, ast.ImportFrom) and statement.level == 0 and statement.module:
+                found.add(statement.module)
+            elif isinstance(statement, ast.Import):
+                found.update(alias.name for alias in statement.names)
+            elif isinstance(statement, (ast.If, ast.With)):
+                walk(statement.body)
+                walk(statement.orelse)
+            elif isinstance(statement, ast.Try):
+                walk(statement.body)
+                for handler in statement.handlers:
+                    walk(handler.body)
+                walk(statement.orelse)
+                walk(statement.finalbody)
+
+    walk(ast.parse(path.read_text(encoding="utf-8")).body)
+    return found
+
+
+def test_ci_template_compat_fixture_copies_every_imported_module():
+    """验证模板兼容样例的复制清单覆盖被复制模块在导入期引用的全部仓库内模块。
+
+    The sample app copies an explicit file list and builds it with Nuitka. A
+    module added later (``utils/diagnostics.py``) keeps the build green and only
+    surfaces as ``ModuleNotFoundError`` when the launcher smoke executes the
+    packaged entry, so resolve the imports instead of just listing file names.
+    """
+    root = Path(__file__).parents[2]
+    sources = _ci_compat_fixture_sources(root)
+    assert "application.py" in sources
+    assert "mvvm/core/observable.py" in sources
+    internal = {"application", "mvvm", "utils"}
+    missing: dict[str, list[str]] = {}
+    for name in sorted(sources):
+        for module in sorted(_import_time_modules(root / "app" / "src" / name)):
+            if module.split(".")[0] not in internal:
+                continue
+            base = module.replace(".", "/")
+            if f"{base}.py" in sources or f"{base}/__init__.py" in sources:
+                continue
+            missing.setdefault(module, []).append(name)
+    assert not missing, f"模板兼容样例清单缺少导入期依赖：{missing}"
+
+
 def test_vscode_never_watches_the_built_trees():
     """验证编辑器排除生成树，避免构建文件触发无意义监视。
 

@@ -10,7 +10,7 @@
 
 产品运行依赖记录在 `app/requirements.txt`。复制配置模板后，将这些 requirement 字符串填入本机 `app/pyproject.toml` 的 `project.dependencies`，再执行 `pip install -r app/requirements.txt` 和 `python tools/build.py release --target linux-arm64 --linux-format TGZ`。`pyproject.toml.example` 继续保持模板的空依赖声明。启动测试须将 `AI_UPPER_HOME` 指向隔离数据目录；launcher 的 `BUILDER_HOME` 只表示发行包资源根，两者职责不同。
 
-CI 保留模板 Qt5/Python 3.8 与 win32 构建器样例，使用独立的 `.tmp/template-compat-app`；其 `GUI OK` 只证明样例构建链，不表示该目标的 QML 产品运行通过。其他产品任务检查 `QML OK`。
+CI 保留模板 Qt5/Python 3.8 与 win32 构建器样例，使用 runner 临时目录下独立于仓库的 `template-compat-app`；其 `GUI OK` 只证明样例构建链，不表示该目标的 QML 产品运行通过。其他产品任务检查 `QML OK`。
 
 ## 快速开始
 
