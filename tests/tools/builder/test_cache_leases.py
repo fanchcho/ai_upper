@@ -57,7 +57,8 @@ int main() {
             pytest.skip('C++ compiler unavailable')
         command = [compiler, '-std=c++17', '-I' + include, '-I' + str(launcher), str(source), '-o', str(output)]
         command += ['-framework', 'CoreFoundation'] if sys.platform == 'darwin' else ['-ldl']
-    for args, timeout in [(command, 30), ([str(output)], 10)]:
+    # MSVC 冷编译完整 launcher 可能超过 30 秒；只延长编译预算，运行探针仍限 10 秒。
+    for args, timeout in [(command, 120), ([str(output)], 10)]:
         print("PROBE", args)
         result = subprocess.run(args, env=env, cwd=tmp_path, capture_output=True,
                                 text=True, errors='replace', timeout=timeout)
