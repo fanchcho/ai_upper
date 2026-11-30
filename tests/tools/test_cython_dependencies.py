@@ -48,3 +48,25 @@ def test_external_include_changes_generated_code(tmp_path, monkeypatch):
     monkeypatch.setattr(pb, 'incremental_build_enabled', lambda: False)
     pb.cythonize_to_c([src], Path(sys.executable))
     assert output.read_bytes() == incremental
+
+
+def test_cython_probe_reports_absence_without_raising(monkeypatch):
+    """宿主没有 Cython 时探测返回 None，且不产生 ModuleNotFoundError 或 SystemExit。"""
+    calls = []
+
+    class Probe:
+        returncode = 0
+        stdout = '\n'
+
+    def fake_run(command, **kwargs):
+        calls.append((command, kwargs))
+        return Probe()
+
+    monkeypatch.setattr(pb.subprocess, 'run', fake_run)
+    assert pb._cython_version(Path(sys.executable), {}) is None
+    command, kwargs = calls[0]
+    program = command[-1]
+    assert 'find_spec' in program
+    assert 'import Cython;' not in program
+    assert 'sys.exit(' not in program and 'exit(' not in program
+    assert kwargs.get('check') is False

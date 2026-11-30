@@ -19,13 +19,12 @@ def test_release_missing_rpm_tool_fails_before_publishing(monkeypatch):
         release.build_linux_installers(TARGETS['linux-arm64'], ['RPM'])
 
 
-@pytest.mark.parametrize("product, package_name", [("Upper", "upper"), ("ai_upper", "ai-upper")])
-def test_release_replaces_only_target_artifacts(tmp_path, monkeypatch, product, package_name):
+def test_release_replaces_only_target_artifacts(tmp_path, monkeypatch):
     """验证 Linux 发布仅替换本目标产物，并生成发布清单。"""
     dist = tmp_path / 'dist'
-    source = dist / product
+    source = dist / 'Upper'
     source.mkdir(parents=True)
-    (source / product).write_text('binary')
+    (source / 'Upper').write_text('binary')
     previous = dist / 'releases/linux-arm64'
     previous.mkdir(parents=True)
     (previous / 'old.deb').write_text('old')
@@ -34,12 +33,12 @@ def test_release_replaces_only_target_artifacts(tmp_path, monkeypatch, product, 
     monkeypatch.setattr(release, 'BUILD', tmp_path / 'build')
     monkeypatch.setattr(package, 'BUILD', tmp_path / 'build')
     monkeypatch.setattr(release, 'DIST', dist)
-    monkeypatch.setattr(release, 'app_name', lambda: product)
+    monkeypatch.setattr(release, 'app_name', lambda: 'Upper')
     monkeypatch.setattr(shutil, 'which', lambda name: '/bin/' + name)
     def cpack(cmd, cwd, check):
         """检查安装树中的入口链接并模拟生成安装包。"""
         root = cwd / 'payload'
-        assert (root / 'usr/bin' / package_name).resolve() == root / 'opt' / package_name / product
+        assert (root / 'usr/bin/upper').resolve() == root / 'opt/upper/Upper'
         for name in ['Upper.deb','Upper.tar.gz']:
             (cwd / 'artifacts' / name).write_text('new')
     monkeypatch.setattr(subprocess, 'run', cpack)

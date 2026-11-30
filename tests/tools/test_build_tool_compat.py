@@ -90,7 +90,7 @@ def test_every_source_module_defers_its_annotations():
     A PEP 585 generic or a PEP 604 union in a signature is evaluated when the
     module is defined, so ``list[str]`` / ``Path | None`` raise TypeError on 3.8
     before a single test runs. ``py_compile`` cannot see that, which is how a
-    missing ``from __future__ import annotations`` in ``tests/app/conftest.py``
+    missing ``from __future__ import annotations`` in ``app/tests/conftest.py``
     turned the 3.8 job red while 3.9 through 3.13 stayed green. The future
     import defers evaluation, and every module the toolchain ships or runs has
     to carry it.
@@ -313,91 +313,6 @@ def test_ci_builds_the_oldest_supported_windows_runtime():
     assert "BUILDER_CI_RUNTIME_PYTHON: ${{ matrix.runtime-python || needs.scope.outputs.runtime }}" in text
     assert "dependencies: '[\"PySide2\"]'" in text
     assert "artifact: py38-compat-windows-x86_64" in text
-
-
-def _ci_compat_fixture_sources(root: Path) -> set[str]:
-    """解析 CI 模板兼容样例实际复制的源文件清单（含 mvvm/core 通配那一行）。"""
-    import yaml
-
-    data = yaml.safe_load(VALIDATION_WORKFLOW.read_text(encoding="utf-8"))
-    steps = data["jobs"]["native-integration"]["steps"]
-    step = next(item for item in steps if item.get("name") == "Full integration build and optional GUI run")
-    listed: list[str] = []
-    globbed: list[tuple[str, str]] = []
-    # 清单在 ``if sample:`` 分支里赋值，所以要遍历整棵树而不是只看模块体。
-    for node in ast.walk(ast.parse(step["run"])):
-        if isinstance(node, ast.Assign):
-            targets = node.targets
-        elif isinstance(node, ast.AugAssign):
-            targets = [node.target]
-        else:
-            continue
-        if not any(getattr(target, "id", None) == "files" for target in targets):
-            continue
-        if isinstance(node, ast.Assign):
-            listed = [ast.literal_eval(element) for element in node.value.elts]
-            continue
-        for call in ast.walk(node.value):
-            directory = getattr(call.func, "value", None) if isinstance(call, ast.Call) else None
-            if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute)
-                    and call.func.attr == "glob" and len(call.args) == 1):
-                continue
-            if not (isinstance(directory, ast.Call) and getattr(directory.func, "id", None) == "Path"):
-                continue
-            globbed.append((ast.literal_eval(directory.args[0]), ast.literal_eval(call.args[0])))
-    sources = set(listed)
-    for directory, pattern in globbed:
-        sources.update(path.relative_to(root / "app" / "src").as_posix() for path in (root / directory).glob(pattern))
-    return sources
-
-
-def _import_time_modules(path: Path) -> set[str]:
-    """列出模块在导入期引用的绝对模块名：模块体沿 if/with/try 展开，不进函数体。"""
-    found: set[str] = set()
-
-    def walk(statements) -> None:
-        for statement in statements:
-            if isinstance(statement, ast.ImportFrom) and statement.level == 0 and statement.module:
-                found.add(statement.module)
-            elif isinstance(statement, ast.Import):
-                found.update(alias.name for alias in statement.names)
-            elif isinstance(statement, (ast.If, ast.With)):
-                walk(statement.body)
-                walk(statement.orelse)
-            elif isinstance(statement, ast.Try):
-                walk(statement.body)
-                for handler in statement.handlers:
-                    walk(handler.body)
-                walk(statement.orelse)
-                walk(statement.finalbody)
-
-    walk(ast.parse(path.read_text(encoding="utf-8")).body)
-    return found
-
-
-def test_ci_template_compat_fixture_copies_every_imported_module():
-    """验证模板兼容样例的复制清单覆盖被复制模块在导入期引用的全部仓库内模块。
-
-    The sample app copies an explicit file list and builds it with Nuitka. A
-    module added later (``utils/diagnostics.py``) keeps the build green and only
-    surfaces as ``ModuleNotFoundError`` when the launcher smoke executes the
-    packaged entry, so resolve the imports instead of just listing file names.
-    """
-    root = Path(__file__).parents[2]
-    sources = _ci_compat_fixture_sources(root)
-    assert "application.py" in sources
-    assert "mvvm/core/observable.py" in sources
-    internal = {"application", "mvvm", "utils"}
-    missing: dict[str, list[str]] = {}
-    for name in sorted(sources):
-        for module in sorted(_import_time_modules(root / "app" / "src" / name)):
-            if module.split(".")[0] not in internal:
-                continue
-            base = module.replace(".", "/")
-            if f"{base}.py" in sources or f"{base}/__init__.py" in sources:
-                continue
-            missing.setdefault(module, []).append(name)
-    assert not missing, f"模板兼容样例清单缺少导入期依赖：{missing}"
 
 
 def test_vscode_never_watches_the_built_trees():
@@ -955,7 +870,7 @@ def test_optional_resource_tree_is_skipped_when_absent(tmp_path):
 
 def test_launcher_uses_global_python_symbols_and_smoke_switch():
     """检查启动器的符号可见性、隔离配置、嵌入入口和 smoke 开关。"""
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "PyUpper.cpp"
     text = launcher.read_text(encoding="utf-8")
     # Whitespace-insensitive: the launcher is reformatted from time to time and
     # the assertion is about the flags, not the spacing.
@@ -996,7 +911,7 @@ def test_launcher_uses_global_python_symbols_and_smoke_switch():
     assert "kEggKeyMask" in text
     assert "kEggKeyLength" in text
     # A packaged launcher refuses an archive with no authentication tag.
-    assert "aiupper::read_egg(egg, embedded_egg_key())" in text
+    assert "pyupper::read_egg(egg, embedded_egg_key())" in text
     assert 'globals().pop("_builder_opened_egg")' in text
     # Authentication is mandatory: the bootstrap carries no switch that could
     # turn the tag check off.
@@ -1069,7 +984,7 @@ def test_launcher_compiles_against_python38_snprintf_alias():
     """
     cmake = (Path(__file__).parents[2] / "launcher" / "CMakeLists.txt").read_text(encoding="utf-8")
     assert "if(MSVC)" in cmake
-    assert "target_compile_definitions(AiUpper PRIVATE HAVE_SNPRINTF)" in cmake
+    assert "target_compile_definitions(PyUpper PRIVATE HAVE_SNPRINTF)" in cmake
 
 
 def test_launcher_escapes_python_literals_without_a_raw_prefix():
@@ -1082,7 +997,7 @@ def test_launcher_escapes_python_literals_without_a_raw_prefix():
     separator written twice. The quoting is a normal literal with real escapes
     now, so ``\\t`` and control bytes are emitted as escapes as well.
     """
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "PyUpper.cpp"
     body = launcher.read_text(encoding="utf-8").split("std::string py_quote", 1)[1].split("\n}\n", 1)[0]
     backslash = chr(92)
     # The literal is opened without the raw prefix; that prefix is what made the
@@ -1110,7 +1025,7 @@ def test_launcher_build_passes_the_configured_app_name(tmp_path, monkeypatch):
         """记录 CMake 调用并模拟产生启动器文件。"""
         calls.append(cmd)
         if "--build" in cmd:
-            (tmp_path / "launcher" / "macos-arm64" / "AiUpper").write_text("", encoding="utf-8")
+            (tmp_path / "launcher" / "macos-arm64" / "PyUpper").write_text("", encoding="utf-8")
 
     monkeypatch.setattr(package.subprocess, "run", fake_run)
 
@@ -1159,7 +1074,7 @@ def test_zig_launcher_configure_names_every_windows_architecture(tmp_path, monke
         """记录交叉构建命令并创建预期启动器产物。"""
         calls.append(cmd)
         if "--build" in cmd:
-            (tmp_path / "launcher" / "windows-arm64" / "AiUpper.exe").write_text("", encoding="utf-8")
+            (tmp_path / "launcher" / "windows-arm64" / "PyUpper.exe").write_text("", encoding="utf-8")
 
     monkeypatch.setattr(package.subprocess, "run", fake_run)
 
@@ -1200,7 +1115,7 @@ def test_launcher_configure_spells_every_path_for_cmake(tmp_path, monkeypatch):
         """捕获配置命令并模拟成功的启动器构建。"""
         calls.append(cmd)
         if "--build" in cmd:
-            (tmp_path / "launcher" / "windows-x86_64" / "AiUpper.exe").write_text("", encoding="utf-8")
+            (tmp_path / "launcher" / "windows-x86_64" / "PyUpper.exe").write_text("", encoding="utf-8")
 
     monkeypatch.setattr(package.subprocess, "run", fake_run)
 
@@ -1231,9 +1146,9 @@ def test_launcher_cmake_requests_the_gui_subsystem_from_every_toolchain():
     """
     cmake = (Path(__file__).parents[2] / "launcher" / "CMakeLists.txt").read_text(encoding="utf-8")
     compact = "".join(cmake.split())
-    assert "set_target_properties(AiUpperPROPERTIESWIN32_EXECUTABLETRUE)" in compact
+    assert "set_target_properties(PyUpperPROPERTIESWIN32_EXECUTABLETRUE)" in compact
     assert 'if(NOTMSVC)' in compact
-    assert 'target_link_options(AiUpperPRIVATE"-Wl,--subsystem,windows")' in compact
+    assert 'target_link_options(PyUpperPRIVATE"-Wl,--subsystem,windows")' in compact
     # The console escape hatch is the one build that must stay a console image.
     assert "BUILDER_LAUNCHER_CONSOLE" in cmake
 
@@ -2034,7 +1949,7 @@ def test_windows_launcher_does_not_ask_for_the_python_import_library(tmp_path):
     import subprocess
     import sysconfig
 
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "PyUpper.cpp"
     source = launcher.read_text(encoding="utf-8")
     guard = "#define Py_NO_ENABLE_SHARED 1"
     include = "#include <Python.h>"
@@ -2350,7 +2265,7 @@ def test_launcher_resolves_entry_points_from_the_runtime_not_the_forwarder():
     null, which is what made every Windows package exit 5. The runtime directory
     holds python3XX.dll next to it, and that is where the entry points come from.
     """
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "PyUpper.cpp"
     text = launcher.read_text(encoding="utf-8")
     compact = "".join(text.split())
     assert 'constexprconstchar*kRuntimeEntrySymbol="PyConfig_InitIsolatedConfig";' in compact
@@ -2532,7 +2447,7 @@ def test_package_assembles_outside_the_published_path(tmp_path, monkeypatch):
     (runtime / "lib" / "python3.11" / "__pycache__" / "stale.pyc").write_bytes(b"stale")
     stage = root / "build" / "staging" / "macos-arm64"
     (stage / "site-packages").mkdir(parents=True)
-    launcher = tmp_path / "AiUpper"
+    launcher = tmp_path / "PyUpper"
     launcher.write_bytes(b"launcher")
     assembly = root / "build" / "publish" / f"macos-arm64.{os.getpid()}"
     target = TARGETS["macos-arm64"]

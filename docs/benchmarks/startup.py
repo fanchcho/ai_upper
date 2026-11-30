@@ -24,8 +24,8 @@ def child(root, started):
     from PySide6 import QtWidgets
     assert QtWidgets.QApplication
     stamps['qt_imported'] = time.perf_counter()
-    from application import AiUpperApplication
-    app = AiUpperApplication([])
+    from application import PyUpperApplication
+    app = PyUpperApplication([])
     try:
         app.prepare()
         app.qt_app.processEvents()

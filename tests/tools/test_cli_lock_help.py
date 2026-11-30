@@ -26,10 +26,10 @@ def test_build_root_precedence(tmp_path, monkeypatch):
     from builder import config
     monkeypatch.delenv('BUILDER_BUILD_ROOT', raising=False)
     monkeypatch.delenv('TMPDIR', raising=False)
-    default = Path('/tmp/ai_upper-build')
+    default = Path('/tmp/py_upper-build')
     assert config.build_root() == (default if default.is_absolute() else config.ROOT / default)
     monkeypatch.setenv('TMPDIR', str(tmp_path))
-    assert config.build_root() == tmp_path / 'ai_upper-build'
+    assert config.build_root() == tmp_path / 'py_upper-build'
     monkeypatch.setenv('BUILDER_BUILD_ROOT', 'local-cache')
     assert config.build_root() == config.ROOT / 'local-cache'
     monkeypatch.setenv('BUILDER_BUILD_ROOT', str(tmp_path / 'custom'))

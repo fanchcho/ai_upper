@@ -9,16 +9,16 @@ def test_cmake_and_generator_contract(tmp_path):
     root = Path(__file__).resolve().parents[3]
     cmake = '\n'.join(line.split('#', 1)[0] for line in (root / 'launcher/CMakeLists.txt').read_text(encoding="utf-8").splitlines())
     compact = ''.join(cmake.split())
-    for call in ['set_target_properties(AiUpperPROPERTIESWIN32_EXECUTABLETRUE)',
-                 'target_sources(AiUpperPRIVATE"${BUILDER_EMBEDDED_SOURCE}")',
-                 'target_link_options(AiUpperPRIVATE"-Wl,--subsystem,windows")',
-                 'target_compile_definitions(AiUpperPRIVATEHAVE_SNPRINTF)',
-                 'target_compile_definitions(AiUpperPRIVATEBUILDER_CONSOLE)',
-                 'set_property(TARGETAiUpperPROPERTYMSVC_RUNTIME_LIBRARY"MultiThreaded$<$<CONFIG:Debug>:Debug>")']:
+    for call in ['set_target_properties(PyUpperPROPERTIESWIN32_EXECUTABLETRUE)',
+                 'target_sources(PyUpperPRIVATE"${BUILDER_EMBEDDED_SOURCE}")',
+                 'target_link_options(PyUpperPRIVATE"-Wl,--subsystem,windows")',
+                 'target_compile_definitions(PyUpperPRIVATEHAVE_SNPRINTF)',
+                 'target_compile_definitions(PyUpperPRIVATEBUILDER_CONSOLE)',
+                 'set_property(TARGETPyUpperPROPERTYMSVC_RUNTIME_LIBRARY"MultiThreaded$<$<CONFIG:Debug>:Debug>")']:
         assert call in compact
     assert re.search(r'option\(BUILDER_LAUNCHER_CONSOLE\s+"[^"]+"\s+OFF\)', cmake)
     for definition in ('BUILDER_APP_NAME', 'BUILDER_HAS_EMBEDDED_SOURCE', 'BUILDER_CACHE_NAMESPACE'):
-        assert re.search(r'target_compile_definitions\(AiUpper PRIVATE '+definition, cmake)
+        assert re.search(r'target_compile_definitions\(PyUpper PRIVATE '+definition, cmake)
     source = (root / 'tools/builder/package.py').read_text(encoding="utf-8")
     for flag in ('-DBUILDER_APP_NAME=', '-DBUILDER_EMBEDDED_SOURCE=', '-DBUILDER_CACHE_NAMESPACE=', '-DBUILDER_LAUNCHER_CONSOLE=ON'):
         assert flag in source
