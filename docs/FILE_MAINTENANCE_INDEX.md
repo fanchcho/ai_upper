@@ -77,6 +77,7 @@
 | [tests/tools/builder/test_startup_bytecode.py](../tests/tools/builder/test_startup_bytecode.py) | 验证目标标准库字节码预编译；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tests/tools/test_wheels.py](../tests/tools/test_wheels.py) | 验证wheel 解包、路径安全与导入发现；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tests/tools/test_trim.py](../tests/tools/test_trim.py) | 验证删除规则、keep 优先级及裁剪预设；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
+| [tests/tools/test_test_layout.py](../tests/tools/test_test_layout.py) | 验证测试发现路径与根 conftest 边界（复制出去的应用可独立测试）；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tests/tools/test_verify.py](../tests/tools/test_verify.py) | 验证静态检查及目标运行时 smoke；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tools/__init__.py](../tools/__init__.py) | 定义 tools 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
 | [tools/build.py](../tools/build.py) | 解析构建命令并协调候选包验证、签名与发布；构建写入使用工作区互斥。 | 文件内中文说明 |
@@ -5006,7 +5007,6 @@
 - [tools/check_app_tests.py](../tools/check_app_tests.py)：CI 复制 app 与 tests/app 的独立运行门禁，拒绝旧布局、基座依赖和缺基座跳过。
 
 - [tests/conftest.py](../tests/conftest.py)：固定共享 ROOT、tools 与 app/src 导入路径，不导入 builder。
-- [tests/integration/test_test_layout.py](../tests/integration/test_test_layout.py)：磁盘测试模块归属、真实收集集合与重复节点门禁。
 - [tests/tools/builder/test_launcher_contract.py](../tests/tools/builder/test_launcher_contract.py)：无需编译器的 CMake、编译定义与嵌入入口/smoke 生成契约。
 
 | [tools/ci_gui_dependencies.py](../tools/ci_gui_dependencies.py) | 使用目标解释器验证裁剪后 Qt/qasync 事件循环、pyserial 回环及 BLE 导入；不代替硬件实测。 | 文件内中文说明 |

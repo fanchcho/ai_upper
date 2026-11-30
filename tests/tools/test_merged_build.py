@@ -220,12 +220,12 @@ def test_native_egg_reader_matches_the_python_egg_format(tmp_path):
         '#include <iostream>\n'
         'int main(int argc, char** argv) {\n'
         '    std::string path_error;\n'
-        '    if (pyupper::egg_detail::safe_member_name("builder_bundles/C:escape.so", "builder_bundles/", path_error)) return 2;\n'
-        '    if (pyupper::egg_detail::safe_member_name("builder_bundles/pkg.so:stream", "builder_bundles/", path_error)) return 3;\n'
-        '    std::vector<pyupper::EggBundleFile> files;\n'
-        '    auto egg = pyupper::read_egg(argv[1], argv[2]);\n'
+        '    if (aiupper::egg_detail::safe_member_name("builder_bundles/C:escape.so", "builder_bundles/", path_error)) return 2;\n'
+        '    if (aiupper::egg_detail::safe_member_name("builder_bundles/pkg.so:stream", "builder_bundles/", path_error)) return 3;\n'
+        '    std::vector<aiupper::EggBundleFile> files;\n'
+        '    auto egg = aiupper::read_egg(argv[1], argv[2]);\n'
         '    std::string error = egg.error;\n'
-        '    if (!egg.ok || !pyupper::read_bundles_from_payload(egg.payload, "builder_bundles/", files, error)) {\n'
+        '    if (!egg.ok || !aiupper::read_bundles_from_payload(egg.payload, "builder_bundles/", files, error)) {\n'
         '        std::cout << "ERROR " << error << "\\n";\n'
         '        return 1;\n'
         '    }\n'
@@ -299,7 +299,7 @@ def test_merged_layout_keeps_markers_and_reads_bundles_from_egg(tmp_path, monkey
 
 def test_launcher_registers_bundles_before_interpreter_initialization():
     """检查启动器先注册内建模块，再初始化解释器并移交归档。"""
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "PyUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
     text = launcher.read_text(encoding="utf-8")
     assert "builder_bundles" in text
     assert "builder_register_modules" in text

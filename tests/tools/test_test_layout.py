@@ -39,10 +39,10 @@ def test_ci_aggregate_hashes_real_release_payloads(tmp_path, monkeypatch, damage
     targets = ['linux-arm64', 'linux-x86_64', 'macos-arm64', 'macos-x86_64',
                'windows-arm64', 'windows-x86', 'windows-x86_64']
     for target in targets:
-        directory = tmp_path / 'collected' / ('py-upper-' + target)
+        directory = tmp_path / 'collected' / ('ai-upper-' + target)
         directory.mkdir(parents=True)
         (directory / 'launcher').write_bytes(target.encode())
-    release = tmp_path / 'collected/py-upper-linux-arm64/releases/linux-arm64'
+    release = tmp_path / 'collected/ai-upper-linux-arm64/releases/linux-arm64'
     release.mkdir(parents=True)
     entries = []
     for name in ['Upper.tar.gz', 'Upper.deb']:
@@ -66,7 +66,7 @@ def test_ci_aggregate_hashes_real_release_payloads(tmp_path, monkeypatch, damage
         assert dict(entry, path='releases/linux-arm64/' + entry['path']) in arm['files']
 
 
-@pytest.mark.parametrize('full,failed', [(False, None), (True, None), (False, 'build-tool-compat'), (True, 'native-integration'), (True, 'aggregate-artifacts')])
+@pytest.mark.parametrize('full,failed', [(False, None), (True, None), (False, 'build-tool-compat'), (True, 'product-tests'), (True, 'native-integration'), (True, 'aggregate-artifacts')])
 def test_ci_required_gate_rejects_missing_validation(monkeypatch, full, failed):
     """执行统一门禁原码，快速/完整模式均不能将失败依赖洗成成功。"""
     import json
@@ -74,7 +74,7 @@ def test_ci_required_gate_rejects_missing_validation(monkeypatch, full, failed):
     workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
     block = workflow.split('      - name: Enforce selected validation contract\n', 1)[1]
     code = textwrap.dedent(block.split('        run: |\n', 1)[1])
-    results = {name: {'result': 'success'} for name in ('scope', 'build-tool-compat')}
+    results = {name: {'result': 'success'} for name in ('scope', 'build-tool-compat', 'product-tests')}
     results['scope']['outputs'] = {'full': str(full).lower()}
     for name in ('native-integration', 'aggregate-artifacts'):
         results[name] = {'result': 'success' if full else 'skipped'}

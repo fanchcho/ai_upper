@@ -19,9 +19,9 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "py_upper"
+name = "ai_upper"
 version = "0.17.37"
-description = "py_upper standalone Python application"
+description = "ai_upper standalone Python application"
 # No project-level version bound: tested versions and dependency constraints
 # are documented separately; omission does not promise arbitrary Python support.
 # Runtime dependencies of your application, as requirement strings, e.g.
@@ -45,8 +45,8 @@ entry = "main.py"
 # Info.plist / Windows version-resource names and is compiled into the
 # launcher as BUILDER_APP_NAME. Change this line and rebuild
 # (python tools/build.py --clean); see README "App 名称".
-name = "Upper"
-identifier = "com.example.pyupper"
+name = "ai_upper"
+identifier = "com.example.aiupper"
 
 [tool.builder.runtime]
 provider = "pbs"

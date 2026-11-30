@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_main_exit_code(monkeypatch):
-    monkeypatch.setitem(sys.modules,'application',SimpleNamespace(main=lambda:23))
+    monkeypatch.setitem(sys.modules,'qml_shell',SimpleNamespace(run=lambda headless:23))
+    monkeypatch.setattr(sys, 'argv', ['main.py'])
     with pytest.raises(SystemExit) as caught:runpy.run_path(str(ROOT/'app/src/main.py'),run_name='__main__')
     assert caught.value.code==23
 
@@ -57,7 +58,7 @@ def test_desktop_probe(monkeypatch,tmp_path,exposed):
             self.mvvm_app=SimpleNamespace(get_view=lambda n:SimpleNamespace(_window=window))
         def run(self):callbacks[0]()
         def quit(self):pass
-    monkeypatch.setitem(sys.modules,'application',SimpleNamespace(PyUpperApplication=App))
+    monkeypatch.setitem(sys.modules,'application',SimpleNamespace(AiUpperApplication=App))
     monkeypatch.setitem(sys.modules,'utils.qt_compat',SimpleNamespace(QtCore=SimpleNamespace(QTimer=Timer)))
     monkeypatch.setattr(sys,'argv',['probe','--platform','xcb','--output',str(tmp_path),'--timeout','-1'])
     assert mod.main()==(0 if exposed else 1)
@@ -89,7 +90,7 @@ def test_ci_release_hashes_and_smoke(monkeypatch,tmp_path,capsys):
         else:
             assert kwargs['env']['BUILDER_HEADLESS']=='1'
             assert 'PYTHONPATH' not in kwargs['env']
-        return SimpleNamespace(stdout='GUI OK offscreen',returncode=0)
+        return SimpleNamespace(stdout='QML OK offscreen',returncode=0)
     monkeypatch.setattr(mod.subprocess,'run',run)
     # CI entry uses the latest host; emulate file_digest on old test interpreters.
     monkeypatch.setattr(mod.hashlib,'file_digest',lambda stream,algorithm:hashlib.sha256(stream.read()),raising=False)
