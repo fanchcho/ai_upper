@@ -213,6 +213,7 @@ def test_a_style_the_app_imports_survives_pruning(tmp_path, isolated_prune):
 def test_merged_product_packages_survive_source_removal(tmp_path):
     """产品父包需进 egg；叶子成为内建模块后不能依赖空目录命名空间。"""
     from importlib.machinery import PathFinder
+    from importlib.util import module_from_spec
     import zipfile
     from builder import application_build, egg
 
@@ -231,3 +232,4 @@ def test_merged_product_packages_survive_source_removal(tmp_path):
     for package in ("models", "services", "view_models"):
         spec = PathFinder.find_spec("mvvm." + package, [str(extracted / "mvvm")])
         assert spec is not None and spec.loader is not None, package
+        spec.loader.exec_module(module_from_spec(spec))
