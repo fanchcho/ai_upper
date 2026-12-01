@@ -18,7 +18,7 @@ import subprocess
 from pathlib import Path
 
 from .config import (
-    APP, BUILD, DIST, LAUNCHER, Target, app_identifier, app_name, entry_source, host_target,
+    app_dir, build_dir, DIST, LAUNCHER, Target, app_identifier, app_name, entry_source, host_target,
     project_version, publish_dir, runtime_executable, staging_dir, target_runtime_dir,
 )
 from .egg import EGG_DIR, EGG_NAME, egg_loader_source
@@ -70,7 +70,7 @@ def build_launcher(target: Target, egg=None):
     """按目标 SDK 和工具链生成嵌入源码并调用 CMake；返回构建出的 launcher 路径。"""
     sdk = resolve_target_python(target)
     tc = resolve_toolchain(target)
-    b = BUILD / "launcher" / target.key
+    b = build_dir() / "launcher" / target.key
     signature = json.dumps({"toolchain": vars(tc),
                             "sdk": str(sdk.include_dir),
                             "console": os.environ.get("BUILDER_LAUNCHER_CONSOLE", "0")}, sort_keys=True, default=str)
@@ -395,7 +395,7 @@ Move a finished bundle; cross-filesystem publication copies before removing.
             _housekeeping(lambda: _move_published_tree(previous, destination), path=previous)
         raise
     # Delete the previous bundle only after the new one has been published.
-    retire_tree(assembly, trash=BUILD / "retired")
+    retire_tree(assembly, trash=build_dir() / "retired")
     return destination
 
 
@@ -434,7 +434,7 @@ def package(target: Target, launcher: Path, trim=None, *, publish=True) -> Path:
 
     name = app_name()
     assembly = publish_dir(target)
-    retire_tree(assembly, trash=BUILD / "retired")
+    retire_tree(assembly, trash=build_dir() / "retired")
     assembly.mkdir(parents=True)
     if target.os in {"linux", "windows"}:
         out = assembly / name
@@ -518,9 +518,9 @@ def _copy_supporting_trees(bundle_root: Path) -> None:
     loads ``.qml``/``qmldir`` from disk. It lands at ``<bundle>/assets/qml``,
     which is what ``qml_shell.qml_main()`` reads through ``assets_root()``.
     """
-    copy_optional_tree(APP / "resources", bundle_root / "resources")
+    copy_optional_tree(app_dir() / "resources", bundle_root / "resources")
     # The seed personas (and any other optional assets). Without this the shell
     # starts with an empty persona list: a blank sidebar that only shows up
     # after the package is finished.
-    copy_optional_tree(APP / "assets", bundle_root / "assets")
-    copy_optional_tree(APP / "src" / "qml", bundle_root / "assets" / "qml")
+    copy_optional_tree(app_dir() / "assets", bundle_root / "assets")
+    copy_optional_tree(app_dir() / "src" / "qml", bundle_root / "assets" / "qml")

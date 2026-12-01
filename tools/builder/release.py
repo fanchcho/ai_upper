@@ -12,29 +12,8 @@ from pathlib import Path
 import tempfile
 import shutil
 import subprocess
-from .config import BUILD, DIST, app_name, project_version
-from .native.inspect import inspect
-
-
-def sign_macos_files(paths, identity):
-    """对可加载 Mach-O 和嵌套 bundle 从内到外签名；调用者负责最后对外层应用封签。"""
-    tool = shutil.which("codesign")
-    if not tool:
-        raise RuntimeError("macOS release requires codesign")
-    for path in sorted(paths, key=lambda p: len(p.parts), reverse=True):
-        if path.is_dir() and not path.is_symlink() and path.suffix in {".framework", ".app", ".xpc"}:
-            subprocess.run([tool, "--force", "--timestamp", "--options", "runtime",
-                            "--sign", identity, str(path)], check=True)
-            continue
-        if not path.is_file() or path.is_symlink():
-            continue
-        try:
-            info = inspect(path)
-        except (OSError, ValueError):
-            continue
-        if info.loadable and info.format.startswith("Mach-O"):
-            subprocess.run([tool, "--force", "--timestamp", "--options", "runtime",
-                            "--sign", identity, str(path)], check=True)
+from .config import build_dir, DIST, app_name, project_version
+from .native.signing import sign_macos_files
 
 
 def sign_release(target, identity=None, notary_profile=None, *, output=None) -> int:
@@ -61,7 +40,7 @@ def sign_release(target, identity=None, notary_profile=None, *, output=None) -> 
     subprocess.run([codesign, "--force", "--timestamp", "--options", "runtime", "--sign", ident, str(app)], check=True)
     subprocess.run([codesign, "--verify", "--deep", "--strict", "--verbose=2", str(app)], check=True)
     if notary_profile:
-        temporary_root = BUILD / "notary"
+        temporary_root = build_dir() / "notary"
         temporary_root.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="notary-", dir=str(temporary_root)) as work:
             archive = Path(work) / (app.name + ".zip")
@@ -104,7 +83,7 @@ def build_linux_installers(target, formats=('TGZ', 'DEB'), deb_depends=None, *, 
     source = source or (DIST / name)
     if not (source / name).is_file():
         raise RuntimeError('Verified bundle missing: ' + str(source))
-    work_root = BUILD / 'publish'
+    work_root = build_dir() / 'publish'
     work_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='linux-release-', dir=str(work_root)) as temporary:
         work = Path(temporary)

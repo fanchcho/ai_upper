@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import install_fake_binding
+from qt_fakes import install_fake_binding
 
 SRC = Path(__file__).resolve().parents[2] / "app" / "src"
 
@@ -16,13 +16,10 @@ SRC = Path(__file__).resolve().parents[2] / "app" / "src"
 def test_mvvm_core_imports_without_qt():
     """验证不加载 Qt 时核心属性读写与变更通知仍可工作。"""
     import mvvm.core
-    import mvvm.models
 
     for name in ("BaseViewModel", "ObservableProperty", "PropertyChangedEvent",
                  "RelayCommand", "AsyncRelayCommand"):
         assert hasattr(mvvm.core, name), f"mvvm.core lost {name}"
-    for name in ("BaseModel", "ApplicationModel"):
-        assert hasattr(mvvm.models, name), f"mvvm.models lost {name}"
 
     class Demo(mvvm.core.BaseViewModel):
         pass
@@ -43,19 +40,10 @@ def test_mvvm_application_container():
     """验证容器注册、解析、启动和停止的完整对象生命周期。"""
     from mvvm.core import BaseViewModel
     from mvvm.mvvm_application import MVVMApplication
-    from mvvm.models import ApplicationModel
     from mvvm.views import ViewBase
 
-    model = ApplicationModel()
-    app = MVVMApplication(model)
-    assert app.model is model
+    app = MVVMApplication()
     assert app.is_running is False
-
-    service = object()
-    app.register_service("demo", service)
-    assert app.get_service("demo") is service
-    assert app.resolve_service(object) is service
-    assert app.resolve_service(str) is None
 
     viewmodel = BaseViewModel()
     view = ViewBase(viewmodel)
@@ -65,33 +53,13 @@ def test_mvvm_application_container():
     assert app.get_view("main") is view
 
     app.start()
-    assert app.is_running and model.is_running
+    assert app.is_running
     assert repr(app) == "MVVMApplication(viewmodels=1, views=1)"
 
     app.stop()
-    assert not app.is_running and not model.is_running
+    assert not app.is_running
     assert app.get_viewmodel("main") is None
     assert app.get_view("main") is None
-
-
-def test_services_belong_to_the_application_that_registered_them():
-    """验证多个应用容器之间的服务注册互不泄漏。
-
-    A class-level registry hands one application another application's services.
-
-    The container exists to keep dependencies explicit; a process-global
-    locator defeats that the moment two MVVMApplication objects exist (tests,
-    an embedder, a second window set).
-    """
-    from mvvm.mvvm_application import MVVMApplication
-    from mvvm.models import ApplicationModel
-
-    first = MVVMApplication(ApplicationModel())
-    second = MVVMApplication(ApplicationModel())
-    first.register_service("demo", object())
-
-    assert first.get_service("demo") is not None
-    assert second.get_service("demo") is None
 
 
 def test_disposing_one_view_preserves_the_shared_viewmodel():
@@ -219,7 +187,10 @@ def test_two_way_binding_needs_an_explicit_getter():
     with pytest.raises(ValueError, match="getter_name"):
         one_way.update_viewmodel_from_ui()
 
-    two_way = view.bind_property("message", Field(), "text", getter_name="text")
+    field = Field()
+    two_way = view.bind_property("message", field, "text", getter_name="text")
+    assert field.text == "a"
+    field.text = "from the widget"
     two_way.update_viewmodel_from_ui()
     assert viewmodel.get_property_value("message") == "from the widget"
 
@@ -244,21 +215,22 @@ assert not any(name.startswith(("PySide6", "PySide2", "PyQt6", "PyQt5"))
 
 def test_registered_properties_keep_names_and_notifications():
     """直接构造属性后，由注册入口统一赋名并继续转发变更通知。"""
-    from mvvm.view_models.main_vm import MainViewModel
+    from mvvm.core import BaseViewModel, ObservableProperty
 
-    vm = MainViewModel()
+    vm = BaseViewModel()
+    properties = {"value": ObservableProperty(0), "enabled": ObservableProperty(False)}
+    for name, prop in properties.items():
+        vm._register_property(name, prop)
     events = []
     vm.subscribe_property_changed(events.append)
-    for name in ("title", "message", "about_title", "about_body", "about_visible"):
-        prop = vm.get_property(name)
-        assert prop is getattr(vm, name + "_property")
-        value = True if name == "about_visible" else "changed " + name
+    for name, value in (("value", 7), ("enabled", True)):
+        assert vm.get_property(name) is properties[name]
         assert vm.set_property_value(name, value)
         assert events[-1].property_name == name
         assert vm.get_property_value(name) == value
     vm.dispose()
-    vm.title_property.set_value("after disposal")
-    assert len(events) == 5
+    properties["value"].set_value(8)
+    assert len(events) == 2
 
 
 def test_every_mvvm_module_imports(monkeypatch):
@@ -266,10 +238,7 @@ def test_every_mvvm_module_imports(monkeypatch):
 
     Every module in the tree must be importable.
 
-    The port arrived with a models/app_model.py that imported four model modules
-    that do not exist in this repository and redefined ApplicationModel. Nothing
-    referenced it, so the only symptom was Cython compiling dead source into the
-    bundle. mvvm_bootstrap is the one module that needs Qt, hence the fake.
+    Import every module to catch circular imports and missing dependencies.
     """
     import importlib
 
@@ -282,3 +251,53 @@ def test_every_mvvm_module_imports(monkeypatch):
             parts.pop()
         imported.append(importlib.import_module(".".join(parts)))
     assert len(imported) >= 8
+
+
+def test_binding_syncs_initial_replacement_and_converted_values():
+    """绑定按名称订阅，替换属性、转换值和释放后的行为保持一致。"""
+    from types import SimpleNamespace
+    from mvvm.core import BaseViewModel, ObservableProperty
+    from mvvm.views import ViewBase
+    vm = BaseViewModel()
+    old = ObservableProperty(42)
+    vm._register_property('value', old)
+    vm._register_property('other', ObservableProperty(0))
+    widget = SimpleNamespace(value=-1)
+    view = ViewBase(vm)
+    binding = view.bind_property('value', widget)
+    assert widget.value == 42
+    binding.add_value_converter(lambda value: value * 2)
+    assert widget.value == 84
+    vm.set_property_value('other', 10)
+    assert widget.value == 84
+    vm._register_property('value', ObservableProperty(100))
+    assert widget.value == 200
+    old.set_value(-1)
+    assert widget.value == 200
+    vm.set_property_value('value', 101)
+    assert widget.value == 202
+    view.dispose()
+    vm.set_property_value('value', 102)
+    assert widget.value == 202
+
+
+def test_binding_errors_fail_during_assembly_without_retaining_subscription():
+    """名称或控件接口错误显式失败，失败绑定不能遗留 ViewModel 订阅。"""
+    from types import SimpleNamespace
+    from mvvm.core import BaseViewModel, ObservableProperty, RelayCommand
+    from mvvm.views import ViewBase
+    vm = BaseViewModel()
+    vm._register_property('value', ObservableProperty(1))
+    view = ViewBase(vm)
+    with pytest.raises(ValueError, match='Unknown ViewModel property'):
+        view.bind_property('typo', SimpleNamespace(value=0))
+    with pytest.raises(AttributeError):
+        view.bind_property('value', object())
+    assert not vm._property_changed_listeners
+    assert not view._bindings
+    with pytest.raises(ValueError, match='Unknown ViewModel command'):
+        view.bind_command('typo', object())
+    vm.action_command = RelayCommand(lambda value: None)
+    with pytest.raises(AttributeError):
+        view.bind_command('action', object())
+    assert not view._command_bindings

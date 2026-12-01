@@ -42,7 +42,7 @@ def test_the_qml_entry_point_ships_beside_the_payload_root(tmp_path, monkeypatch
     from builder import package as pkg
 
     app = _qml_source(tmp_path / "app")
-    monkeypatch.setattr(pkg, "APP", app)
+    monkeypatch.setattr(pkg, "app_dir", lambda: app)
 
     out = tmp_path / "bundle"
     pkg._copy_supporting_trees(out)
@@ -66,8 +66,8 @@ def test_the_stage_keeps_qml_out_of_the_encrypted_egg(tmp_path, monkeypatch):
     from builder import application_build
 
     app = _qml_source(tmp_path / "app")
-    monkeypatch.setattr(application_build, "APP", app)
-    monkeypatch.setattr(egg_module, "APP", app)
+    monkeypatch.setattr(application_build, "app_dir", lambda: app)
+    monkeypatch.setattr(egg_module, "app_dir", lambda: app)
 
     site = tmp_path / "site"
     application_build.copy_python_tree(site)
@@ -88,7 +88,7 @@ def test_staging_never_touches_the_qt_qml_runtime(tmp_path, monkeypatch):
     from builder import application_build
 
     app = _qml_source(tmp_path / "app")
-    monkeypatch.setattr(application_build, "APP", app)
+    monkeypatch.setattr(application_build, "app_dir", lambda: app)
 
     site = tmp_path / "site"
     runtime = site / "PySide6" / "Qt" / "qml" / "QtQuick" / "Controls"

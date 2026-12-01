@@ -21,7 +21,7 @@ python -c "import shutil; shutil.copyfile('app/pyproject.toml.example', 'app/pyp
 python tools/build.py --doctor
 ```
 
-模板的 `[project].dependencies` 为空。运行仓库示例 GUI 时，先在本地配置中声明适合目标 Python 和平台的 `PySide6`；串口、BLE、异步入口按实际使用声明 `pyserial`、`bleak`、`qasync`。自有应用只声明自己的依赖。
+模板的 `[project].dependencies` 为空。运行仓库示例 GUI 时，先在本地配置中声明适合目标 Python 和平台的 `PySide6`；串口、BLE、异步入口按实际使用声明 `pyserial`、`bleak`、`qasync`。自有应用只声明自己的依赖。 构建 CLI 在参数解析后创建独立 `BuildContext`；直接调用构建器 API 时须显式使用 `use_context(BuildContext.create(app))`，配置按上下文快照读取，输入锁位于所选应用目录的 `builder.lock.json`。
 
 ```bash
 python tools/build.py

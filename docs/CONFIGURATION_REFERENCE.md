@@ -7,13 +7,13 @@
 | 配置段 | 字段与约束 |
 | --- | --- |
 | project | name、version、dependencies；依赖只由应用声明 |
-| tool.builder | entry 相对 src，入口导出 main() |
+| tool.builder | 必填配置表；entry 相对 src，入口导出 main() |
 | tool.builder.app | name 决定产物名和窗口名；identifier 为应用标识 |
 | tool.builder.cython | include/exclude 控制源码选择；merge 为 none、directory 或 all |
 | tool.builder.build | jobs=0 使用 CPU 数；incremental=true 复用内容未变化的编译产物 |
 | tool.builder.runtime | provider=pbs 使用下载输入；provider=local 时必须指定 runtime 与 sdk 目录 |
 
-all 合并所有选中叶模块，directory 按顶层包合并，none 每模块一个扩展；合并模式保留包标记。第三方 wheel 不编译。改变应用名、目标或输入后重新构建，不能直接混用旧产物。
+all 合并所有选中叶模块，directory 按顶层包合并，none 每模块一个扩展；合并模式保留包标记，只接受这三个字符串；不接受布尔值或别名。第三方 wheel 不编译。改变应用名、目标或输入后重新构建，不能直接混用旧产物。
 输入锁通过 `python tools/build.py --lock` 生成，再用 `python tools/build.py --locked` 构建；锁文件与下载缓存需要一并保留。
 
 ## Target Python / PBS
@@ -35,13 +35,9 @@ python = "3.13.5"
 release = "<对应精确版本的 PBS release>"
 ```
 
-实际解析的 Runtime/SDK、wheel 集合和校验值可写入 `builder.lock.json`。`--locked` 只使用锁文件与本地缓存，不进行新的依赖解析。
+实际解析的 Runtime/SDK、wheel 集合和校验值可写入应用根的 `builder.lock.json`。`--locked` 只使用锁文件与本地缓存，不进行新的依赖解析。
 
 PBS 对临时 HTTP 408/425/429/5xx 重试，默认不限制次数和超时；可设置 BUILDER_HTTP_RETRIES/BUILDER_HTTP_TIMEOUT。下载使用 .part 中间文件，完成后才发布缓存。
-
-Windows 新机器可直接运行 `python tools/build.py`。若旧版本在下载 SDK 时出现
-`api.github.com` 的 `HTTP Error 403` / `API rate limit exceeded`，更新构建工具后重试即可，
-无需先登录；若错误来自公开下载地址、代理或 TLS，则仍需按报错检查网络，构建不会吞掉错误。
 
 ## 第三方依赖
 
@@ -56,7 +52,7 @@ dependencies = [
 
 builder 为目标 Python/平台下载兼容 wheel，并把完整 wheel 内容安装到最终 `site-packages`。第三方包不会进入 Cython 编译流程。
 
-解析 wheel 时使用的是**目标解释器**（`runtimes/<target>/<python>` 里的那个），而不是构建机上的 Python。pip 的 `--platform`/`--python-version` 只影响 wheel 兼容标签，环境标记（`sys_platform`、`python_full_version` 等）永远按运行 pip 的解释器求值；用宿主 Python 解析会漏掉目标版本才需要的依赖（例如 `bleak` 在 Python 3.10 上需要 `async-timeout`）。交叉目标无法执行目标解释器，此时退回宿主解释器并显式传入标签参数。
+解析 wheel 时使用的是**目标解释器**（`runtimes/<target>/<python>` 里的那个），而不是构建机上的 Python。pip 的 `--platform`/`--python-version` 只影响 wheel 兼容标签，环境标记（`sys_platform`、`python_full_version` 等）永远按运行 pip 的解释器求值；用宿主 Python 解析会漏掉目标版本才需要的依赖（例如只在某些 Python 版本上声明的条件依赖）。交叉目标无法执行目标解释器，此时退回宿主解释器并显式传入标签参数。
 
 下载使用 builder 自己的 pip 缓存（`.cache/pip`），重复构建和 CI 不会重新下载几百 MB 的 wheel。项目不再覆盖 pip 自身的 socket 超时与重试默认值；实际行为由安装的 pip 决定，不等于 pip 无限等待。操作者可显式配置：
 
@@ -77,6 +73,14 @@ export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 PySide6 这类带大量 Qt native libraries/plugins 的包会继续参加 native dependency scan；builder 不会只复制 Python 文件而丢掉 Qt `.dylib/.so/.pyd`。
+
+未裁剪的 wheel 安装树按 wheel 文件名、内容摘要和安装实现复用，位于构建根的
+`cache/wheel-install/<target>/current`；每个目标只保留最近一组。缓存复制到本次 staging
+后再执行 Qt 和其他裁剪，避免源码导入变化沿用旧裁剪结果。应用写入与签名不修改缓存。
+这是可删除的本机构建缓存，`--clean` 会清除；不把缓存当成发布完整性证明。
+普通构建继续重新解析依赖；需要固定输入、跳过解析时先 `--lock` 再 `--locked`，
+需要更新依赖时重新运行 `--lock`。不额外维护第二套依赖锁或刷新开关。
+公共编译输入摘要仅在单次编译阶段共享，下次构建重新读取编译器、头文件和库。
 
 ## 第三方依赖优化
 
@@ -104,7 +108,7 @@ strip_native = true
 app/src/
 ├── main.py
 └── config/
-    ├── PCBUSB.dylib
+    ├── libexample.dylib
     └── ...
 ```
 
@@ -122,7 +126,7 @@ qt = "imports"          # 默认 "all"，即完整 Qt
 # qt = ["QtWidgets", "QtCore", "QtGui"]   # 也可以显式指定，会按同样规则展开闭包
 ```
 
-可选的 Qt 负载开关（不设置时保持旧行为；`qt = "all"` 时全部不生效）：
+可选的 Qt 负载开关（不设置时使用默认值；`qt = "all"` 时全部不生效）：
 
 ```toml
 [tool.builder.optimize]

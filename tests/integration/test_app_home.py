@@ -10,6 +10,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 # 宿主固定的工作区根：工程目录已改名为 ai_upper，但宿主的 workspaceRoot 仍写死这条
 # 旧路径，磁盘上以软链 `py_upper -> ai_upper` 兼容；历史报告里也留着这条前缀。
 # 常量保持旧值，下面按它把历史文本规范化掉。
@@ -158,7 +160,7 @@ def test_input_lock_reads_the_template_lock_marker(tmp_path, monkeypatch):
 
     lock = tmp_path / "builder.lock.json"
     lock.write_text('{"format": 5}', encoding="utf-8")
-    monkeypatch.setattr(lock_module, "LOCK", lock)
+    monkeypatch.setattr(lock_module, "lock_path", lambda: lock)
 
     assert lock_module._marker(tmp_path, lock.name) == {"format": 5}
 
@@ -171,7 +173,16 @@ def test_egg_loader_reads_the_template_cache_variable(monkeypatch, tmp_path):
     assert egg_loader._cache_root() == str(tmp_path / "cache")
 
 
-def test_cached_runtime_uses_the_template_marker(tmp_path, monkeypatch):
+@pytest.fixture
+def build_context():
+    """缓存集成测试在显式构建上下文内读取当前应用配置。"""
+    from builder.config import BuildContext, use_context
+
+    with use_context(BuildContext.create()) as context:
+        yield context
+
+
+def test_cached_runtime_uses_the_template_marker(tmp_path, monkeypatch, build_context):
     """旧名标记的运行时缓存要照旧命中：否则每次构建重下几百 MB 并解压 zstd。"""
     from builder import runtime
 
@@ -191,7 +202,7 @@ def test_cached_runtime_uses_the_template_marker(tmp_path, monkeypatch):
     assert runtime.ensure_pbs_runtime(target) == out
 
 
-def test_cached_sdk_uses_the_template_marker(tmp_path, monkeypatch):
+def test_cached_sdk_uses_the_template_marker(tmp_path, monkeypatch, build_context):
     from builder import pbs
 
     out = tmp_path / "sdk"

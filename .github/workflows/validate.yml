@@ -75,7 +75,7 @@ jobs:
       - name: Run builder compatibility tests
         shell: bash
         run: |
-          python -m pip install -U pip setuptools pytest wheel Cython PyYAML importlib-metadata
+          python -m pip install -U pip setuptools pytest wheel Cython PyYAML tomli importlib-metadata
           python -m pip list --format=json > resolved-dependencies.json
           python tools/ci_run.py --log python-tests.log -- python -m pytest tests/tools -q -rs --junitxml=python-results.xml
       - name: Upload Python test evidence
@@ -142,7 +142,7 @@ jobs:
           # and test_build_tool_compat exercises that driver directly. CPython
           # >= 3.12 no longer ships setuptools with the interpreter, so it has
           # to be installed explicitly.
-          python -m pip install -U pip setuptools pytest wheel Cython PyYAML importlib-metadata
+          python -m pip install -U pip setuptools pytest wheel Cython PyYAML tomli importlib-metadata
           # 完整产品测试树直接导入 QML/服务模块；必须安装声明的产品运行依赖。
           python tools/ci_run.py --log product-install.log -- python -m pip install -r app/requirements.txt
           python -m pip list --format=json > resolved-dependencies.json
@@ -186,9 +186,8 @@ jobs:
             target: windows-x86
             run: false
             # PySide6 publishes no 32-bit Windows wheel, so this job proves the
-            # 32-bit toolchain, launcher and packaging path with the one
-            # application dependency that does resolve for win32.
-            dependencies: '["pyserial"]'
+            # 32-bit toolchain, launcher and packaging path without GUI dependencies.
+            dependencies: '[]'
           - os: windows-2025
             target: windows-x86_64
             run: true
@@ -256,7 +255,7 @@ jobs:
         env:
           # The application's own dependency set, unless the matrix entry
           # overrides it because no wheel of it exists for that target.
-          BUILDER_CI_DEPENDENCIES: ${{ matrix.dependencies || '["PySide6", "pyserial", "bleak", "qasync"]' }}
+          BUILDER_CI_DEPENDENCIES: ${{ matrix.dependencies || '["PySide6", "qasync"]' }}
           # The default target follows the latest Qt-compatible interpreter. Windows 3.8
           # compatibility entry overrides it to exercise the older runtime line.
           BUILDER_CI_RUNTIME_PYTHON: ${{ matrix.runtime-python || needs.scope.outputs.runtime }}
@@ -299,9 +298,9 @@ jobs:
         run: |
           import os, sys
           sys.path.insert(0, 'tools')
-          from builder.config import BUILD
+          from builder.config import build_root
           with open(os.environ['GITHUB_ENV'], 'a') as output:
-              output.write(f'BUILDER_BUILD_ROOT={BUILD}\n')
+              output.write(f'BUILDER_BUILD_ROOT={build_root()}\n')
 
       - name: Cache builder build inputs
         uses: actions/cache@main
@@ -434,7 +433,7 @@ jobs:
           import tomllib
           config = Path("app/pyproject.toml")
           declared = tomllib.loads(config.read_text(encoding="utf-8"))["project"]["dependencies"]
-          sample = len(declared) == 1 and declared[0].split("==")[0] in ("PySide2", "pyserial")
+          sample = not declared or (len(declared) == 1 and declared[0].split("==")[0] in ("PySide2", "pyserial"))
           run_gui = os.environ["BUILDER_CI_APP_RUN"] == "true"
           command = [sys.executable, "tools/build.py", "--target", os.environ["BUILDER_CI_TARGET"]]
           if sample:
@@ -447,12 +446,8 @@ jobs:
               files = ["application.py", "utils/__init__.py", "utils/paths.py", "utils/qt_compat.py",
                        "utils/diagnostics.py", "mvvm/__init__.py", "mvvm/async_lifecycle.py",
                        "mvvm/mvvm_application.py", "mvvm/mvvm_bootstrap.py",
-                       "mvvm/models/__init__.py", "mvvm/models/base_model.py",
-                       "mvvm/models/about_model.py", "mvvm/services/__init__.py",
-                       "mvvm/services/greeting.py", "mvvm/view_models/__init__.py",
-                       "mvvm/view_models/main_vm.py", "mvvm/views/__init__.py",
-                       "mvvm/views/base_view.py", "mvvm/views/main_window.py",
-                       "mvvm/views/about_window.py"]
+                       "mvvm/views/__init__.py", "mvvm/views/base_view.py",
+                       "mvvm/views/main_window.py"]
               files += [str(p.relative_to("app/src")).replace("\\", "/") for p in Path("app/src/mvvm/core").glob("*.py")]
               for name in files:
                   target = fixture / "src" / name

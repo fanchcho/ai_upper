@@ -13,25 +13,17 @@
 | [README.md](../README.md) | 中文项目文档：README.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
 | [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | 中文项目文档：THIRD_PARTY_NOTICES.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
 | [app/pyproject.toml.example](../app/pyproject.toml.example) | 应用配置模板；复制到本地配置后修改产品信息与依赖，不直接硬编码个人环境。 | 文件内中文说明 |
-| [app/src/application.py](../app/src/application.py) | 组装示例的 Model、Service、ViewModel 与 View；应用入口负责创建和释放对象图。 | 文件内中文说明 |
-| [app/src/main.py](../app/src/main.py) | 启动示例应用；业务装配位于 application，避免入口复制生命周期逻辑。 | 文件内中文说明 |
+| [app/src/application.py](../app/src/application.py) | 组装上游空白 QtWidgets 模板；供模板兼容测试，不替代产品 QML 入口。 | 文件内中文说明 |
+| [app/src/main.py](../app/src/main.py) | 启动产品 QML 应用；源码与发行包以 QML OK 表示无界面就绪。 | 文件内中文说明 |
 | [app/src/mvvm/__init__.py](../app/src/mvvm/__init__.py) | 定义 app/src/mvvm 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
 | [app/src/mvvm/async_lifecycle.py](../app/src/mvvm/async_lifecycle.py) | 管理应用拥有的异步任务与关闭回调；并发关闭共享任务，等待者取消不应中断清理。 | 文件内中文说明 |
 | [app/src/mvvm/core/__init__.py](../app/src/mvvm/core/__init__.py) | 定义 app/src/mvvm/core 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
 | [app/src/mvvm/core/base_view_model.py](../app/src/mvvm/core/base_view_model.py) | 提供 ViewModel 属性通知与资源释放基类；界面绑定只依赖通知协议。 | 文件内中文说明 |
 | [app/src/mvvm/core/command.py](../app/src/mvvm/core/command.py) | 封装同步与异步命令及可执行状态；异步任务的取消与异常需由调用方观察。 | 文件内中文说明 |
 | [app/src/mvvm/core/observable.py](../app/src/mvvm/core/observable.py) | 维护可观察属性及订阅回调；解除订阅是视图销毁时的必要步骤。 | 文件内中文说明 |
-| [app/src/mvvm/models/__init__.py](../app/src/mvvm/models/__init__.py) | 定义 app/src/mvvm/models 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [app/src/mvvm/models/about_model.py](../app/src/mvvm/models/about_model.py) | 保存关于窗口的展示数据；数据模型不依赖 Qt 窗口。 | 文件内中文说明 |
-| [app/src/mvvm/models/base_model.py](../app/src/mvvm/models/base_model.py) | 提供示例业务模型；CAN、串口与 OTA 数据模型不能视为真实硬件通信实现。 | 文件内中文说明 |
 | [app/src/mvvm/mvvm_application.py](../app/src/mvvm/mvvm_application.py) | 保存模型、视图和服务的注册关系；停止时逐项尝试清理并汇总失败。 | 文件内中文说明 |
 | [app/src/mvvm/mvvm_bootstrap.py](../app/src/mvvm/mvvm_bootstrap.py) | 通过统一 Qt 适配层创建应用并运行事件循环；复用现存实例时保持对象归属。 | 文件内中文说明 |
-| [app/src/mvvm/services/__init__.py](../app/src/mvvm/services/__init__.py) | 定义 app/src/mvvm/services 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [app/src/mvvm/services/greeting.py](../app/src/mvvm/services/greeting.py) | 提供可注入的问候服务；业务服务不持有窗口或 ViewModel。 | 文件内中文说明 |
-| [app/src/mvvm/view_models/__init__.py](../app/src/mvvm/view_models/__init__.py) | 定义 app/src/mvvm/view_models 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [app/src/mvvm/view_models/main_vm.py](../app/src/mvvm/view_models/main_vm.py) | 把模型与服务转换为界面状态和命令；保持无 Qt 导入，便于独立测试。 | 文件内中文说明 |
 | [app/src/mvvm/views/__init__.py](../app/src/mvvm/views/__init__.py) | 定义 app/src/mvvm/views 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
-| [app/src/mvvm/views/about_window.py](../app/src/mvvm/views/about_window.py) | 构造关于窗口并绑定状态；窗口关闭与释放时解除对应订阅。 | 文件内中文说明 |
 | [app/src/mvvm/views/base_view.py](../app/src/mvvm/views/base_view.py) | 实现属性和命令绑定；双向绑定必须提供明确的读回路径。 | 文件内中文说明 |
 | [app/src/mvvm/views/main_window.py](../app/src/mvvm/views/main_window.py) | 构造示例主窗口与按钮；业务动作通过 ViewModel 命令执行。 | 文件内中文说明 |
 | [app/src/utils/__init__.py](../app/src/utils/__init__.py) | 定义 app/src/utils 包的导出边界；保留导出对象身份，避免在包初始化时引入额外运行副作用。 | 文件内中文说明 |
@@ -41,10 +33,8 @@
 | [tests/app/test_async_lifecycle.py](../tests/app/test_async_lifecycle.py) | 验证异步任务取消与资源关闭；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tests/tools/test_audit_regressions.py](../tests/tools/test_audit_regressions.py) | 验证既有审查问题的回归边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tests/app/test_mvvm.py](../tests/app/test_mvvm.py) | 验证属性、命令和容器的生命周期；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [tests/app/test_mvvm_example.py](../tests/app/test_mvvm_example.py) | 验证Model 到窗口的装配与事件绑定；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tests/tools/test_optimization_fixes.py](../tests/tools/test_optimization_fixes.py) | 验证缓存、签名、发布和关闭流程的整改边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
 | [tests/app/test_qt_compat.py](../tests/app/test_qt_compat.py) | 验证Qt binding 延迟导入和统一接口；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。 | 文件内中文说明 |
-| [tests/app/conftest.py](../tests/app/conftest.py) | 为测试提供统一导入路径和假 Qt fixture；假对象验证装配，不能替代真实平台运行。 | 文件内中文说明 |
 | [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) | 中文项目文档：docs/ARCHITECTURE.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
 | [docs/CONFIGURATION_REFERENCE.md](../docs/CONFIGURATION_REFERENCE.md) | 中文项目文档：docs/CONFIGURATION_REFERENCE.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
 | [docs/DEVELOPMENT_GUIDE.md](../docs/DEVELOPMENT_GUIDE.md) | 中文项目文档：docs/DEVELOPMENT_GUIDE.md；历史评估和测试数字保留时间边界，不冒充当前结果。 | 索引说明；保持格式或许可 |
@@ -90,7 +80,7 @@
 | [tools/builder/_vendor/tomli/_re.py](../tools/builder/_vendor/tomli/_re.py) | 解析 TOML 日期、时间和数字的正则匹配；保持时区与浮点解析的上游语义。 | 文件内中文说明 |
 | [tools/builder/_vendor/tomli/_types.py](../tools/builder/_vendor/tomli/_types.py) | 定义 TOML 解析器的内部类型别名；不增加运行时业务依赖。 | 文件内中文说明 |
 | [tools/builder/_vendor/tomli/py.typed](../tools/builder/_vendor/tomli/py.typed) | PEP 561 类型标记，必须保留原文件内容。 | 索引说明；保持格式或许可 |
-| [tools/builder/appdir.py](../tools/builder/appdir.py) | 在配置导入前确定应用根目录；支持命令行、环境变量和默认示例路径。 | 文件内中文说明 |
+| [tools/builder/appdir.py](../tools/builder/appdir.py) | 根据 CLI 或环境变量选择应用根目录；上下文在参数解析后创建。 | 文件内中文说明 |
 | [tools/builder/compat.py](../tools/builder/compat.py) | 适配宿主 Python 的标准库差异；宿主版本与被打包的目标 Python 版本独立。 | 文件内中文说明 |
 | [tools/builder/config.py](../tools/builder/config.py) | 把应用 TOML 转为目标平台、ABI、路径和有效构建选项；路径以选定应用根为准。 | 文件内中文说明 |
 | [tools/builder/egg.py](../tools/builder/egg.py) | 生成认证归档及加载器配置；打包内嵌密钥仅增加读取成本，不能承担授权安全。 | 文件内中文说明 |
@@ -7732,3 +7722,13 @@
 | [tests/tools/test_ci_scope.py](../tests/tools/test_ci_scope.py) | 验证宿主覆盖、产品依赖交集和无可用版本时的严格失败。 | 文件内中文说明 |
 | [tools/ci_run.py](../tools/ci_run.py) | 保留子命令退出码并发布 CI 失败证据 | 文件内说明 |
 | [tools/ci_scope.py](../tools/ci_scope.py) | 分别解析官方构建器版本与固定产品依赖支持的解释器交集。 | 文件内中文说明 |
+
+| [.codex/skills/py-upper/SKILL.md](../.codex/skills/py-upper/SKILL.md) | 构建技能入口与验证流程 | 文件内说明 |
+| [AGENTS.md](../AGENTS.md) | 项目约束与规范入口 | 文件内说明 |
+| [tests/app/qt_fakes.py](../tests/app/qt_fakes.py) | 为应用测试提供独立假 Qt 工具；假对象验证装配，不能替代真实平台运行。 | 文件内中文说明 |
+| [tests/app/test_template.py](../tests/app/test_template.py) | 验证空白模板的装配、Qt 事件循环与资源清理。 | 文件内中文说明 |
+| [tests/tools/conftest.py](../tests/tools/conftest.py) | 隔离构建测试上下文，不污染应用独立测试 | 文件内说明 |
+| [tests/tools/test_build_context.py](../tests/tools/test_build_context.py) | 应用选择、上下文恢复和锁隔离回归 | 文件内说明 |
+| [tests/tools/test_module_dependencies.py](../tests/tools/test_module_dependencies.py) | 扫描构建模块导入图，禁止包括局部导入在内的循环 | 文件内说明 |
+| [tests/tools/test_startup_benchmark.py](../tests/tools/test_startup_benchmark.py) | 启动探针平台布局与版本解析回归 | 文件内说明 |
+| [tools/builder/native/signing.py](../tools/builder/native/signing.py) | 编译与发布共用的 Mach-O 签名，不依赖流水线装配 | 文件内说明 |

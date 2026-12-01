@@ -30,8 +30,8 @@ def test_release_replaces_only_target_artifacts(tmp_path, monkeypatch):
     (previous / 'old.deb').write_text('old')
     unrelated = dist / 'other.tar.gz'
     unrelated.write_text('preserve')
-    monkeypatch.setattr(release, 'BUILD', tmp_path / 'build')
-    monkeypatch.setattr(package, 'BUILD', tmp_path / 'build')
+    monkeypatch.setattr(release, "build_dir", lambda: tmp_path / 'build')
+    monkeypatch.setattr(package, "build_dir", lambda: tmp_path / 'build')
     monkeypatch.setattr(release, 'DIST', dist)
     monkeypatch.setattr(release, 'app_name', lambda: 'Upper')
     monkeypatch.setattr(shutil, 'which', lambda name: '/bin/' + name)
@@ -77,14 +77,15 @@ def test_notarization_submits_zip_and_checks_status(tmp_path, monkeypatch, statu
 def test_signing_detects_extensionless_macho(tmp_path, monkeypatch):
     """验证没有扩展名的 Mach-O 文件也会参与签名。"""
     import struct
+    from builder.native import signing
     native = tmp_path / 'Python'
     native.write_bytes(struct.pack('<IIII', 0xfeedfacf, 0x0100000c, 0, 2) + bytes(64))
     text = tmp_path / 'readme'
     text.write_text('plain text')
     calls = []
-    monkeypatch.setattr(release.shutil, 'which', lambda _: 'codesign')
-    monkeypatch.setattr(release.subprocess, 'run', lambda cmd, **kw: calls.append(cmd))
-    release.sign_macos_files([text, native], 'Identity')
+    monkeypatch.setattr(signing.shutil, 'which', lambda _: 'codesign')
+    monkeypatch.setattr(signing.subprocess, 'run', lambda cmd, **kw: calls.append(cmd))
+    signing.sign_macos_files([text, native], 'Identity')
     assert len(calls) == 1 and calls[0][-1] == str(native)
 
 
@@ -148,7 +149,7 @@ def test_linux_release_reuses_verified_build_pipeline(tmp_path, monkeypatch, act
     calls = []
     candidate = tmp_path / 'candidate' / 'Upper'
     candidate.mkdir(parents=True)
-    monkeypatch.setattr(build, 'BUILD', tmp_path / 'build')
+    monkeypatch.setattr(build, "build_dir", lambda: tmp_path / 'build')
     monkeypatch.setattr(build, 'DIST', tmp_path / 'dist')
     for name in ('ensure_sdk', 'ensure_runtime', 'build_python_package',
                  'run_target_python_smoke', 'run_launcher_smoke'):
@@ -173,7 +174,7 @@ def test_linux_release_reuses_verified_build_pipeline(tmp_path, monkeypatch, act
     monkeypatch.setattr(manifest, 'write_build_info', lambda *a: None)
     monkeypatch.setattr(release, 'build_linux_installers', installers)
     monkeypatch.setattr(build, '_publish', lambda *a: calls.append('publish') or candidate)
-    assert build._main([action, '--target', 'linux-arm64']) == int(invalid)
+    assert build._main(build._parse_args([action, '--target', 'linux-arm64'])) == int(invalid)
     expected = ['ensure_sdk', 'ensure_runtime', 'build_python_package', 'launcher', 'package', 'verify']
     if not invalid:
         expected += ['run_target_python_smoke', 'run_launcher_smoke']

@@ -15,7 +15,7 @@ import re
 
 import pytest
 
-from conftest import install_fake_binding
+from qt_fakes import install_fake_binding
 
 
 class FakeSignal:
