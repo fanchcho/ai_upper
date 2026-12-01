@@ -7732,3 +7732,6 @@
 | [tests/tools/test_module_dependencies.py](../tests/tools/test_module_dependencies.py) | 扫描构建模块导入图，禁止包括局部导入在内的循环 | 文件内说明 |
 | [tests/tools/test_startup_benchmark.py](../tests/tools/test_startup_benchmark.py) | 启动探针平台布局与版本解析回归 | 文件内说明 |
 | [tools/builder/native/signing.py](../tools/builder/native/signing.py) | 编译与发布共用的 Mach-O 签名，不依赖流水线装配 | 文件内说明 |
+| [app/src/mvvm/models/__init__.py](../app/src/mvvm/models/__init__.py) | 产品合并 Cython 叶子模块的父包标记；随 egg 保留，避免源码删除后无法导入 | 文件内中文说明 |
+| [app/src/mvvm/services/__init__.py](../app/src/mvvm/services/__init__.py) | 产品合并 Cython 叶子模块的父包标记；随 egg 保留，避免源码删除后无法导入 | 文件内中文说明 |
+| [app/src/mvvm/view_models/__init__.py](../app/src/mvvm/view_models/__init__.py) | 产品合并 Cython 叶子模块的父包标记；随 egg 保留，避免源码删除后无法导入 | 文件内中文说明 |

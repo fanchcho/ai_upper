@@ -208,3 +208,26 @@ def test_a_style_the_app_imports_survives_pruning(tmp_path, isolated_prune):
 
     assert (tree / "QtQuick" / "Controls" / "Material").is_dir()
     assert (tree / "QtQuick" / "Controls" / "Material" / "libqtquickcontrols2materialstyleplugin.so").is_file()
+
+
+def test_merged_product_packages_survive_source_removal(tmp_path):
+    """产品父包需进 egg；叶子成为内建模块后不能依赖空目录命名空间。"""
+    from importlib.machinery import PathFinder
+    import zipfile
+    from builder import application_build, egg
+
+    site = tmp_path / "site"
+    application_build.copy_python_tree(site)
+    leaves = [source for source in application_build.selected_sources()
+              if source.name != "__init__.py"]
+    application_build.remove_compiled_source_py(site, leaves)
+    archive_path = tmp_path / "markers.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        for name in egg.application_files(site, set()):
+            archive.write(site / name, name)
+    extracted = tmp_path / "extracted"
+    with zipfile.ZipFile(archive_path) as archive:
+        archive.extractall(extracted)
+    for package in ("models", "services", "view_models"):
+        spec = PathFinder.find_spec("mvvm." + package, [str(extracted / "mvvm")])
+        assert spec is not None and spec.loader is not None, package
