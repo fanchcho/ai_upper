@@ -192,12 +192,17 @@ def test_cached_runtime_uses_the_template_marker(tmp_path, monkeypatch, build_co
         json.dumps({
             "format": 1, "provider": "pbs", "tag": "20250723",
             "target": "linux-arm64", "python": runtime.python_version(),
+            "sha256": "a" * 64,
         }),
         encoding="utf-8",
     )
     monkeypatch.setattr(runtime, "target_runtime_dir", lambda target: out)
     monkeypatch.setattr(runtime, "pbs_release", lambda: "")
 
+    def unexpected_resolution(*args, **kwargs):
+        raise AssertionError("valid cached runtime must not resolve or download inputs")
+
+    monkeypatch.setattr(runtime, "resolve_inputs", unexpected_resolution)
     target = __import__("builder.config", fromlist=["TARGETS"]).TARGETS["linux-arm64"]
     assert runtime.ensure_pbs_runtime(target) == out
 
