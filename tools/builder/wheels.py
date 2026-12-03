@@ -1,9 +1,19 @@
-# 中文维护说明：按目标 ABI 获取 wheel 并安装到暂存目录；跨目标宿主 marker 求值存在边界。
-# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :wheels.py
+@时间    :2026/09/30 22:39:28
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :按目标 ABI 解析和安装 wheel，并记录可供冒烟测试导入的模块。
+'''
+
 from __future__ import annotations
 
 from .diagnostics import redact
 
+import csv
 import json
 import hashlib
 import os
@@ -14,7 +24,8 @@ import tempfile
 import zipfile
 from pathlib import Path, PureWindowsPath
 
-from .fs import sha256, copy_tree_contents
+from .fs import copy_tree_contents
+from .input_lock import wheel_records, verify_locked_wheels
 
 from .config import app_dir, wheel_platforms, build_dir, current_context, ROOT, Target, dependency_config, host_target, dependency_specs, optimize_config, pip_cache_dir, pip_transfer_args, python_version, require_local_python, runtime_executable, wheel_dir
 
@@ -188,18 +199,23 @@ def _record_import_roots(dist_info: Path) -> set[str]:
     record = dist_info / "RECORD"
     if not record.exists():
         return names
-    for line in record.read_text(encoding="utf-8", errors="replace").splitlines():
-        entry = line.split(",", 1)[0].strip()
-        if not entry or entry.endswith("/") or entry.startswith(".."):
-            continue
-        head, _, tail = entry.partition("/")
-        if head.endswith((".dist-info", ".data")) or head.startswith("."):
-            continue
-        if tail:
-            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", head):
+    with record.open(encoding="utf-8", newline="") as stream:
+        for row in csv.reader(stream):
+            if not row:
+                continue
+            entry = row[0]
+            head, _, tail = entry.partition("/")
+            if head.endswith(".data"):
+                bucket, _, content = tail.partition("/")
+                if bucket not in {"purelib", "platlib"}:
+                    continue
+                head, _, tail = content.partition("/")
+            if not tail:
+                if not head.endswith((".py", ".so", ".pyd")):
+                    continue
+                head = head.split(".", 1)[0]
+            if head.isidentifier():
                 names.add(head)
-        elif entry.endswith(".py") and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*\.py", entry):
-            names.add(entry[:-3])
     return names
 
 
@@ -221,7 +237,8 @@ def _top_level_imports(dist_info: Path) -> list[str]:
                 declared.add(value)
 
     installed = _record_import_roots(dist_info)
-    if installed:
+    if (dist_info / "RECORD").is_file():
+        # A metadata-only wheel has an empty set of imports.
         # A name RECORD does not mention is not importable from this
         # distribution. When nothing declared survives, RECORD is the only
         # remaining description of what the distribution installs.
@@ -317,7 +334,7 @@ def _direct_imports_from_requirements(site: Path) -> list[str]:
 
 def _write_manifest(
     target: Target,
-    wheels: list[Path],
+    records: list[dict],
     site: Path,
     imports: list[str] | None = None,
 ) -> Path:
@@ -328,10 +345,7 @@ def _write_manifest(
         "target": target.key,
         "target_triple": target.triple,
         "requirements": dependency_specs(),
-        "wheels": [
-            {"file": path.name, "sha256": sha256(path), "size": path.stat().st_size}
-            for path in wheels
-        ],
+        "wheels": records,
         "imports": _direct_imports_from_requirements(site) if imports is None else list(imports),
     }
     path = _manifest_path(target)
@@ -341,11 +355,15 @@ def _write_manifest(
 
 def resolve_wheels(target: Target) -> Path:
     """锁定模式核验现有 wheel 集合与摘要；非锁定模式重新解析目标二进制依赖。"""
+    resolve_wheel_records(target)
+    return wheel_dir(target)
+
+
+def resolve_wheel_records(target: Target) -> list[dict]:
+    """返回本次解析或验锁得到的 wheel 摘要，供安装和清单共用。"""
     out = wheel_dir(target)
     if current_context().locked:
-        from .input_lock import verify_locked_wheels
-        verify_locked_wheels(target)
-        return out
+        return verify_locked_wheels(target)
 
     if out.exists():
         shutil.rmtree(out)
@@ -353,7 +371,7 @@ def resolve_wheels(target: Target) -> Path:
     specs = dependency_specs()
     if not specs:
         _write_manifest(target, [], build_dir() / "staging" / target.key / "site-packages")
-        return out
+        return []
 
     python, tag_args = resolution_python(target)
     # Downloads go through a builder-owned cache so repeated builds and CI runs
@@ -371,8 +389,9 @@ def resolve_wheels(target: Target) -> Path:
     for wheel in wheels:
         _wheel_records(wheel)
     stage_site = build_dir() / "staging" / target.key / "site-packages"
-    _write_manifest(target, wheels, stage_site)
-    return out
+    records = wheel_records(target)
+    _write_manifest(target, records, stage_site)
+    return records
 
 
 def optimize_site(site: Path, target: Target | None = None, trim=None) -> dict[str, int]:
@@ -432,12 +451,12 @@ def optimize_site(site: Path, target: Target | None = None, trim=None) -> dict[s
     return {"removed_files": removed_files, "removed_dirs": removed_dirs}
 
 
-def _installed_wheels(target: Target, wheels: list[Path]) -> Path:
+def _installed_wheels(target: Target, records: list[dict]) -> Path:
     """按 wheel 内容复用未裁剪安装树；完整解包后发布，应用源码和裁剪不进入缓存。"""
     digest = hashlib.sha256(Path(__file__).read_bytes())
-    for wheel in wheels:
-        digest.update(wheel.name.encode())
-        digest.update(sha256(wheel).encode())
+    for record in records:
+        digest.update(record["file"].encode())
+        digest.update(record["sha256"].encode())
     key = digest.hexdigest()
     parent = build_dir() / "cache" / "wheel-install" / target.key
     parent.mkdir(parents=True, exist_ok=True)
@@ -451,8 +470,8 @@ def _installed_wheels(target: Target, wheels: list[Path]) -> Path:
         payload = candidate / "payload"
         site = payload / "site-packages"
         site.mkdir(parents=True)
-        for wheel in wheels:
-            _extract_wheel(wheel, site, payload)
+        for record in records:
+            _extract_wheel(wheel_dir(target) / record["file"], site, payload)
         (candidate / "input.sha256").write_text(key, encoding="utf-8")
         if cached.exists():
             shutil.rmtree(cached)
@@ -460,18 +479,20 @@ def _installed_wheels(target: Target, wheels: list[Path]) -> Path:
     return cached / "payload"
 
 
-def install_wheels(target: Target, staging: Path, trim=None) -> Path:
+def install_wheels(target: Target, staging: Path, trim=None, *, records=None) -> Path:
     """安装目标 wheel 并在裁剪前记录导入名，最后写入完整输入清单。"""
-    out = resolve_wheels(target)
+    if records is None:
+        records = resolve_wheel_records(target)
+    out = wheel_dir(target)
     site = staging / "site-packages"
     site.mkdir(parents=True, exist_ok=True)
-    copy_tree_contents(_installed_wheels(target, _wheel_files(out)), staging, replace=False)
+    copy_tree_contents(_installed_wheels(target, records), staging, replace=False)
     # Record the distributions' import names before any trim runs: the release
     # preset removes ``*.dist-info``/``*.egg-info``, and once the metadata is
     # gone the manifest has nothing left to derive the smoke-test imports from.
     imports = _direct_imports_from_requirements(site)
     optimize = optimize_site(site, target, trim)
-    _write_manifest(target, _wheel_files(out), site, imports)
+    _write_manifest(target, records, site, imports)
     if optimize["removed_files"] or optimize["removed_dirs"]:
         print(f"Third-party optimization: removed {optimize['removed_files']} files and {optimize['removed_dirs']} directories")
     return out

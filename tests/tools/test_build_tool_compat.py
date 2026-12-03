@@ -1,6 +1,14 @@
-# 中文维护说明：验证宿主版本、平台工具链和 CLI 配置契约；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
-# 维护索引：docs/FILE_MAINTENANCE_INDEX.md
-# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :test_build_tool_compat.py
+@时间    :2026/09/30 14:31:46
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :验证宿主版本、平台工具链和 CLI 配置契约。
+'''
+
 from __future__ import annotations
 
 from build_fixtures import isolated_extension_build as isolated_extension_build
@@ -857,7 +865,7 @@ def test_optional_resource_tree_is_skipped_when_absent(tmp_path):
 
 def test_launcher_uses_global_python_symbols_and_smoke_switch():
     """检查启动器的符号可见性、隔离配置、嵌入入口和 smoke 开关。"""
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "launcher.cpp"
     text = launcher.read_text(encoding="utf-8")
     # Whitespace-insensitive: the launcher is reformatted from time to time and
     # the assertion is about the flags, not the spacing.
@@ -984,7 +992,7 @@ def test_launcher_escapes_python_literals_without_a_raw_prefix():
     separator written twice. The quoting is a normal literal with real escapes
     now, so ``\\t`` and control bytes are emitted as escapes as well.
     """
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "launcher.cpp"
     body = launcher.read_text(encoding="utf-8").split("std::string py_quote", 1)[1].split("\n}\n", 1)[0]
     backslash = chr(92)
     # The literal is opened without the raw prefix; that prefix is what made the
@@ -1936,7 +1944,7 @@ def test_windows_launcher_does_not_ask_for_the_python_import_library(tmp_path):
     import subprocess
     import sysconfig
 
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "launcher.cpp"
     source = launcher.read_text(encoding="utf-8")
     guard = "#define Py_NO_ENABLE_SHARED 1"
     include = "#include <Python.h>"
@@ -2166,7 +2174,7 @@ def test_lock_preserves_existing_target_entries(tmp_path, monkeypatch):
     monkeypatch.setattr(lock, "runtime_spec", lambda target: type("S", (), {"root": tmp_path / target.key, "sdk_root": tmp_path / "sdk" / target.key})())
     monkeypatch.setattr(lock, "read_manifest", lambda root: {"format": 4})
     monkeypatch.setattr(lock, "manifest_hash", lambda data: "hash")
-    monkeypatch.setattr(lock, "_wheel_records", lambda target: [])
+    monkeypatch.setattr(lock, "wheel_dir", lambda target: tmp_path / "wheels")
     monkeypatch.setattr(lock, "load_app_config", lambda: {"project": {"name": "builder"}})
     first = {"format": 5, "project": "builder", "python": "3.13.5", "runtime_provider": "local", "targets": {"linux-x86_64": {"sentinel": True}}}
     lock_path.write_text(json.dumps(first), encoding="utf-8")
@@ -2253,7 +2261,7 @@ def test_launcher_resolves_entry_points_from_the_runtime_not_the_forwarder():
     null, which is what made every Windows package exit 5. The runtime directory
     holds python3XX.dll next to it, and that is where the entry points come from.
     """
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "launcher.cpp"
     text = launcher.read_text(encoding="utf-8")
     compact = "".join(text.split())
     assert 'constexprconstchar*kRuntimeEntrySymbol="PyConfig_InitIsolatedConfig";' in compact

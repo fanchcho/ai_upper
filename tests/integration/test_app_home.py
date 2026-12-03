@@ -239,7 +239,7 @@ def test_repository_keeps_no_stale_old_name(tmp_path):
         "tools/builder/wheels.py",
         "app/src/utils/app_home.py",
         "app/src/utils/paths.py",
-        "launcher/src/AiUpper.cpp",
+        "launcher/src/launcher.cpp",
         "tests/integration/test_app_home.py",
         # 上游新增的旧配置迁移回归必须真实使用旧表名，而非产品命名。
         "tests/tools/test_config.py",

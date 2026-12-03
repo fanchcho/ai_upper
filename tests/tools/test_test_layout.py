@@ -1,4 +1,15 @@
-"""校验 CI 汇总的真实发行实体与必选门禁，不加载产品依赖。"""
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :test_test_layout.py
+@时间    :2026/11/29 08:57:07
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :校验产品 CI 发行实体与必选门禁，不加载产品依赖。
+
+校验 CI 汇总的真实发行实体与必选门禁，不加载产品依赖。
+'''
 from pathlib import Path
 import pytest
 

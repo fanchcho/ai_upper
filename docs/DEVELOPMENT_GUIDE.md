@@ -25,7 +25,7 @@ python tools/build.py --doctor
 
 模板是一个空白主窗口；需要异步生命周期时按需声明 qasync。源码模式应用名读取本机配置，缺失时回退模板；构建仍要求本机配置。源码解释器早于 Python 3.11 时需安装 tomli，模板的 source extra 记录这一开发依赖；打包应用从 launcher 读取名称，不因此引入 TOML 运行时依赖。
 同一工作区构建受锁保护；多工作区默认共享构建根，也会互斥。并行工作请分别指定 `BUILDER_BUILD_ROOT`。
-clean 只清当前构建根并保留 dist。不要删运行中的缓存或手改生成的 C 文件。
+构建器在首次使用空构建根时写入目录标记。clean 校验标记后删除该根并保留 dist。升级前的非空缓存仍可用于构建；需要重置时可先将旧缓存移开，下一次构建会初始化新根。交互运行在发布完成并释放构建锁后启动。不要删运行中的缓存或手改生成的 C 文件。
 
 ## 排错
 
@@ -46,11 +46,11 @@ clean 只清当前构建根并保留 dist。不要删运行中的缓存或手改
 
 ## 测量
 
-[启动探针](benchmarks/startup.py) 使用当前配置对应的 dist 产物与应用源码，分别记录打包进程总时长和源码 readiness 阶段；要求该产物实际存在。输出目录必须放仓库外。默认从产物 build-info.json 解析目标 Python，支持 macOS .app、Windows 和 Linux 布局；仅运行宿主目标。可用 --bundle/--app 指定产物及源码，--executable 指定重命名的 launcher；--library-dir 仅在需要额外系统库时提供：
+[启动探针](../tools/startup_probe.py) 使用当前配置对应的 dist 产物与应用源码，分别记录打包进程总时长和源码 readiness 阶段；要求该产物实际存在。输出目录必须放仓库外。默认从产物 build-info.json 解析目标 Python，支持 macOS .app、Windows 和 Linux 布局；仅运行宿主目标。可用 --bundle/--app 指定产物及源码，--executable 指定重命名的 launcher；--library-dir 仅在需要额外系统库时提供：
 
 ```bash
-python docs/benchmarks/startup.py --output /tmp/py-upper-startup --runs 6
-python docs/benchmarks/startup.py --help
+python tools/startup_probe.py --output /tmp/py-upper-startup --runs 6
+python tools/startup_probe.py --help
 python tools/desktop_probe.py --help
 ```
 

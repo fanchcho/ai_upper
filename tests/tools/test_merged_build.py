@@ -1,10 +1,15 @@
-# 中文维护说明：验证多模块合并及注册符号；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
-# 维护索引：docs/FILE_MAINTENANCE_INDEX.md
-# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
-"""Native bundle grouping, symbol rewriting and layout checks."""
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :test_merged_build.py
+@时间    :2026/10/19 16:11:36
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :验证多模块合并及注册符号。
+'''
+
 from __future__ import annotations
-
-
 
 import shutil
 import subprocess
@@ -299,7 +304,7 @@ def test_merged_layout_keeps_markers_and_reads_bundles_from_egg(tmp_path, monkey
 
 def test_launcher_registers_bundles_before_interpreter_initialization():
     """检查启动器先注册内建模块，再初始化解释器并移交归档。"""
-    launcher = Path(__file__).parents[2] / "launcher" / "src" / "AiUpper.cpp"
+    launcher = Path(__file__).parents[2] / "launcher" / "src" / "launcher.cpp"
     text = launcher.read_text(encoding="utf-8")
     assert "builder_bundles" in text
     assert "builder_register_modules" in text

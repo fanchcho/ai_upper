@@ -1,4 +1,14 @@
-"""输入漂移与离线工具链拒绝回归；真实编译测试继续由原有模块执行。"""
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :test_input_lock_toolchain.py
+@时间    :2026/11/29 16:13:45
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :输入漂移与离线工具链拒绝回归；真实编译测试继续由原有模块执行。
+'''
+
 import json
 from types import SimpleNamespace
 
@@ -16,8 +26,10 @@ def locked_inputs(tmp_path, monkeypatch):
     for p in (runtime, sdk, wheels):
         p.mkdir()
     (wheels / 'demo.whl').write_bytes(b'original')
-    (runtime / '.builder-runtime.json').write_text('{"tag":"v1"}')
-    (sdk / '.builder-sdk.json').write_text('{"tag":"v1"}')
+    marker = dict(tag='v1', asset='python.tar.gz', sha256='a' * 64,
+                  url='https://example.invalid/python', python='3.13.5', target=target.key)
+    (runtime / '.builder-runtime.json').write_text(json.dumps(marker))
+    (sdk / '.builder-sdk.json').write_text(json.dumps(marker))
     monkeypatch.setattr(lock, "lock_path", lambda: tmp_path / 'lock.json')
     monkeypatch.setattr(lock, 'runtime_spec', lambda t: SimpleNamespace(root=runtime, sdk_root=sdk))
     monkeypatch.setattr(lock, 'python_version', lambda: '3.13.5')
@@ -128,3 +140,23 @@ def test_locked_resolution_ignores_conflicting_manifest(locked_inputs, monkeypat
     with use_context(BuildContext(runtime.parent, runtime.parent / 'build', locked=True)):
         with pytest.raises(RuntimeError, match='checksum'):
             resolver.resolve_wheels(target)
+
+
+@pytest.mark.parametrize("value", [None, ""])
+@pytest.mark.parametrize("field", ["runtime_manifest_sha256", "runtime", "sdk", "sdk.sha256"])
+def test_incomplete_lock_fails_closed(locked_inputs, field, value):
+    """锁字段缺失或为空时中止构建。"""
+    target, *_ = locked_inputs
+    path = lock.lock_path()
+    data = json.loads(path.read_text())
+    record = data["targets"][target.key]
+    if "." in field:
+        parent, field = field.split(".")
+        record = record[parent]
+    if value is None:
+        del record[field]
+    else:
+        record[field] = value
+    path.write_text(json.dumps(data))
+    with pytest.raises(RuntimeError, match="checksum|PBS"):
+        lock.verify_lock(target)

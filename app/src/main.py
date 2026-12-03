@@ -1,4 +1,14 @@
-"""本工程的唯一入口：装配 QML 三栏壳（`qml/Main.qml`）并启动。
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :main.py
+@时间    :2026/09/30 14:13:39
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :装配并启动产品 QML 壳，统一源码和打包入口。
+
+本工程的唯一入口：装配 QML 三栏壳（`qml/Main.qml`）并启动。
 
 启动逻辑（环境准备、`QApplication`、窗口装配、headless 探针、退出码语义）只存在
 于本模块一处；`tools/builder/config.py` 生成的启动器就是
@@ -21,7 +31,8 @@
 
 `AI_UPPER_HEADLESS` 是打包后的冒烟路径：失败时返回非零并打印原因，绝不假装启动成功。
 CI 的 `build.py --run` 用的就是它，因此打包产物默认验证的就是 QML 壳。
-"""
+
+'''
 from __future__ import annotations
 
 import os

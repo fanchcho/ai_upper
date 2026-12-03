@@ -1,8 +1,14 @@
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :test_release.py
+@时间    :2026/11/29 00:15:10
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :验证安装包生成、签名、公证及发布边界。
+'''
 
-
-# 中文维护说明：验证安装包生成、签名、公证及发布边界；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
-# 维护索引：docs/FILE_MAINTENANCE_INDEX.md
-# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
 import shutil
 from types import SimpleNamespace
 import subprocess
@@ -164,7 +170,7 @@ def test_linux_release_reuses_verified_build_pipeline(tmp_path, monkeypatch, act
     def verify(*args):
         calls.append('verify')
         return int(invalid)
-    def installers(target, formats, depends, *, source):
+    def installers(target, formats, depends, *, source, candidate_dir):
         assert source == candidate
         assert calls[-2:] == ['run_target_python_smoke', 'run_launcher_smoke']
         calls.append('installers')
@@ -182,3 +188,43 @@ def test_linux_release_reuses_verified_build_pipeline(tmp_path, monkeypatch, act
             expected += ['installers']
         expected += ['publish']
     assert calls == expected
+
+
+@pytest.mark.parametrize("directory", [True, False])
+@pytest.mark.parametrize("previous", [True, False])
+def test_companion_failure_rolls_back_bundle_and_companion(tmp_path, monkeypatch, directory, previous):
+    """第二项替换失败时，旧目录或摘要恢复，首次发布不留下新包。"""
+    assembly = tmp_path / "assembly"
+    app = assembly / "App"
+    app.mkdir(parents=True)
+    (app / "version").write_text("new")
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    destination = dist / app.name
+    if previous:
+        destination.mkdir()
+        (destination / "version").write_text("old")
+    companion = assembly / "release"
+    delivered = dist / "release"
+    if directory:
+        companion.mkdir()
+        delivered.mkdir()
+        (delivered / "value").write_text("previous")
+    else:
+        companion.write_text("new")
+        delivered.write_text("previous")
+    promote = package._move_published_tree
+
+    def fail_second(src, dst):
+        if src == companion:
+            raise OSError("disk full")
+        promote(src, dst)
+
+    monkeypatch.setattr(package, "_move_published_tree", fail_second)
+    with pytest.raises(OSError, match="disk full"):
+        package._publish(assembly, app, destination, (companion, delivered))
+    if previous:
+        assert (destination / "version").read_text() == "old"
+    else:
+        assert not destination.exists()
+    assert (delivered / "value" if directory else delivered).read_text() == "previous"

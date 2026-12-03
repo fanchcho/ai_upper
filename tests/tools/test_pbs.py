@@ -1,9 +1,15 @@
-# 中文维护说明：验证PBS 资产选择及 SDK 布局；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
-# 维护索引：docs/FILE_MAINTENANCE_INDEX.md
-# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :test_pbs.py
+@时间    :2026/09/30 22:39:28
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :验证 PBS 资产选择及 SDK 布局。
+'''
+
 from __future__ import annotations
-
-
 
 import io
 import json
@@ -659,6 +665,7 @@ def test_pbs_runtime_reuses_the_sdk_install_tree_of_a_full_build(tmp_path, monke
     monkeypatch.setattr(runtime, "target_runtime_dir", lambda _: out)
     monkeypatch.setattr(runtime, "python_version", lambda: "3.8.10")
     monkeypatch.setattr(runtime, "resolve_inputs", lambda _: pbs.PBSInputs("20210506", asset, asset, "metadata-full"))
+    (sdk / pbs.SDK_MARKER).write_text(json.dumps({"sha256": "a" * 64}))
     monkeypatch.setattr(runtime, "ensure_pbs_sdk", lambda _: sdk)
     monkeypatch.setattr(runtime, "download", lambda *_: pytest.fail("must not unpack the full build again"))
 
@@ -668,6 +675,7 @@ def test_pbs_runtime_reuses_the_sdk_install_tree_of_a_full_build(tmp_path, monke
     assert not (out / "build").exists()
     marker = json.loads((out / runtime.RUNTIME_MARKER).read_text(encoding="utf-8"))
     assert marker["asset"] == asset.name
+    assert marker["sha256"] == "a" * 64
 
 
 def test_sdk_include_uses_recorded_directory_when_multiple_headers_exist(tmp_path):

@@ -1,10 +1,15 @@
-# 中文维护说明：验证真实 C++ 缓存租约和淘汰行为；失败时先检查 fixture 与平台前提，不能通过删除断言掩盖回归。
-# 维护索引：docs/FILE_MAINTENANCE_INDEX.md
-# 注释规范：docs/COMMENTING_GUIDE.md；修改行为时同步更新边界回归。
-"""Exercise the actual C++ cache lease and eviction helpers."""
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+'''
+@文件    :test_cache_leases.py
+@时间    :2026/11/28 21:45:00
+@作者    :FCC
+@版本    :1.0
+@邮箱    :fanchcho@gmail.com
+@说明    :验证真实 C++ 缓存租约和淘汰行为。
+'''
+
 from __future__ import annotations
-
-
 
 import os
 from pathlib import Path
@@ -19,7 +24,7 @@ def test_native_pruner_preserves_active_cache(tmp_path):
     """编译并运行原生缓存探针，验证活跃租约阻止清理对应目录。"""
     launcher = Path(__file__).parents[3] / 'launcher/src'
     source = tmp_path / 'probe.cpp'
-    source.write_text('''#include "AiUpper.cpp"
+    source.write_text('''#include "launcher.cpp"
 int main() {
     fs::path base = "cache";
     fs::create_directories(base / "merged-old");
@@ -57,7 +62,7 @@ int main() {
             pytest.skip('C++ compiler unavailable')
         command = [compiler, '-std=c++17', '-I' + include, '-I' + str(launcher), str(source), '-o', str(output)]
         command += ['-framework', 'CoreFoundation'] if sys.platform == 'darwin' else ['-ldl']
-    # MSVC 冷编译完整 launcher 可能超过 30 秒；只延长编译预算，运行探针仍限 10 秒。
+    # 产品 CI 的共享 runner 编译耗时较长；运行仍限 10 秒。
     for args, timeout in [(command, 120), ([str(output)], 10)]:
         print("PROBE", args)
         result = subprocess.run(args, env=env, cwd=tmp_path, capture_output=True,
