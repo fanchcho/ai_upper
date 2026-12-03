@@ -2096,13 +2096,19 @@ ApplicationWindow {
     }
 
     // ── 设置浮层 ──────────────────────────────────────────────────────
-    SettingsModal {
+    Loader {
         anchors.fill: parent
+        // 首次打开才创建；关闭后保留表单状态，避免再次打开重复装配。
+        active: false
         visible: window.settingsOpen
-        pane: window.settingsPane
-        modelsView: window.settingsModelsView
-        onClose: window.page = "chat"
-        onPaneRequested: function (name) { window.page = "settings-" + name }
+        focus: visible
+        onVisibleChanged: if (visible) active = true
+        sourceComponent: SettingsModal {
+            pane: window.settingsPane
+            modelsView: window.settingsModelsView
+            onClose: window.page = "chat"
+            onPaneRequested: function (name) { window.page = "settings-" + name }
+        }
     }
 
     function toggleContext() {
@@ -3076,11 +3082,39 @@ ApplicationWindow {
         }
     }
 
-    PersonaRoster { anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 100; shell: window; visible: window.page === "roster" }
+    Loader {
+        anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 100
+        active: false
+        visible: window.page === "roster"
+        focus: visible
+        onVisibleChanged: if (visible) active = true
+        sourceComponent: PersonaRoster { shell: window }
+    }
 
-    ScheduledTasks { anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 100; shell: window; visible: window.page === "tasks" }
+    Loader {
+        anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 100
+        active: false
+        visible: window.page === "tasks"
+        focus: visible
+        onVisibleChanged: if (visible) active = true
+        sourceComponent: ScheduledTasks { shell: window }
+    }
 
-    PhonePane { anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 101; shell: window; visible: window.page === "phone" }
-    RemoteBots { anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 100; shell: window; visible: window.page === "bots" }
+    Loader {
+        anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 101
+        active: false
+        visible: window.page === "phone"
+        focus: visible
+        onVisibleChanged: if (visible) active = true
+        sourceComponent: PhonePane { shell: window }
+    }
+    Loader {
+        anchors.fill: parent; anchors.leftMargin: window.railWidth; z: 100
+        active: false
+        visible: window.page === "bots"
+        focus: visible
+        onVisibleChanged: if (visible) active = true
+        sourceComponent: RemoteBots { shell: window }
+    }
 
 }

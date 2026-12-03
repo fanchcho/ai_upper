@@ -121,3 +121,32 @@ def test_about_version_uses_reference_subtle_color(qapp, tmp_path, monkeypatch, 
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))
+
+
+def test_secondary_pages_are_created_on_first_visit(qapp, tmp_path, monkeypatch):
+    """首屏不装配隐藏页面；打开后保持同一实例和未提交输入。"""
+    window, bridge, store, home, ticker, engine = _build_window(tmp_path, monkeypatch)
+    try:
+        pages = [('settings-general', 'settingsModal'), ('roster', 'personaRoster'),
+                 ('tasks', 'taskTitle'), ('phone', 'phoneBack'), ('bots', 'botToken')]
+        for _, name in pages:
+            assert _find_item(window.contentItem(), name) is None, name
+        for page, name in pages:
+            window.setProperty('page', page)
+            _pump(qapp, 0.1)
+            item = _find_item(window.contentItem(), name)
+            assert item is not None and item.isVisible(), page
+            if page == 'tasks':
+                item.setProperty('text', 'unsaved task')
+            window.setProperty('page', 'chat')
+            _pump(qapp, 0.1)
+            assert not item.isVisible()
+            window.setProperty('page', page)
+            _pump(qapp, 0.1)
+            assert _find_item(window.contentItem(), name) == item
+            if page == 'tasks':
+                assert item.property('text') == 'unsaved task'
+    finally:
+        ticker.stop()
+        window.close()
+        engine.deleteLater()
